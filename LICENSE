@@ -26,3 +26,41 @@ Scope note: this MIT license applies to the CODE of AnatoLab. The CONTENT —
 all authored text, all generated diagrams/icons/brand assets, and the
 procedural 3D model definitions — is separately licensed CC BY-SA 4.0; see
 ATTRIBUTION.md.
+
+IDEAS & AUTHORSHIP NOTICE
+(Copyright (c) 2026 Hossam Magdy Balaha)
+
+AnatoLab is open source in the fullest sense — the code is MIT and the
+authored content is CC BY-SA 4.0 — and those licenses govern what anyone
+may DO with the artifacts: run them, study them, change them, share them
+and build on them. What the licenses do not transfer, and what this notice
+asserts, is AUTHORSHIP OF THE IDEAS THEMSELVES — the pedagogical
+framework, the study-model design, the interaction concepts and the
+curriculum architecture that this project embodies and that its author
+created and invested in.
+
+1. Attribution is the deal. If you use, teach with, or build on the ideas,
+   designs or methodology embodied in AnatoLab, you credit the project and
+   its author (cite CITATION.cff in academic work; name AnatoLab and its
+   author in derivatives, courses and publications). Presenting these
+   ideas as your own — even without copying a line of code — is
+   plagiarism.
+2. This publication is prior art. Everything disclosed in this repository,
+   its documentation and its published site is published as defensive
+   disclosure: no one may patent or otherwise monopolize these concepts
+   and then assert such claims against the author, this project or its
+   users.
+3. The name and the mark stay with the project. "AnatoLab", the
+   easel-and-heart mark and the overall visual identity are reserved as
+   this project's identifiers; forks and derivatives are welcome to the
+   code and content under their licenses, but ship them under their own
+   name and branding.
+4. Share-alike protects the corpus. CC BY-SA 4.0 ensures the authored
+   teaching material — including adaptations of it, whatever produces
+   them — cannot be swallowed into closed, uncredited derivatives.
+5. Uses beyond the licenses (commercial licensing of the corpus as a
+   whole, custom deployments, partnerships) are a conversation with the
+   author, not a conflict.
+
+In one line: take the code freely, take the content openly — and carry the
+ideas forward with the author's name on them.

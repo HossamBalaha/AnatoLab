@@ -1276,6 +1276,104 @@ export class SceneManager {
     return cur
   }
 
+  /** The teaching anchor for a MICRO structure proxied onto a WHOLE-BODY
+   *  surface (the skin, the hair — surfaces whose box spans nearly the whole
+   *  scene, so the proxy box CENTER lands mid-torso/pelvis and a framed
+   *  "region of the proxy" reads as a meaningless groin crop). The anchor
+   *  is a modest, canonical skin territory instead:
+   *    - the HAND first (fingerprints — the dermal-papillae territory every
+   *      textbook photographs) when the scene carries the hand bones;
+   *    - the palm, the volar forearm as the next fallbacks;
+   *    - the anterior chest wall last (the per-system integumentary view
+   *      ships skin + hair only).
+   *  Returns the anchor plus the region-span factor the focus should frame
+   *  it with, or null when the sid is not proxied onto a whole-body surface
+   *  — every other focus keeps its normal framing. */
+  private microSurfaceAnchorOf(raw: string): { anchor: THREE.Vector3; span: number } | null {
+    if (raw === this.resolveSid(raw)) return null
+    const parts = this.bySid.get(this.resolveSid(raw))
+    if (!parts || parts.length === 0) return null
+    const box = new THREE.Box3()
+    for (const p of parts) box.expandByObject(p.mesh)
+    if (box.isEmpty()) return null
+    const sceneRadius = this.built ? Math.max(this.built.bounds.getSize(new THREE.Vector3()).length() / 2, 120) : 120
+    const size = box.getSize(new THREE.Vector3())
+    // a proxy surface covering most of the body's height IS the body
+    if (size.y < sceneRadius * 1.05) return null
+    // the canonical skin station: the HAND first (fingerprints — the
+    // dermal-papillae territory every textbook photographs), then the
+    // palm, then the volar forearm as the last resort. The real bundles
+    // merge BOTH limbs into one mesh, so every box-based average lands
+    // on the CHEST between the two arms — average ONE side's VERTICES
+    // instead, a point that rides the limb itself (the reading path is
+    // safe on the meshopt interleaved buffers; only writes would not be)
+    const anchorSids: { sid: string; span: number }[] = [
+      { sid: "phalanges-hand", span: 0.062 },
+      { sid: "metacarpals", span: 0.07 },
+      { sid: "radius", span: 0.085 },
+      { sid: "ulna", span: 0.085 },
+    ]
+    for (const { sid: anchorSid, span } of anchorSids) {
+      const anchor = this.oneSidedLimbCentroid(anchorSid)
+      if (anchor == null) continue
+      anchor.z += 6
+      return { anchor, span }
+    }
+    // no limb in this scene — the anterior chest wall: frontal, modest,
+    // unmistakably skin territory (never the proxy box's pelvis-biased
+    // center), framed as a readable TORSO REGION rather than a limb-tight
+    // crop (the per-system integumentary view ships skin + hair only, so
+    // there is no hand to anchor on and a chest patch must carry the view)
+    const center = box.getCenter(new THREE.Vector3())
+    return {
+      anchor: new THREE.Vector3(0, center.y + size.y * 0.16, box.max.z * 0.88),
+      span: 0.13,
+    }
+  }
+
+  /** The centroid of ONE side's vertices for a bilateral limb mesh — the
+   *  real bundles merge both sides into a single mesh, so a plain average
+   *  or box lands between the two limbs. Only the lateral third's vertices
+   *  (the patient-LEFT, +x limb) are averaged, a point that rides the limb
+   *  itself. Returns null when the mesh is missing or too small. */
+  private oneSidedLimbCentroid(sid: string): THREE.Vector3 | null {
+    const parts = this.bySid.get(sid)
+    if (!parts || parts.length === 0) return null
+    const box = new THREE.Box3()
+    for (const p of parts) box.expandByObject(p.mesh)
+    if (box.isEmpty()) return null
+    const size = box.getSize(new THREE.Vector3())
+    if (size.y < 60) return null
+    const cutX = box.min.x + size.x * 0.66
+    let sumX = 0
+    let sumY = 0
+    let sumZ = 0
+    let count = 0
+    for (const p of parts) {
+      p.mesh.updateWorldMatrix(true, false)
+      p.mesh.traverse((child) => {
+        const mesh = child as THREE.Mesh
+        if (!mesh.isMesh) return
+        const pos = mesh.geometry?.attributes?.position as THREE.BufferAttribute | undefined
+        if (!pos) return
+        const e = mesh.matrixWorld.elements
+        for (let i = 0; i < pos.count; i++) {
+          const lx = pos.getX(i)
+          const ly = pos.getY(i)
+          const lz = pos.getZ(i)
+          const wx = e[0] * lx + e[4] * ly + e[8] * lz + e[12]
+          if (wx < cutX) continue
+          sumX += wx
+          sumY += e[1] * lx + e[5] * ly + e[9] * lz + e[13]
+          sumZ += e[2] * lx + e[6] * ly + e[10] * lz + e[14]
+          count++
+        }
+      })
+    }
+    if (count === 0) return null
+    return new THREE.Vector3(sumX / count, sumY / count, sumZ / count)
+  }
+
   focusOn(sid: string) {
     // the svitylo camera-return: remember the pose the camera held BEFORE the
     // current focus chain started (the first focus of a chain only — hopping
@@ -1306,15 +1404,39 @@ export class SceneManager {
     const sceneRadius = this.built ? Math.max(this.built.bounds.getSize(new THREE.Vector3()).length() / 2, 120) : 120
     const tinyFloor = Math.max(sceneRadius * 0.012, 2)
     let radius = Math.max(size.length() / 2, tinyFloor)
-    // a MICRO structure riding a MACRO proxy (dermal papillae → skin, a
-    // nephron part → kidney…): when the proxy's box spans nearly the whole
-    // scene (the skin shell IS the body), framing the box reads as a
-    // zoom-out to nowhere — the whole-body study path's dermal-papillae stop
-    // landed a full-body view. Cap a proxied focus to a comfortable REGION
-    // of its proxy: same center, a sixth of the scene, so the highlighted
-    // proxy reads as the subject inside its neighborhood instead of a
-    // speck-in-everything shot. A DIRECT pick of a big structure (the skin
-    // itself, the whole skeleton) still frames whole.
+    // ——— the MICRO-on-WHOLE-SURFACE focus (the study-path skin stops) ———
+    // A micro structure proxied onto a whole-body surface (dermal papillae →
+    // skin) has no meaningful "region of its proxy": the proxy box center
+    // lands mid-torso/pelvis and the first region cap framed an ~800-unit
+    // span around it — a meaningless groin crop that still read as zoomed
+    // out. These stops now frame a canonical teaching region (the hand —
+    // fingerprints are the dermal-papillae territory; the palm, the volar
+    // forearm, the anterior chest as fallbacks) TIGHTLY, so the highlighted
+    // proxy skin, the callout and the camera all agree on one modest,
+    // RECOGNIZABLE station.
+    const microStation = this.microSurfaceAnchorOf(sid)
+    if (microStation != null) {
+      // a tight neighborhood scaled by the chosen station (the hand is the
+      // tightest — a limb-wide patch of skin with a recognizable silhouette)
+      const regionRadius = Math.max(sceneRadius * microStation.span, 60)
+      const dist = Math.max(
+        (regionRadius / Math.sin((this.camera.fov * Math.PI) / 360)) * 2.0,
+        THREE.MathUtils.clamp(sceneRadius * 0.05, 6, 40),
+      )
+      const dir = this.camera.position.clone().sub(this.controls.target).normalize()
+      this.animateTo(
+        microStation.anchor.clone().addScaledVector(dir, dist),
+        microStation.anchor.clone(),
+      )
+      return
+    }
+    // a MICRO structure riding a MERELY-LARGE proxy (a nephron part →
+    // kidney…): when the proxy's box spans nearly half the scene, framing
+    // the whole box reads as a zoom-out — cap a proxied focus to a
+    // comfortable REGION of its proxy: same center, a sixth of the scene,
+    // so the highlighted proxy reads as the subject inside its neighborhood
+    // instead of a speck-in-everything shot. A DIRECT pick of a big
+    // structure (the skin itself, the whole skeleton) still frames whole.
     if (sid !== this.resolveSid(sid) && radius > sceneRadius * 0.45) {
       const regionScale = (sceneRadius * 0.16) / radius
       size.multiplyScalar(regionScale)
@@ -4633,9 +4755,12 @@ export class SceneManager {
 
   /** The world-space anchor of a raw sid's whole family — the box center of
    *  the preferred (male-body) meshes across the sid, its part-of children
-   *  and its proxy resolution's family. */
+   *  and its proxy resolution's family. A micro structure proxied onto a
+   *  whole-body surface anchors at the SAME canonical teaching region the
+   *  camera frames (the hand / the palm / the forearm / the chest), so its
+   *  callout never floats over the proxy box's pelvis-biased center. */
   private anchorOfSid(raw: string): THREE.Vector3 | null {
-    return anchorOf(this.preferBodyParts(this.familyPartsOf(raw)))
+    return this.microSurfaceAnchorOf(raw)?.anchor ?? anchorOf(this.preferBodyParts(this.familyPartsOf(raw)))
   }
 
   /** True when any geometry of the sid (or its part-of family) is currently

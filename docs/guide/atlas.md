@@ -5,6 +5,30 @@ every system's **real meshes** (BodyParts3D, CC BY-SA — 230 real-mesh
 anatomical parts in all) stream over the whole-body stage, beside the
 structure tree, the reading panes and the 2D surfaces.
 
+::::{tab-set}
+
+:::{tab-item} 🧑‍🎓 Cramming an exam
+Start from a region card (`/atlas/body?region=thorax`) to compress one body
+area across every system, sort the tree by **Mastery** to surface what you
+don't know, and read the weakest cards top-down — the clinical mini-cases
+behind their reveal are the exam-question fuel.
+:::
+
+:::{tab-item} 🧑‍🏫 Teaching a class
+Turn on **X-ray** and the **living atlas** so the heart beats while you
+talk, seed a **pathology overlay** (atheroma, hypertrophy) for the clinical
+beat, and sweep the **cross-section** live on the projector.
+:::
+
+:::{tab-item} 🔭 Exploring
+Just click — every pick runs the same cinematic flight and lights the
+whole entity (the Sternum's manubrium + body + xiphoid together) while the
+reading pane opens. When the mood strikes, switch **Model sources** to a
+real NIH Human Reference Atlas body.
+:::
+
+::::
+
 ## Region-first browsing
 
 The default atlas page renders the *whole body* — every system's real meshes
@@ -16,6 +40,20 @@ region lives in the URL (`/atlas/body?region=thorax`) — region views are
 deep-linkable, shareable and survive a reload, and selecting a structure
 keeps the region filter around it.
 
+The region cards, and what each frames:
+
+| region card | what it frames |
+| --- | --- |
+| **All** | everything — every system's meshes in one scene |
+| **Head & Neck** | skull, brain, face, senses and the cervical spine |
+| **Thorax** | heart, great vessels, lungs and the rib cage around them |
+| **Abdomen** | digestive organs, kidneys and the great abdominal vessels |
+| **Pelvis** | pelvic girdle, bladder, reproductive organs and floor |
+| **Back & Trunk** | spine, deep back muscles and the trunk wall |
+| **Upper Limb** | shoulder girdle, arm, forearm and hand |
+| **Lower Limb** | hip, thigh, leg and foot — the weight-bearing limb |
+| **Whole body** | structures that span regions — skin, marrow, the trunk wall |
+
 ## The workspace
 
 A persistent system pill bar (Whole Body + **Eyes** + all 11 systems + Back
@@ -25,6 +63,30 @@ sidebar and three workspace tabs — **3D Model / 2D Diagram / Real Figures** �
 with the active tab mirrored into the URL (`?tab=…`, deep-linkable). The
 **Study tools** button beside the tab bar jumps to the Study Hub tab, and the
 bedside reading lives on the Clinical tab.
+
+The three workspace tabs, each mirrored into the URL (`?tab=model`,
+`?tab=diagram`, `?tab=figures`):
+
+::::{grid} 1 2 3 3
+:gutter: 2
+
+:::{grid-item-card} 🧊 3D Model
+The real-mesh stage: every system streams over the whole body, with the
+full viewer-control bar beneath the canvas.
+:::
+
+:::{grid-item-card} 🗺️ 2D Diagram
+The system's real medical illustration (Blausen, Gray 1918, OpenStax,
+NIH/NCI, Servier, CRUK) — interactive and colour-blind-safe.
+:::
+
+:::{grid-item-card} 📚 Real Figures
+46 openly licensed anatomical illustrations, hot-linked from their
+original Wikimedia Commons files — nothing stored in the repo, every
+plate individually credited.
+:::
+
+::::
 
 **Eyes study view (`/atlas/eyes`)** — a dedicated pill that lifts the two
 detailed eye assemblies (cornea, sclera, iris, lens, ciliary body with
@@ -69,11 +131,12 @@ and returns the camera to the previous view.
 
 Every selected structure (in the atlas Details pane and the explorer's
 floating details card alike) carries the **research cluster**: **Search
-online** opens the structure's pre-filled query on a public medical source
-(Wikipedia, Radiopaedia, GeekyMedics, and friends), and **Ask AI** opens an
-AI assistant with the structure's name and summary already in the prompt —
-the query templates live in the research menu, nothing is sent anywhere
-until you pick a target.
+online** opens the structure's pre-filled query on a public source
+(Wikipedia article search, a general Google search, or PubMed's biomedical
+literature), and **Ask AI** opens an AI assistant with the structure's
+name and Latin nomenclature already in the prompt — the query templates
+live in the research menu, nothing is sent anywhere until you pick a
+target.
 
 ## Model sources — real anatomy, honestly credited
 
@@ -105,6 +168,13 @@ Availability is context-aware: while a system is active, every specimen that
 carries no meshes for that system disables with a tooltip instead of landing
 a broken viewport. The default atlas body follows the Settings → Reproductive
 anatomy choice.
+
+```{warning} The NIH reference bodies are a real download
+The male body is a large download (~56 MB + the completion sets), the
+female ~52 MB — streamed once per browser into the Cache API, then instant
+on every later visit. On a metered connection, the AnatoLab Core Atlas
+(default) is fully offline and instant.
+```
 
 ## Viewer controls
 
@@ -192,3 +262,34 @@ The atlas's flashcard surface carries a full control bar — Previous (←) /
 Flip card (Space) / Next (→), audio pronunciation, shuffle and reset deck —
 and the back's three SM-2 confidence ratings (Again / Good / Mastered) each
 showing their honest next-review interval. See {doc}`/guide/quiz`.
+
+## ❓ Atlas questions
+
+```{dropdown} Why did the organ I clicked turn translucent?
+You picked one PART of a covered whole — the composite turns into a
+translucent ghost shell so the part reads as one solid highlight. Pick the
+parent row in the tree instead and the whole entity lights up (the
+Sternum: manubrium + body + xiphoid together).
+```
+
+```{dropdown} How do I get the full body back?
+Click the empty space beside the anatomy — the selection clears, the full
+pin pool returns and the camera flies back to the previous view. A stuck
+region filter lives in the URL: drop `?region=…` or click the **All**
+region card.
+```
+
+```{dropdown} Is the female body real geometry or modelled?
+Both, and it says so. Setting the body model to **Female** mounts a real
+female pelvic assembly (uterus, fallopian tubes and ovaries from the Human
+Reference Atlas / Visible Human female, via NIH 3D, CC BY 4.0), while the
+breasts and vaginal canal are procedural completions fitted against the
+real anchors — the {doc}`census </reference/numbers>` lists, structure by
+structure, which is which.
+```
+
+```{dropdown} Can I measure real distances on the model?
+Yes — the **atlas caliper**: pick two structures and read the true
+nearest-point distance in millimetres, with the reading logged to the lab
+notebook (exportable as Markdown / PDF from the lab side).
+```

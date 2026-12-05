@@ -14,6 +14,10 @@ export const TISSUE = {
   vein: '#6f8fd8',
   nerve: '#e3c34d',
   organ: '#d98a99',
+  // the working heart muscle — deeper and redder than the pale 'organ'
+  // pink the atria keep, so the ventricular mass reads below the atria
+  // and the atrioventricular plane reads as a real step in the silhouette
+  myocardium: '#b04e55',
   lung: '#e6bcc6',
   liver: '#96605a',
   brain: '#e0c9b8',
@@ -41,6 +45,7 @@ export type TissueKey = keyof typeof TISSUE
 const TISSUE_CB: Partial<Record<TissueKey, string>> = {
   muscle: '#b3906a',
   artery: '#f28c1f',
+  myocardium: '#c98d6e',
   organ: '#d3a3c2',
   lung: '#e0bcd0',
   liver: '#9d84b5',

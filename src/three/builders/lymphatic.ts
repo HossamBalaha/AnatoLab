@@ -127,7 +127,11 @@ export function buildLymphatic(): BuiltScene {
     const mat = ((g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).clone()
     mat.transparent = true
     mat.opacity = 0.7
-    for (const c of g.children) (c as THREE.Mesh).material = mat
+    for (const c of g.children) {
+      ;(c as THREE.Mesh).material = mat
+      // keep the authored translucency across highlight/x-ray passes
+      c.userData.customMat = mat
+    }
     add(g, 'lymphatic-vessels', 2)
   }
 

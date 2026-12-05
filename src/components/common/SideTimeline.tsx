@@ -115,16 +115,22 @@ export function SideTimeline({
           const active = e.id === activeId
           return (
             <li key={e.id} className="flex items-center gap-1.5">
-              {/* the label chip — beside the dot; always shown for the
-                  active section, and for every section while expanded */}
+              {/* the label chip — beside the dot, shown for every section
+                  while expanded (hover / focus / pin). The chip never rides
+                  open PERSISTENTLY for the active section: a fixed-position
+                  rail at the page's trailing edge extends its chip into the
+                  content column, and on the hub pages the active chip landed
+                  over the stat cards' corner — the active DOT (accent fill +
+                  scale) is the resting "where am I" cue; the labels all
+                  appear together the moment the rail is touched. */}
               <span
-                aria-hidden={!expanded && !active}
+                aria-hidden={!expanded}
                 className={cn(
                   "max-w-40 truncate rounded-full border px-2.5 py-1 text-[0.625rem] font-bold shadow-sm transition-all duration-200",
                   active
                     ? "border-primary/40 bg-primary-soft text-primary"
                     : "border-line bg-surface/95 text-ink-soft",
-                  expanded || active
+                  expanded
                     ? "translate-x-0 opacity-100"
                     : "pointer-events-none translate-x-2 opacity-0",
                 )}

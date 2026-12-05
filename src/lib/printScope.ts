@@ -28,6 +28,7 @@
  * so nothing is cut off at a container edge.
  */
 import { useEffect, useRef } from "react"
+import i18n from "@/i18n"
 import { collectImageUrls, inlinePrintImages, preloadPrintImages } from "@/lib/printImages"
 
 /** What a page registers: either the live element (cloned at print time) or
@@ -307,11 +308,10 @@ async function onPreparePrintKeyboard(): Promise<void> {
     window.print()
     return
   }
-  const [{ toast }, i18nModule] = await Promise.all([
+  const [{ toast }] = await Promise.all([
     import("sonner"),
-    import("@/i18n"),
   ])
-  const t = i18nModule.default.t.bind(i18nModule.default)
+  const t = i18n.t.bind(i18n)
   let last = -1
   const onProgress = (done: number, total: number) => {
     if (done === last) return

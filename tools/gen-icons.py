@@ -59,9 +59,10 @@ with open(MARK_SVG, encoding="utf-8") as f:
 TEAL = "#0e8f86"
 CREAM = "#f8f6f1"
 
-# The tile mark: the SAME glyph, cream on the teal tile. The heart is left
-# to the floating variant — on the tile the cream A alone (matching the
-# published icon design) reads cleanest at launcher sizes.
+# The tile mark: the SAME glyph, cream on the teal tile, WITH the coral
+# heart — the heart is the mark's specimen detail and stays in EVERY
+# variant (the tile round once dropped it and the launcher icons read
+# as a bare ring; the heart is what makes the mark read at a glance).
 #
 # INNER CONTENT ONLY: the mark's own <svg> root must NOT nest inside the
 # tile's <g> — a nested <svg> with a viewBox but no width/height takes the
@@ -70,9 +71,7 @@ CREAM = "#f8f6f1"
 # the tile's bottom-right corner). Inlining just the mark's inner nodes
 # keeps the group's translate/scale authoritative.
 _TILES_MARK_INNER = MARK.split(">", 1)[1].rsplit("</svg>", 1)[0]
-TILE_INNER = _TILES_MARK_INNER.replace(f'stroke="{TEAL}"', f'stroke="{CREAM}"').replace(
-    ' fill="#e8604c"', ' fill="none"'
-)
+TILE_INNER = _TILES_MARK_INNER.replace(f'stroke="{TEAL}"', f'stroke="{CREAM}"')
 
 
 def svg_bytes(svg: str, size: int) -> bytes:

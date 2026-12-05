@@ -3,9 +3,12 @@
  * check-budgets.mjs — the performance budget gate.
  *
  * Scans the built site (dist/) and the shipped public assets, and fails
- * (exit 1) when a budget is exceeded. Wired into .github/workflows/
- * quality.yml after the build step, so a PR cannot merge a payload that
- * breaks the "fast on any machine" promise.
+ * (exit 1) when a budget is exceeded. Runs locally via
+ * `npm run check:budgets` after a build (the CI workflows gate typecheck,
+ * lint, the content contracts, the i18n audit and the unit tests; the
+ * payload budgets and the Playwright E2E suite are the maintainer's local
+ * checks before a release), so a payload that breaks the "fast on any
+ * machine" promise never ships.
  *
  * Budgets (gzipped unless noted):
  *   - total JavaScript across all lazy chunks   ≤ 2.40 MB

@@ -5,6 +5,33 @@ the study tools, each running beside the page's own **small live 3D body**
 (the same real-mesh hero the home page carries: drag to orbit, scroll to
 zoom, click any organ).
 
+Three kinds of reader land here — same tab, different first moves:
+
+::::{grid} 1 2 3 3
+:gutter: 2
+
+:::{grid-item-card} 🎓 Cramming an exam
+Start the **Study path** — the graded spaced-repetition walk through the
+whole-body tree — then let the misses feed your review queue. Flip the
+depth ladder's eye toggles to hide the skin and drill the muscles
+underneath.
+:::
+
+:::{grid-item-card} 🩺 Teaching or presenting
+**Author a case** writes patient bundles on the case schema; **Walk the
+patient** and the **embryology timeline** present well on a projector; the
+**Kinesiology lab** demonstrates origin/insertion live. Deep-link any tool
+straight into your slides.
+:::
+
+:::{grid-item-card} 🔭 Wandering out of curiosity
+Run the **Guided tour** (five narrated structures) or just click any
+organ on the live body — the **Structure card** opens with everything the
+app knows about it. The **dermatome & myotome map** is the party trick.
+:::
+
+::::
+
 ## The live 3D body & its view controls
 
 The body is a real study surface, not a decoration — beside it sits the
@@ -20,6 +47,12 @@ The body is a real study surface, not a decoration — beside it sits the
 
 Flipping one here peels the body the same moment, and the atlas toolbar's
 switches always agree (one shared store, both surfaces).
+
+```{tip}
+The body answers the keyboard too — orbit, pan and zoom the canvas, walk
+any tree with ↑ / ↓ / Enter. The full table lives in
+{doc}`Keyboard shortcuts </reference/shortcuts>`.
+```
 
 ## The study tools
 
@@ -41,6 +74,21 @@ deep-linkable through `?study=…`:
 
 Legacy `/atlas/body?study=…` deep links (and the older `?tour=1` / `?path=1`)
 redirect here, so every link ever shared keeps opening its tool.
+
+Every tool opens by its id — handy for bookmarks, slides and LMS
+pages:
+
+| tool | deep link on `/overview` |
+| --- | --- |
+| Guided tour | `?study=tour` |
+| Study path | `?study=path` |
+| Trace the circuit | `?study=circuit` |
+| Walk the patient | `?study=case` (a specific case: `?case=…`) |
+| Embryology timeline | `?study=embryo` |
+| Kinesiology lab | `?study=kinesio` |
+| Author a case | `?study=author` |
+| Structure card | `?study=read` (straight onto a structure: `?read=…`) |
+| Dermatome & myotome map | `?study=dermatome` |
 
 ## The rest of the tab
 
@@ -68,3 +116,36 @@ the quick-action tiles into every study surface. The site is fully crawlable
 Graph/Twitter cards, JSON-LD structured data) link into the app, the sitemap
 lists 822 URLs, and deep links accept a camera preset
 (`?view=front|back|left|right|superior|inferior`).
+
+## ❓ Study Hub questions
+
+```{dropdown} How is this body different from the 3D Atlas body?
+It isn't a different body — it is the same real-mesh hero, driven by the
+same shared store. Flip a layer or a view switch on either surface and
+the other agrees immediately. The atlas is the full reading workspace
+(tree, panes, region cards); the Study Hub pairs the body with the nine
+study tools.
+```
+
+```{dropdown} Can I share what I'm studying?
+Yes — every tool opens by id (`/overview?study=…`, table above), the patient
+cases deep-link through `?case=…`, and a structure card lands straight on
+its structure through `?read=…`. Legacy `/atlas/body?study=…` links (and
+the older `?tour=1` / `?path=1`) still redirect, so nothing ever shared
+breaks.
+```
+
+```{dropdown} Which tool should I start with?
+The **Guided tour** — five canonical structures (the cerebrum, the left
+ventricle, the lungs, the kidney, the femur), each with camera focus on
+the live body and narration you can mute. After that, the **Study path**
+is the daily driver: it walks the whole-body tree in graded order and
+schedules what you miss.
+```
+
+```{dropdown} Where do my wrong answers go?
+Into one unified review queue — Progress → **Daily rounds**: the SM-2
+cards due today (bucketed per system), the structures you keep missing in
+MCQ runs, and every wrong "where does the flow arrive next?" stop from the
+circuit tracer. Nothing is lost; it all comes back.
+```

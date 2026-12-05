@@ -93,6 +93,7 @@ export function buildIntegumentary(): BuiltScene {
       'skin',
     )
     head.material = mat
+    head.userData.customMat = mat
     g.add(head)
     // neck — an ELLIPTICAL lathe (NECK-OVAL): the old circular capsule
     // reached only z≈-2.5 at the back, so the whole cervical spine, the
@@ -111,6 +112,7 @@ export function buildIntegumentary(): BuiltScene {
     neck.scale.set(0.88, 1, 1.55)
     neck.position.set(0, 372, 4)
     neck.material = mat
+    neck.userData.customMat = mat
     g.add(neck)
     // torso — a LATHED silhouette (TORSO-LATHE): the old blob's
     // weighted-average surface collapsed at both ends (the actual geometry
@@ -132,6 +134,7 @@ export function buildIntegumentary(): BuiltScene {
     torso.scale.set(1, 1, 0.78)
     torso.position.set(0, 232, 4)
     torso.material = mat
+    torso.userData.customMat = mat
     g.add(torso)
     // perineum + gluteal floor — the closed crotch wedge (PERINEUM-FLOOR):
     // below the torso's pelvic outlet (y<232) the old shell had NOTHING
@@ -142,11 +145,13 @@ export function buildIntegumentary(): BuiltScene {
     const perineum = nub(V3(0, 205, -2), 28, 'skin')
     perineum.scale.set(0.9, 1.8, 1.05)
     perineum.material = mat
+    perineum.userData.customMat = mat
     g.add(perineum)
     for (const s of SIDES) {
       const cheek = nub(V3(s * 15, 233, -11), 15, 'skin')
       cheek.scale.set(1, 1.5, 1.3)
       cheek.material = mat
+      cheek.userData.customMat = mat
       g.add(cheek)
     }
     // the upper-back wedges (BACK-WEDGES): the trunk lathe's elliptical
@@ -158,6 +163,7 @@ export function buildIntegumentary(): BuiltScene {
       const backWedge = nub(V3(s * 27, 352, -16), 20, 'skin')
       backWedge.scale.set(1.15, 1.75, 0.65)
       backWedge.material = mat
+      backWedge.userData.customMat = mat
       g.add(backWedge)
     }
     // limbs
@@ -178,12 +184,14 @@ export function buildIntegumentary(): BuiltScene {
         { tubular: 44 },
       )
       arm.material = mat
+      arm.userData.customMat = mat
       g.add(arm)
       // the palm — widened to carry the finger fan (the old x half-span
       // of 8.8 let the thumb and pinky metacarpals poke out the sides)
       const palm = nub(V3(s * 46, 230, 14), 8, 'skin')
       palm.scale.set(1.4, 1.3, 0.6)
       palm.material = mat
+      palm.userData.customMat = mat
       g.add(palm)
       // the fingers — FINGER-SKIN: five capsules from the palm's distal
       // edge to the fingertips, matching the skeletal fan exactly (the
@@ -199,12 +207,14 @@ export function buildIntegumentary(): BuiltScene {
             'skin',
           )
           thumb.material = mat
+          thumb.userData.customMat = mat
           g.add(thumb)
           continue
         }
         const fx = s * (46 + (f - 2) * 4.4)
         const finger = belly(V3(fx, 226, 11), V3(fx, 210 + Math.abs(f - 2) * 1.5, 11), 2.8, 'skin')
         finger.material = mat
+        finger.userData.customMat = mat
         g.add(finger)
       }
       // the leg tube — extended DOWN to the ankle (the old bottom ring at
@@ -221,6 +231,7 @@ export function buildIntegumentary(): BuiltScene {
         { tubular: 46 },
       )
       leg.material = mat
+      leg.userData.customMat = mat
       g.add(leg)
       // the calf bulge (CALF-SEAT): the gastrocnemius-soleus mass rides
       // POSTERIOR to the shin axis — the plain tube's back wall (z≈-7) sat
@@ -229,6 +240,7 @@ export function buildIntegumentary(): BuiltScene {
       const calf = nub(V3(s * 17, 100, -2), 10.5, 'skin')
       calf.scale.set(0.72, 3.0, 1.25)
       calf.material = mat
+      calf.userData.customMat = mat
       g.add(calf)
       // the foot — grown to the heel/toe landmarks (the old z half-span
       // 17.1 stopped the shell at z≈-7 while the heel landmark sits at
@@ -236,6 +248,7 @@ export function buildIntegumentary(): BuiltScene {
       const foot = nub(V3(s * 17, 44, 9), 9.5, 'skin')
       foot.scale.set(1.25, 0.8, 2.15)
       foot.material = mat
+      foot.userData.customMat = mat
       g.add(foot)
     }
     add(g, 'skin', 0)

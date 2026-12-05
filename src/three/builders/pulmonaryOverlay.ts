@@ -51,15 +51,18 @@ export function buildPulmonaryOverlay(): BuiltScene {
   /* ——— the pulmonary arteries (ride 'pulmonary-trunk') ——— */
   const arteries = new THREE.Group()
   // the left branch: from the bifurcation under the arch to the left hilum
+  // (Ø 15–20 mm, tapering out — the real trunk it joins measures Ø ~46 at
+  // its root, and the branches must read as its continuation, not as hairline
+  // tubes beside it)
   arteries.add(
     tube(
       [
         V3(26, 1288, 130), V3(34, 1282, 114), V3(40, 1272, 102),
         V3(42, 1262, 92), V3(38, 1254, 86),
       ],
-      [7, 6.4, 5.8, 5.4, 5],
+      [10.5, 9.5, 8.8, 8.2, 7.6],
       'artery',
-      { tubular: 40 },
+      { tubular: 40, radial: 12 },
     ),
   )
   // the right branch: behind the SVC/RA to the right hilum
@@ -69,9 +72,9 @@ export function buildPulmonaryOverlay(): BuiltScene {
         V3(24, 1286, 130), V3(12, 1278, 112), V3(-2, 1268, 102),
         V3(-14, 1258, 93), V3(-22, 1250, 86),
       ],
-      [7, 6.4, 5.8, 5.4, 5],
+      [10.5, 9.5, 8.8, 8.2, 7.6],
       'artery',
-      { tubular: 40 },
+      { tubular: 40, radial: 12 },
     ),
   )
 
@@ -79,19 +82,19 @@ export function buildPulmonaryOverlay(): BuiltScene {
   const veins = new THREE.Group()
   // right superior: the right hilum to the LA's right posterolateral wall
   veins.add(
-    tube([V3(-20, 1252, 90), V3(-10, 1258, 101), V3(0, 1262, 109)], [6, 5.4, 5], 'vein', { tubular: 20 }),
+    tube([V3(-20, 1252, 90), V3(-10, 1258, 101), V3(0, 1262, 109)], [8.5, 8, 7.6], 'vein', { tubular: 20, radial: 12 }),
   )
   // right inferior: a touch lower into the LA floor
   veins.add(
-    tube([V3(-18, 1238, 86), V3(-8, 1244, 96), V3(2, 1248, 104)], [5.6, 5.2, 4.8], 'vein', { tubular: 20 }),
+    tube([V3(-18, 1238, 86), V3(-8, 1244, 96), V3(2, 1248, 104)], [8, 7.6, 7.2], 'vein', { tubular: 20, radial: 12 }),
   )
   // left superior: the left hilum to the LA's left posterolateral wall
   veins.add(
-    tube([V3(36, 1252, 88), V3(46, 1258, 100), V3(54, 1260, 107)], [6, 5.4, 5], 'vein', { tubular: 20 }),
+    tube([V3(36, 1252, 88), V3(46, 1258, 100), V3(54, 1260, 107)], [8.5, 8, 7.6], 'vein', { tubular: 20, radial: 12 }),
   )
   // left inferior
   veins.add(
-    tube([V3(34, 1238, 84), V3(44, 1244, 96), V3(52, 1246, 104)], [5.6, 5.2, 4.8], 'vein', { tubular: 20 }),
+    tube([V3(34, 1238, 84), V3(44, 1244, 96), V3(52, 1246, 104)], [8, 7.6, 7.2], 'vein', { tubular: 20, radial: 12 }),
   )
 
   group.add(arteries, veins)

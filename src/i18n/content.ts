@@ -1,4 +1,4 @@
-import i18n from '@/i18n'
+import i18n, { registerContentWarmer } from '@/i18n'
 import { asset } from '@/lib/utils'
 import type { AnatomyFile } from '@/types/content'
 
@@ -269,3 +269,12 @@ void i18n.on('languageChanged', () => {
     }
   })
 })
+
+/*
+ * The registration handshake (the I18N-WARM cycle fix): i18n/index.ts cannot
+ * import this module (a static cycle — this file imports the i18n instance),
+ * so it exposes registerContentWarmer and THIS module registers its own
+ * dictionary warmer at evaluation time. The content loader imports this file
+ * statically, so the registration always precedes any language switch.
+ */
+registerContentWarmer(() => warmContentDictionary())

@@ -6,7 +6,26 @@ parameter bench, real LaTeX equations with working calculators,
 predict-observe-explain scenarios, graphs, auto voice-over narration, an
 exportable lab notebook and a printable worksheet generator.
 
-## The lab chrome
+## 📊 The 81 labs by system bucket
+
+| bucket | labs | examples of what rides there |
+| --- | --- | --- |
+| **Cardiovascular** | 11 | cardiac-cycle · hemodynamics-lab · hemostasis · fetal-circulation · baroreflex-bp-control |
+| **Nervous** | 17 | action-potential · hearing-cochlea · sleep-circadian · vestibular-balance |
+| **Urinary** | 7 | gfr-control · nephron-transport · acid-base-balance |
+| **Digestive** | 6 | gastric-acid · bile-liver-transport · pancreatic-enzymes |
+| **Endocrine** | 6 | glucose-insulin · thyroid-axis · growth-hormone-axis |
+| **Lymphatic** | 6 | immune-response · wound-healing · lymph-flow-drainage |
+| **Respiratory** | 6 | respiratory-mechanics · altitude-acclimatisation · spirometry-lung-volumes |
+| **Skeletal** | 6 | calcium-homeostasis · lever-biomechanics · fracture-healing-phases |
+| **Muscular** | 5 | muscle-contraction · sarcomere-length-tension · force-velocity-power |
+| **Integumentary** | 4 | thermoregulation · cutaneous-barrier-function · sweat-thermolysis |
+| **Reproductive** | 4 | ovarian-cycle · spermatogenesis-axis · pregnancy-hcg |
+| **Overview (cross-system)** | 3 | membrane-transport · tonicity-osmosis · metabolic-rate |
+
+(503 narrated steps ride the 81 labs in all.)
+
+## 🎬 The lab chrome
 
 Two icon-led workflow stages — **① Watch / ② Lab studio** — and a floating
 glassmorphic **playback HUD** docked over the 3D stage's bottom edge: the
@@ -17,7 +36,7 @@ for the chapter filmstrip. The live 3D model carries the SAME control bar
 the atlas uses — one control language across both studios — with the model
 fully interactive under the atlas' full selection contract.
 
-## Watch view
+## 👁️ Watch view
 
 The 3D model with per-step highlighting, **particle flows** inside the real
 vessels (blood, filtrate, air, chyme, impulses) — cardiovascular labs ride a
@@ -31,7 +50,7 @@ index, beside a reading-friendly narration card and camera-focus chips for
 every highlighted structure. Finishing the last step reveals the key
 takeaways, a "Lab complete" credit and a jump to the self-check.
 
-## Lab studio view
+## 🧪 Lab studio view
 
 The merged Experiment + Reference workbench under one name: a sticky
 **vertical section rail** that collapses into a scrollable chip row on
@@ -97,13 +116,37 @@ walks one lab's due session), the 7-day workload forecast, and a fresh-lab
 suggestion when the queue is clear.
 ```
 
-## The lab hub
+```{dropdown} How does a scenario verdict reach my review queue?
+Every authored scenario names the structure whose SM-2 card its verdict
+grades — commit a prediction and the verdict writes BOTH that structure's
+mastery AND the lab's own SM-2 card (front: the patient question, back: the
+correct option + the explanation). That card rides the same scheduler as
+every other card, so a scenario you called wrong resurfaces in the
+flashcards' **Lab decks** and in the daily-rounds queue on the Progress
+page.
+```
+
+```{dropdown} What happens when the notebook fills up?
+Each lab's notebook holds up to **400 entries**. Near the cap, auto-logging
+pauses — the oldest entries are kept, never trimmed away — and the panel
+says so. Export the notebook as Markdown (or print it to PDF for the lab
+report) and use the two-step erase to keep recording.
+```
+
+## 🗂️ The lab hub
 
 System chips with counts, a type filter, full-text search across titles,
 summaries and step names, four persisted sort orders, live result count,
 one-click reset, and honest Watch/Experiment/completed badges on every card.
 
-## For instructors
+| type filter | labs | what it marks |
+| --- | --- | --- |
+| **narrated** | 81 of 81 | the guided step-through with narration |
+| **lab bench** | 80 | the parameter bench with live graphs |
+| **diagram** | 78 | the lab's textbook diagram in the studio |
+| **3D flow** | 5 | particle flows inside the real vessels — systemic-circulation, baroreflex-bp-control, fetal-circulation, nephron-transport, digestion-transit |
+
+## 🧑‍🏫 For instructors
 
 - **The lab-authoring editor** (`/physiology/editor`, `/physiology/editor/:labId`)
   authors custom physiology labs on the shipped-lab schema — objectives,
@@ -114,3 +157,48 @@ one-click reset, and honest Watch/Experiment/completed badges on every card.
   PARAMETERIZED blanks (every variant draws its own values via a
   deterministic PRNG), response lines, graded questions, and the instructor
   answer-key variant; 1–30 uniquely-seeded copies per file.
+
+```{dropdown} Can every student get a worksheet with different numbers?
+Yes — that is what the seeded PRNG is for. Each printed variant draws its own
+parameter values and its own question order from a deterministic seed, and
+re-printing the same variant number reproduces the same sheet. Up to
+**30 uniquely-seeded student copies** ride one PDF, plus the instructor
+answer-key variant with the full answers and point values.
+```
+
+```{dropdown} Watch view or Lab studio — where should I start?
+**Watch first, then bench.** Watch is the narrated walk (per-step
+highlighting, particle flows, the chapter rail) — the story of the
+mechanism. The Lab studio is where you break it on purpose: move the
+sliders, watch the measurement cards flip their in-range / above / below
+verdicts, then arm a scenario and predict before you observe. The
+self-check that closes each lab is three parameter-linked questions — about
+two minutes.
+```
+
+## 🧭 Pick your lab session — reader paths
+
+::::{tab-set}
+
+:::{tab-item} 🎓 Before an exam
+Open the system's lab, skip straight to **Scenarios** — predict, commit, read
+the explanation — then run the **Self-check** (three parameter-linked
+questions). Missed scenario verdicts ride the SM-2 deck, so close the loop
+with the hub's due-now list.
+:::
+
+:::{tab-item} 🧑‍🏫 Preparing a class
+Author the session's lab in the **lab editor**, print it as a worksheet (1–30
+uniquely-seeded copies + the instructor answer key), and export the system's
+**instructor syllabus PDF** from the lab hub — the week plan, depth-class
+coverage and the assessment plan in one branded file.
+:::
+
+:::{tab-item} 🔍 Just curious
+Press play in **Watch** with the Narrate toggle on and let the walkthrough
+tell the story; then switch to the bench and drag one slider at a time — the
+annotation line under each slider explains what the parameter means and
+which readouts it drives.
+:::
+
+::::

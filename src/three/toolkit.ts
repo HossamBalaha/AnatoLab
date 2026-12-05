@@ -54,7 +54,10 @@ export function sheet(pts: [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.V
   return new THREE.Mesh(geo, tissueMaterial(tissue))
 }
 
-/** Tube along a spline with a radius profile — vessels, nerves, ribs, ureters. */
+/** Tube along a spline with a radius profile — vessels, nerves, ribs, ureters.
+ *  Both ends are CAPPED with a center-vertex fan: an open tube's end reads
+ *  as a dark elliptical hole wherever it terminates in free air (the real-frame
+ *  seated bridges next to the real meshes), and capped ends cost six triangles. */
 export function tube(
   pts: THREE.Vector3[],
   radius: number | number[],
@@ -63,16 +66,17 @@ export function tube(
 ): THREE.Mesh {
   const curve = new THREE.CatmullRomCurve3(pts, opts.closed ?? false, 'catmullrom', 0.35)
   const radii = Array.isArray(radius) ? radius : null
-  let geo: THREE.BufferGeometry
-  if (radii) {
-    geo = tubeWithProfile(curve, radii, opts.radial ?? 10, opts.tubular ?? 64)
-  } else {
-    geo = new THREE.TubeGeometry(curve, opts.tubular ?? 64, radius as number, opts.radial ?? 10, opts.closed ?? false)
-  }
+  const geo = tubeWithProfile(curve, radii ?? [radius as number], opts.radial ?? 10, opts.tubular ?? 64, opts.closed ?? false)
   return new THREE.Mesh(geo, tissueMaterial(tissue))
 }
 
-function tubeWithProfile(curve: THREE.Curve<THREE.Vector3>, radii: number[], radial: number, tubular: number): THREE.BufferGeometry {
+function tubeWithProfile(
+  curve: THREE.Curve<THREE.Vector3>,
+  radii: number[],
+  radial: number,
+  tubular: number,
+  closed = false,
+): THREE.BufferGeometry {
   const positions: number[] = []
   const indices: number[] = []
   const ring: THREE.Vector3[] = []
@@ -101,6 +105,23 @@ function tubeWithProfile(curve: THREE.Curve<THREE.Vector3>, radii: number[], rad
       const c = (i + 1) * radial + ((j + 1) % radial)
       const d = (i + 1) * radial + j
       indices.push(a, b, c, a, c, d)
+    }
+  }
+  // the two end caps: a center vertex fanned against the first/last ring.
+  // (closed curves get none — the tube loops back on itself)
+  if (!closed) {
+    for (const t of [0, 1]) {
+      const i = t === 0 ? 0 : tubular
+      const p = curve.getPointAt(t)
+      const cIdx = positions.length / 3
+      positions.push(p.x, p.y, p.z)
+      for (let j = 0; j < radial; j++) {
+        const a = i * radial + j
+        const b = i * radial + ((j + 1) % radial)
+        // winding: the start cap faces back along the curve, the end cap forward
+        if (t === 0) indices.push(cIdx, b, a)
+        else indices.push(cIdx, a, b)
+      }
     }
   }
   const geo = new THREE.BufferGeometry()
@@ -166,6 +187,111 @@ export function latheAt(profile: [number, number][], at: THREE.Vector3, tissue: 
   const mesh = new THREE.Mesh(geo, tissueMaterial(tissue))
   mesh.position.copy(at)
   return mesh
+}
+
+/** One directional bulge riding a lobeSweep's base circle. */
+export interface SweepLobe {
+  /** the bulge's world-space direction (projected into the section plane). */
+  dir: THREE.Vector3
+  /** the relative amplitude at the base (0..~0.5 — beyond 0.5 the waist inverts). */
+  gain: number
+  /** how fast the lobe fades along the axis: 1 = gone at t=0.5, 0 = never fades. */
+  fade?: number
+}
+
+/** A swept organic solid: a base circle that TAPERS to a point along a
+ *  curved axis, carrying optional directional lobes (a "peanut" radius
+ *  function) that fade toward the tip — the heart's ventricular mass (a
+ *  dominant LV cone with an RV crescent bulge that fades before the apex),
+ *  and any other asymmetric-but-smooth organ body. One continuous smooth
+ *  surface — no ball-on-tube seams.
+ *
+ *  The section basis is built per ring from the axis tangent and a fixed
+ *  reference direction (default world +z, the body's anterior): e1 ≈ the
+ *  patient-left axis, e2 ≈ the anterior axis, so lobe directions author in
+ *  the same left/right/anterior/posterior terms as the rest of the body
+ *  space and cannot swing along the curve the way Frenet frames can. */
+export function lobeSweep(
+  axis: THREE.Vector3[],
+  opts: {
+    radius: number
+    lobes?: SweepLobe[]
+    /** section scales along (e1, e2) — a wider-than-deep heart base. */
+    squash?: [number, number]
+    /** custom taper profile along t ∈ [0,1] (default: a blunt base rounding to the tip). */
+    taper?: (t: number) => number
+    tubular?: number
+    radial?: number
+    /** close the base with a fan cap (default true — the fibrous base plane). */
+    capBase?: boolean
+  },
+  tissue: TissueKey,
+): THREE.Mesh {
+  const curve = new THREE.CatmullRomCurve3(axis, false, 'catmullrom', 0.5)
+  const tubular = opts.tubular ?? 40
+  const radial = opts.radial ?? 28
+  const taper = opts.taper ?? ((t: number) => Math.pow(Math.max(1 - Math.pow(t, 1.55), 0), 0.6))
+  const sx = opts.squash?.[0] ?? 1
+  const sz = opts.squash?.[1] ?? 1
+  const front = new THREE.Vector3(0, 0, 1)
+  const positions: number[] = []
+  const indices: number[] = []
+  const e1 = new THREE.Vector3()
+  const e2 = new THREE.Vector3()
+  const tan = new THREE.Vector3()
+  const lobeDir = new THREE.Vector3()
+  for (let i = 0; i <= tubular; i++) {
+    const t = i / tubular
+    const p = curve.getPointAt(t)
+    curve.getTangentAt(t, tan)
+    // e1: horizontal, ⊥ tangent (≈ the patient-left axis for a near-vertical axis)
+    e1.copy(front).cross(tan).normalize()
+    if (e1.lengthSq() < 1e-6) e1.set(1, 0, 0)
+    // e2: completes the section frame (≈ the anterior axis)
+    e2.copy(tan).cross(e1).normalize()
+    const r0 = opts.radius * taper(t)
+    // each ring vertex: the base circle * lobe bumps, in the fixed body frame
+    for (let j = 0; j < radial; j++) {
+      const th = (j / radial) * Math.PI * 2
+      let r = r0
+      for (const lobe of opts.lobes ?? []) {
+        lobeDir.copy(lobe.dir).projectOnPlane(tan).normalize()
+        const phi = Math.atan2(lobeDir.dot(e2), lobeDir.dot(e1))
+        const fade = lobe.fade ? Math.pow(1 - t, lobe.fade) : 1
+        r *= 1 + lobe.gain * fade * Math.cos(th - phi)
+      }
+      const cx = Math.cos(th) * r * sx
+      const cz = Math.sin(th) * r * sz
+      positions.push(
+        p.x + e1.x * cx + e2.x * cz,
+        p.y + e1.y * cx + e2.y * cz,
+        p.z + e1.z * cx + e2.z * cz,
+      )
+    }
+  }
+  for (let i = 0; i < tubular; i++) {
+    for (let j = 0; j < radial; j++) {
+      const a = i * radial + j
+      const b = i * radial + ((j + 1) % radial)
+      const c = (i + 1) * radial + ((j + 1) % radial)
+      const d = (i + 1) * radial + j
+      indices.push(a, b, c, a, c, d)
+    }
+  }
+  // the base cap fan (the last ring collapses into the taper's tip)
+  if (opts.capBase !== false) {
+    const baseC = curve.getPointAt(0)
+    const cIdx = positions.length / 3
+    positions.push(baseC.x, baseC.y, baseC.z)
+    for (let j = 0; j < radial; j++) {
+      indices.push(cIdx, ((j + 1) % radial), j)
+    }
+  }
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  geo.setIndex(indices)
+  geo.computeVertexNormals()
+  return new THREE.Mesh(geo, tissueMaterial(tissue))
 }
 
 /** Sphere blob with value-noise displacement — brain gyri, kidney surface. */

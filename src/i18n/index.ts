@@ -173,11 +173,24 @@ export async function ensureLocaleLoaded(lang: AppLanguage): Promise<void> {
  *  the anatomy name overlays) BEFORE the language flips — so the very first
  *  re-render after the switch already reads localized content instead of
  *  flashing English until the async fetch lands (I18N-WARM). English and a
- *  failed fetch both resolve quickly; the switch never dead-ends. */
+ *  failed fetch both resolve quickly; the switch never dead-ends.
+ *
+ *  The warmer is REGISTERED BY the content layer (registerContentWarmer
+ *  below) instead of imported from it: importing @/i18n/content from here
+ *  would close a static cycle (content imports the i18n instance), and the
+ *  dynamic import the old code used only earned a build warning — the
+ *  content module is statically imported by the content loader anyway, so it
+ *  rides the main chunk and its registration always precedes any switch. */
+const contentWarmers: Array<() => Promise<unknown>> = []
+
+/** Register the content layer's dictionary warmer (idempotent). */
+export function registerContentWarmer(fn: () => Promise<unknown>): void {
+  if (!contentWarmers.includes(fn)) contentWarmers.push(fn)
+}
+
 async function warmContentBeforeSwitch(): Promise<void> {
   try {
-    const { warmContentDictionary } = await import('@/i18n/content')
-    await warmContentDictionary()
+    await Promise.allSettled(contentWarmers.map((warm) => warm()))
   } catch {
     // the content layer is optional to the switch — UI strings still flip
   }

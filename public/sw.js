@@ -11,11 +11,15 @@
 const CACHE_STATIC = 'anatolab-static-v3'
 const CACHE_PAGES = 'anatolab-pages-v3'
 // the app-level caches the SW never owns but must never sweep: the opt-in
-// offline plate cache (PLATE-CACHE-01) and the NIH 3D model cache. Activate
-// deletes every cache NOT in this list, so both app caches ride it too.
+// offline plate cache (PLATE-CACHE-01), the NIH 3D model cache and the
+// opt-in offline system-pack cache (systemPackCache.ts). Activate deletes
+// every cache NOT in this list, so every app cache rides it too — a sweep
+// that missed one once deleted the user's downloaded offline packs on the
+// worker's next update.
 const CACHE_PLATES = 'anatolab-plates'
 const CACHE_NIH_3D = 'anatolab-nih-3d'
-const OUR_CACHES = [CACHE_STATIC, CACHE_PAGES, CACHE_PLATES, CACHE_NIH_3D]
+const CACHE_SYSTEM_PACKS = 'anatolab-system-packs'
+const OUR_CACHES = [CACHE_STATIC, CACHE_PAGES, CACHE_PLATES, CACHE_NIH_3D, CACHE_SYSTEM_PACKS]
 
 // Update choreography: the FIRST install activates immediately (no page is
 // running under this worker yet). Later installs HOLD in "waiting" until the

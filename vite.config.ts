@@ -47,14 +47,40 @@ export default defineConfig({
         // libs. Splitting react from react-i18next/cmdk/sonner/zustand made
         // Rollup place the react CJS interop facade in the UI chunk, creating
         // a vendor-react <-> vendor-ui evaluation cycle (undefined React at
-        // boot). Merging them removes the cycle for good; three.js and uPlot
-        // stay separate (they never import react).
+        // boot). Merging them removes the cycle for good.
+        //
+        // The other vendor groups below carry packages with NO react imports
+        // (three + its jsm subpaths, uPlot, the math stack KaTeX and
+        // Bootstrap pull in) so they can never enter that cycle — they only
+        // spread the entry chunk over parallel, long-cached downloads:
+        //   vendor-math   mathjs (+ decimal.js/typed-function/complex.js)
+        //   vendor-katex  KaTeX (587 kB unminified rode the index chunk)
+        //   vendor-boot   Bootstrap's JS (Tab/Modal live in the shell)
+        // The object form resolves each key to its entry and takes the
+        // module's whole dependency subtree along, which is why the bare
+        // 'react-dom' listing alone was not enough — react-dom/client and
+        // the deep three/examples/jsm subpaths are separate entries that
+        // need naming too.
         manualChunks: {
-          'vendor-three': ['three'],
+          'vendor-three': [
+            'three',
+            'three/examples/jsm/controls/OrbitControls.js',
+            'three/examples/jsm/environments/RoomEnvironment.js',
+            'three/examples/jsm/libs/meshopt_decoder.module.js',
+            'three/examples/jsm/loaders/GLTFLoader.js',
+            'three/examples/jsm/postprocessing/EffectComposer.js',
+            'three/examples/jsm/postprocessing/OutputPass.js',
+            'three/examples/jsm/postprocessing/RenderPass.js',
+            'three/examples/jsm/postprocessing/SSAOPass.js',
+            'three/examples/jsm/postprocessing/UnrealBloomPass.js',
+            'three/examples/jsm/renderers/CSS2DRenderer.js',
+            'three/examples/jsm/utils/BufferGeometryUtils.js',
+          ],
           'vendor-uplot': ['uplot'],
           'vendor-react': [
             'react',
             'react-dom',
+            'react-dom/client',
             'react-router-dom',
             'framer-motion',
             'lucide-react',
@@ -64,6 +90,9 @@ export default defineConfig({
             'i18next',
             'react-i18next',
           ],
+          'vendor-math': ['mathjs', 'decimal.js', 'typed-function', 'complex.js'],
+          'vendor-katex': ['katex'],
+          'vendor-bootstrap': ['bootstrap'],
         },
       },
     },

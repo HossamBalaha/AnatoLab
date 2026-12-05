@@ -767,87 +767,27 @@
         "av-node": "right-atrium"
       },
       "meta": {
-        "celiac-trunk": {
+        "aorta": {
           "tissue": "artery",
           "layer": 3
-        },
-        "superior-mesenteric-artery": {
-          "tissue": "artery",
-          "layer": 3
-        },
-        "inferior-mesenteric-artery": {
-          "tissue": "artery",
-          "layer": 3
-        },
-        "right-atrium": {
-          "tissue": "organ",
-          "layer": 4
-        },
-        "left-atrium": {
-          "tissue": "organ",
-          "layer": 4
-        },
-        "right-ventricle": {
-          "tissue": "organ",
-          "layer": 4
-        },
-        "left-ventricle": {
-          "tissue": "organ",
-          "layer": 4
-        },
-        "tricuspid-valve": {
-          "tissue": "soft",
-          "layer": 4
-        },
-        "mitral-valve": {
-          "tissue": "soft",
-          "layer": 4
         },
         "aortic-valve": {
           "tissue": "soft",
           "layer": 4
         },
-        "pulmonary-valve": {
-          "tissue": "soft",
-          "layer": 4
-        },
-        "coronary-arteries": {
+        "brachial-artery": {
           "tissue": "artery",
           "layer": 3
         },
-        "aorta": {
+        "celiac-trunk": {
           "tissue": "artery",
-          "layer": 3
-        },
-        "pulmonary-trunk": {
-          "tissue": "artery",
-          "layer": 3
-        },
-        "superior-vena-cava": {
-          "tissue": "vein",
-          "layer": 3
-        },
-        "inferior-vena-cava": {
-          "tissue": "vein",
           "layer": 3
         },
         "common-carotid-artery": {
           "tissue": "artery",
           "layer": 3
         },
-        "subclavian-artery": {
-          "tissue": "artery",
-          "layer": 3
-        },
-        "brachial-artery": {
-          "tissue": "artery",
-          "layer": 3
-        },
-        "radial-artery": {
-          "tissue": "artery",
-          "layer": 3
-        },
-        "ulnar-artery": {
+        "coronary-arteries": {
           "tissue": "artery",
           "layer": 3
         },
@@ -855,12 +795,72 @@
           "tissue": "artery",
           "layer": 3
         },
-        "tibial-artery": {
+        "femoral-vein": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "great-saphenous-vein": {
+          "tissue": "vein",
+          "layer": 1
+        },
+        "hepatic-portal-vein": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "inferior-mesenteric-artery": {
           "tissue": "artery",
+          "layer": 3
+        },
+        "inferior-vena-cava": {
+          "tissue": "vein",
           "layer": 3
         },
         "internal-jugular-vein": {
           "tissue": "vein",
+          "layer": 3
+        },
+        "left-atrium": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "left-ventricle": {
+          "tissue": "myocardium",
+          "layer": 4
+        },
+        "mitral-valve": {
+          "tissue": "soft",
+          "layer": 4
+        },
+        "pulmonary-trunk": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "pulmonary-valve": {
+          "tissue": "soft",
+          "layer": 4
+        },
+        "radial-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "renal-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "renal-vein": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "right-atrium": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "right-ventricle": {
+          "tissue": "myocardium",
+          "layer": 4
+        },
+        "subclavian-artery": {
+          "tissue": "artery",
           "layer": 3
         },
         "subclavian-vein": {
@@ -871,24 +871,24 @@
           "tissue": "vein",
           "layer": 1
         },
-        "great-saphenous-vein": {
-          "tissue": "vein",
-          "layer": 1
-        },
-        "femoral-vein": {
-          "tissue": "vein",
-          "layer": 3
-        },
-        "hepatic-portal-vein": {
-          "tissue": "vein",
-          "layer": 3
-        },
-        "renal-artery": {
+        "superior-mesenteric-artery": {
           "tissue": "artery",
           "layer": 3
         },
-        "renal-vein": {
+        "superior-vena-cava": {
           "tissue": "vein",
+          "layer": 3
+        },
+        "tibial-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "tricuspid-valve": {
+          "tissue": "soft",
+          "layer": 4
+        },
+        "ulnar-artery": {
+          "tissue": "artery",
           "layer": 3
         }
       }

@@ -18,7 +18,6 @@
   <a href="#-whats-inside"><img alt="Quiz questions" src="https://img.shields.io/badge/quiz_questions-5%2C341-f59e0b"></a>
   <a href="#-whats-inside"><img alt="Languages" src="https://img.shields.io/badge/languages-14-14b8a6"></a>
   <a href="https://github.com/HossamBalaha/AnatoLab/blob/main/CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen?logo=github"></a>
-  <a href="https://www.buymeacoffee.com/hossammbalaha"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy_me_a_coffee-%E2%98%95-FFDD00?logo=buymeacoffee&logoColor=black"></a>
 </p>
 
 </div>
@@ -123,6 +122,7 @@ and the Furo theme, **light mode styled as the app's own Clinical palette**
 | [Keyboard shortcuts](https://anatolab.readthedocs.io/en/latest/reference/shortcuts/) | Every key binding |
 | [The honest census](https://anatolab.readthedocs.io/en/latest/reference/numbers/) | Every count, checked against the shipped data — what is real, what is modelled, what is reference-only |
 | [Troubleshooting](https://anatolab.readthedocs.io/en/latest/reference/troubleshooting/) | WebGL, browsers, voice, offline |
+| [License, ideas & authorship](https://anatolab.readthedocs.io/en/latest/reference/license/) | What the licenses grant, what authorship keeps, how to cite |
 | [Project & contributing](https://anatolab.readthedocs.io/en/latest/reference/project/) | The repository layout, the content contracts, performance notes, how to contribute |
 
 The root of the repo holds `README.md` (this orientation), `CHANGELOG.md`
@@ -179,7 +179,14 @@ anything reaches the public URL).
 ## ☕ Support the project
 
 AnatoLab is free, open source, and built on openly licensed anatomy. If it
-helps you study or teach, you can support its author with a coffee:
+helps you study or teach, you can support its author with a coffee — scan
+the QR code or open the link:
+
+<p align="center">
+  <a href="https://www.buymeacoffee.com/hossammbalaha">
+    <img src="./public/assets/brand/coffee-qr.png" alt="Buy Me a Coffee QR code — buymeacoffee.com/hossammbalaha" width="180" height="180" />
+  </a>
+</p>
 
 - <https://www.buymeacoffee.com/hossammbalaha>
 
@@ -202,3 +209,23 @@ issue reports — are just as welcome; see
 
 **Citing AnatoLab in academic work?** Use `CITATION.cff` (GitHub renders it
 as a "Cite this repository" button) or the BibTeX entry it carries.
+
+## 🛡️ The ideas & the authorship
+
+The code is open (MIT) and the content is open (CC BY-SA) — but the **ideas
+are authored work**, and authorship travels with them. The pedagogical
+framework behind AnatoLab — the depth-ladder study model, the
+circuit-tracer and case-walk concepts, the way the atlas, quizzes, labs,
+lessons and classroom interlock into one curriculum — is the author's
+intellectual investment, disclosed here as prior art so it can never be
+patented out from under the project, and credited wherever it is built
+upon. The name **AnatoLab**, the easel-and-heart mark and the visual
+identity stay with this project; forks ship under their own name. The full
+statement — what the licenses grant, what authorship keeps, how to cite —
+is the [Ideas & authorship notice](LICENSE#ideas--authorship-notice) in
+`LICENSE` and the
+[license & ideas page](https://anatolab.readthedocs.io/en/latest/reference/license/)
+in the docs.
+
+In one line: **take the code freely, take the content openly — and carry
+the ideas forward with the author's name on them.**

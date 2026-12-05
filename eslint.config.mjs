@@ -39,6 +39,12 @@ export default tseslint.config(
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
       ],
+      // eslint 10 turned these two on by default; the codebase predates them
+      // and they flag working patterns (scratch vectors assigned then .set(),
+      // rethrown errors without a cause), so they stay off until a deliberate
+      // pass can address them one by one
+      'no-useless-assignment': 'off',
+      'preserve-caught-error': 'off',
     },
   },
   {
@@ -85,6 +91,9 @@ export default tseslint.config(
       // developer audit scripts intentionally keep unused destructure names
       // (e.g. eyecheck.mjs's pz/nz symmetry probes) — they never ship
       '@typescript-eslint/no-unused-vars': 'off',
+      // the same eslint-10 defaults kept off above, for the .mjs tooling
+      'no-useless-assignment': 'off',
+      'preserve-caught-error': 'off',
     },
   },
 )

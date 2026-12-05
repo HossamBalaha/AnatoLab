@@ -16,6 +16,13 @@ Everything you do on the site — progress, preferences, mastery, notes — is
 stored **only in your own browser** (export and import from Settings → Data
 whenever you change machines).
 
+```{warning} Private / incognito windows
+Incognito windows may wipe storage on exit — streaks, decks and preferences
+can look reset on the next visit, and the age interview re-appears when its
+stored answer is gone. Study in a normal window, or export from **Settings
+→ Data** before closing the private one and import it back afterwards.
+```
+
 ## Three ways to run it
 
 ::::{tab-set}
@@ -49,6 +56,18 @@ rooms or prefer a native window.
 ```
 
 ## The first five minutes
+
+The whole first visit as one table:
+
+| # | do this | where |
+| --- | --- | --- |
+| 1 | Answer the one-time age interview | the full-screen gate before the app opens |
+| 2 | Meet the live 3D body | the **Study Hub** tab — drag to orbit, scroll to zoom, click any organ |
+| 3 | Open a system in real 3D | the **3D Atlas** tab — region cards + the system pill bar |
+| 4 | Test yourself | **Quiz Center** (five modes) or **Physiology Lab** (live parameters) |
+| 5 | Search everything | `Ctrl/⌘ + K` from any page — `?` for the keyboard cheatsheet |
+
+The same five stops, with the details:
 
 1. **The age gate.** AnatoLab asks for your age once before entering. Two
    thresholds are enforced: **access (13+)** — the minimum age to use the app
@@ -108,12 +127,14 @@ new browser tab** (the shared `LinkNewTab` idiom) — the page you were holding
 stays exactly where it was; in-page wayfinding (breadcrumbs, hub back-links)
 still replaces, as it should.
 
-**About AnatoLab** (pinned inside the More dropdown) carries the sources &
-methodology story: the attribution cards for every openly licensed asset
-(BodyParts3D, the NIH 3D / Human Reference Atlas bodies, Gray 1918, Blausen,
-OpenStax, NIH/NCI, Servier, CRUK — each with its license badge and source
-link), the author's page, the repository link, the support (Buy Me A Coffee)
-line and the full numbered disclaimer.
+**About AnatoLab** (pinned inside the More dropdown, route `/about`) carries the
+sources & methodology story on three deep-linkable tabs — **About**
+(`/about?tab=about`), **Sources & attribution** (`/about?tab=sources`) and
+**Disclaimer** (`/about?tab=disclaimer`): the attribution cards for every
+openly licensed asset (BodyParts3D, the NIH 3D / Human Reference Atlas
+bodies, Gray 1918, Blausen, OpenStax, NIH/NCI, Servier, CRUK — each with its
+license badge and source link), the author's page, the repository link, the
+support (Buy Me A Coffee) line and the full numbered disclaimer.
 
 ## Run it locally
 
@@ -132,6 +153,30 @@ Production build + local serve (run the site exactly as it is published):
 npm install && npm run build && npm start
 # → builds dist/, then serves it at http://localhost:3000/
 ```
+
+Three local run shapes, pick yours:
+
+::::{tab-set}
+
+:::{tab-item} 🧑‍💻 Hot-reload development
+`npm run dev` — the Vite dev server on **http://localhost:3000**, hot
+reloading every edit as you save it, with the classroom relay already
+mounted at `/classroom-relay` on the same origin.
+:::
+
+:::{tab-item} 📦 Serve exactly what ships
+`npm run build && npm start` — builds `dist/`, then serves that exact
+production bundle on port 3000. The closest you can get to the published
+site on your own machine (the relay rides the preview server too).
+:::
+
+:::{tab-item} 📡 Just the classroom relay
+`node tools/classroom-relay.mjs` — the zero-dependency WebSocket relay
+alone (`--port`, `--token`), for real multi-device classroom rooms when
+you serve the static site some other way.
+:::
+
+::::
 
 | script | what it does |
 | --- | --- |
@@ -166,6 +211,40 @@ npm install && npm run build && npm start
   portable just replaces the old file. See {doc}`/guide/offline-desktop`
   for the verification walkthrough and the "unknown source" prompt
   explanation.
+
+## ❓ First-visit FAQ
+
+```{dropdown} Where is my progress stored?
+In your browser's own storage — mastery, SM-2 deck state, streaks,
+bookmarks, the notebook, authored labs and cases, rosters, preferences:
+all device-local. There are no accounts and no server-side copy. When you
+change machines, **Settings → Data** exports (and re-imports) everything
+as files you control.
+```
+
+```{dropdown} Why does it ask for my age?
+Two thresholds are enforced once, on the device: **access (13+)** — the
+minimum age to use the app at all — and **content (18+)** — below it the
+age-sensitive regions (the reproductive system, the breast/mammary region
+and their labs) are hidden from every 3D and 2D view automatically. You can
+re-ask it any time from **Settings → General → Age confirmation**.
+```
+
+```{dropdown} Can I study without internet?
+Yes — install the PWA (**Settings → Install app**, ~3 MB) and the whole
+app runs offline on your machine. Two things still want a connection: the
+hot-linked reference figures (they live on their original hosts) and the
+optional NIH 3D reference bodies, which download once per browser and then
+cache.
+```
+
+```{dropdown} What if the 3D view doesn't work?
+Browsers **without WebGL** are still supported — the 3D atlas and the 3D-ID
+quiz degrade to the 2D diagrams / MCQ modes automatically. Browsers too
+old for the platform itself get a friendly "please update" screen instead
+of a blank page, before the app boots. See
+{doc}`/reference/troubleshooting` for the WebGL recovery path.
+```
 
 ## Browser support
 

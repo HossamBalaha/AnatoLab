@@ -66,6 +66,15 @@ flashcards, histology rounds over real slides, timed mock exams — plus the
 paper bridges and a genuine Anki `.apkg` export. See {doc}`/guide/quiz`.
 :::
 
+:::{grid-item-card} 🧬 The lessons & plans
+📚 Lessons, plans & progress: all 81 lab topics as classroom lessons
+(objectives, lecture text, KaTeX formulas, self-check Q&A, takeaways — with
+narration and a PDF export), the weakest-first study-plan generator, the
+AAMC-style curriculum import with its gap analyzer, and the Progress desk
+(mastery by system, the weak-systems radar, the 30-day review forecast and
+the PDF mastery report). See {doc}`/guide/lessons`.
+:::
+
 :::{grid-item-card} 🩺 The clinical corner
 Bedside pearls, the viva console, the walk-the-patient case desk and the
 instructor's authoring desk — every miss feeds the same mastery store.
@@ -80,6 +89,30 @@ ledger. See {doc}`/guide/classroom`.
 
 ::::
 
+## The library in numbers
+
+Everything below is counted from the shipped build (`public/data/stats.json`)
+— the same numbers the Study Hub's live stat tiles read:
+
+| what ships | count |
+| --- | --- |
+| interactive structures (textbook-depth reference cards) | 707 |
+| real-mesh anatomical parts (BodyParts3D) | 230 |
+| body systems in one whole-body stage | 11 |
+| physiology labs | 81 |
+| MCQ questions in the bank | 5,341 |
+| SM-2 flashcards | 4,401 |
+| openly licensed reference figures | 46 |
+| interactive medical diagrams | 63 |
+| physiology formulas / working calculators | 598 / 349 |
+| interface languages | 14 |
+
+```{tip}
+The {doc}`content census </reference/numbers>` unpacks every number above
+— what is real geometry, what is procedural, and what exists only as a
+reference card.
+```
+
 ## Start by what you want
 
 | you want to… | start at |
@@ -88,10 +121,48 @@ ledger. See {doc}`/guide/classroom`.
 | learn the app quickly | {doc}`/getting-started` → the first-five-minutes walk |
 | go feature by feature | the {doc}`Feature Guide </guide/overview>`, one page per surface |
 | install it (phone, desktop, offline) | {doc}`/guide/offline-desktop` |
+| learn the theory, follow a schedule | {doc}`Lessons & the Study Plan </guide/lessons>` — read, then test |
+| sculpt the body layer by layer | the fullscreen {doc}`Explorer </guide/explorer>` |
 | teach a class with it | {doc}`/guide/classroom` + the instructor desks on {doc}`/guide/clinical` |
 | check what's real vs modelled | the {doc}`content census </reference/numbers>` |
 | fix something that broke | {doc}`/reference/troubleshooting` |
 | contribute | {doc}`/developer/contributing` |
+
+### 🧑‍🔬 Same map, four seats
+
+::::{tab-set}
+
+:::{tab-item} 🧑‍🎓 Cramming an exam
+Open {doc}`/getting-started` for the first-five-minutes table, then go
+straight to work: Quiz Center → **Flashcards** (SM-2, due-first) or a
+timed **mock exam**, Progress → **Next best move** for the single
+highest-yield action, and the **Study Plan** generator to lay your weakest
+systems over the days you have left.
+:::
+
+:::{tab-item} 🧑‍🏫 Teaching a class
+{doc}`Classroom live mode </guide/classroom>` runs the room with one class
+code (join link or QR plate); the instructor's authoring desk on
+{doc}`/guide/clinical` writes your own patient bundles; the curriculum
+import maps your syllabus onto the content; the paper bridges print
+worksheets, exams and plate packs.
+:::
+
+:::{tab-item} 🔭 Exploring out of curiosity
+Open the [live site](https://hossambalaha.github.io/AnatoLab/), run the
+five-structure **Guided tour** on the Study Hub, then wander — region cards
+in the 3D Atlas, the living beating heart, cross-sections, the caliper,
+the fullscreen Explorer.
+:::
+
+:::{tab-item} 🛠️ Building on it
+MIT code, CC BY-SA content: {doc}`/developer/contributing`, the
+{doc}`project layout </reference/project>`, and the local run recipes
+(dev server, production serve, desktop packaging) in
+{doc}`/getting-started`.
+:::
+
+::::
 
 ## The documentation map
 
@@ -124,6 +195,38 @@ own storage, and nothing is ever uploaded. The optional extras:
 - **The classroom relay** — the one server-side piece, and it ships *inside*
   the desktop app and the dev server, not as a hosted service. See
   {doc}`/guide/classroom`.
+
+## ❓ Quick questions
+
+```{dropdown} Is anything about me uploaded?
+No — no accounts, no analytics, no network telemetry. The only network
+traffic is the app's own static assets, the hot-linked openly licensed
+figures on their hosts, the optional runtime downloads (the NIH 3D
+reference models, the `sql.js` engine behind the Anki export) and — if you
+run one — your own classroom relay. Progress, preferences and mastery stay
+in your browser's storage; the export / import buttons in **Settings →
+Data** are the only way data ever leaves the device, and only as the file
+you choose.
+```
+
+```{dropdown} Is the 3D anatomy real or modelled?
+Both, honestly labelled. 230 real-mesh anatomical parts segmented from
+BodyParts3D stream across all eleven systems; the NIH 3D · Human Reference
+Atlas bodies download on demand; a few completions (the macro nephron, the
+male tract, the female assembly) are procedural, fitted against the real
+anchors and flagged as such. The {doc}`content census </reference/numbers>`
+lists, structure by structure, what is real, what is modelled and what is
+reference-only.
+```
+
+```{dropdown} Does it work offline?
+The site is a static bundle, and **Settings → Install app** gives the PWA
+full offline support on phones and desktops alike. Two things need a
+connection: the hot-linked reference figures (they live on their original
+hosts) and real multi-device classroom rooms — those need the relay that
+ships inside the desktop app or a dev server (see
+{doc}`/guide/classroom`).
+```
 
 ## License & attribution
 
@@ -158,6 +261,7 @@ guide/offline-desktop.md
 reference/shortcuts.md
 reference/numbers.md
 reference/troubleshooting.md
+reference/license.md
 reference/project.md
 ```
 

@@ -133,6 +133,12 @@ const MESH_FIXUPS: Record<
   'xiphoid-process': { sz: 0.93 },
   // the shin vessels ride proud of the inner calf skin below the knee
   'tibial-artery': { sx: 0.9, sz: 0.88 },
+  // the forearm pulse vessels at the wrist: the thicker regenerated caliber
+  // rides proud of the wrist's inner curve — a graduated distal tuck pulls
+  // the last stretch back under the skin (the same wrist-curl contract the
+  // forearm muscle fixups follow), with a slight narrowing of the ring
+  'radial-artery': { sz: 0.92, tip: { y: 835, ramp: 120, lift: 14, fwd: 8 } },
+  'ulnar-artery': { sz: 0.92, tip: { y: 835, ramp: 120, lift: 14, fwd: 8 } },
 }
 
 /** Apply a source-geometry fixup about the mesh's geometry center. */
@@ -601,7 +607,10 @@ const REAL_SEATS: Record<string, { min: [number, number, number]; max: [number, 
   // x ±40..71) ascending up-medially to the IVC's measured lower union
   // (y 951, x −26..−2) — the audit's venous half of the iliac hole
   'common-iliac-vein': { min: [-55, 800, 95], max: [55, 953, 130] },
-  'axillary-artery': { min: [-150, 1273, 78], max: [150, 1332, 105] },
+  // the inner end rises to overlap the subclavian's lateral reach (y up
+  // to ~1356): the bridge must READ continuous at the shoulder, not park
+  // beside it with a visible seam
+  'axillary-artery': { min: [-150, 1268, 78], max: [150, 1348, 105] },
   'popliteal-artery': { min: [-82, 240, 45], max: [82, 475, 112] },
   'brachiocephalic-veins': { min: [-30, 1310, 104], max: [30, 1345, 125] },
   'azygos-vein': { min: [-26, 940, 45], max: [-6, 1315, 110] },
@@ -845,6 +854,155 @@ function trimHairToScalp(mesh: THREE.Mesh): void {
   old.dispose()
 }
 
+/** Close a real mesh's small open boundary loops with flat centroid-fan
+ *  caps. BodyParts3D ships vessels as open tubes cut from a full-body tree —
+ *  each free end reads as a dark hole wherever it terminates in free air.
+ *  Loops up to 96 edges (vessel-mouth sized after decimation) are capped;
+ *  larger cut sheets (organs opened by the source) stay as authored. The cap
+ *  carries its own outward normal so the existing shading is untouched. */
+export function capBoundaryLoops(mesh: THREE.Mesh, maxLoopEdges = 160): void {
+  const geo = mesh.geometry
+  const idx = geo.index
+  if (idx == null) return
+  const pos = geo.attributes.position
+  const nor = geo.attributes.normal as THREE.BufferAttribute | undefined
+  if (pos == null || nor == null) return
+  const count = idx.count
+  // an edge used by exactly one triangle is a boundary edge
+  const edgeCount = new Map<number, number>()
+  const edgeOf = (a: number, b: number) => (a < b ? a * 0x400000 + b : b * 0x400000 + a)
+  for (let t = 0; t < count; t += 3) {
+    for (let k = 0; k < 3; k++) {
+      const a = idx.getX(t + k)
+      const b = idx.getX(t + ((k + 1) % 3))
+      const key = edgeOf(a, b)
+      edgeCount.set(key, (edgeCount.get(key) ?? 0) + 1)
+    }
+  }
+  // the directed boundary pairs (a→b as the single triangle winds them),
+  // indexed by their tail vertex — a forked vertex (two mouths sharing one
+  // vertex) carries several outgoing pairs, which a plain tail→head map
+  // would silently collapse
+  const pairs: Array<[number, number]> = []
+  const outAt = new Map<number, number[]>()
+  for (let t = 0; t < count; t += 3) {
+    for (let k = 0; k < 3; k++) {
+      const a = idx.getX(t + k)
+      const b = idx.getX(t + ((k + 1) % 3))
+      if ((edgeCount.get(edgeOf(a, b)) ?? 0) !== 1) continue
+      outAt.set(a, [...(outAt.get(a) ?? []), pairs.length])
+      pairs.push([a, b])
+    }
+  }
+  if (pairs.length === 0) return
+  // walk the pairs into closed loops (an unresolvable walk stays as the
+  // source authored it — never invent geometry around a torn edge)
+  const loops: number[][] = []
+  const used = new Uint8Array(pairs.length)
+  for (let seed = 0; seed < pairs.length; seed++) {
+    if (used[seed] === 1) continue
+    const loop: number[] = []
+    let [tail, head] = pairs[seed]
+    let cur = seed
+    for (let guard = 0; guard <= pairs.length; guard++) {
+      used[cur] = 1
+      loop.push(tail)
+      if (head === pairs[seed][0]) break
+      const outs = outAt.get(head) ?? []
+      cur = -1
+      for (const o of outs) {
+        if (used[o] === 0) {
+          cur = o
+          break
+        }
+      }
+      if (cur < 0) break
+      ;[tail, head] = pairs[cur]
+    }
+    if (loop.length >= 3 && head === pairs[seed][0]) loops.push(loop)
+  }
+  const capped = loops.filter((l) => l.length <= maxLoopEdges)
+  if (capped.length === 0) return
+  // rebuild plain float32 attributes with the cap fans appended (getX-based
+  // copy — the source attributes may be interleaved or quantized)
+  const total = pos.count + capped.length
+  const posArr = new Float32Array(total * 3)
+  const norArr = new Float32Array(total * 3)
+  for (let i = 0; i < pos.count; i++) {
+    posArr[i * 3] = pos.getX(i)
+    posArr[i * 3 + 1] = pos.getY(i)
+    posArr[i * 3 + 2] = pos.getZ(i)
+    norArr[i * 3] = nor.getX(i)
+    norArr[i * 3 + 1] = nor.getY(i)
+    norArr[i * 3 + 2] = nor.getZ(i)
+  }
+  const newIdx: number[] = []
+  const v = new THREE.Vector3()
+  const centroid = new THREE.Vector3()
+  const meshCenter = new THREE.Vector3()
+  const n = new THREE.Vector3()
+  const e1 = new THREE.Vector3()
+  const e2 = new THREE.Vector3()
+  // the mesh's own centroid — each cap's normal points AWAY from it
+  for (let i = 0; i < pos.count; i++) meshCenter.add(v.fromBufferAttribute(pos, i))
+  meshCenter.multiplyScalar(1 / pos.count)
+  let nextIdx = pos.count
+  for (const loop of capped) {
+    centroid.set(0, 0, 0)
+    for (const vi of loop) centroid.add(v.fromBufferAttribute(pos, vi))
+    centroid.multiplyScalar(1 / loop.length)
+    // Newell's plane normal for the loop, oriented away from the mesh center
+    n.set(0, 0, 0)
+    for (let i = 0; i < loop.length; i++) {
+      e1.fromBufferAttribute(pos, loop[i])
+      e2.fromBufferAttribute(pos, loop[(i + 1) % loop.length])
+      n.x += (e1.y - e2.y) * (e1.z + e2.z)
+      n.y += (e1.z - e2.z) * (e1.x + e2.x)
+      n.z += (e1.x - e2.x) * (e1.y + e2.y)
+    }
+    if (n.lengthSq() < 1e-10) {
+      // a shuffled or zigzag walk can zero Newell's sum — fall back to the
+      // mouth's own outward axis (the centroid away from the mesh's center)
+      n.copy(centroid).sub(meshCenter)
+      if (n.lengthSq() < 1e-10) continue
+    }
+    n.normalize()
+    if (n.dot(e1.copy(centroid).sub(meshCenter)) < 0) n.negate()
+    const cIdx = nextIdx++
+    posArr[cIdx * 3] = centroid.x
+    posArr[cIdx * 3 + 1] = centroid.y
+    posArr[cIdx * 3 + 2] = centroid.z
+    norArr[cIdx * 3] = n.x
+    norArr[cIdx * 3 + 1] = n.y
+    norArr[cIdx * 3 + 2] = n.z
+    // the fan's winding must agree with the outward normal: check the first
+    // fan triangle and flip the whole fan if it disagrees
+    e1.fromBufferAttribute(pos, loop[0]).sub(centroid)
+    e2.fromBufferAttribute(pos, loop[1]).sub(centroid)
+    const ccw = e2.clone().cross(e1).dot(n) > 0
+    for (let i = 0; i < loop.length; i++) {
+      const a = loop[i]
+      const b = loop[(i + 1) % loop.length]
+      if (ccw) newIdx.push(cIdx, b, a)
+      else newIdx.push(cIdx, a, b)
+    }
+  }
+  if (newIdx.length === 0) return
+  const merged = new Uint32Array(idx.count + newIdx.length)
+  for (let i = 0; i < idx.count; i++) merged[i] = idx.getX(i)
+  merged.set(newIdx, idx.count)
+  const fixed = new THREE.BufferGeometry()
+  fixed.setAttribute('position', new THREE.BufferAttribute(posArr, 3))
+  fixed.setAttribute('normal', new THREE.BufferAttribute(norArr, 3))
+  if (geo.attributes.uv) fixed.setAttribute('uv', geo.attributes.uv)
+  if (geo.attributes.color) fixed.setAttribute('color', geo.attributes.color)
+  fixed.setIndex(new THREE.BufferAttribute(merged, 1))
+  fixed.computeBoundingSphere()
+  fixed.computeBoundingBox()
+  mesh.geometry = fixed
+  geo.dispose()
+}
+
 /** Convert the loaded GLTF group into a BuiltScene using manifest meta. */
 function toBuiltScene(
   root: THREE.Group,
@@ -872,6 +1030,13 @@ function toBuiltScene(
     // every later measurement — picking, labels, framing — sees the fixed box
     const fixup = MESH_FIXUPS[sid]
     if (fixup) applyMeshFixup(mesh, fixup)
+    // close the vessel mouths: BodyParts3D ships vessels as open tubes cut
+    // from a full-body tree, and wherever such an end terminates in free air
+    // the open ring reads as a dark hole (the aorta's bifurcation end, the
+    // carotids' tops, the arm and leg vessels' ends). Small boundary loops
+    // (vessel-mouth sized) get a flat centroid-fan cap with its own outward
+    // normal; larger cut sheets stay as the source authored them.
+    capBoundaryLoops(mesh)
     mesh.material = tissueMaterial(m.tissue)
     mesh.userData.sid = sid
     mesh.userData.layer = m.layer

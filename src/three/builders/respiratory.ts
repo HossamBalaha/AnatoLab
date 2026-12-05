@@ -105,6 +105,8 @@ export function buildRespiratory(): BuiltScene {
       mat.transparent = true
       mat.opacity = 0.18
       pl.material = mat
+      // keep the authored translucency across highlight/x-ray passes
+      pl.userData.customMat = mat
       g.add(pl)
     }
     add(g, 'pleura')

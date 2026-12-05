@@ -4,9 +4,9 @@ This is the first public release of AnatoLab — one complete study
 environment, published as-is. Every notable change after this point will be
 documented here, newest first.
 
-## v0.1.0 — The first public release
+## The first public release
 
-The complete study environment, as published:
+v0.1.0 — the complete study environment, as published:
 
 - **The 3D atlas** — real-body meshes (BodyParts3D 4.0) streamed per system,
   region cards, a collapsible structure tree, whole-entity highlighting with
