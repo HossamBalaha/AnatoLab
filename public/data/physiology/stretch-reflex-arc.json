@@ -1,0 +1,559 @@
+{
+ "topic": "stretch-reflex-arc",
+ "title": {
+  "en": "Stretch Reflex — the Spinal Short-Circuit"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "nervous-system-map",
+ "summary": {
+  "en": "The fastest loop you own: a tendon tap stretches the muscle spindle, a Ia afferent sprints to the cord, and one synapse later the alpha motor neuron fires — the only monosynaptic reflex in the human body, decided in ~50 ms without asking the brain. Then the fine print: gamma co-activation keeps the spindle honest mid-movement, a Ia inhibitory interneuron releases the antagonist, and the Golgi tendon organ's Ib path stands by as the brake."
+ },
+ "objectives": {
+  "en": [
+   "Trace the monosynaptic arc from Ia afferent to alpha motor neuron and back to muscle.",
+   "Explain how gamma co-activation keeps the spindle sensitive during contraction.",
+   "Predict how lost descending inhibition reshapes reflex gain after a stroke."
+  ]
+ },
+ "params": [
+  {
+   "id": "spindle-stretch",
+   "label": {
+    "en": "Spindle stretch"
+   },
+   "unit": "mm",
+   "min": 0,
+   "max": 8,
+   "step": 0.1,
+   "default": 2,
+   "normal": [
+    0.5,
+    4
+   ]
+  },
+  {
+   "id": "gamma-drive",
+   "label": {
+    "en": "Gamma (γ) drive"
+   },
+   "unit": "×",
+   "min": 0.4,
+   "max": 1.6,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "descending-inhibition",
+   "label": {
+    "en": "Descending inhibition"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.5,
+   "normal": [
+    0.3,
+    0.7
+   ]
+  },
+  {
+   "id": "stimulus-intensity",
+   "label": {
+    "en": "Stimulus intensity"
+   },
+   "unit": "mA",
+   "min": 0,
+   "max": 50,
+   "step": 0.5,
+   "default": 15,
+   "normal": [
+    4,
+    20
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "tendon-tap",
+   "label": {
+    "en": "The tap"
+   },
+   "narration": {
+    "en": "The reflex hammer strikes the patellar tendon and the game begins. Tendon is nearly inelastic, so the stretch does not stay at the strike point — it yanks the quadriceps femoris and, buried inside it, every muscle spindle's equatorial region. That millimetre-scale length change is the entire stimulus: the stretch reflex never involves skin receptors. A feeble tap stretches the spindle a fraction of a millimetre, a firm one several millimetres, and the afferent response scales with every one of them."
+   },
+   "duration": 5,
+   "highlight": [
+    "quadriceps-femoris",
+    "muscle-spindle"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "spindle-fires",
+   "label": {
+    "en": "Spindle fires"
+   },
+   "narration": {
+    "en": "Inside its capsule the spindle's intrafusal fibres lie in parallel with the working extrafusal muscle — so they read length, not force. Annulospiral endings of the Ia afferent wrap the equator: stretch the ending and mechanosensitive channels open. The Ia fibre is the fastest axon in the human body — 12–20 µm, heavily myelinated, 70–120 m/s — because in a reflex this short, speed is the whole point. It is also dynamically tuned: firing hardest while the muscle is still lengthening, encoding both how far and how fast."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "muscle-spindle"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "ia-afferent",
+   "label": {
+    "en": "Afferent sprint"
+   },
+   "narration": {
+    "en": "The spike train runs the afferent limb. The Ia cell body sits in the dorsal root ganglion — a pure through-station, no synapse, no delay — and its central process enters the L2–L4 segment through the dorsal root. Monosynaptic arcs obey strict segmental loyalty: a quadriceps spindle talks first to the quadriceps motor pool, and to nothing else. Conduction across a 0.75 m thigh at ~100 m/s costs about 7.5 ms — barely a sixth of the 50 ms budget; the muscle itself will spend more."
+   },
+   "duration": 5,
+   "highlight": [
+    "dorsal-root",
+    "dorsal-root-ganglia",
+    "spinal-cord"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.5
+  },
+  {
+   "id": "monosynapse",
+   "label": {
+    "en": "One synapse"
+   },
+   "narration": {
+    "en": "The Ia terminal dives straight onto the soma and dendrites of the alpha motor neuron in the ventral horn — the only sensory-to-motor contact in the human CNS made directly, without an interneuron. Glutamate is released, EPSPs summate, and if threshold is crossed the motor neuron fires. This single synapse is the entire central delay: ~0.5–1 ms. Every other reflex you own — withdrawal, baroreflex, even the pupil — pays an interneuron toll and is slower for it."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "spinal-cord",
+    "ventral-root"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "efferent-volley",
+   "label": {
+    "en": "Efferent volley"
+   },
+   "narration": {
+    "en": "The alpha motor neuron — Sherrington's final common path — sends its spike out the ventral root into the femoral nerve. At the motor end plate acetylcholine opens nicotinic channels, the sarcolemma fires, and the quadriceps contracts as motor units are recruited by size. The knee extends: the jerk. From tap to twitch the whole transaction costs about 50 ms, and roughly 30 ms of that is excitation–contraction coupling inside the muscle. The cortex never saw it coming; the cord decided alone."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "ventral-root",
+    "femoral-nerve",
+    "motor-end-plate",
+    "quadriceps-femoris"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.4
+  },
+  {
+   "id": "gamma-loop",
+   "label": {
+    "en": "Gamma servo"
+   },
+   "narration": {
+    "en": "A voluntary movement exposes the spindle's design problem: as extrafusal muscle shortens, a slack spindle goes blind. The cortex solves this in advance — the corticospinal command activates alpha and gamma motor neurons together, alpha–gamma co-activation. Gamma axons contract only the intrafusal poles, taking up the slack and holding the equatorial receptor taut across the whole movement, so the spindle keeps reporting the mismatch between intended and actual length like a servo sensor. Raise gamma drive and reflex gain climbs; in spasticity it climbs too far."
+   },
+   "duration": 6,
+   "highlight": [
+    "muscle-spindle",
+    "corticospinal-tract",
+    "primary-motor-cortex"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "antagonist-brake",
+   "label": {
+    "en": "Yin and brake"
+   },
+   "narration": {
+    "en": "Two side circuits complete the story. First, the same Ia afferent also excites a Ia inhibitory interneuron — exactly one synapse away — that silences the antagonist hamstring motor pool, biceps femoris included: reciprocal inhibition, so the knee can extend without fighting itself. Second, the Golgi tendon organ sits in series with the muscle fibres and reads tension, not length. Its Ib afferent, through its own inhibitory interneuron, brakes the very alpha motor neuron that Ia input excited — autogenic inhibition, the protective off-switch when a tendon pulls dangerously hard."
+   },
+   "duration": 6,
+   "highlight": [
+    "biceps-femoris",
+    "golgi-tendon-organ",
+    "spinal-cord"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "ia-firing-rate",
+   "name": {
+    "en": "Spindle Ia firing rate"
+   },
+   "expr": {
+    "en": "f_{Ia} = f_0 + k_x \\, \\Delta x \\cdot \\gamma"
+   },
+   "note": {
+    "en": "Spindles idle at ~10 Hz and add roughly 10–20 impulses/s for every extra millimetre of stretch — which is why the reflex is graded, not all-or-none. Gamma drive multiplies the sensitivity: it is the CNS's gain knob on the sensor itself, and it is set high in anxious, spastic states."
+   },
+   "vars": [
+    {
+     "k": "f_Ia",
+     "v": {
+      "en": "Ia afferent firing rate (Hz)"
+     },
+     "unit": "Hz"
+    },
+    {
+     "k": "f_0",
+     "v": {
+      "en": "resting discharge (~10 Hz)"
+     }
+    },
+    {
+     "k": "k_x",
+     "v": {
+      "en": "stretch sensitivity (~12 imp/s per mm)"
+     }
+    },
+    {
+     "k": "γ",
+     "v": {
+      "en": "gamma drive multiplier (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "f_Ia",
+    "inputs": {
+     "X": "@spindle-stretch",
+     "G": "@gamma-drive"
+    },
+    "expr": "10 + 12 * X * G",
+    "unit": "Hz",
+    "normal": [
+     10,
+     60
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "reflex-latency",
+   "name": {
+    "en": "Patellar reflex latency"
+   },
+   "expr": {
+    "en": "t = \\frac{L_a}{v_a} + \\frac{L_e}{v_e} + t_{syn} + t_{EC}"
+   },
+   "note": {
+    "en": "The famous ~50 ms knee jerk is mostly muscle chemistry, not nerves: the 1.5 m round trip costs under 20 ms of conduction, the single synapse under 1 ms, and actin–myosin coupling spends the remaining ~30 ms. Clinical electromyography grades the patellar T-reflex around 50 ms; anything much longer suggests a peripheral conduction problem."
+   },
+   "vars": [
+    {
+     "k": "t",
+     "v": {
+      "en": "tap-to-jerk latency (~50 ms)"
+     },
+     "unit": "ms"
+    },
+    {
+     "k": "L_a",
+     "v": {
+      "en": "afferent path length (~0.75 m)"
+     }
+    },
+    {
+     "k": "v_a",
+     "v": {
+      "en": "Ia conduction velocity (~100 m/s)"
+     }
+    },
+    {
+     "k": "L_e",
+     "v": {
+      "en": "efferent path length (~0.75 m)"
+     }
+    },
+    {
+     "k": "v_e",
+     "v": {
+      "en": "alpha-axon velocity (~70 m/s)"
+     }
+    },
+    {
+     "k": "t_syn",
+     "v": {
+      "en": "the one central synapse (~0.8 ms)"
+     }
+    },
+    {
+     "k": "t_EC",
+     "v": {
+      "en": "neuromuscular + EC coupling (~30 ms)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "t",
+    "inputs": {
+     "La": 0.75,
+     "va": 100,
+     "Le": 0.75,
+     "ve": 70,
+     "ts": 0.8,
+     "tc": 30
+    },
+    "expr": "1000 * (La / va + Le / ve) + ts + tc",
+    "unit": "ms",
+    "normal": [
+     35,
+     60
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "reflex-amplitude",
+   "name": {
+    "en": "Reflex gain"
+   },
+   "expr": {
+    "en": "A = \\frac{S}{S_0} \\cdot \\gamma \\cdot (1 + 1.6\\,(0.5 - D))"
+   },
+   "note": {
+    "en": "Corticoreticulospinal tone normally damps the arc to about half of its raw gain. Remove it — a stroke above the foramen magnum — and the same tap nearly doubles the jerk: hyperreflexia, with clonus when stretch is sustained. Push inhibition toward its ceiling, as in deep sedation or spinal shock, and the arc fades toward silence."
+   },
+   "vars": [
+    {
+     "k": "A",
+     "v": {
+      "en": "reflex amplitude (× normal)"
+     }
+    },
+    {
+     "k": "S",
+     "v": {
+      "en": "stimulus intensity (mA, H-reflex style)"
+     }
+    },
+    {
+     "k": "S_0",
+     "v": {
+      "en": "reference tap (15 mA)"
+     }
+    },
+    {
+     "k": "γ",
+     "v": {
+      "en": "gamma drive (×)"
+     }
+    },
+    {
+     "k": "D",
+     "v": {
+      "en": "descending inhibition (0–1)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "A",
+    "inputs": {
+     "S": "@stimulus-intensity",
+     "G": "@gamma-drive",
+     "D": "@descending-inhibition"
+    },
+    "expr": "(S / 15) * G * (1 + 1.6 * (0.5 - D))",
+    "unit": "× normal",
+    "normal": [
+     0.5,
+     1.5
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "ib-autogenic-inhibition",
+   "name": {
+    "en": "Ib autogenic inhibition"
+   },
+   "expr": {
+    "en": "R_{Ib} = R_0 + k_t \\, T"
+   },
+   "note": {
+    "en": "The tendon organ sits in series with the muscle fibres, so it measures force — how hard the tendon is being pulled. As active tension climbs, its Ib afferent recruits an inhibitory interneuron that unloads the very motor neurons Ia input excited. Length sensor accelerates the muscle, force sensor brakes it: the push–pull pair the cord uses to smooth every contraction."
+   },
+   "vars": [
+    {
+     "k": "R_Ib",
+     "v": {
+      "en": "Ib afferent firing rate (Hz)"
+     },
+     "unit": "Hz"
+    },
+    {
+     "k": "R_0",
+     "v": {
+      "en": "firing at resting tension (~10 Hz)"
+     }
+    },
+    {
+     "k": "k_t",
+     "v": {
+      "en": "tension sensitivity (~0.5 Hz per N)"
+     }
+    },
+    {
+     "k": "T",
+     "v": {
+      "en": "active muscle–tendon tension (N)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "stroke-hyperreflexia",
+   "label": {
+    "en": "Stroke — descending inhibition lost"
+   },
+   "values": {
+    "spindle-stretch": 2,
+    "gamma-drive": 1.45,
+    "descending-inhibition": 0.05,
+    "stimulus-intensity": 22
+   },
+   "question": {
+    "en": "Three months after a stroke, the left patellar jerk is tested. What does the bench predict — and why?"
+   },
+   "options": {
+    "en": [
+     "An exaggerated jerk with clonus — descending inhibition is gone while gamma drive runs high",
+     "No jerk at all — the alpha motor neurons died with the corticospinal tract",
+     "A normal jerk — the spinal arc ignores supraspinal tone entirely",
+     "A weakened jerk — the quadriceps has atrophied from disuse"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The arc itself survives the stroke — the alpha motor neurons live in the cord. What dies is the corticoreticulospinal damping. Unopposed, gamma bias rises, spindle gain climbs, and a tap that once moved the foot modestly now throws the leg: hyperreflexia, and clonus when the stretch is sustained. A UMN lesion disinhibits; it never silences the arc. Hyporeflexia below a lesion points elsewhere — anterior horn, root or peripheral nerve."
+   },
+   "structure": "spinal-cord"
+  },
+  {
+   "id": "jendrassik",
+   "label": {
+    "en": "Jendrassik manoeuvre"
+   },
+   "values": {
+    "spindle-stretch": 1,
+    "gamma-drive": 1.4,
+    "descending-inhibition": 0.4,
+    "stimulus-intensity": 8
+   },
+   "question": {
+    "en": "The patient pulls interlocked hands apart as you tap. Even a weak strike now moves the foot. What happened?"
+   },
+   "options": {
+    "en": [
+     "Gamma drive rose — the spindles were pre-tensioned and fire harder for the same stretch",
+     "Descending inhibition increased, amplifying the reflex arc",
+     "The Ia afferent's conduction velocity doubled",
+     "The antagonist hamstrings were fatigued, so nothing opposed the jerk"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The Jendrassik manoeuvre is a gamma trick: remote voluntary contraction raises fusimotor outflow (and trims presynaptic inhibition), so every spindle sits higher on its steep stretch–response curve. A marginal tap that would have crept under threshold now lands well above it. This is the standard rescue for a sluggish-looking reflex in a relaxed patient — never conclude hyporeflexia before trying it."
+   },
+   "structure": "muscle-spindle"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-monosynaptic",
+   "question": {
+    "en": "What makes the stretch reflex anatomically unique in the human CNS?"
+   },
+   "options": {
+    "en": [
+      "It is the only reflex with a sensory axon synapsing directly on a motor neuron",
+      "It is the only reflex that bypasses the spinal cord entirely",
+      "It is the only reflex that uses glutamate as transmitter",
+      "It is the only reflex preserved during deep anaesthesia"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Every other reflex — withdrawal, autonomic, pupillary — inserts at least one interneuron between input and output. The Ia fibre's direct ventral-horn contact buys the ~0.5–1 ms central delay and the ~50 ms total latency of the knee jerk."
+   }
+  },
+  {
+   "id": "sc-gamma",
+   "question": {
+    "en": "During a voluntary contraction, why must gamma motor neurons fire along with alpha?"
+   },
+   "options": {
+    "en": [
+      "To keep the spindle taut — otherwise shortening slackens it and blinds it",
+      "To directly excite the extrafusal muscle fibres",
+      "To inhibit the antagonist muscle directly at its motor pool",
+      "To raise acetylcholine release at the motor end plate"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Alpha–gamma co-activation is the servo trick: gamma contracts the intrafusal poles in step with extrafusal shortening, so the spindle keeps reporting length error throughout the movement instead of falling silent mid-contraction."
+   }
+  },
+  {
+   "id": "sc-umn-vs-lmn",
+   "question": {
+    "en": "A spinal cord lesion damages the descending tracts above the L2–L4 segments. The patellar reflex will be…"
+   },
+   "options": {
+    "en": [
+      "Exaggerated — loss of descending inhibition disinhibits the intact arc",
+      "Absent — the reflex arc itself was destroyed",
+      "Unchanged — reflexes never respond to descending tract lesions",
+      "Reversed — the knee flexes instead of extending"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "A lesion above the arc removes descending inhibition while leaving the L2–L4 circuit intact — the definition of an upper motor neuron sign: hyperreflexia with clonus and an extensor plantar response. An absent reflex would place the lesion in the arc itself (LMN)."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "One synapse is the whole trick — Ia afferent straight onto the alpha motor neuron, a ~50 ms knee jerk the brain never vets.",
+   "The spindle measures length, the tendon organ measures force, and gamma drive sets the spindle's gain so it never goes slack mid-movement.",
+   "Lost descending inhibition — not a dead arc — is what makes reflexes brisk: think UMN above, LMN below."
+  ]
+ }
+}

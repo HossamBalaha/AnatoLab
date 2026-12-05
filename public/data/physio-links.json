@@ -1,0 +1,5600 @@
+{
+ "spinal-cord": [
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain: the Alarm System",
+   "stepId": "gate-control",
+   "stepLabel": "Regulating pain — the gate"
+  },
+  {
+   "topic": "action-potential",
+   "title": "Action Potential — the Signal Wave",
+   "stepId": "resting",
+   "stepLabel": "Resting −70 mV"
+  },
+  {
+   "topic": "action-potential",
+   "title": "Action Potential — the Signal Wave",
+   "stepId": "depol",
+   "stepLabel": "Upstroke"
+  },
+  {
+   "topic": "action-potential",
+   "title": "Action Potential — the Signal Wave",
+   "stepId": "hyperpol",
+   "stepLabel": "Refractory — the bandwidth limit"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "sympathetic-chain-anatomy",
+   "stepLabel": "The sympathetic chain"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "living-baseline",
+   "stepLabel": "The living baseline"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "descent-and-tap",
+   "stepLabel": "Down to the lumbar cistern"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "wiring",
+   "stepLabel": "The wiring diagram"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "lesion",
+   "stepLabel": "Reading the lesion"
+  },
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "two-pains",
+   "stepLabel": "First pain, second pain"
+  },
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "dorsal-horn-gate",
+   "stepLabel": "The gate in lamina II"
+  },
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "close-the-gate",
+   "stepLabel": "Rub it better"
+  },
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "enkephalin-lock",
+   "stepLabel": "Enkephalin at the synapse"
+  },
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "clinical-lever",
+   "stepLabel": "Working the levers"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "receptor-basics",
+   "stepLabel": "Stimulus → sensation → perception"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "somatic-groups",
+   "stepLabel": "Three somatic groups"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "referred-pain",
+   "stepLabel": "Visceral & referred pain"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "fast-slow",
+   "stepLabel": "Fast vs slow pain"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "signal-arrives",
+   "stepLabel": "The signal arrives"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "receptors-answer",
+   "stepLabel": "Receptors answer"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "summation-decides",
+   "stepLabel": "Summation decides"
+  }
+ ],
+ "sciatic-nerve": [
+  {
+   "topic": "action-potential",
+   "title": "Action Potential — the Signal Wave",
+   "stepId": "depol",
+   "stepLabel": "Upstroke"
+  },
+  {
+   "topic": "action-potential",
+   "title": "Action Potential — the Signal Wave",
+   "stepId": "peak",
+   "stepLabel": "Peak +30 mV"
+  },
+  {
+   "topic": "action-potential",
+   "title": "Action Potential — the Signal Wave",
+   "stepId": "repol",
+   "stepLabel": "Repolarization"
+  },
+  {
+   "topic": "muscle-contraction",
+   "title": "Sliding Filament — the Cross-bridge Ratchet",
+   "stepId": "nmj",
+   "stepLabel": "The trigger — NMJ"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "fast-slow",
+   "stepLabel": "Fast vs slow pain"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "signal-arrives",
+   "stepLabel": "The signal arrives"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "calcium-pours-in",
+   "stepLabel": "Calcium pours in"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "dock-prime-fuse",
+   "stepLabel": "Dock, prime, fuse"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "clearing-the-gap",
+   "stepLabel": "Clearing the gap"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "prototype-and-diseases",
+   "stepLabel": "The prototype and its diseases"
+  }
+ ],
+ "femur": [
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "the-pool",
+   "stepLabel": "The 1 kg bank"
+  },
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "bone-vault",
+   "stepLabel": "Open the bone vault"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "excess-states",
+   "stepLabel": "One adenoma, two phenotypes"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "cartilage-template",
+   "stepLabel": "From cartilage model to bone"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "fusion-timeline",
+   "stepLabel": "Countdown to fusion"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "plate-pathology",
+   "stepLabel": "When the assembly line breaks"
+  }
+ ],
+ "tibia": [
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "the-pool",
+   "stepLabel": "The 1 kg bank"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "plate-pathology",
+   "stepLabel": "When the assembly line breaks"
+  }
+ ],
+ "parathyroid-glands": [
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "the-drop",
+   "stepLabel": "The parathyroids notice"
+  },
+  {
+   "topic": "endocrine-feedback",
+   "title": "Endocrine Feedback — Control Loops",
+   "stepId": "gain-game",
+   "stepLabel": "Gain determines the character"
+  },
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "calcium-first",
+   "stepLabel": "The calcium autopilot"
+  }
+ ],
+ "kidney": [
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "renal-reclaim",
+   "stepLabel": "Reclaim the filtrate"
+  },
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "vitamin-d",
+   "stepLabel": "Switch on vitamin D"
+  },
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "starling",
+   "stepLabel": "The two taps"
+  },
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "autoreg",
+   "stepLabel": "The plateau"
+  },
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "glomerulus",
+   "stepLabel": "Glomerulus"
+  },
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "three-clocks",
+   "stepLabel": "Three clocks, one number"
+  },
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "minute-hand",
+   "stepLabel": "Lungs — the minute hand"
+  },
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "reading-the-panel",
+   "stepLabel": "Reading the panel"
+  },
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "mixed-warning",
+   "stepLabel": "When both wheels slip"
+  },
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "bicarbonate",
+   "stepLabel": "Days: the renal unlock"
+  },
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "epo",
+   "stepLabel": "Weeks: the red flood"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "acute-reaction",
+   "stepLabel": "Acute haemolytic reaction"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "sodium-ledger",
+   "stepLabel": "The sodium ledger"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "osmolarity",
+   "stepLabel": "The osmometer and its sodium lever"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "shifts",
+   "stepLabel": "Tonicity in action"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "filling",
+   "stepLabel": "The compliant balloon"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "concept",
+   "stepLabel": "The clearance idea"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "osmolar-gap",
+   "stepLabel": "The calculated panel and the hidden osmoles"
+  }
+ ],
+ "small-intestine": [
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "vitamin-d",
+   "stepLabel": "Switch on vitamin D"
+  },
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "gut-absorption",
+   "stepLabel": "Gut absorption"
+  },
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "jejunum",
+   "stepLabel": "Jejunum — the absorption floor"
+  },
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "ileum",
+   "stepLabel": "Ileum — the salvage yard"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "absorb",
+   "stepLabel": "The portal flood"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "iron-journey",
+   "stepLabel": "Iron's closed loop"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "chylomicron-lymph",
+   "stepLabel": "Enterocyte — the lymph detour"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "thermic-effect",
+   "stepLabel": "The cost of eating"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "failure-modes",
+   "stepLabel": "When the plant fails"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "cotransport-uptake",
+   "stepLabel": "Jejunum — sodium buys amino acids"
+  }
+ ],
+ "thyroid": [
+  {
+   "topic": "calcium-homeostasis",
+   "title": "Calcium Homeostasis: The 1 kg Bank",
+   "stepId": "calcitonin-check",
+   "stepLabel": "Calcitonin taps the brakes"
+  },
+  {
+   "topic": "endocrine-feedback",
+   "title": "Endocrine Feedback — Control Loops",
+   "stepId": "hpt",
+   "stepLabel": "HPT sets basal rate"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "brain-sparing",
+   "stepLabel": "The protein-sparing deal"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "thyroid-idle",
+   "stepLabel": "The thyroid idle screw"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "breath-metabolism",
+   "stepLabel": "Reading metabolism from a breath"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "axis",
+   "stepLabel": "The loop and its gains"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "follicle",
+   "stepLabel": "Inside the follicle"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "conversion",
+   "stepLabel": "T4 the courier, T3 the key"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "action",
+   "stepLabel": "What thyroid hormone does"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "primary",
+   "stepLabel": "Primary failure: the shouting pituitary"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "graves",
+   "stepLabel": "Graves': the antibody in the driver's seat"
+  }
+ ],
+ "right-atrium": [
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "atrial-kick",
+   "stepLabel": "Atrial systole"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "ra-fill",
+   "stepLabel": "Right atrium"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "fick",
+   "stepLabel": "The Fick masterstroke"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "foramen-ovale-step",
+   "stepLabel": "Shunt 2 - the atrial shortcut"
+  }
+ ],
+ "left-atrium": [
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "atrial-kick",
+   "stepLabel": "Atrial systole"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "la-fill",
+   "stepLabel": "Left atrium"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "foramen-ovale-step",
+   "stepLabel": "Shunt 2 - the atrial shortcut"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "first-breath-step",
+   "stepLabel": "Birth - the great switch"
+  }
+ ],
+ "mitral-valve": [
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ivc",
+   "stepLabel": "Isovolumic contraction"
+  },
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "filling",
+   "stepLabel": "Rapid filling + diastasis"
+  }
+ ],
+ "tricuspid-valve": [
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ivc",
+   "stepLabel": "Isovolumic contraction"
+  }
+ ],
+ "left-ventricle": [
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ivc",
+   "stepLabel": "Isovolumic contraction"
+  },
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ejection",
+   "stepLabel": "Ejection"
+  },
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ivr",
+   "stepLabel": "Isovolumic relaxation"
+  },
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "filling",
+   "stepLabel": "Rapid filling + diastasis"
+  },
+  {
+   "topic": "hemodynamics-lab",
+   "title": "Hemodynamics Lab",
+   "stepId": "task-exercise",
+   "stepLabel": "Exercise: 150 bpm, SV 90"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "lv-pump",
+   "stepLabel": "Left ventricle → aorta"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "delivery",
+   "stepLabel": "Delivery = content x flow"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "fick",
+   "stepLabel": "The Fick masterstroke"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "steady-state",
+   "stepLabel": "Steady state: the Fick climb"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "fick-ceiling",
+   "stepLabel": "The Fick ceiling: VO2max"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "maximal-and-after",
+   "stepLabel": "Maximal effort and the oxygen debt"
+  }
+ ],
+ "aortic-valve": [
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ejection",
+   "stepLabel": "Ejection"
+  },
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ivr",
+   "stepLabel": "Isovolumic relaxation"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "lv-pump",
+   "stepLabel": "Left ventricle → aorta"
+  }
+ ],
+ "aorta": [
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ejection",
+   "stepLabel": "Ejection"
+  },
+  {
+   "topic": "hemodynamics-lab",
+   "title": "Hemodynamics Lab",
+   "stepId": "task-baseline",
+   "stepLabel": "Set a healthy baseline"
+  },
+  {
+   "topic": "hemodynamics-lab",
+   "title": "Hemodynamics Lab",
+   "stepId": "task-hypovolemia",
+   "stepLabel": "Bleed it: drop SV to 40"
+  },
+  {
+   "topic": "hemostasis",
+   "title": "Sealing the Pipes — Hemostasis",
+   "stepId": "common",
+   "stepLabel": "Common pathway"
+  },
+  {
+   "topic": "hemostasis",
+   "title": "Sealing the Pipes — Hemostasis",
+   "stepId": "fibrin",
+   "stepLabel": "The fibrin mesh"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "lv-pump",
+   "stepLabel": "Left ventricle → aorta"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-delivery",
+   "stepLabel": "Body delivery"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "stretch-sensors",
+   "stepLabel": "Stretch sensors in the great vessels"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "delivery",
+   "stepLabel": "Delivery = content x flow"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "ductus-arteriosus-step",
+   "stepLabel": "Shunt 3 - the arterial bypass"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "pda-step",
+   "stepLabel": "When the shunts refuse to close"
+  }
+ ],
+ "coronary-arteries": [
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ejection",
+   "stepLabel": "Ejection"
+  },
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "ivr",
+   "stepLabel": "Isovolumic relaxation"
+  },
+  {
+   "topic": "cardiac-cycle",
+   "title": "Cardiac Cycle — the Wiggers Story",
+   "stepId": "filling",
+   "stepLabel": "Rapid filling + diastasis"
+  },
+  {
+   "topic": "hemodynamics-lab",
+   "title": "Hemodynamics Lab",
+   "stepId": "task-block",
+   "stepLabel": "Beta-block the rate"
+  }
+ ],
+ "cerebrum": [
+  {
+   "topic": "chemoreception",
+   "title": "Smell & Taste — the Chemical Senses",
+   "stepId": "olfactory-epithelium",
+   "stepLabel": "Olfactory epithelium"
+  },
+  {
+   "topic": "chemoreception",
+   "title": "Smell & Taste — the Chemical Senses",
+   "stepId": "olfactory-path",
+   "stepLabel": "The emotional shortcut"
+  },
+  {
+   "topic": "chemoreception",
+   "title": "Smell & Taste — the Chemical Senses",
+   "stepId": "taste-path",
+   "stepLabel": "Taste pathway"
+  },
+  {
+   "topic": "hearing-cochlea",
+   "title": "From Sound Wave to Nerve Impulse",
+   "stepId": "nerve-path",
+   "stepLabel": "To the cortex"
+  },
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "neural-path",
+   "stepLabel": "To the cortex"
+  },
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "sickness",
+   "stepLabel": "Where adaptation fails"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "ventricular-tour",
+   "stepLabel": "The ventricular plumbing"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "monro-kellie",
+   "stepLabel": "Monro-Kellie — the fixed vault"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "bbb-architecture",
+   "stepLabel": "The blood-brain barrier proper"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "furnace-inventory",
+   "stepLabel": "Who burns the fuel"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "bedside-cases",
+   "stepLabel": "Two patients, one principle"
+  }
+ ],
+ "thalamus": [
+  {
+   "topic": "chemoreception",
+   "title": "Smell & Taste — the Chemical Senses",
+   "stepId": "olfactory-path",
+   "stepLabel": "The emotional shortcut"
+  },
+  {
+   "topic": "chemoreception",
+   "title": "Smell & Taste — the Chemical Senses",
+   "stepId": "taste-path",
+   "stepLabel": "Taste pathway"
+  },
+  {
+   "topic": "hearing-cochlea",
+   "title": "From Sound Wave to Nerve Impulse",
+   "stepId": "nerve-path",
+   "stepLabel": "To the cortex"
+  },
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "neural-path",
+   "stepLabel": "To the cortex"
+  },
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "pain-becomes-perception",
+   "stepLabel": "Where pain becomes conscious"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "hypnogram-cycles",
+   "stepLabel": "Reading the hypnogram"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "n2-n3",
+   "stepLabel": "N2 spindles, N3 slow waves"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "gate-control",
+   "stepLabel": "Regulating pain — the gate"
+  }
+ ],
+ "hypothalamus": [
+  {
+   "topic": "chemoreception",
+   "title": "Smell & Taste — the Chemical Senses",
+   "stepId": "olfactory-path",
+   "stepLabel": "The emotional shortcut"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "set-point",
+   "stepLabel": "The 37° set point"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "effectors",
+   "stepLabel": "Sweat or shiver"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "fever-vs-hyperthermia",
+   "stepLabel": "Fever ≠ hyperthermia"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "axis",
+   "stepLabel": "Three stations to the bloodstream"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "anticipatory",
+   "stepLabel": "Before the first stride"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "two-processes",
+   "stepLabel": "Two processes, one night"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "scn-pacemaker",
+   "stepLabel": "The SCN — master clock"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "adenosine-meter",
+   "stepLabel": "Adenosine — the sleep meter"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "dawn-handoff",
+   "stepLabel": "The dawn handoff"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "axis",
+   "stepLabel": "The loop and its gains"
+  }
+ ],
+ "tongue": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "mouth",
+   "stepLabel": "Mouth — the headwaters"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "mouth-and-chyme",
+   "stepLabel": "Mouth and stomach — the warm-up"
+  }
+ ],
+ "teeth": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "mouth",
+   "stepLabel": "Mouth — the headwaters"
+  }
+ ],
+ "salivary-glands": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "mouth",
+   "stepLabel": "Mouth — the headwaters"
+  }
+ ],
+ "stomach": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "stomach",
+   "stepLabel": "Stomach — the batch reactor"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "atropine-node",
+   "stepLabel": "Atropine: unplugging the vagus"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "pump",
+   "stepLabel": "The proton pump"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "barrier",
+   "stepLabel": "The barrier that contains it"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "ph",
+   "stepLabel": "Titrating the meal"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "ulcer",
+   "stepLabel": "Two roads to an ulcer"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "mouth-and-chyme",
+   "stepLabel": "Mouth and stomach — the warm-up"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "thermic-effect",
+   "stepLabel": "The cost of eating"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "duct-bicarbonate",
+   "stepLabel": "The bicarbonate firehose"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "cck-orchestra",
+   "stepLabel": "CCK conducts the meal"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "acid-denature",
+   "stepLabel": "Stomach — unfold and snip"
+  }
+ ],
+ "duodenum": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "duodenum",
+   "stepLabel": "Duodenum — the mixing junction"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "duodenal-release",
+   "stepLabel": "CCK fires the dose"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "duodenum",
+   "stepLabel": "The duodenal handshake"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "ulcer",
+   "stepLabel": "Two roads to an ulcer"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "bile-and-lipase",
+   "stepLabel": "Duodenum — emulsify and attack"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "safety-catch",
+   "stepLabel": "Trypsin: the master key, kept elsewhere"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "duct-bicarbonate",
+   "stepLabel": "The bicarbonate firehose"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "cck-orchestra",
+   "stepLabel": "CCK conducts the meal"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "brush-border-finish",
+   "stepLabel": "Membrane-bound finish work"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "pancreatic-attack",
+   "stepLabel": "Duodenum — the zymogen cascade"
+  }
+ ],
+ "liver": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "duodenum",
+   "stepLabel": "Duodenum — the mixing junction"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "heat-production",
+   "stepLabel": "Heat production"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "actions",
+   "stepLabel": "What cortisol buys"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "cholesterol-source",
+   "stepLabel": "Brewing detergent from cholesterol"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "gallbladder-store",
+   "stepLabel": "The gallbladder concentrates the stock"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "enterohepatic-loop",
+   "stepLabel": "The ileum steals 95% back"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "bilirubin-line",
+   "stepLabel": "Bilirubin: the pigment riding along"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "jaundice-triage",
+   "stepLabel": "Jaundice: where the pipeline broke"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "fuel-and-rer",
+   "stepLabel": "Fuel mix and the respiratory exchange ratio"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "absorb",
+   "stepLabel": "The portal flood"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "insulin-action",
+   "stepLabel": "What insulin commands"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "glucagon",
+   "stepLabel": "The counter-regulatory mirror"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "liver-executor",
+   "stepLabel": "The liver translates: IGF-1"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "direct-actions",
+   "stepLabel": "What GH does without IGF-1"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "resolution-vs-chronic",
+   "stepLabel": "Aftermath: resolution, pus or granuloma"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "hepcidin",
+   "stepLabel": "Hepcidin: the iron gate"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "lpl-stripping",
+   "stepLabel": "Capillaries — LPL strips the cargo"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "vldl-to-ldl",
+   "stepLabel": "Liver — VLDL and the LDL endgame"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "furnace-inventory",
+   "stepLabel": "Who burns the fuel"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "kleiber-scaling",
+   "stepLabel": "Kleiber's three-quarter law"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "thermic-effect",
+   "stepLabel": "The cost of eating"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "breath-metabolism",
+   "stepLabel": "Reading metabolism from a breath"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "transamination",
+   "stepLabel": "Liver — nitrogen never travels free"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "urea-cycle-bill",
+   "stepLabel": "Urea cycle — the 4-ATP bill"
+  }
+ ],
+ "gallbladder": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "duodenum",
+   "stepLabel": "Duodenum — the mixing junction"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "gallbladder-store",
+   "stepLabel": "The gallbladder concentrates the stock"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "duodenal-release",
+   "stepLabel": "CCK fires the dose"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "jaundice-triage",
+   "stepLabel": "Jaundice: where the pipeline broke"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "bile-and-lipase",
+   "stepLabel": "Duodenum — emulsify and attack"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "cck-orchestra",
+   "stepLabel": "CCK conducts the meal"
+  }
+ ],
+ "pancreas": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "duodenum",
+   "stepLabel": "Duodenum — the mixing junction"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "duodenal-release",
+   "stepLabel": "CCK fires the dose"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "duodenum",
+   "stepLabel": "The duodenal handshake"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "bile-and-lipase",
+   "stepLabel": "Duodenum — emulsify and attack"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "acinar-team",
+   "stepLabel": "The acinar arsenal"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "cck-orchestra",
+   "stepLabel": "CCK conducts the meal"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "failure-modes",
+   "stepLabel": "When the plant fails"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "pancreatic-attack",
+   "stepLabel": "Duodenum — the zymogen cascade"
+  }
+ ],
+ "large-intestine": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "colon",
+   "stepLabel": "Colon — the water plant"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "bile-recycling",
+   "stepLabel": "Ileum and colon — the bile savings account"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "colon-recycling",
+   "stepLabel": "Colon — the bacterial nitrogen loop"
+  }
+ ],
+ "rectum": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "excretion",
+   "stepLabel": "Rectum — the endpoint"
+  }
+ ],
+ "appendix": [
+  {
+   "topic": "digestion-transit",
+   "title": "Digestion — Transit and Stations",
+   "stepId": "excretion",
+   "stepLabel": "Rectum — the endpoint"
+  }
+ ],
+ "pituitary": [
+  {
+   "topic": "endocrine-feedback",
+   "title": "Endocrine Feedback — Control Loops",
+   "stepId": "architecture",
+   "stepLabel": "The cascade"
+  },
+  {
+   "topic": "endocrine-feedback",
+   "title": "Endocrine Feedback — Control Loops",
+   "stepId": "gain-game",
+   "stepLabel": "Gain determines the character"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "follicular",
+   "stepLabel": "Follicular: the race"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "lh-surge",
+   "stepLabel": "The LH surge"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "deficiency-testing",
+   "stepLabel": "Proving absence — the stimulation test"
+  }
+ ],
+ "adrenal-glands": [
+  {
+   "topic": "endocrine-feedback",
+   "title": "Endocrine Feedback — Control Loops",
+   "stepId": "architecture",
+   "stepLabel": "The cascade"
+  },
+  {
+   "topic": "endocrine-feedback",
+   "title": "Endocrine Feedback — Control Loops",
+   "stepId": "hpa",
+   "stepLabel": "HPA under stress"
+  }
+ ],
+ "nephron": [
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "starling",
+   "stepLabel": "The two taps"
+  },
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "afferent-game",
+   "stepLabel": "Constrict the afferent"
+  },
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "efferent-game",
+   "stepLabel": "Constrict the efferent"
+  },
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "autoreg",
+   "stepLabel": "The plateau"
+  },
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "glomerulus",
+   "stepLabel": "Glomerulus"
+  },
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "pct",
+   "stepLabel": "PCT — bulk reclamation"
+  },
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "loop-desc",
+   "stepLabel": "Descending limb"
+  },
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "loop-asc",
+   "stepLabel": "Ascending limb"
+  },
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "dct",
+   "stepLabel": "DCT — fine tuning"
+  },
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "cd",
+   "stepLabel": "Collecting duct — ADH decides"
+  },
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "buffer-shield",
+   "stepLabel": "The buffer shield"
+  },
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "hour-hand",
+   "stepLabel": "Kidneys — the hour hand"
+  },
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "winters-check",
+   "stepLabel": "Compensation, quantified"
+  },
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "mixed-warning",
+   "stepLabel": "When both wheels slip"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "concept",
+   "stepLabel": "The clearance idea"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "egfr",
+   "stepLabel": "The clinical equations"
+  }
+ ],
+ "inner-ear": [
+  {
+   "topic": "hearing-cochlea",
+   "title": "From Sound Wave to Nerve Impulse",
+   "stepId": "outer-ear",
+   "stepLabel": "Outer ear: funnel"
+  },
+  {
+   "topic": "hearing-cochlea",
+   "title": "From Sound Wave to Nerve Impulse",
+   "stepId": "tympanic",
+   "stepLabel": "Eardrum & ossicles"
+  },
+  {
+   "topic": "hearing-cochlea",
+   "title": "From Sound Wave to Nerve Impulse",
+   "stepId": "fluids",
+   "stepLabel": "Cochlear fluids"
+  },
+  {
+   "topic": "hearing-cochlea",
+   "title": "From Sound Wave to Nerve Impulse",
+   "stepId": "nerve-path",
+   "stepLabel": "To the cortex"
+  },
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-hearing-balance",
+   "stepLabel": "Station 5 - hearing and balance (CN VIII)"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "gyroscope-array",
+   "stepLabel": "Three gyroscopes at right angles"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "cupula-mechanics",
+   "stepLabel": "Spinning endolymph - bending the cupula"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "otolith-organs",
+   "stepLabel": "The tilt sensors - utricle and saccule"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "bppv-motion-sickness",
+   "stepLabel": "Loose crystals and seasick mismatch"
+  }
+ ],
+ "brainstem": [
+  {
+   "topic": "hearing-cochlea",
+   "title": "From Sound Wave to Nerve Impulse",
+   "stepId": "nerve-path",
+   "stepLabel": "To the cortex"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "pressure-clinics",
+   "stepLabel": "Pressure — the clinical cliff"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "development",
+   "stepLabel": "Learning to wait"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "nystagmus-calorics",
+   "stepLabel": "Nystagmus and the COWS rule"
+  }
+ ],
+ "radial-artery": [
+  {
+   "topic": "hemodynamics-lab",
+   "title": "Hemodynamics Lab",
+   "stepId": "task-hypovolemia",
+   "stepLabel": "Bleed it: drop SV to 40"
+  },
+  {
+   "topic": "hemostasis",
+   "title": "Sealing the Pipes — Hemostasis",
+   "stepId": "extrinsic",
+   "stepLabel": "Extrinsic pathway"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-delivery",
+   "stepLabel": "Body delivery"
+  }
+ ],
+ "femoral-artery": [
+  {
+   "topic": "hemostasis",
+   "title": "Sealing the Pipes — Hemostasis",
+   "stepId": "spasm",
+   "stepLabel": "Vascular spasm"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-delivery",
+   "stepLabel": "Body delivery"
+  }
+ ],
+ "great-saphenous-vein": [
+  {
+   "topic": "hemostasis",
+   "title": "Sealing the Pipes — Hemostasis",
+   "stepId": "plug",
+   "stepLabel": "Platelet plug"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-return",
+   "stepLabel": "Body → veins"
+  }
+ ],
+ "skin": [
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain: the Alarm System",
+   "stepId": "temperature",
+   "stepLabel": "Warm, cold — and the pain edges"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain: the Alarm System",
+   "stepId": "touch-pressure",
+   "stepLabel": "Touch & pressure receptors"
+  },
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "barrier-defence",
+   "stepLabel": "Barrier defence"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "heat-production",
+   "stepLabel": "Heat production"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "heat-loss",
+   "stepLabel": "Four ways out"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "vasomotor-valve",
+   "stepLabel": "The vasomotor valve"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "fever-vs-hyperthermia",
+   "stepLabel": "Fever ≠ hyperthermia"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "thermal-competition",
+   "stepLabel": "Sweat versus muscle: the blood budget"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "cardinal-signs",
+   "stepLabel": "Four signs, written in Latin"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "receptor-basics",
+   "stepLabel": "Stimulus → sensation → perception"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "receptor-types",
+   "stepLabel": "Five receptor families"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "adaptation",
+   "stepLabel": "Sensory adaptation"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "somatic-groups",
+   "stepLabel": "Three somatic groups"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "evaporation-physics",
+   "stepLabel": "Phase change is the whole trick"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "humidity-ceiling",
+   "stepLabel": "The humidity ceiling"
+  }
+ ],
+ "tonsils": [
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "barrier-defence",
+   "stepLabel": "Barrier defence"
+  }
+ ],
+ "lymph-nodes": [
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "innate-cells",
+   "stepLabel": "Innate response — minutes"
+  },
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "antigen-presentation",
+   "stepLabel": "Dendritic cells report"
+  },
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "clonal-selection",
+   "stepLabel": "Clonal selection"
+  },
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "class-switch-memory",
+   "stepLabel": "Class switch + memory"
+  },
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "secondary-response",
+   "stepLabel": "Secondary response — the point"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "actions",
+   "stepLabel": "What cortisol buys"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "resolution-vs-chronic",
+   "stepLabel": "Aftermath: resolution, pus or granuloma"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "presentation",
+   "stepLabel": "Day 1-2: the briefing"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "nodes-sentinel",
+   "stepLabel": "Filter stations and the sentinel node"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "two-oedemas",
+   "stepLabel": "When the drain fails - two oedemas"
+  },
+  {
+   "topic": "wound-healing",
+   "title": "Wound Healing — Inflammation to Scar",
+   "stepId": "inflammation-act",
+   "stepLabel": "Act III — inflammation, days 1-7"
+  }
+ ],
+ "spleen": [
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "antigen-presentation",
+   "stepLabel": "Dendritic cells report"
+  },
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "b-cell-activation",
+   "stepLabel": "B cells become factories"
+  },
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "secondary-response",
+   "stepLabel": "Secondary response — the point"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "bilirubin-line",
+   "stepLabel": "Bilirubin: the pigment riding along"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "delayed-hdn",
+   "stepLabel": "Delayed reactions and the newborn"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "resolution-vs-chronic",
+   "stepLabel": "Aftermath: resolution, pus or granuloma"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "iron-journey",
+   "stepLabel": "Iron's closed loop"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "hepcidin",
+   "stepLabel": "Hepcidin: the iron gate"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "nodes-sentinel",
+   "stepLabel": "Filter stations and the sentinel node"
+  },
+  {
+   "topic": "wound-healing",
+   "title": "Wound Healing — Inflammation to Scar",
+   "stepId": "hemostasis-act",
+   "stepLabel": "Act I — hemostasis, in minutes"
+  },
+  {
+   "topic": "wound-healing",
+   "title": "Wound Healing — Inflammation to Scar",
+   "stepId": "cascade-act",
+   "stepLabel": "Act II — the coagulation cascade"
+  }
+ ],
+ "thymus": [
+  {
+   "topic": "immune-response",
+   "title": "From Barrier to Antibody: The Immune Response",
+   "stepId": "clonal-selection",
+   "stepLabel": "Clonal selection"
+  }
+ ],
+ "quadriceps-femoris": [
+  {
+   "topic": "muscle-contraction",
+   "title": "Sliding Filament — the Cross-bridge Ratchet",
+   "stepId": "resting-sarcomere",
+   "stepLabel": "Resting sarcomere"
+  },
+  {
+   "topic": "muscle-contraction",
+   "title": "Sliding Filament — the Cross-bridge Ratchet",
+   "stepId": "nmj",
+   "stepLabel": "The trigger — NMJ"
+  },
+  {
+   "topic": "muscle-contraction",
+   "title": "Sliding Filament — the Cross-bridge Ratchet",
+   "stepId": "ratchet",
+   "stepLabel": "Cross-bridge ratchet"
+  },
+  {
+   "topic": "muscle-contraction",
+   "title": "Sliding Filament — the Cross-bridge Ratchet",
+   "stepId": "peak-tension",
+   "stepLabel": "Length-tension: pure geometry"
+  },
+  {
+   "topic": "muscle-contraction",
+   "title": "Sliding Filament — the Cross-bridge Ratchet",
+   "stepId": "relax",
+   "stepLabel": "Relaxation — the Ca pump pays"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "steady-state",
+   "stepLabel": "Steady state: the Fick climb"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "fuel-and-rer",
+   "stepLabel": "Fuel mix and the respiratory exchange ratio"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "resistance",
+   "stepLabel": "The resistance spiral"
+  },
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "mechanical-advantage",
+   "stepLabel": "Trading force for speed"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "activity-mets",
+   "stepLabel": "Activity — the big multiplier"
+  },
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "unit-anatomy",
+   "stepLabel": "What a motor unit is"
+  },
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "fatigue-metabolism",
+   "stepLabel": "Fatigue — running the tank dry"
+  }
+ ],
+ "biceps-brachii": [
+  {
+   "topic": "muscle-contraction",
+   "title": "Sliding Filament — the Cross-bridge Ratchet",
+   "stepId": "resting-sarcomere",
+   "stepLabel": "Resting sarcomere"
+  },
+  {
+   "topic": "muscle-contraction",
+   "title": "Sliding Filament — the Cross-bridge Ratchet",
+   "stepId": "peak-tension",
+   "stepLabel": "Length-tension: pure geometry"
+  },
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "torque",
+   "stepLabel": "Torque is the currency"
+  },
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "three-classes",
+   "stepLabel": "The three lever classes"
+  },
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "mechanical-advantage",
+   "stepLabel": "Trading force for speed"
+  }
+ ],
+ "ureter": [
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "out",
+   "stepLabel": "To the calyx"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "filling",
+   "stepLabel": "The compliant balloon"
+  }
+ ],
+ "urinary-bladder": [
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "out",
+   "stepLabel": "To the calyx"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "filling",
+   "stepLabel": "The compliant balloon"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "wiring",
+   "stepLabel": "The wiring diagram"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "guarding",
+   "stepLabel": "The guarding reflex"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "development",
+   "stepLabel": "Learning to wait"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "lesion",
+   "stepLabel": "Reading the lesion"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "bph",
+   "stepLabel": "The obstructed outflow"
+  }
+ ],
+ "urethra": [
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "out",
+   "stepLabel": "To the calyx"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "wiring",
+   "stepLabel": "The wiring diagram"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "guarding",
+   "stepLabel": "The guarding reflex"
+  },
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "bph",
+   "stepLabel": "The obstructed outflow"
+  }
+ ],
+ "uterus": [
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "menses",
+   "stepLabel": "Days 1–5: menses"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "follicular",
+   "stepLabel": "Follicular: the race"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "luteal",
+   "stepLabel": "Luteal: progesterone rule"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "reset-or-pregnancy",
+   "stepLabel": "Reset — or pregnancy"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "implant",
+   "stepLabel": "The hCG signal"
+  }
+ ],
+ "ovaries": [
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "menses",
+   "stepLabel": "Days 1–5: menses"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "follicular",
+   "stepLabel": "Follicular: the race"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "lh-surge",
+   "stepLabel": "The LH surge"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "ovulation",
+   "stepLabel": "Ovulation"
+  },
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "luteal",
+   "stepLabel": "Luteal: progesterone rule"
+  }
+ ],
+ "fallopian-tubes": [
+  {
+   "topic": "ovarian-cycle",
+   "title": "The 28-Day Hormone Loop",
+   "stepId": "ovulation",
+   "stepLabel": "Ovulation"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "ectopic",
+   "stepLabel": "The ectopic arithmetic"
+  }
+ ],
+ "pleura": [
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "seal",
+   "stepLabel": "The pleural seal"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "compliance-curve",
+   "stepLabel": "Compliance - the lung's softness"
+  }
+ ],
+ "lungs": [
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "seal",
+   "stepLabel": "The pleural seal"
+  },
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "inspiration",
+   "stepLabel": "Inspiration — active"
+  },
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "expiration",
+   "stepLabel": "Expiration — passive"
+  },
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "work",
+   "stepLabel": "Pathology on the dials"
+  },
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "lungs-gas",
+   "stepLabel": "Alveolar gas exchange"
+  },
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "sickness",
+   "stepLabel": "Where adaptation fails"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "reserve",
+   "stepLabel": "Clinical synthesis"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "maximal-and-after",
+   "stepLabel": "Maximal effort and the oxygen debt"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "first-breath-step",
+   "stepLabel": "Birth - the great switch"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "ventilation-sets-stage",
+   "stepLabel": "Ventilation sets the stage"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "vq-matching",
+   "stepLabel": "Matching flow to flow"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "loading-hemoglobin",
+   "stepLabel": "Loading the hemoglobin"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "sigmoid-curve",
+   "stepLabel": "The sigmoid curve and its shifts"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "co2-bicarbonate",
+   "stepLabel": "CO2 rides as bicarbonate"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "delivery-bottom-line",
+   "stepLabel": "The bottom line: delivery"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "compliance-curve",
+   "stepLabel": "Compliance - the lung's softness"
+  }
+ ],
+ "diaphragm": [
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "inspiration",
+   "stepLabel": "Inspiration — active"
+  },
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "expiration",
+   "stepLabel": "Expiration — passive"
+  },
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "work",
+   "stepLabel": "Pathology on the dials"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "delivery-bottom-line",
+   "stepLabel": "The bottom line: delivery"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "pumps-without-a-heart",
+   "stepLabel": "Pumps without a heart"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "compliance-curve",
+   "stepLabel": "Compliance - the lung's softness"
+  }
+ ],
+ "alveoli": [
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "alveolar-exchange",
+   "stepLabel": "At the alveolus"
+  },
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "hypobaric",
+   "stepLabel": "Half an atmosphere"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "ride",
+   "stepLabel": "Riding the red cell"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "maximal-and-after",
+   "stepLabel": "Maximal effort and the oxygen debt"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "blood-air-barrier",
+   "stepLabel": "The blood–air barrier"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "vq-matching",
+   "stepLabel": "Matching flow to flow"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "sigmoid-curve",
+   "stepLabel": "The sigmoid curve and its shifts"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "co2-bicarbonate",
+   "stepLabel": "CO2 rides as bicarbonate"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "bohr-haldane",
+   "stepLabel": "Bohr and Haldane, coupled"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "wet-balloon",
+   "stepLabel": "The wet balloon problem"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "surfactant-dppc",
+   "stepLabel": "The soap that saves the lung - DPPC"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "laplace-squeeze",
+   "stepLabel": "Laplace's squeeze test"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "hysteresis-loop",
+   "stepLabel": "Hysteresis - inflation is not deflation"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "rds-ards",
+   "stepLabel": "Two failure states of the same recipe"
+  }
+ ],
+ "trachea": [
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "work",
+   "stepLabel": "Pathology on the dials"
+  }
+ ],
+ "bronchi": [
+  {
+   "topic": "respiratory-mechanics",
+   "title": "Respiratory Mechanics — the Bellows",
+   "stepId": "work",
+   "stepLabel": "Pathology on the dials"
+  }
+ ],
+ "inferior-vena-cava": [
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-return",
+   "stepLabel": "Body → veins"
+  }
+ ],
+ "superior-vena-cava": [
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-return",
+   "stepLabel": "Body → veins"
+  }
+ ],
+ "femoral-vein": [
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-return",
+   "stepLabel": "Body → veins"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "steady-state",
+   "stepLabel": "Steady state: the Fick climb"
+  }
+ ],
+ "right-ventricle": [
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "rv-pump",
+   "stepLabel": "Right ventricle → lungs"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "ductus-arteriosus-step",
+   "stepLabel": "Shunt 3 - the arterial bypass"
+  }
+ ],
+ "pulmonary-valve": [
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "rv-pump",
+   "stepLabel": "Right ventricle → lungs"
+  }
+ ],
+ "pulmonary-trunk": [
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "rv-pump",
+   "stepLabel": "Right ventricle → lungs"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "ductus-arteriosus-step",
+   "stepLabel": "Shunt 3 - the arterial bypass"
+  }
+ ],
+ "common-carotid-artery": [
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-delivery",
+   "stepLabel": "Body delivery"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "stretch-sensors",
+   "stepLabel": "Stretch sensors in the great vessels"
+  }
+ ],
+ "sweat-glands": [
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "heat-loss",
+   "stepLabel": "Four ways out"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "effectors",
+   "stepLabel": "Sweat or shiver"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "atropine-node",
+   "stepLabel": "Atropine: unplugging the vagus"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "thermal-competition",
+   "stepLabel": "Sweat versus muscle: the blood budget"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "gland-anatomy",
+   "stepLabel": "The eccrine gland"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "neural-trigger",
+   "stepLabel": "The command line"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "acclimatization",
+   "stepLabel": "Ten days to a better radiator"
+  }
+ ],
+ "cornea": [
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "cornea",
+   "stepLabel": "Cornea: fixed power"
+  }
+ ],
+ "iris": [
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "pupil",
+   "stepLabel": "Pupil: the aperture"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "receptor-map",
+   "stepLabel": "The target map"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "phenylephrine-node",
+   "stepLabel": "Phenylephrine: a pure α1 key"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "atropine-node",
+   "stepLabel": "Atropine: unplugging the vagus"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "fight-or-flight",
+   "stepLabel": "Fight or flight"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "rest-and-digest",
+   "stepLabel": "Rest and digest"
+  }
+ ],
+ "lens": [
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "lens-accommodation",
+   "stepLabel": "Lens: the zoom"
+  }
+ ],
+ "eye": [
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "retina-image",
+   "stepLabel": "Retina: real image"
+  },
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "fovea",
+   "stepLabel": "Fovea: the high-res patch"
+  },
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-eye-h",
+   "stepLabel": "Station 2 - the eyes' H (CN III, IV, VI)"
+  },
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain — the Body's Alarm System",
+   "stepId": "receptor-types",
+   "stepLabel": "Five receptor families"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "vor-circuit",
+   "stepLabel": "The VOR - holding the world still"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "nystagmus-calorics",
+   "stepLabel": "Nystagmus and the COWS rule"
+  }
+ ],
+ "optic-nerve": [
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "neural-path",
+   "stepLabel": "To the cortex"
+  }
+ ],
+ "optic-chiasm": [
+  {
+   "topic": "vision-optics",
+   "title": "The Eye as a Camera — Vision Optics",
+   "stepId": "neural-path",
+   "stepLabel": "To the cortex"
+  }
+ ],
+ "epidermis": [
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "heat-loss",
+   "stepLabel": "Four ways out"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "vasomotor-valve",
+   "stepLabel": "The vasomotor valve"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "duct-salt-recovery",
+   "stepLabel": "The duct reclaims the salt"
+  }
+ ],
+ "dermis": [
+  {
+   "topic": "somatic-senses",
+   "title": "Somatic Senses & Pain: the Alarm System",
+   "stepId": "touch-pressure",
+   "stepLabel": "Touch & pressure receptors"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "vasomotor-valve",
+   "stepLabel": "The vasomotor valve"
+  },
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "heat-loss",
+   "stepLabel": "Four ways out"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "gland-anatomy",
+   "stepLabel": "The eccrine gland"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "acclimatization",
+   "stepLabel": "Ten days to a better radiator"
+  }
+ ],
+ "adipose-tissue": [
+  {
+   "topic": "thermoregulation",
+   "title": "Thermoregulation: Holding the 37° Line",
+   "stepId": "heat-loss",
+   "stepLabel": "Four ways out"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "fuel-and-rer",
+   "stepLabel": "Fuel mix and the respiratory exchange ratio"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "lipolysis-ketones",
+   "stepLabel": "Lipolysis and the ketone pivot"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "brain-sparing",
+   "stepLabel": "The protein-sparing deal"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "insulin-action",
+   "stepLabel": "What insulin commands"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "resistance",
+   "stepLabel": "The resistance spiral"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "direct-actions",
+   "stepLabel": "What GH does without IGF-1"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "kleiber-scaling",
+   "stepLabel": "Kleiber's three-quarter law"
+  }
+ ],
+ "juxtaglomerular-apparatus": [
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "afferent-game",
+   "stepLabel": "Constrict the afferent"
+  },
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "efferent-game",
+   "stepLabel": "Constrict the efferent"
+  },
+  {
+   "topic": "gfr-control",
+   "title": "GFR Control — the Glomerular Tap",
+   "stepId": "autoreg",
+   "stepLabel": "The plateau"
+  }
+ ],
+ "renal-pelvis": [
+  {
+   "topic": "nephron-transport",
+   "title": "Nephron Transport — Filtrate to Urine",
+   "stepId": "out",
+   "stepLabel": "To the calyx"
+  }
+ ],
+ "right-lymphatic-duct": [
+  {
+   "topic": "systemic-circulation",
+   "title": "One Loop, Two Circuits",
+   "stepId": "body-return",
+   "stepLabel": "Body → veins"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "two-ducts",
+   "stepLabel": "Two ducts, two territories"
+  }
+ ],
+ "collecting-duct": [
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "hour-hand",
+   "stepLabel": "Kidneys — the hour hand"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "sodium-ledger",
+   "stepLabel": "The sodium ledger"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "aldosterone",
+   "stepLabel": "Aldosterone: the distal gatekeeper"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "potassium-grab",
+   "stepLabel": "The 98% problem"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "renal-k",
+   "stepLabel": "The kidney's slow valve"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "filtration-vs-excretion",
+   "stepLabel": "Filtered, reabsorbed, secreted"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "urea",
+   "stepLabel": "Urea, the dehydration tell"
+  }
+ ],
+ "renal-cortex": [
+  {
+   "topic": "acid-base-balance",
+   "title": "Acid-Base Balance — Two Organs, One Ratio",
+   "stepId": "anion-gap",
+   "stepLabel": "The anion gap question"
+  }
+ ],
+ "anterior-pituitary": [
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "axis",
+   "stepLabel": "Three stations to the bloodstream"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "withdrawal",
+   "stepLabel": "The suppressed axis"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "testing",
+   "stepLabel": "Probing the loop"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "axis-team",
+   "stepLabel": "The counter-regulatory team"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "hypothalamic-helm",
+   "stepLabel": "Two hypothalamic hands on one tiller"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "pulsatility",
+   "stepLabel": "Night pulses, silent days"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "excess-states",
+   "stepLabel": "One adenoma, two phenotypes"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "deficiency-testing",
+   "stepLabel": "Proving absence — the stimulation test"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "thyroid-idle",
+   "stepLabel": "The thyroid idle screw"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "axis",
+   "stepLabel": "The pulsed command loop"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "steroids",
+   "stepLabel": "The anabolic paradox"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "axis",
+   "stepLabel": "The loop and its gains"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "primary",
+   "stepLabel": "Primary failure: the shouting pituitary"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "graves",
+   "stepLabel": "Graves': the antibody in the driver's seat"
+  }
+ ],
+ "adrenal-cortex": [
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "axis",
+   "stepLabel": "Three stations to the bloodstream"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "circadian",
+   "stepLabel": "The morning mountain"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "medulla",
+   "stepLabel": "The other adrenal: minutes vs hours"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "withdrawal",
+   "stepLabel": "The suppressed axis"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "testing",
+   "stepLabel": "Probing the loop"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "aldosterone",
+   "stepLabel": "Aldosterone: the distal gatekeeper"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "gluconeogenesis",
+   "stepLabel": "Gluconeogenesis — building sugar"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "axis-team",
+   "stepLabel": "The counter-regulatory team"
+  }
+ ],
+ "zona-fasciculata": [
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "circadian",
+   "stepLabel": "The morning mountain"
+  },
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "actions",
+   "stepLabel": "What cortisol buys"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "gluconeogenesis",
+   "stepLabel": "Gluconeogenesis — building sugar"
+  }
+ ],
+ "adrenal-medulla": [
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "medulla",
+   "stepLabel": "The other adrenal: minutes vs hours"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "glycogen-runway",
+   "stepLabel": "Glycogen — the overnight runway"
+  },
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "axis-team",
+   "stepLabel": "The counter-regulatory team"
+  }
+ ],
+ "sympathetic-chain": [
+  {
+   "topic": "adrenal-stress",
+   "title": "The HPA Axis & Adrenal Response — Cortisol Under Fire",
+   "stepId": "medulla",
+   "stepLabel": "The other adrenal: minutes vs hours"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "receptor-map",
+   "stepLabel": "The target map"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "two-masters",
+   "stepLabel": "Two masters, one organ"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "sympathetic-chain-anatomy",
+   "stepLabel": "The sympathetic chain"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "receptor-pharmacology",
+   "stepLabel": "Receptor pharmacology"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "fight-or-flight",
+   "stepLabel": "Fight or flight"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "medulla-switchboard",
+   "stepLabel": "The medullary switchboard"
+  }
+ ],
+ "respiratory-membrane": [
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "hypobaric",
+   "stepLabel": "Half an atmosphere"
+  },
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "hyperventilation",
+   "stepLabel": "The first minutes: blow off CO2"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "blood-air-barrier",
+   "stepLabel": "The blood–air barrier"
+  },
+  {
+   "topic": "gas-exchange-transport",
+   "title": "Gas Exchange & Transport — Gradient to Hemoglobin",
+   "stepId": "bohr-haldane",
+   "stepLabel": "Bohr and Haldane, coupled"
+  }
+ ],
+ "medulla-oblongata": [
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "hyperventilation",
+   "stepLabel": "The first minutes: blow off CO2"
+  },
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "bicarbonate",
+   "stepLabel": "Days: the renal unlock"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "phenylephrine-node",
+   "stepLabel": "Phenylephrine: a pure α1 key"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "baroreflex-arc",
+   "stepLabel": "The baroreflex arc"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "afferent-traffic",
+   "stepLabel": "Afferent traffic - cranial nerves IX and X"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "medulla-switchboard",
+   "stepLabel": "The medullary switchboard"
+  },
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-throat-neck-tongue",
+   "stepLabel": "Stations 6-8 - throat, neck and tongue (CN IX-XII)"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "pressure-clinics",
+   "stepLabel": "Pressure — the clinical cliff"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "anticipatory",
+   "stepLabel": "Before the first stride"
+  },
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "descending-brake",
+   "stepLabel": "The brain's own brake"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "rem-switch",
+   "stepLabel": "REM — paralyzed cortex"
+  }
+ ],
+ "proximal-tubule": [
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "bicarbonate",
+   "stepLabel": "Days: the renal unlock"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "sodium-ledger",
+   "stepLabel": "The sodium ledger"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "pah",
+   "stepLabel": "PAH and plasma flow"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "filtration-vs-excretion",
+   "stepLabel": "Filtered, reabsorbed, secreted"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "urea",
+   "stepLabel": "Urea, the dehydration tell"
+  }
+ ],
+ "bone-marrow": [
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "epo",
+   "stepLabel": "Weeks: the red flood"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "neutrophil-extravasation",
+   "stepLabel": "Third move: the cells cross the wall"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "pipeline",
+   "stepLabel": "Two million a second"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "iron-journey",
+   "stepLabel": "Iron's closed loop"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "b12",
+   "stepLabel": "The B12 relay"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "retic",
+   "stepLabel": "The reticulocyte readout"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "action",
+   "stepLabel": "What thyroid hormone does"
+  },
+  {
+   "topic": "wound-healing",
+   "title": "Wound Healing — Inflammation to Scar",
+   "stepId": "hemostasis-act",
+   "stepLabel": "Act I — hemostasis, in minutes"
+  }
+ ],
+ "erythrocytes": [
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "epo",
+   "stepLabel": "Weeks: the red flood"
+  },
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "bpg",
+   "stepLabel": "The unloading trick"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "bilirubin-line",
+   "stepLabel": "Bilirubin: the pigment riding along"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "ride",
+   "stepLabel": "Riding the red cell"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "content",
+   "stepLabel": "Arterial content"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "antigens-antibodies",
+   "stepLabel": "Antigens on the cell, antibodies in the plasma"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "forward-reverse",
+   "stepLabel": "Forward and reverse typing"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "rh-sensitization",
+   "stepLabel": "Rh and the sensitised mother"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "crossmatch",
+   "stepLabel": "The crossmatch - a dry run in a tube"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "delayed-hdn",
+   "stepLabel": "Delayed reactions and the newborn"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "potassium-grab",
+   "stepLabel": "The 98% problem"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "shifts",
+   "stepLabel": "Acid, alkali and the beta door"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "fick-ceiling",
+   "stepLabel": "The Fick ceiling: VO2max"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "barriers",
+   "stepLabel": "The two membranes that matter"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "shifts",
+   "stepLabel": "Tonicity in action"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "pipeline",
+   "stepLabel": "Two million a second"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "microcytic",
+   "stepLabel": "The small red cell"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "retic",
+   "stepLabel": "The reticulocyte readout"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "definitions",
+   "stepLabel": "Osmolarity vs tonicity - the membrane decides"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "hypotonic-cell",
+   "stepLabel": "Hypotonic - the swelling cell"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "hypertonic-cell",
+   "stepLabel": "Hypertonic - the crenated cell"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "bedside-cases",
+   "stepLabel": "Two patients, one principle"
+  }
+ ],
+ "hemoglobin": [
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "bpg",
+   "stepLabel": "The unloading trick"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "ride",
+   "stepLabel": "Riding the red cell"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "content",
+   "stepLabel": "Arterial content"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "acute-reaction",
+   "stepLabel": "Acute haemolytic reaction"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "fick-ceiling",
+   "stepLabel": "The Fick ceiling: VO2max"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "microcytic",
+   "stepLabel": "The small red cell"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "hypotonic-cell",
+   "stepLabel": "Hypotonic - the swelling cell"
+  }
+ ],
+ "pulmonary-capillaries": [
+  {
+   "topic": "altitude-acclimatisation",
+   "title": "Altitude & Hypoxia — Climbing the Acclimatisation Curve",
+   "stepId": "sickness",
+   "stepLabel": "Where adaptation fails"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "rds-ards",
+   "stepLabel": "Two failure states of the same recipe"
+  }
+ ],
+ "vagus-nerve": [
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "receptor-map",
+   "stepLabel": "The target map"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "atropine-node",
+   "stepLabel": "Atropine: unplugging the vagus"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "cholinesterase-node",
+   "stepLabel": "Neostigmine: defending acetylcholine"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "two-masters",
+   "stepLabel": "Two masters, one organ"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "craniosacral-outflow",
+   "stepLabel": "Craniosacral outflow"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "receptor-pharmacology",
+   "stepLabel": "Receptor pharmacology"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "baroreflex-arc",
+   "stepLabel": "The baroreflex arc"
+  },
+  {
+   "topic": "autonomic-nervous-system",
+   "title": "Autonomic Balance — The Body's Two Throttles",
+   "stepId": "rest-and-digest",
+   "stepLabel": "Rest and digest"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "medulla-switchboard",
+   "stepLabel": "The medullary switchboard"
+  }
+ ],
+ "arterioles": [
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "phenylephrine-node",
+   "stepLabel": "Phenylephrine: a pure α1 key"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "epinephrine-node",
+   "stepLabel": "Anaphylaxis: why epinephrine wins"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "effector-symphony",
+   "stepLabel": "The effector symphony - a hierarchy of speeds"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "steady-state",
+   "stepLabel": "Steady state: the Fick climb"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "thermal-competition",
+   "stepLabel": "Sweat versus muscle: the blood budget"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "vasodilation",
+   "stepLabel": "First move: open the arterioles"
+  }
+ ],
+ "sa-node": [
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "beta-blocker-node",
+   "stepLabel": "Propranolol: silencing β1 and β2"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "epinephrine-node",
+   "stepLabel": "Anaphylaxis: why epinephrine wins"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "orthostatic-challenge",
+   "stepLabel": "The orthostatic challenge"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "effector-symphony",
+   "stepLabel": "The effector symphony - a hierarchy of speeds"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "ecg",
+   "stepLabel": "The ECG reads potassium"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "anticipatory",
+   "stepLabel": "Before the first stride"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "maximal-and-after",
+   "stepLabel": "Maximal effort and the oxygen debt"
+  }
+ ],
+ "myocardium": [
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "beta-blocker-node",
+   "stepLabel": "Propranolol: silencing β1 and β2"
+  },
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "effector-symphony",
+   "stepLabel": "The effector symphony - a hierarchy of speeds"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "reserve",
+   "stepLabel": "Clinical synthesis"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "shifts",
+   "stepLabel": "Acid, alkali and the beta door"
+  },
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "ecg",
+   "stepLabel": "The ECG reads potassium"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "anticipatory",
+   "stepLabel": "Before the first stride"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "maximal-and-after",
+   "stepLabel": "Maximal effort and the oxygen debt"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "action",
+   "stepLabel": "What thyroid hormone does"
+  }
+ ],
+ "bronchioles": [
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "beta-blocker-node",
+   "stepLabel": "Propranolol: silencing β1 and β2"
+  },
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "epinephrine-node",
+   "stepLabel": "Anaphylaxis: why epinephrine wins"
+  }
+ ],
+ "neuromuscular-junction": [
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "cholinesterase-node",
+   "stepLabel": "Neostigmine: defending acetylcholine"
+  },
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "unit-anatomy",
+   "stepLabel": "What a motor unit is"
+  }
+ ],
+ "acetylcholine-receptor": [
+  {
+   "topic": "ans-pharmacology",
+   "title": "Autonomic Pharmacology — Receptors as Switches",
+   "stepId": "cholinesterase-node",
+   "stepLabel": "Neostigmine: defending acetylcholine"
+  }
+ ],
+ "cn-ix-glossopharyngeal": [
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "afferent-traffic",
+   "stepLabel": "Afferent traffic - cranial nerves IX and X"
+  },
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-throat-neck-tongue",
+   "stepLabel": "Stations 6-8 - throat, neck and tongue (CN IX-XII)"
+  }
+ ],
+ "cn-x-vagus": [
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "afferent-traffic",
+   "stepLabel": "Afferent traffic - cranial nerves IX and X"
+  },
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-throat-neck-tongue",
+   "stepLabel": "Stations 6-8 - throat, neck and tongue (CN IX-XII)"
+  }
+ ],
+ "venules": [
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "orthostatic-challenge",
+   "stepLabel": "The orthostatic challenge"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "extraction",
+   "stepLabel": "Extraction and the venous mirror"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "permeability-exudate",
+   "stepLabel": "Second move: open the junctions"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "neutrophil-extravasation",
+   "stepLabel": "Third move: the cells cross the wall"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "rolling",
+   "stepLabel": "The exit protocol"
+  }
+ ],
+ "capillaries": [
+  {
+   "topic": "baroreflex-bp-control",
+   "title": "Baroreflex - the 20-Second Blood Pressure Guard",
+   "stepId": "orthostatic-challenge",
+   "stepLabel": "The orthostatic challenge"
+  },
+  {
+   "topic": "blood-oxygen-content",
+   "title": "Oxygen Content & Delivery — The Fick Perspective",
+   "stepId": "extraction",
+   "stepLabel": "Extraction and the venous mirror"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "steady-state",
+   "stepLabel": "Steady state: the Fick climb"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "fick-ceiling",
+   "stepLabel": "The Fick ceiling: VO2max"
+  },
+  {
+   "topic": "exercise-integration",
+   "title": "Exercise Integration — Every System at Full Throttle",
+   "stepId": "thermal-competition",
+   "stepLabel": "Sweat versus muscle: the blood budget"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "map",
+   "stepLabel": "The 42-litre map"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "barriers",
+   "stepLabel": "The two membranes that matter"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "fluids",
+   "stepLabel": "Which fluid goes where"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "clinical",
+   "stepLabel": "Third spacing and the lost litres"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "cardinal-signs",
+   "stepLabel": "Four signs, written in Latin"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "vasodilation",
+   "stepLabel": "First move: open the arterioles"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "permeability-exudate",
+   "stepLabel": "Second move: open the junctions"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "alarm",
+   "stepLabel": "Minutes: the alarm"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "rolling",
+   "stepLabel": "The exit protocol"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "starling-balance",
+   "stepLabel": "The leaky wall - Starling's balance"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "two-oedemas",
+   "stepLabel": "When the drain fails - two oedemas"
+  }
+ ],
+ "hepatic-lobules": [
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "cholesterol-source",
+   "stepLabel": "Brewing detergent from cholesterol"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "vldl-to-ldl",
+   "stepLabel": "Liver — VLDL and the LDL endgame"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "transamination",
+   "stepLabel": "Liver — nitrogen never travels free"
+  }
+ ],
+ "portal-triad": [
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "cholesterol-source",
+   "stepLabel": "Brewing detergent from cholesterol"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "vldl-to-ldl",
+   "stepLabel": "Liver — VLDL and the LDL endgame"
+  }
+ ],
+ "bile-duct": [
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "gallbladder-store",
+   "stepLabel": "The gallbladder concentrates the stock"
+  },
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "jaundice-triage",
+   "stepLabel": "Jaundice: where the pipeline broke"
+  }
+ ],
+ "ileum": [
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "enterohepatic-loop",
+   "stepLabel": "The ileum steals 95% back"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "b12",
+   "stepLabel": "The B12 relay"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "chylomicron-lymph",
+   "stepLabel": "Enterocyte — the lymph detour"
+  },
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "bile-recycling",
+   "stepLabel": "Ileum and colon — the bile savings account"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "colon-recycling",
+   "stepLabel": "Colon — the bacterial nitrogen loop"
+  }
+ ],
+ "hepatic-portal-vein": [
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "enterohepatic-loop",
+   "stepLabel": "The ileum steals 95% back"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "ductus-venosus-step",
+   "stepLabel": "Shunt 1 - the liver bypass"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "absorb",
+   "stepLabel": "The portal flood"
+  }
+ ],
+ "jejunum": [
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "enterohepatic-loop",
+   "stepLabel": "The ileum steals 95% back"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "brush-border-finish",
+   "stepLabel": "Membrane-bound finish work"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "cotransport-uptake",
+   "stepLabel": "Jejunum — sodium buys amino acids"
+  }
+ ],
+ "kupffer-cells": [
+  {
+   "topic": "bile-liver-transport",
+   "title": "Bile & the Enterohepatic Loop — Recycling Detergent",
+   "stepId": "bilirubin-line",
+   "stepLabel": "Bilirubin: the pigment riding along"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "hepcidin",
+   "stepLabel": "Hepcidin: the iron gate"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "alarm",
+   "stepLabel": "Minutes: the alarm"
+  }
+ ],
+ "plasma": [
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "antigens-antibodies",
+   "stepLabel": "Antigens on the cell, antibodies in the plasma"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "forward-reverse",
+   "stepLabel": "Forward and reverse typing"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "crossmatch",
+   "stepLabel": "The crossmatch - a dry run in a tube"
+  },
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "acute-reaction",
+   "stepLabel": "Acute haemolytic reaction"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "map",
+   "stepLabel": "The 42-litre map"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "barriers",
+   "stepLabel": "The two membranes that matter"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "osmolarity",
+   "stepLabel": "The osmometer and its sodium lever"
+  },
+  {
+   "topic": "fluid-compartments",
+   "title": "Body Fluid Compartments & Osmolarity",
+   "stepId": "clinical",
+   "stepLabel": "Third spacing and the lost litres"
+  },
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "mediator-cast",
+   "stepLabel": "The mediators and their signatures"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "phagocytosis",
+   "stepLabel": "Hours: the feast"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "starling-balance",
+   "stepLabel": "The leaky wall - Starling's balance"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "definitions",
+   "stepLabel": "Osmolarity vs tonicity - the membrane decides"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "iv-buckets",
+   "stepLabel": "Three bags on the ward"
+  },
+  {
+   "topic": "tonicity-osmosis",
+   "title": "Tonicity and Osmosis - Water Follows Solutes",
+   "stepId": "osmolar-gap",
+   "stepLabel": "The calculated panel and the hidden osmoles"
+  }
+ ],
+ "antibodies": [
+  {
+   "topic": "blood-typing",
+   "title": "Blood Typing - Antigens, Antibodies, Crossmatch",
+   "stepId": "rh-sensitization",
+   "stepLabel": "Rh and the sensitised mother"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "adaptive",
+   "stepLabel": "Day 5-7: the specific answer"
+  }
+ ],
+ "osteoclasts": [
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "bmu",
+   "stepLabel": "The renovation crew"
+  },
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "calcium-first",
+   "stepLabel": "The calcium autopilot"
+  },
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "paget",
+   "stepLabel": "Paget's: the chaotic crew"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "length-vs-width",
+   "stepLabel": "Length at the plate, width at the periosteum"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "remodeling-balance",
+   "stepLabel": "After the plates close"
+  }
+ ],
+ "osteoblasts": [
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "bmu",
+   "stepLabel": "The renovation crew"
+  },
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "steroid",
+   "stepLabel": "The steroid tax"
+  },
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "paget",
+   "stepLabel": "Paget's: the chaotic crew"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "five-zones",
+   "stepLabel": "Five zones, one direction"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "length-vs-width",
+   "stepLabel": "Length at the plate, width at the periosteum"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "remodeling-balance",
+   "stepLabel": "After the plates close"
+  }
+ ],
+ "osteocytes": [
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "bmu",
+   "stepLabel": "The renovation crew"
+  },
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "mechanostat",
+   "stepLabel": "The load meter"
+  },
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "steroid",
+   "stepLabel": "The steroid tax"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "remodeling-balance",
+   "stepLabel": "After the plates close"
+  }
+ ],
+ "canaliculi": [
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "mechanostat",
+   "stepLabel": "The load meter"
+  }
+ ],
+ "compact-bone": [
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "mechanostat",
+   "stepLabel": "The load meter"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "cartilage-template",
+   "stepLabel": "From cartilage model to bone"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "remodeling-balance",
+   "stepLabel": "After the plates close"
+  }
+ ],
+ "spongy-bone": [
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "calcium-first",
+   "stepLabel": "The calcium autopilot"
+  },
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "menopause",
+   "stepLabel": "Menopause: the brakes come off"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "five-zones",
+   "stepLabel": "Five zones, one direction"
+  }
+ ],
+ "lumbar-vertebrae": [
+  {
+   "topic": "bone-remodeling",
+   "title": "Bone Remodelling — The Osteoclast-Osteoblast Economy",
+   "stepId": "menopause",
+   "stepLabel": "Menopause: the brakes come off"
+  },
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "spine",
+   "stepLabel": "The cantilever spine"
+  }
+ ],
+ "cn-i-olfactory": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-smell-sight",
+   "stepLabel": "Station 1 - smell and sight (CN I, II)"
+  }
+ ],
+ "cn-ii-optic": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-smell-sight",
+   "stepLabel": "Station 1 - smell and sight (CN I, II)"
+  }
+ ],
+ "frontal-lobe": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-smell-sight",
+   "stepLabel": "Station 1 - smell and sight (CN I, II)"
+  }
+ ],
+ "cn-iii-oculomotor": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-eye-h",
+   "stepLabel": "Station 2 - the eyes' H (CN III, IV, VI)"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "vor-circuit",
+   "stepLabel": "The VOR - holding the world still"
+  }
+ ],
+ "cn-iv-trochlear": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-eye-h",
+   "stepLabel": "Station 2 - the eyes' H (CN III, IV, VI)"
+  }
+ ],
+ "cn-vi-abducens": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-eye-h",
+   "stepLabel": "Station 2 - the eyes' H (CN III, IV, VI)"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "vor-circuit",
+   "stepLabel": "The VOR - holding the world still"
+  }
+ ],
+ "cn-v-trigeminal": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-trigeminal",
+   "stepLabel": "Station 3 - the face's three territories (CN V)"
+  }
+ ],
+ "somatosensory-cortex": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-trigeminal",
+   "stepLabel": "Station 3 - the face's three territories (CN V)"
+  },
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "pain-becomes-perception",
+   "stepLabel": "Where pain becomes conscious"
+  }
+ ],
+ "cn-vii-facial": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-facial",
+   "stepLabel": "Station 4 - expression, taste, tears (CN VII)"
+  }
+ ],
+ "primary-motor-cortex": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-facial",
+   "stepLabel": "Station 4 - expression, taste, tears (CN VII)"
+  }
+ ],
+ "cn-viii-vestibulocochlear": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-hearing-balance",
+   "stepLabel": "Station 5 - hearing and balance (CN VIII)"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "gyroscope-array",
+   "stepLabel": "Three gyroscopes at right angles"
+  },
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "vor-circuit",
+   "stepLabel": "The VOR - holding the world still"
+  }
+ ],
+ "cn-xi-accessory": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-throat-neck-tongue",
+   "stepLabel": "Stations 6-8 - throat, neck and tongue (CN IX-XII)"
+  }
+ ],
+ "cn-xii-hypoglossal": [
+  {
+   "topic": "cranial-nerves-exam",
+   "title": "Cranial Nerves - Twelve Stations, One Exam",
+   "stepId": "station-throat-neck-tongue",
+   "stepLabel": "Stations 6-8 - throat, neck and tongue (CN IX-XII)"
+  }
+ ],
+ "choroid-plexus": [
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "choroid-factory",
+   "stepLabel": "The choroid plexus factory"
+  }
+ ],
+ "cerebrospinal-fluid": [
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "choroid-factory",
+   "stepLabel": "The choroid plexus factory"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "ventricular-tour",
+   "stepLabel": "The ventricular plumbing"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "absorption-valve",
+   "stepLabel": "Arachnoid granulations — the drain"
+  }
+ ],
+ "meninges": [
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "monro-kellie",
+   "stepLabel": "Monro-Kellie — the fixed vault"
+  },
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "absorption-valve",
+   "stepLabel": "Arachnoid granulations — the drain"
+  }
+ ],
+ "pia-mater": [
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "bbb-architecture",
+   "stepLabel": "The blood-brain barrier proper"
+  }
+ ],
+ "arachnoid-mater": [
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "absorption-valve",
+   "stepLabel": "Arachnoid granulations — the drain"
+  }
+ ],
+ "dura-mater": [
+  {
+   "topic": "csf-brain-barriers",
+   "title": "CSF & the Blood-Brain Barrier",
+   "stepId": "pressure-clinics",
+   "stepLabel": "Pressure — the clinical cliff"
+  }
+ ],
+ "zona-glomerulosa": [
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "aldosterone",
+   "stepLabel": "Aldosterone: the distal gatekeeper"
+  }
+ ],
+ "purkinje-fibers": [
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "ecg",
+   "stepLabel": "The ECG reads potassium"
+  }
+ ],
+ "distal-tubule": [
+  {
+   "topic": "electrolyte-balance",
+   "title": "Sodium & Potassium Balance — The Electrolyte Ledger",
+   "stepId": "renal-k",
+   "stepLabel": "The kidney's slow valve"
+  }
+ ],
+ "umbilical-vein": [
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "placenta-organ",
+   "stepLabel": "The placenta is lung, liver and kidney at once"
+  }
+ ],
+ "umbilical-arteries": [
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "placenta-organ",
+   "stepLabel": "The placenta is lung, liver and kidney at once"
+  }
+ ],
+ "ductus-venosus": [
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "ductus-venosus-step",
+   "stepLabel": "Shunt 1 - the liver bypass"
+  }
+ ],
+ "foramen-ovale": [
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "foramen-ovale-step",
+   "stepLabel": "Shunt 2 - the atrial shortcut"
+  }
+ ],
+ "ductus-arteriosus": [
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "ductus-arteriosus-step",
+   "stepLabel": "Shunt 3 - the arterial bypass"
+  },
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "pda-step",
+   "stepLabel": "When the shunts refuse to close"
+  }
+ ],
+ "pulmonary-arteries": [
+  {
+   "topic": "fetal-circulation",
+   "title": "Fetal Circulation - Three Shunts and a Placenta",
+   "stepId": "first-breath-step",
+   "stepLabel": "Birth - the great switch"
+  }
+ ],
+ "parietal-cells": [
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "pump",
+   "stepLabel": "The proton pump"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "drivers",
+   "stepLabel": "Three accelerators, one pump"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "ulcer",
+   "stepLabel": "Two roads to an ulcer"
+  },
+  {
+   "topic": "iron-erythropoiesis",
+   "title": "Erythropoiesis & Iron — Building Two Million Cells a Second",
+   "stepId": "b12",
+   "stepLabel": "The B12 relay"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "acid-denature",
+   "stepLabel": "Stomach — unfold and snip"
+  }
+ ],
+ "gastric-body": [
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "pump",
+   "stepLabel": "The proton pump"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "barrier",
+   "stepLabel": "The barrier that contains it"
+  }
+ ],
+ "gastric-antrum": [
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "drivers",
+   "stepLabel": "Three accelerators, one pump"
+  }
+ ],
+ "chief-cells": [
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "drivers",
+   "stepLabel": "Three accelerators, one pump"
+  },
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "ph",
+   "stepLabel": "Titrating the meal"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "acid-denature",
+   "stepLabel": "Stomach — unfold and snip"
+  }
+ ],
+ "rugae": [
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "barrier",
+   "stepLabel": "The barrier that contains it"
+  }
+ ],
+ "pancreatic-acini": [
+  {
+   "topic": "gastric-acid",
+   "title": "Gastric Acid — The Parietal Cell and Its pH",
+   "stepId": "duodenum",
+   "stepLabel": "The duodenal handshake"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "acinar-team",
+   "stepLabel": "The acinar arsenal"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "safety-catch",
+   "stepLabel": "Trypsin: the master key, kept elsewhere"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "pancreatic-attack",
+   "stepLabel": "Duodenum — the zymogen cascade"
+  }
+ ],
+ "pancreatic-alpha-cells": [
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "the-switch",
+   "stepLabel": "The insulin:glucagon switch"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "glucagon",
+   "stepLabel": "The counter-regulatory mirror"
+  }
+ ],
+ "pancreatic-beta-cells": [
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "the-switch",
+   "stepLabel": "The insulin:glucagon switch"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "beta-cell",
+   "stepLabel": "The beta cell's trigger"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "insulin-action",
+   "stepLabel": "What insulin commands"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "resistance",
+   "stepLabel": "The resistance spiral"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "direct-actions",
+   "stepLabel": "What GH does without IGF-1"
+  }
+ ],
+ "pancreatic-islets": [
+  {
+   "topic": "glucagon-counterregulation",
+   "title": "Fasting — The Counter-Regulatory Switch",
+   "stepId": "the-switch",
+   "stepLabel": "The insulin:glucagon switch"
+  },
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "beta-cell",
+   "stepLabel": "The beta cell's trigger"
+  }
+ ],
+ "sarcolemma": [
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "exercise-door",
+   "stepLabel": "The exercise bypass"
+  }
+ ],
+ "myofibrils": [
+  {
+   "topic": "glucose-insulin",
+   "title": "Glucose & Insulin Dynamics — The Pancreatic Thermostat",
+   "stepId": "exercise-door",
+   "stepLabel": "The exercise bypass"
+  },
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "recruitment-cascade",
+   "stepLabel": "The recruitment cascade"
+  }
+ ],
+ "hypothalamic-nuclei": [
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "hypothalamic-helm",
+   "stepLabel": "Two hypothalamic hands on one tiller"
+  }
+ ],
+ "hypophyseal-portal-system": [
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "hypothalamic-helm",
+   "stepLabel": "Two hypothalamic hands on one tiller"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "liver-executor",
+   "stepLabel": "The liver translates: IGF-1"
+  }
+ ],
+ "growth-plate": [
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "liver-executor",
+   "stepLabel": "The liver translates: IGF-1"
+  },
+  {
+   "topic": "growth-hormone-axis",
+   "title": "The GH–IGF-1 Axis — Growth on a Timer",
+   "stepId": "excess-states",
+   "stepLabel": "One adenoma, two phenotypes"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "five-zones",
+   "stepLabel": "Five zones, one direction"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "fusion-timeline",
+   "stepLabel": "Countdown to fusion"
+  },
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "plate-pathology",
+   "stepLabel": "When the assembly line breaks"
+  }
+ ],
+ "medullary-cavity": [
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "cartilage-template",
+   "stepLabel": "From cartilage model to bone"
+  }
+ ],
+ "periosteum": [
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "length-vs-width",
+   "stepLabel": "Length at the plate, width at the periosteum"
+  }
+ ],
+ "endosteum": [
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "length-vs-width",
+   "stepLabel": "Length at the plate, width at the periosteum"
+  }
+ ],
+ "epiphyseal-line": [
+  {
+   "topic": "growth-plate-ossification",
+   "title": "The Growth Plate — Endochondral Assembly Line",
+   "stepId": "fusion-timeline",
+   "stepLabel": "Countdown to fusion"
+  }
+ ],
+ "lymphatic-capillaries": [
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "cardinal-signs",
+   "stepLabel": "Four signs, written in Latin"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "lymphatic-intake",
+   "stepLabel": "The one-way intake port"
+  },
+  {
+   "topic": "wound-healing",
+   "title": "Wound Healing — Inflammation to Scar",
+   "stepId": "proliferation-act",
+   "stepLabel": "Act IV — proliferation, days 4-21"
+  }
+ ],
+ "endothelium": [
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "permeability-exudate",
+   "stepLabel": "Second move: open the junctions"
+  }
+ ],
+ "leukocytes": [
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "neutrophil-extravasation",
+   "stepLabel": "Third move: the cells cross the wall"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "rolling",
+   "stepLabel": "The exit protocol"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "phagocytosis",
+   "stepLabel": "Hours: the feast"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "differential",
+   "stepLabel": "The differential as clock"
+  }
+ ],
+ "high-endothelial-venules": [
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "neutrophil-extravasation",
+   "stepLabel": "Third move: the cells cross the wall"
+  }
+ ],
+ "complement-proteins": [
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "mediator-cast",
+   "stepLabel": "The mediators and their signatures"
+  }
+ ],
+ "dendritic-cells": [
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "mediator-cast",
+   "stepLabel": "The mediators and their signatures"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "alarm",
+   "stepLabel": "Minutes: the alarm"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "presentation",
+   "stepLabel": "Day 1-2: the briefing"
+  },
+  {
+   "topic": "wound-healing",
+   "title": "Wound Healing — Inflammation to Scar",
+   "stepId": "inflammation-act",
+   "stepLabel": "Act III — inflammation, days 1-7"
+  }
+ ],
+ "t-lymphocytes": [
+  {
+   "topic": "inflammation-response",
+   "title": "Acute Inflammation — Four Signs, One Mission",
+   "stepId": "resolution-vs-chronic",
+   "stepLabel": "Aftermath: resolution, pus or granuloma"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "presentation",
+   "stepLabel": "Day 1-2: the briefing"
+  },
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "differential",
+   "stepLabel": "The differential as clock"
+  },
+  {
+   "topic": "wound-healing",
+   "title": "Wound Healing — Inflammation to Scar",
+   "stepId": "modifiers-act",
+   "stepLabel": "When the play stalls"
+  }
+ ],
+ "plasma-cells": [
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "adaptive",
+   "stepLabel": "Day 5-7: the specific answer"
+  }
+ ],
+ "b-lymphocytes": [
+  {
+   "topic": "leukocyte-response",
+   "title": "The Leukocyte Response — Innate to Adaptive Timing",
+   "stepId": "adaptive",
+   "stepLabel": "Day 5-7: the specific answer"
+  }
+ ],
+ "humerus": [
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "torque",
+   "stepLabel": "Torque is the currency"
+  }
+ ],
+ "radius": [
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "torque",
+   "stepLabel": "Torque is the currency"
+  },
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "mechanical-advantage",
+   "stepLabel": "Trading force for speed"
+  }
+ ],
+ "gastrocnemius": [
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "three-classes",
+   "stepLabel": "The three lever classes"
+  },
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "pennation",
+   "stepLabel": "Pennation: packing force"
+  },
+  {
+   "topic": "metabolic-rate",
+   "title": "Metabolic Rate — The Body's Furnace",
+   "stepId": "activity-mets",
+   "stepLabel": "Activity — the big multiplier"
+  }
+ ],
+ "masseter": [
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "three-classes",
+   "stepLabel": "The three lever classes"
+  }
+ ],
+ "erector-spinae": [
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "spine",
+   "stepLabel": "The cantilever spine"
+  }
+ ],
+ "intervertebral-discs": [
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "spine",
+   "stepLabel": "The cantilever spine"
+  }
+ ],
+ "soleus": [
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "pennation",
+   "stepLabel": "Pennation: packing force"
+  }
+ ],
+ "deltoid": [
+  {
+   "topic": "lever-biomechanics",
+   "title": "Biomechanics of Levers — Muscle, Joint, Load",
+   "stepId": "pennation",
+   "stepLabel": "Pennation: packing force"
+  }
+ ],
+ "oral-cavity": [
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "mouth-and-chyme",
+   "stepLabel": "Mouth and stomach — the warm-up"
+  }
+ ],
+ "intestinal-villi": [
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "chylomicron-lymph",
+   "stepLabel": "Enterocyte — the lymph detour"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "brush-border-finish",
+   "stepLabel": "Membrane-bound finish work"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "cotransport-uptake",
+   "stepLabel": "Jejunum — sodium buys amino acids"
+  }
+ ],
+ "hepatic-sinusoids": [
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "lpl-stripping",
+   "stepLabel": "Capillaries — LPL strips the cargo"
+  },
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "urea-cycle-bill",
+   "stepLabel": "Urea cycle — the 4-ATP bill"
+  }
+ ],
+ "ascending-colon": [
+  {
+   "topic": "lipid-transport",
+   "title": "Lipid Transport — Chylomicrons to LDL",
+   "stepId": "bile-recycling",
+   "stepLabel": "Ileum and colon — the bile savings account"
+  }
+ ],
+ "peyer-patches": [
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "lymphatic-intake",
+   "stepLabel": "The one-way intake port"
+  }
+ ],
+ "lymphatic-vessels": [
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "pumps-without-a-heart",
+   "stepLabel": "Pumps without a heart"
+  },
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "two-oedemas",
+   "stepLabel": "When the drain fails - two oedemas"
+  },
+  {
+   "topic": "wound-healing",
+   "title": "Wound Healing — Inflammation to Scar",
+   "stepId": "remodeling-act",
+   "stepLabel": "Act V — remodeling, weeks to a year"
+  }
+ ],
+ "thoracic-duct": [
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "two-ducts",
+   "stepLabel": "Two ducts, two territories"
+  }
+ ],
+ "cisterna-chyli": [
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "two-ducts",
+   "stepLabel": "Two ducts, two territories"
+  }
+ ],
+ "subclavian-vein": [
+  {
+   "topic": "lymph-flow-drainage",
+   "title": "Lymph Flow - the One-Way Drain",
+   "stepId": "two-ducts",
+   "stepLabel": "Two ducts, two territories"
+  }
+ ],
+ "dorsal-root-ganglia": [
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "lesion",
+   "stepLabel": "Reading the lesion"
+  }
+ ],
+ "prostate": [
+  {
+   "topic": "micturition-control",
+   "title": "Micturition — The Bladder Reflex and Its Control",
+   "stepId": "bph",
+   "stepLabel": "The obstructed outflow"
+  }
+ ],
+ "motor-unit": [
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "unit-anatomy",
+   "stepLabel": "What a motor unit is"
+  },
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "size-principle",
+   "stepLabel": "Henneman's size principle"
+  },
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "recruitment-cascade",
+   "stepLabel": "The recruitment cascade"
+  },
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "asynchronous-rotation",
+   "stepLabel": "Asynchronous rotation — the shift work"
+  }
+ ],
+ "sarcomere": [
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "size-principle",
+   "stepLabel": "Henneman's size principle"
+  },
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "rate-coding",
+   "stepLabel": "Rate coding — twitch to tetanus"
+  }
+ ],
+ "sarcoplasmic-reticulum": [
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "rate-coding",
+   "stepLabel": "Rate coding — twitch to tetanus"
+  }
+ ],
+ "muscle-spindle": [
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "asynchronous-rotation",
+   "stepLabel": "Asynchronous rotation — the shift work"
+  }
+ ],
+ "creatine-phosphate-system": [
+  {
+   "topic": "motor-unit-recruitment",
+   "title": "Motor Units — Recruitment & Fatigue",
+   "stepId": "fatigue-metabolism",
+   "stepLabel": "Fatigue — running the tank dry"
+  }
+ ],
+ "midbrain": [
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "descending-brake",
+   "stepLabel": "The brain's own brake"
+  }
+ ],
+ "limbic-system": [
+  {
+   "topic": "pain-gate-control",
+   "title": "Pain Gate — Modulating the Signal",
+   "stepId": "pain-becomes-perception",
+   "stepLabel": "Where pain becomes conscious"
+  }
+ ],
+ "enterocytes": [
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "safety-catch",
+   "stepLabel": "Trypsin: the master key, kept elsewhere"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "brush-border-finish",
+   "stepLabel": "Membrane-bound finish work"
+  }
+ ],
+ "pancreatic-duct": [
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "duct-bicarbonate",
+   "stepLabel": "The bicarbonate firehose"
+  },
+  {
+   "topic": "pancreatic-enzymes",
+   "title": "Pancreatic Juice — Zymogens and the Safety Catch",
+   "stepId": "failure-modes",
+   "stepLabel": "When the plant fails"
+  }
+ ],
+ "corpus-luteum": [
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "implant",
+   "stepLabel": "The hCG signal"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "doubling",
+   "stepLabel": "The doubling clock"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "takeover",
+   "stepLabel": "The luteo-placental shift"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "ectopic",
+   "stepLabel": "The ectopic arithmetic"
+  }
+ ],
+ "endometrium": [
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "implant",
+   "stepLabel": "The hCG signal"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "doubling",
+   "stepLabel": "The doubling clock"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "takeover",
+   "stepLabel": "The luteo-placental shift"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "actions",
+   "stepLabel": "The pregnant endocrine state"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "labour",
+   "stepLabel": "Parturition: the switch-off"
+  }
+ ],
+ "myometrium": [
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "takeover",
+   "stepLabel": "The luteo-placental shift"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "actions",
+   "stepLabel": "The pregnant endocrine state"
+  },
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "labour",
+   "stepLabel": "Parturition: the switch-off"
+  }
+ ],
+ "mammary-glands": [
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "actions",
+   "stepLabel": "The pregnant endocrine state"
+  }
+ ],
+ "cervix-structure": [
+  {
+   "topic": "pregnancy-hcg",
+   "title": "Pregnancy Endocrinology — hCG to Placental Takeover",
+   "stepId": "labour",
+   "stepLabel": "Parturition: the switch-off"
+  }
+ ],
+ "ileocecal-valve": [
+  {
+   "topic": "protein-nitrogen",
+   "title": "Protein Metabolism — The Urea Cycle Bill",
+   "stepId": "colon-recycling",
+   "stepLabel": "Colon — the bacterial nitrogen loop"
+  }
+ ],
+ "glomerulus": [
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "concept",
+   "stepLabel": "The clearance idea"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "creatinine",
+   "stepLabel": "The creatinine workhorse"
+  },
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "egfr",
+   "stepLabel": "The clinical equations"
+  }
+ ],
+ "bowman-capsule": [
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "creatinine",
+   "stepLabel": "The creatinine workhorse"
+  }
+ ],
+ "peritubular-capillaries": [
+  {
+   "topic": "renal-clearance",
+   "title": "Renal Clearance — Creatinine, PAH and the GFR Proxy",
+   "stepId": "pah",
+   "stepLabel": "PAH and plasma flow"
+  }
+ ],
+ "reticular-formation": [
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "two-processes",
+   "stepLabel": "Two processes, one night"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "adenosine-meter",
+   "stepLabel": "Adenosine — the sleep meter"
+  },
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "dawn-handoff",
+   "stepLabel": "The dawn handoff"
+  }
+ ],
+ "hippocampus": [
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "n2-n3",
+   "stepLabel": "N2 spindles, N3 slow waves"
+  }
+ ],
+ "pons": [
+  {
+   "topic": "sleep-circadian",
+   "title": "Sleep & Circadian Rhythm — Two Process Model",
+   "stepId": "rem-switch",
+   "stepLabel": "REM — paralyzed cortex"
+  }
+ ],
+ "leydig-cells": [
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "axis",
+   "stepLabel": "The pulsed command loop"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "testosterone-local",
+   "stepLabel": "The local high concentration"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "steroids",
+   "stepLabel": "The anabolic paradox"
+  }
+ ],
+ "sertoli-cells": [
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "axis",
+   "stepLabel": "The pulsed command loop"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "pipeline",
+   "stepLabel": "The 74-day pipeline"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "testosterone-local",
+   "stepLabel": "The local high concentration"
+  }
+ ],
+ "seminiferous-tubules": [
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "pipeline",
+   "stepLabel": "The 74-day pipeline"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "testosterone-local",
+   "stepLabel": "The local high concentration"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "steroids",
+   "stepLabel": "The anabolic paradox"
+  }
+ ],
+ "epididymis": [
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "pipeline",
+   "stepLabel": "The 74-day pipeline"
+  },
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "cool",
+   "stepLabel": "Two degrees below"
+  }
+ ],
+ "testes": [
+  {
+   "topic": "spermatogenesis-axis",
+   "title": "Spermatogenesis & the Testicular Axis",
+   "stepId": "cool",
+   "stepLabel": "Two degrees below"
+  }
+ ],
+ "type-i-pneumocytes": [
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "wet-balloon",
+   "stepLabel": "The wet balloon problem"
+  }
+ ],
+ "type-ii-pneumocytes": [
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "surfactant-dppc",
+   "stepLabel": "The soap that saves the lung - DPPC"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "rds-ards",
+   "stepLabel": "Two failure states of the same recipe"
+  }
+ ],
+ "surfactant": [
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "surfactant-dppc",
+   "stepLabel": "The soap that saves the lung - DPPC"
+  },
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "hysteresis-loop",
+   "stepLabel": "Hysteresis - inflation is not deflation"
+  }
+ ],
+ "alveolar-pore": [
+  {
+   "topic": "surfactant-compliance",
+   "title": "Surfactant and Compliance - Laplace's Alveolar Squeeze",
+   "stepId": "laplace-squeeze",
+   "stepLabel": "Laplace's squeeze test"
+  }
+ ],
+ "eccrine-glands": [
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "gland-anatomy",
+   "stepLabel": "The eccrine gland"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "neural-trigger",
+   "stepLabel": "The command line"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "duct-salt-recovery",
+   "stepLabel": "The duct reclaims the salt"
+  },
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "acclimatization",
+   "stepLabel": "Ten days to a better radiator"
+  }
+ ],
+ "stratum-basale": [
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "duct-salt-recovery",
+   "stepLabel": "The duct reclaims the salt"
+  }
+ ],
+ "stratum-corneum": [
+  {
+   "topic": "sweat-thermolysis",
+   "title": "Sweating — Evaporative Cooling Done Right",
+   "stepId": "evaporation-physics",
+   "stepLabel": "Phase change is the whole trick"
+  }
+ ],
+ "femoral-nerve": [
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "dock-prime-fuse",
+   "stepLabel": "Dock, prime, fuse"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "across-the-cleft",
+   "stepLabel": "Across the cleft"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "receptors-answer",
+   "stepLabel": "Receptors answer"
+  },
+  {
+   "topic": "synaptic-transmission",
+   "title": "Synaptic Transmission — From Vesicle to Voltage",
+   "stepId": "prototype-and-diseases",
+   "stepLabel": "The prototype and its diseases"
+  }
+ ],
+ "thyroid-follicles": [
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "follicle",
+   "stepLabel": "Inside the follicle"
+  },
+  {
+   "topic": "thyroid-axis",
+   "title": "The Thyroid Axis — TSH, T4 and the Feedback Loop",
+   "stepId": "conversion",
+   "stepLabel": "T4 the courier, T3 the key"
+  }
+ ],
+ "cerebellum": [
+  {
+   "topic": "vestibular-balance",
+   "title": "Vestibular Balance - the Ear's Gyroscopes",
+   "stepId": "bppv-motion-sickness",
+   "stepLabel": "Loose crystals and seasick mismatch"
+  }
+ ]
+}

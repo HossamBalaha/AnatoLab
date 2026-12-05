@@ -1,0 +1,389 @@
+{
+ "topic": "muscle-contraction",
+ "title": {
+  "en": "Sliding Filament — the Cross-bridge Ratchet"
+ },
+ "system": "muscular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "sarcomere-diagram",
+ "summary": {
+  "en": "A sarcomere is a linear ratchet: myosin heads grab actin, pull ~10 nm, release, repeat — ATP for every stroke. Step the cross-bridge cycle, then load the lab bench: the length-tension curve is pure overlap geometry, and force-velocity is Hill's hyperbola."
+ },
+ "objectives": {
+  "en": [
+   "Trace excitation–contraction coupling from sarcolemma to cross-bridge.",
+   "Explain why a fresh ATP molecule is needed to detach myosin.",
+   "Read the length–tension and force–velocity curves as design constraints."
+  ]
+ },
+ "params": [
+  {
+   "id": "load",
+   "label": {
+    "en": "Load"
+   },
+   "unit": "×Fo",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.3,
+   "normal": [
+    0.2,
+    0.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "resting-sarcomere",
+   "label": {
+    "en": "Resting sarcomere"
+   },
+   "narration": {
+    "en": "One sarcomere = Z-disc to Z-disc, ~2.2 µm at rest. Thin actin filaments anchor at the Z-discs; thick myosin filaments float in the middle, held by titin springs. At rest, tropomyosin blocks the myosin-binding sites — the ratchet is disarmed. Striated muscle gets its stripes from exactly this geometry."
+   },
+   "duration": 5,
+   "highlight": [
+    "quadriceps-femoris",
+    "biceps-brachii"
+   ],
+   "diagram": [
+    "relaxed",
+    "z-disc",
+    "actin",
+    "myosin"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "nmj",
+   "label": {
+    "en": "The trigger — NMJ"
+   },
+   "narration": {
+    "en": "A motor axon fires; ACh crosses the 30 nm cleft and opens nicotinic channels on the sarcolemma. The end-plate potential hits threshold and a muscle action potential spreads over the fiber and dives into T-tubules. Excitation-contraction coupling: the electrical signal becomes a chemical one at the dihydropyridine-ryanodine handshake."
+   },
+   "duration": 5,
+   "highlight": [
+    "sciatic-nerve",
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "crossbridge"
+   ],
+   "flow": "impulse",
+   "flowRate": 2
+  },
+  {
+   "id": "ratchet",
+   "label": {
+    "en": "Cross-bridge ratchet"
+   },
+   "narration": {
+    "en": "Ca2+ binds troponin, tropomyosin rolls off the binding sites. Myosin heads, charged with ATP, latch onto actin — the power stroke bends the head ~45°, dragging the thin filament ~10 nm toward the M-line, ADP is released. New ATP detaches the head and the cycle repeats at ~50 Hz while Ca2+ lasts. Thousands of heads per sarcomere, stochastic but summed into smooth force."
+   },
+   "duration": 7,
+   "highlight": [
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "contracted",
+    "actin",
+    "myosin",
+    "crossbridge"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "peak-tension",
+   "label": {
+    "en": "Length-tension: pure geometry"
+   },
+   "narration": {
+    "en": "Tension peaks at 2.0-2.2 µm where actin-myosin overlap is maximal. Longer than ~3.6 µm there is no overlap — zero active tension. Shorter than 1.6 µm the filaments collide. This is not chemistry, it is lattice arithmetic — and it is why the heart's Starling curve has a top: over-stretched sarcomeres lose overlap."
+   },
+   "duration": 6,
+   "highlight": [
+    "quadriceps-femoris",
+    "biceps-brachii"
+   ],
+   "diagram": [
+    "contracted",
+    "relaxed"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "relax",
+   "label": {
+    "en": "Relaxation — the Ca pump pays"
+   },
+   "narration": {
+    "en": "SERCA pumps Ca2+ back into the SR — ATP again, one for the ratchet, one for the reset. Tropomyosin re-blocks, force decays. Rigor mortis is what happens when ATP runs out: heads cannot detach. The lab's force-velocity curve trades speed against load per Hill: at zero load the muscle shortens at Vmax, at isometric load velocity is zero and all energy goes to heat."
+   },
+   "duration": 6,
+   "highlight": [
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "relaxed",
+    "z-disc",
+    "actin",
+    "myosin"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "hill",
+   "expr": {
+    "en": "(F_0 − F)(v + b) = F_0\\,b"
+   },
+   "note": {
+    "en": "Hill 1938: the force–velocity hyperbola — contraction velocity falls as load rises."
+   },
+   "vars": [
+    {
+     "k": "F_0",
+     "v": {
+      "en": "maximal isometric force"
+     }
+    },
+    {
+     "k": "F",
+     "v": {
+      "en": "afterload"
+     }
+    },
+    {
+     "k": "v",
+     "v": {
+      "en": "shortening velocity"
+     }
+    },
+    {
+     "k": "b",
+     "v": {
+      "en": "Hill constant setting the curvature"
+     }
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "expr": {
+    "en": "P = F × v"
+   },
+   "note": {
+    "en": "Peak power lands near one-third of V_max. Running costs: one ATP per cross-bridge stroke, one more per SERCA reset."
+   },
+   "vars": [
+    {
+     "k": "P",
+     "v": {
+      "en": "mechanical power (W)"
+     }
+    },
+    {
+     "k": "F",
+     "v": {
+      "en": "force"
+     }
+    },
+    {
+     "k": "v",
+     "v": {
+      "en": "shortening velocity"
+     }
+    }
+   ],
+   "calc": {
+    "result": "P",
+    "inputs": {
+     "F": "L*3000",
+     "L": "@load",
+     "v": "1-L"
+    },
+    "expr": "F * v",
+    "unit": "W (scaled)",
+    "digits": 0
+   }
+  },
+  {
+   "id": "pcsa",
+   "expr": {
+    "en": "F_{\\max} \\propto PCSA \\approx 30"
+   },
+   "note": {
+    "en": "Maximal force is set by how many sarcomeres sit side-by-side — the physiological cross-sectional area — at roughly 30 N per cm² of human skeletal muscle. Training adds myofibrils in parallel; it does not make individual filaments stronger Units: ≈ 30 N/cm² of specific tension."
+   },
+   "vars": [
+    {
+     "k": "F_max",
+     "v": {
+      "en": "maximal tetanic force"
+     }
+    },
+    {
+     "k": "PCSA",
+     "v": {
+      "en": "physiological cross-sectional area — summed fibre area"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mech-work",
+   "expr": {
+    "en": "W = F \\times d"
+   },
+   "note": {
+    "en": "Mechanical work = force × distance shortened. Isometric contraction (d = 0) does zero external work while burning ATP as heat — the logic behind rigor, shivering and isometric exercise."
+   },
+   "vars": [
+    {
+     "k": "W",
+     "v": {
+      "en": "work (J)"
+     }
+    },
+    {
+     "k": "F",
+     "v": {
+      "en": "force (N)"
+     }
+    },
+    {
+     "k": "d",
+     "v": {
+      "en": "distance shortened (m)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "heavy-load",
+   "label": {
+    "en": "Heavy load — 0.85 F₀"
+   },
+   "values": {
+    "load": 0.85
+   },
+   "question": {
+    "en": "A muscle shortens against 85% of its max force. Its shortening velocity will be…"
+   },
+   "options": {
+    "en": [
+     "Very slow — the Hill curve trades speed for force",
+     "Maximal",
+     "Zero, since it is below F₀",
+     "Negative and infinite"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Force and velocity are inversely related: near-maximal loads can only be lifted slowly. Power (F×v) peaks around a third of max force — the everyday operating point."
+   },
+   "structure": "quadriceps-femoris"
+  },
+  {
+   "id": "isometric",
+   "label": {
+    "en": "Isometric — load = F₀"
+   },
+   "values": {
+    "load": 1
+   },
+   "question": {
+    "en": "Load equals maximum force. The muscle…"
+   },
+   "options": {
+    "en": [
+     "Develops tension without shortening — a pure isometric contraction",
+     "Lengthens explosively",
+     "Shortens normally",
+     "Relaxes instantly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "When load equals capacity there is no net shortening: cross-bridges strain, tension builds, length holds. Postural muscles live here most of the day."
+   },
+   "structure": "quadriceps-femoris"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Which molecule must bind myosin for the cross-bridge to LET GO of actin?"
+   },
+   "options": {
+    "en": [
+     "Calcium",
+     "ATP",
+     "Troponin",
+     "Acetylcholine"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "ATP binding — not hydrolysis — detaches myosin. Rigor mortis is the ATP-starved state where bridges stay stuck."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "The sarcomere's pure-myosin band, bare of actin overlap at rest, is the…"
+   },
+   "options": {
+    "en": [
+     "I band",
+     "A band's H zone",
+     "Z line",
+     "M line only"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The H zone is myosin-only; it shrinks as the filaments slide during contraction. The A band stays constant — myosin length never changes."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Which fibre type fatigues slowest?"
+   },
+   "options": {
+    "en": [
+     "Fast glycolytic (type IIx)",
+     "Slow oxidative (type I)",
+     "Fast oxidative (type IIa)",
+     "Cardiac Purkinje fibres"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Type I fibres are red, mitochondrial, myoglobin-rich endurance workers — slow to fatigue, slow to contract."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Calcium reveals the binding site; ATP pays for both the stroke and the release.",
+   "Force–velocity is a trade: the faster the shortening, the less force available.",
+   "Length–tension has an optimum — overlap geometry, not enthusiasm, sets max tension."
+  ]
+ }
+}

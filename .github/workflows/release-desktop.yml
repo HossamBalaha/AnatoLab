@@ -1,0 +1,215 @@
+# Build the AnatoLab desktop apps (portable + installers, all three OSes).
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — a manual run (Actions → "Build the desktop apps" → Run
+#      workflow) or a pushed tag matching "v*" (e.g. v0.1.0). The tag names
+#      the release; the artifacts carry the version from package.json.
+#   2. BUILD — on each platform (Windows, Linux, macOS): `npm ci`, then
+#      `vite build` produces the static site into dist/, then
+#      `electron-builder` packages it (electron-builder.yml) —
+#        Windows  AnatoLab-<v>-win-x64-Setup.exe + AnatoLab-<v>-win-x64-Portable.exe
+#        Linux    AnatoLab-<v>-linux-x64-Portable.AppImage + AnatoLab-<v>-linux-x64-Setup.deb
+#        macOS    AnatoLab-<v>-mac-<arch>-Setup.dmg + AnatoLab-<v>-mac-<arch>-Portable.zip (x64 + arm64)
+#      The version comes from package.json's "version" field — the first
+#      public release is 0.1.0. Installers upgrade an older build in place;
+#      portables are single replaceable files.
+#   3. CHECKSUMS — every artifact ships with checksums-<platform>.txt (the
+#      SHA-256 of each file exactly as CI produced it) because the binaries
+#      are NOT code-signed (no purchased certificate): Windows SmartScreen
+#      and macOS Gatekeeper show their standard "unknown source / unsigned
+#      developer" prompt, and the checksums let anyone prove their download
+#      is bit-identical to what CI built.
+#   4. UPLOAD — every build lands as a workflow artifact (Actions → the run
+#      → Artifacts), and on a tag run the artifacts are ALSO attached to the
+#      GitHub Release for that tag, with the release body written below.
+#
+# The whole app still runs from its own local origin — the packaged app is
+# the same static build, served by its embedded local server, with the
+# zero-config classroom relay riding it.
+
+name: Build the desktop apps
+
+on:
+  workflow_dispatch: # Manual trigger in the GitHub Actions tab
+  push:
+    tags:
+      - "v*" # Automatic trigger on a release tag (the tag names the release)
+
+permissions:
+  contents: write # attaching artifacts to a release needs the write
+
+jobs:
+  build-desktop:
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win
+          - os: ubuntu-latest
+            platform: linux
+          - os: macos-latest
+            platform: mac
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Get the version from package.json
+        id: pkg
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the static site (dist/)
+        run: npm run build
+
+      - name: Package the desktop apps (electron-builder)
+        shell: bash # explicit bash so the ulimit guard below works everywhere
+        run: |
+          # macOS packaging opens many files at once — raise the descriptor
+          # limit to prevent EMFILE errors
+          if [ "${{ matrix.platform }}" == "mac" ]; then
+            ulimit -n 65536
+            echo "New ulimit: $(ulimit -n)"
+          fi
+          npx electron-builder --${{ matrix.platform }} --publish never
+
+      # ── SHA-256 checksums ──────────────────────────────────────────────
+      # The desktop binaries are NOT code-signed (no purchasing certificate
+      # in this pipeline), so Windows SmartScreen / macOS Gatekeeper show an
+      # "unknown source / unidentified developer" confirmation on first
+      # launch. That OS prompt cannot be removed without signing, but every
+      # artifact ships with a verifiable SHA-256 checksum file so users can
+      # (a) confirm their download is bit-identical to what CI produced and
+      # (b) make an informed decision on the "unknown source" dialog.
+      # Generated with Node itself so the same code runs on all three OSes.
+      - name: Generate SHA-256 checksums
+        shell: bash
+        run: |
+          node -e '
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const crypto = require("node:crypto");
+          const dir = "dist-desktop";
+          const names = fs.readdirSync(dir)
+            .filter((n) => /\.(exe|AppImage|deb|zip|dmg)$/i.test(n))
+            .sort();
+          const lines = names.map((n) => {
+            const h = crypto.createHash("sha256");
+            h.update(fs.readFileSync(path.join(dir, n)));
+            return h.digest("hex") + "  " + n;
+          });
+          const out = path.join(dir, "checksums-${{ matrix.platform }}.txt");
+          fs.writeFileSync(out, lines.join("\n") + "\n", "utf8");
+          console.log(fs.readFileSync(out, "utf8"));
+          '
+
+      # The release body: what the binaries are, why the "unknown source"
+      # warning appears, how to verify against the checksums, how to bypass
+      # the OS prompt on each platform, and what happens to an older
+      # installed version when you run a newer Setup. Written to a file so
+      # every matrix job submits byte-identical body content.
+      - name: Write the release body
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          mkdir -p dist-desktop
+          cat > dist-desktop/release-body.md << 'EOF'
+          ## AnatoLab ${{ steps.pkg.outputs.version }} — desktop builds
+
+          Portable executables and system installers for **Windows**, **Linux**
+          and **macOS**, built by GitHub Actions from this exact release. Also
+          available as workflow artifacts on the [Actions page](../../actions).
+
+          No installation needed at all? The site also runs live in the
+          browser — every desktop feature except multi-device classroom rooms
+          works there too.
+
+          ### Why you may see an "unknown source" warning
+
+          These binaries are **not code-signed** (no purchased signing
+          certificate), so on first launch the operating system shows its
+          standard caution prompt:
+
+          - **Windows** — SmartScreen: *"Windows protected your PC / Unknown publisher."*
+          - **macOS** — Gatekeeper: *"...can't be opened because it is from an unidentified developer."*
+          - **Linux** — no OS prompt, but `AppImage`/`deb` are unsigned.
+
+          The warning is expected for unsigned builds — it does **not** mean the
+          download is corrupted. (macOS builds are ad-hoc signed, so Apple
+          Silicon Macs get the normal "unidentified developer" prompt instead
+          of a misleading "damaged" error.)
+
+          ### Verify your download (recommended)
+
+          Every release ships `checksums-<platform>.txt` with SHA-256 hashes of
+          the artifacts exactly as CI produced them:
+
+          - **Windows (PowerShell):** `Get-FileHash .\AnatoLab-${{ steps.pkg.outputs.version }}-win-x64-Setup.exe`
+          - **macOS:** `shasum -a 256 AnatoLab-${{ steps.pkg.outputs.version }}-mac-arm64-Setup.dmg`
+          - **Linux:** `sha256sum AnatoLab-${{ steps.pkg.outputs.version }}-linux-x64-Portable.AppImage`
+
+          Compare the output to the matching line in the checksums file — a
+          match proves your copy is bit-identical to the CI build.
+
+          ### What happens to an older installed version
+
+          - **Windows Setup (NSIS installer):** installing a new version
+            **replaces** the previous one automatically, at the same location.
+            Your progress, settings and content (stored under your user
+            profile, not the install directory) are preserved.
+          - **Windows / Linux portable:** a single file — replace the old one
+            with the new one, nothing is installed.
+          - **macOS DMG:** drag onto `/Applications` and **Replace** when
+            Finder asks; the portable `.zip` just unzips wherever you want.
+          - **Linux `.deb`:** `sudo apt install ./AnatoLab-${{ steps.pkg.outputs.version }}-linux-x64-Setup.deb` upgrades
+            the installed package in place.
+
+          ### Opening the app past the prompt
+
+          - **Windows SmartScreen:** click **More info** → **Run anyway**
+            (portable) or **Yes** (installer).
+          - **macOS Gatekeeper:** right-click the app → **Open** → **Open**, or
+            *System Settings → Privacy & Security → Open Anyway*.
+          EOF
+
+      - name: Upload the portable build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnatoLab-${{ steps.pkg.outputs.version }}-${{ matrix.platform }}-Portable
+          path: |
+            dist-desktop/*-Portable.*
+            dist-desktop/checksums-${{ matrix.platform }}.txt
+          if-no-files-found: error
+
+      - name: Upload the setup build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnatoLab-${{ steps.pkg.outputs.version }}-${{ matrix.platform }}-Setup
+          path: |
+            dist-desktop/*-Setup.*
+            dist-desktop/checksums-${{ matrix.platform }}.txt
+          if-no-files-found: error
+
+      - name: Attach binaries + checksums to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: dist-desktop/release-body.md
+          files: |
+            dist-desktop/*-Portable.*
+            dist-desktop/*-Setup.*
+            dist-desktop/checksums-${{ matrix.platform }}.txt

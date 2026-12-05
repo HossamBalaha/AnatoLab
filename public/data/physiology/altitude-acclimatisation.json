@@ -1,0 +1,587 @@
+{
+ "topic": "altitude-acclimatisation",
+ "title": {
+  "en": "Altitude & Hypoxia — Climbing the Acclimatisation Curve"
+ },
+ "system": "respiratory",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "respiratory-mechanics-diagram",
+ "summary": {
+  "en": "At 5,500 metres the barometer reads half a sea-level atmosphere: every breath delivers half the oxygen molecules, yet climbers work and sleep. This lab rides the hypobaric curve — the immediate hyperventilation, the renal bicarbonate washout, the EPO surge, and the 2,3-BPG shift that hands oxygen to starving tissue — and shows where the line into sickness is crossed."
+ },
+ "objectives": {
+  "en": [
+   "Compute alveolar PO2 at altitude with the alveolar gas equation.",
+   "Sequence the acclimatisation response from minutes to weeks.",
+   "Distinguish AMS, HAPE and HACE as failures of specific adaptations."
+  ]
+ },
+ "params": [
+  {
+   "id": "altitude",
+   "label": {
+    "en": "Altitude"
+   },
+   "unit": "m",
+   "min": 0,
+   "max": 8848,
+   "step": 100,
+   "default": 0,
+   "normal": [
+    0,
+    500
+   ]
+  },
+  {
+   "id": "ventilation",
+   "label": {
+    "en": "Ventilatory response"
+   },
+   "unit": "x",
+   "min": 1,
+   "max": 4,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "hb",
+   "label": {
+    "en": "Haemoglobin"
+   },
+   "unit": "g/dL",
+   "min": 12,
+   "max": 24,
+   "step": 0.2,
+   "default": 15,
+   "normal": [
+    13,
+    18
+   ]
+  },
+  {
+   "id": "bpg",
+   "label": {
+    "en": "2,3-BPG shift"
+   },
+   "unit": "x",
+   "min": 0.5,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.3
+   ]
+  },
+  {
+   "id": "pac",
+   "label": {
+    "en": "PaCO2"
+   },
+   "unit": "mmHg",
+   "min": 10,
+   "max": 45,
+   "step": 1,
+   "default": 40,
+   "normal": [
+    35,
+    45
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "hypobaric",
+   "label": {
+    "en": "Half an atmosphere"
+   },
+   "narration": {
+    "en": "Barometric pressure falls exponentially with altitude: 760 mmHg at sea level, 380 at 5,500 m, 253 on the summit of Everest. With water vapour pressure and CO2 subtracted, the alveolar oxygen window shrinks toward 35 mmHg — barely above mixed venous PO2. Everything in altitude physiology is the body defending that window: ventilation first, then blood, then the cell's own enzymes."
+   },
+   "duration": 7,
+   "highlight": [
+    "alveoli",
+    "respiratory-membrane"
+   ],
+   "diagram": [
+    "respiratory-mechanics-diagram"
+   ],
+   "flow": "air",
+   "flowRate": 0.8
+  },
+  {
+   "id": "hyperventilation",
+   "label": {
+    "en": "The first minutes: blow off CO2"
+   },
+   "narration": {
+    "en": "Hypoxia below a PaO2 of about 60 mmHg fires the carotid bodies; ventilation doubles within minutes. That blows off CO2 — respiratory alkalosis — which paradoxically checks the very drive that caused it (CSF alkalinity restrains the medulla). The result is the well-known alternation of high-altitude periodic breathing: hypoxic drive versus alkalotic brake, Cheyne-Stokes on a mountaineer."
+   },
+   "duration": 7,
+   "highlight": [
+    "respiratory-membrane",
+    "medulla-oblongata"
+   ],
+   "diagram": [
+    "respiratory-mechanics-diagram"
+   ],
+   "flow": "air",
+   "flowRate": 1
+  },
+  {
+   "id": "bicarbonate",
+   "label": {
+    "en": "Days: the renal unlock"
+   },
+   "narration": {
+    "en": "Within 24-48 hours the kidney excretes bicarbonate, correcting the alkalosis and untying the medulla's brake — ventilation can now rise to its full hypoxic potential without fighting its own chemistry. This renal bicarbonate washout is THE gating step of acclimatisation: acetazolamide simply forces it early, which is why the drug both speeds adaptation and prevents mountain sickness."
+   },
+   "duration": 6,
+   "highlight": [
+    "kidney",
+    "proximal-tubule",
+    "medulla-oblongata"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "epo",
+   "label": {
+    "en": "Weeks: the red flood"
+   },
+   "narration": {
+    "en": "Renal hypoxia (HIF-1alpha stabilisation) drives erythropoietin within hours; reticulocytes appear in days and haematocrit climbs over weeks toward 55-60% at extreme altitude. Oxygen content per litre of blood is restored to near sea-level — at the price of viscosity. The Andean strategy is this blood strategy; Tibetans took the other path — better perfusion and NO signalling with less haematocrit, evolution's two answers to one mountain."
+   },
+   "duration": 7,
+   "highlight": [
+    "kidney",
+    "bone-marrow",
+    "erythrocytes"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "bpg",
+   "label": {
+    "en": "The unloading trick"
+   },
+   "narration": {
+    "en": "Red cells raise 2,3-BPG within hours-to-days, shifting the oxygen curve right: haemoglobin holds its oxygen less jealously and releases more at tissue PO2. Combined with capillary and mitochondrial proliferation in chronically hypoxic muscle, extraction rises to compensate. The cost of the shift is a slightly lower loading saturation in the lung — a trade the hypoxic tissue is right to make."
+   },
+   "duration": 6,
+   "highlight": [
+    "hemoglobin",
+    "erythrocytes"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "sickness",
+   "label": {
+    "en": "Where adaptation fails"
+   },
+   "narration": {
+    "en": "Rapid ascent outruns the curve: acute mountain sickness (headache, nausea, poor sleep) at 2,500-4,000 m is the missed acclimatisation signal; high-altitude cerebral oedema (ataxia, confusion) is its malignant end. HAPE — patchy pulmonary oedema from uneven hypoxic vasoconstriction — kills climbers in their tents. All three answer to one prescription: descend. Oxygen, dexamethasone and the hyperbaric bag buy time; only altitude loss cures."
+   },
+   "duration": 7,
+   "highlight": [
+    "lungs",
+    "cerebrum",
+    "pulmonary-capillaries"
+   ],
+   "diagram": [
+    "respiratory-mechanics-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "alveolar-altitude",
+   "expr": {
+    "en": "PAO2 = FiO2(PB − 47) − PaCO2/0.8"
+   },
+   "note": {
+    "en": "At 5,500 m: 0.21 x (380-47) − 30/0.8 ≈ 32 mmHg — the narrowing window every adaptation defends."
+   },
+   "vars": [
+    {
+     "k": "PB",
+     "v": {
+      "en": "barometric pressure (mmHg) — 760 sea level, ~380 at 5,500 m)"
+     }
+    },
+    {
+     "k": "47",
+     "v": {
+      "en": "water vapour pressure at 37°C"
+     }
+    },
+    {
+     "k": "0.8",
+     "v": {
+      "en": "respiratory quotient"
+     }
+    }
+   ],
+   "calc": {
+    "result": "pao2Alt",
+    "inputs": {
+     "alt": "@altitude",
+     "pac": "@pac"
+    },
+    "expr": "0.21 * (760 * exp(-0.000121 * alt) - 47) - pac / 0.8",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     60,
+     100
+    ]
+   }
+  },
+  {
+   "id": "ventilation-eq",
+   "expr": {
+    "en": "V_A \\propto \\frac{V_{CO_2}}{P_{aCO_2}}"
+   },
+   "note": {
+    "en": "Doubling ventilation halves PaCO2 — the mountain climber's arithmetic."
+   },
+   "vars": [
+    {
+     "k": "VA",
+     "v": {
+      "en": "alveolar ventilation"
+     }
+    },
+    {
+     "k": "PaCO2",
+     "v": {
+      "en": "the ventilation meter)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "va",
+    "inputs": {
+     "ventilation": "@ventilation"
+    },
+    "expr": "5 * ventilation",
+    "unit": "L/min",
+    "digits": 1
+   }
+  },
+  {
+   "id": "o2-content-alt",
+   "expr": {
+    "en": "C_{aO_2} = 1.34 \\times [Hb] \\times S_{aO_2} + 0.003 \\times P_{aO_2}"
+   },
+   "note": {
+    "en": "Acclimatisation restores CONTENT via Hb, not saturation — the sea-level trick with different pieces."
+   },
+   "vars": [
+    {
+     "k": "CaO2",
+     "v": {
+      "en": "arterial oxygen content (mL/dL)"
+     }
+    },
+    {
+     "k": "Hb",
+     "v": {
+      "en": "the EPO-restored variable)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "cao2Alt",
+    "inputs": {
+     "hb": "@hb",
+     "alt": "@altitude"
+    },
+    "expr": "1.34 * hb * (98 - 4.5 * alt / 1000) / 100",
+    "unit": "mL/dL",
+    "digits": 1
+   }
+  },
+  {
+   "id": "bpg-shift",
+   "expr": {
+    "en": "P_{50}\\colon\\ 27 \\to 32 \\quad (2{,}3\\text{-BPG})"
+   },
+   "note": {
+    "en": "Right shift: better unloading at tissue PO2, slightly poorer loading in the lung — a net win in hypoxia Units: P50 rises from 27 to about 32 mmHg as 2,3-BPG accumulates."
+   },
+   "vars": [
+    {
+     "k": "P50",
+     "v": {
+      "en": "PO2 at half saturation)"
+     }
+    },
+    {
+     "k": "2,3-BPG",
+     "v": {
+      "en": "the red cell's own shifter"
+     }
+    }
+   ],
+   "calc": {
+    "result": "p50",
+    "inputs": {
+     "bpg": "@bpg"
+    },
+    "expr": "27 + 5 * (bpg - 1)",
+    "unit": "mmHg",
+    "digits": 1,
+    "normal": [
+     26,
+     29
+    ]
+   }
+  },
+  {
+   "id": "hif-pathway",
+   "expr": {
+    "en": "\\text{hypoxia} \\Rightarrow \\text{HIF-}1\\alpha \\Rightarrow \\{\\text{EPO},\\ \\text{VEGF},\\ \\text{glycolytic enzymes}\\}"
+   },
+   "note": {
+    "en": "The master oxygen sensor — the molecular switch behind EPO, angiogenesis and the Tibetans' EPAS1 variants."
+   },
+   "vars": [
+    {
+     "k": "HIF",
+     "v": {
+      "en": "hypoxia-inducible factor"
+     }
+    },
+    {
+     "k": "EPAS1",
+     "v": {
+      "en": "Tibetan adaptation gene)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hifScore",
+    "inputs": {
+     "alt": "@altitude",
+     "hb": "@hb"
+    },
+    "expr": "alt / 1000 + (hb - 15) * 0.4",
+    "unit": "hypoxia index",
+    "digits": 2
+   }
+  },
+  {
+   "id": "hape-pressure",
+   "expr": {
+    "en": "\\text{uneven vasoconstriction} \\Rightarrow \\text{over-perfusion} \\Rightarrow \\text{capillary stress failure}"
+   },
+   "note": {
+    "en": "HAPE is a plumbing-distribution disease, not simple 'water on the lung'."
+   },
+   "vars": [
+    {
+     "k": "HPV",
+     "v": {
+      "en": "hypoxic pulmonary vasoconstriction)"
+     }
+    },
+    {
+     "k": "Stress failure",
+     "v": {
+      "en": "capillary leak under pressure)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "acetazolamide-q",
+   "label": {
+    "en": "Why does acetazolamide both speed acclimatisation and preven"
+   },
+   "values": {
+    "altitude": 4000,
+    "ventilation": 1.8,
+    "hb": 15.5,
+    "bpg": 1.1,
+    "pac": 32
+   },
+   "question": {
+    "en": "Why does acetazolamide both speed acclimatisation and prevent mountain sickness?"
+   },
+   "options": {
+    "en": [
+     "It forces the renal bicarbonate washout early, untying the alkalotic brake on hypoxic ventilation",
+     "It raises haemoglobin directly",
+     "It constricts brain vessels only",
+     "It blocks hypoxia sensing"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "By inhibiting carbonic anhydrase the drug acidifies the blood artificially, driving bicarbonate excretion within hours instead of days. The corrected pH lets ventilation rise fully; the improved oxygenation prevents the headache cascade. Take it the night before ascent, and keep taking it at height."
+   },
+   "structure": "kidney"
+  },
+  {
+   "id": "hape-q",
+   "label": {
+    "en": "A climber at 4,800 m develops cough, crackles and dyspnoea a"
+   },
+   "values": {
+    "altitude": 4800,
+    "ventilation": 2.2,
+    "hb": 16,
+    "bpg": 1.2,
+    "pac": 30
+   },
+   "question": {
+    "en": "A climber at 4,800 m develops cough, crackles and dyspnoea at rest. What is the mechanism?"
+   },
+   "options": {
+    "en": [
+     "Patchy pulmonary vasoconstriction — over-perfused segments stress their capillaries and leak",
+     "Left heart failure from exercise",
+     "Infection caught at base camp",
+     "Pneumothorax from altitude"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "HPV is patchy: the constricted segments divert flow into unconstricted beds, whose capillaries fail under pressure and leak into alveoli. Descend, oxygen, and (if needed) nifedipine — the calcium channel blocker relieves the constriction driving the leak. Susceptibility repeats: a HAPE history is a HAPE risk."
+   },
+   "structure": "pulmonary-capillaries"
+  },
+  {
+   "id": "summit-q",
+   "label": {
+    "en": "On the Everest summit, alveolar PO2 is near 35 mmHg and clim"
+   },
+   "values": {
+    "altitude": 8848,
+    "ventilation": 4,
+    "hb": 21,
+    "bpg": 1.6,
+    "pac": 10
+   },
+   "question": {
+    "en": "On the Everest summit, alveolar PO2 is near 35 mmHg and climbers survive briefly. What combination makes it possible?"
+   },
+   "options": {
+    "en": [
+     "Maximal hyperventilation (PaCO2 ~8), extreme haematocrit, and a huge diffusion gradient at the muscle",
+     "Supplemental oxygen on every climb",
+     "Anaerobic metabolism only",
+     "The summit is unclimbable without oxygen"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The classic 'Death Zone' arithmetic: blowing CO2 down to 7-10 mmHg keeps alveolar PO2 just viable, 55-60% haematocrit carries near-normal content, and tissue extraction approaches its limit. Messner's no-oxygen ascent proved the theoretical envelope exactly — minutes of function at the top, nothing spare."
+   },
+   "structure": "alveoli"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "aa-1",
+   "question": {
+    "en": "Why does hyperventilation help at altitude despite saturating haemoglobin only marginally?"
+   },
+   "options": {
+    "en": [
+     "It raises alveolar PO2 on the steep part of the curve — and every mmHg counts there — while defending against CO2 retention",
+     "It doubles oxygen content directly",
+     "It cools the blood",
+     "It raises haemoglobin"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At altitude the alveolar PO2 sits on the dissociation curve's STEEP middle: small PO2 gains buy real saturation. Plus, the hypoxic ventilation must not be defeated by CO2 accumulation. Both are reasons ventilation is the first and fastest adaptation."
+   }
+  },
+  {
+   "id": "aa-2",
+   "question": {
+    "en": "Why does periodic (Cheyne-Stokes) breathing occur at altitude, especially in sleep?"
+   },
+   "options": {
+    "en": [
+     "The hypoxic drive and the alkalotic brake oscillate: over-breathing causes apnoea, apnoea causes hypoxia, and the loop repeats",
+     "The diaphragm fatigues",
+     "The carotid bodies die",
+     "Sleep paralyzes all respiratory muscles"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Hypoxic drive deepens breathing; the resulting low CO2 withdraws the chemical stimulus until apnoea; during apnoea oxygen falls and the cycle fires again. Acetazolamide breaks the loop by maintaining a chemical drive through the apnoeic phase — the same drug, two altitude benefits."
+   }
+  },
+  {
+   "id": "aa-3",
+   "question": {
+    "en": "How does chronic altitude exposure change the oxygen dissociation curve?"
+   },
+   "options": {
+    "en": [
+     "Rightward shift via 2,3-BPG — better tissue unloading at the cost of slightly poorer loading",
+     "Left shift only",
+     "No change",
+     "The curve flattens entirely"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Raising 2,3-BPG stabilises deoxyhaemoglobin and shifts P50 upward: at any tissue PO2, more oxygen is released. The lung loses a couple of percent saturation; the tissues gain much more — the correct trade where oxygen is scarce."
+   }
+  },
+  {
+   "id": "aa-4",
+   "question": {
+    "en": "Tibetan highlanders differ from Andean in which key adaptation?"
+   },
+   "options": {
+    "en": [
+     "Lower haematocrit with better perfusion (NO-signalling variants) rather than the erythrocytotic strategy",
+     "They do not respond to hypoxia at all",
+     "Larger lungs only",
+     "Higher haemoglobin than Andeans"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Two populations, two evolutionary solutions to the same mountain: Andeans polycythaemia-packed oxygen content; Tibetans (EPAS1 and EGLN1 variants) keep blood thinner, vasodilate and perfuse better — with less chronic mountain sickness. Natural experimentation on one physiology problem."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Altitude strips the alveolar oxygen window; every adaptation — ventilation, bicarbonate, EPO, BPG — defends it.",
+   "Acclimatisation is a timeline: minutes (ventilation), days (renal bicarbonate, BPG), weeks (haematocrit, capillaries).",
+   "When adaptation is outrun, only descent cures: AMS to HACE to HAPE is the failure ladder."
+  ]
+ }
+}

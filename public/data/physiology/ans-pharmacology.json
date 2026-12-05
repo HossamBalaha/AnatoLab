@@ -1,0 +1,882 @@
+{
+ "topic": "ans-pharmacology",
+ "title": {
+  "en": "Autonomic Pharmacology — Receptors as Switches"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "nervous-system-map",
+ "summary": {
+  "en": "Every autonomic drug is a key cut for one lock: alpha-1 tightens vessels and dilates pupils, beta-1 drives the heart, beta-2 opens airways, muscarinic runs glands, gut and the vagal brake. Throw the switches with phenylephrine, propranolol, atropine and neostigmine, watch heart, pupil, pressure and airway answer on live calculators — and learn why anaphylaxis gets epinephrine, not norepinephrine."
+ },
+ "objectives": {
+  "en": [
+   "Map each adrenergic and cholinergic receptor to its end-organ effects.",
+   "Predict the effect chain of classic agonists and antagonists at each node.",
+   "Decompose a drug's blood-pressure effect into CO and SVR terms."
+  ]
+ },
+ "params": [
+  {
+   "id": "alpha1-tone",
+   "label": {
+    "en": "α1 activation"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "beta1-tone",
+   "label": {
+    "en": "β1 activation"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "beta2-tone",
+   "label": {
+    "en": "β2 activation"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "muscarinic-tone",
+   "label": {
+    "en": "Muscarinic activation"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "ne-reuptake",
+   "label": {
+    "en": "Synaptic norepinephrine"
+   },
+   "unit": "×",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1.1
+   ]
+  },
+  {
+   "id": "ache-activity",
+   "label": {
+    "en": "AChE activity"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.95,
+    1.05
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "receptor-map",
+   "label": {
+    "en": "The target map"
+   },
+   "narration": {
+    "en": "Autonomic pharmacology is receptor geography. α1 (Gq): vasoconstriction, pupil dilator, sphincters, piloerection. α2 (Gi): the presynaptic brake on norepinephrine release — and a suppressor of insulin. β1 (Gs): SA node rate, AV conduction, ventricular contractility, and renin from the kidney. β2 (Gs): bronchodilation, skeletal-muscle and hepatic vasodilation, uterine quiet, potassium uptake. Muscarinics: M2 slows the heart; M3 drives secretions, gut motility, bladder detrusor and the pupil constrictor. Nicotinic NN serves ganglia and the adrenal medulla; NM serves the neuromuscular junction. No end-organ effect exists without asking which receptor it flows through."
+   },
+   "duration": 9,
+   "highlight": [
+    "sympathetic-chain",
+    "vagus-nerve",
+    "iris"
+   ],
+   "diagram": [
+    "sympathetic-chain",
+    "vagus-nerve"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.8
+  },
+  {
+   "id": "phenylephrine-node",
+   "label": {
+    "en": "Phenylephrine: a pure α1 key"
+   },
+   "narration": {
+    "en": "Phenylephrine is pharmacology with one moving part: it presses α1 and nothing else. Arterioles constrict — SVR climbs, systolic and diastolic pressure rise together. The baroreceptors feel the stretch and answer through the brainstem: vagal outflow surges and the heart slows — the reflex bradycardia that is phenylephrine's signature, and a classic exam result. The same mechanism shrinks nasal mucosa (a decongestant) and widens the pupil (a mydriatic without cycloplegia — the dilator is adrenergic, accommodation is cholinergic). One receptor, four end organs."
+   },
+   "duration": 8,
+   "highlight": [
+    "arterioles",
+    "iris",
+    "medulla-oblongata"
+   ],
+   "diagram": [
+    "iris",
+    "spinal-cord"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "beta-blocker-node",
+   "label": {
+    "en": "Propranolol: silencing β1 and β2"
+   },
+   "narration": {
+    "en": "Propranolol blocks β1 and β2 indiscriminately (the first of its class). β1 blockade slows the SA node, quiets conduction, trims contractility and shuts off renin — the four reasons it lowers blood pressure and blunts angina. β2 blockade is the collateral: bronchial smooth muscle tightens — dangerous in asthma, where cardioselective metoprolol is the compromise — and the adrenergic warning signs of hypoglycemia are masked in insulin-treated diabetics. Note also the catecholamine fingerprint: norepinephrine has almost no β2 effect, so it raises diastolic pressure and triggers reflex slowing; epinephrine, β2-rich, lowers diastolic at low dose and widens pulse pressure."
+   },
+   "duration": 9,
+   "highlight": [
+    "sa-node",
+    "myocardium",
+    "bronchioles"
+   ],
+   "diagram": [
+    "sympathetic-chain"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.9
+  },
+  {
+   "id": "atropine-node",
+   "label": {
+    "en": "Atropine: unplugging the vagus"
+   },
+   "narration": {
+    "en": "Atropine competes with acetylcholine at every muscarinic receptor and wins by mass. The vagal brake lifts — the heart speeds (why atropine rescues bradycardia). M3 blockade dries the salivary glands and sweat glands (the infamous dry mouth; anhidrosis that can overheat a laborer), paralyzes accommodation and dilates the pupil (the eye exam cocktail; also the danger in undiagnosed angle-closure glaucoma), slows the gut toward ileus and can lock the bladder. The toxidrome remembers it best: hot, dry, red, blind, mad — anticholinergic poisoning is the mnemonic's day job. Only the nicotinic junctions are spared: skeletal strength survives the overdose."
+   },
+   "duration": 9,
+   "highlight": [
+    "iris",
+    "vagus-nerve",
+    "stomach",
+    "sweat-glands"
+   ],
+   "diagram": [
+    "iris",
+    "vagus-nerve"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.9
+  },
+  {
+   "id": "cholinesterase-node",
+   "label": {
+    "en": "Neostigmine: defending acetylcholine"
+   },
+   "narration": {
+    "en": "Block the enzyme that destroys acetylcholine and ACh accumulates at every junction — muscarinic and nicotinic alike. Neostigmine (reversible, charged, excluded from the CNS) is the myasthenia drug: at the neuromuscular junction, surviving ACh now outcompetes the antibodies and blockade, and strength returns. In anesthesia it reverses curare-type relaxation — paired with glycopyrrolate, a peripheral muscarinic blocker, so the therapeutic NM effect arrives without the bradycardia and secretions. Too much inhibition tips into cholinergic crisis: depolarization blockade — weakness again, plus the SLUDGE syndrome. Organophosphates (nerve agents, pesticides) inhibit irreversibly; pralidoxime must arrive before the enzyme ages."
+   },
+   "duration": 9,
+   "highlight": [
+    "neuromuscular-junction",
+    "acetylcholine-receptor",
+    "vagus-nerve"
+   ],
+   "diagram": [
+    "vagus-nerve",
+    "spinal-cord"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.1
+  },
+  {
+   "id": "epinephrine-node",
+   "label": {
+    "en": "Anaphylaxis: why epinephrine wins"
+   },
+   "narration": {
+    "en": "Anaphylaxis attacks three systems at once — pressure (massive vasodilation), airway (bronchospasm), and the mast cells still pouring mediators. Epinephrine is the only syringe that covers all three: α1 restores vascular tone and pressure, β1 relaunches the cardiac output, and β2 both opens the bronchi and raises mast-cell cAMP, switching off further mediator release. Norepinephrine has the α and β1 but no useful β2 — it cannot relax airway or stop the mast cells. And note the sweat-gland exception: thermoregulatory sweat glands are sympathetic but cholinergic (M3), which is why atropine blocks sweating even though epinephrine cannot turn it on. Route matters too: intramuscular, into the vastus — speed over elegance."
+   },
+   "duration": 9,
+   "highlight": [
+    "arterioles",
+    "bronchioles",
+    "sa-node"
+   ],
+   "diagram": [
+    "sympathetic-chain"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.2
+  }
+ ],
+ "formulas": [
+  {
+   "id": "hr-receptor-balance",
+   "expr": {
+    "en": "HR ≈ 45 + 32 × β1 + 35 × (1 − muscarinic)"
+   },
+   "note": {
+    "en": "Heart rate is two levers on one clock: β1 tone speeds the SA node, muscarinic (M2, vagal) tone slows it. Block β1 (propranolol) and the floor is ~50; block M2 (atropine) and it races past 110; block both and the vagal arm still dominates — the reason atropine works even in beta-blocked patients."
+   },
+   "vars": [
+    {
+     "k": "HR",
+     "v": {
+      "en": "heart rate (bpm)"
+     }
+    },
+    {
+     "k": "β1",
+     "v": {
+      "en": "beta-1 receptor activation (×)"
+     }
+    },
+    {
+     "k": "muscarinic",
+     "v": {
+      "en": "M2 receptor activation (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hr",
+    "inputs": {
+     "B": "@beta1-tone",
+     "M": "@muscarinic-tone"
+    },
+    "expr": "45 + 32 * B + 35 * (1 - M)",
+    "unit": "bpm",
+    "normal": [
+     60,
+     100
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "bp-decomposition",
+   "expr": {
+    "en": "MAP = CO × SVR ÷ 80"
+   },
+   "note": {
+    "en": "Decompose any autonomic drug: phenylephrine raises MAP purely through SVR (and reflexly trades CO away); dobutamine purely through CO; epinephrine through both. The bench omits the baroreflex — remember that in vivo, pressure gains are always taxed by reflex bradycardia within seconds."
+   },
+   "vars": [
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure (mmHg)"
+     }
+    },
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "SVR",
+     "v": {
+      "en": "systemic vascular resistance (dyn·s/cm⁵)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "map",
+    "inputs": {
+     "CO": "5 * (0.7 + 0.3 * B)",
+     "SVR": "1400 * A * (0.85 + 0.15 * N)",
+     "B": "@beta1-tone",
+     "A": "@alpha1-tone",
+     "N": "@ne-reuptake"
+    },
+    "expr": "CO * SVR / 80",
+    "unit": "mmHg",
+    "normal": [
+     70,
+     100
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "svr-alpha1",
+   "expr": {
+    "en": "SVR \\approx SVR_0 \\times \\alpha_1"
+   },
+   "note": {
+    "en": "Resistance lives almost entirely in the arterioles, and the arteriole's tone is an α1 story. Double α1 (phenylephrine) and SVR doubles; halve it (spinal anesthesia, anaphylaxis) and pressure collapses — the vasopressor logic in one multiplication Units: baseline SVR ≈ 1400 dyn·s/cm⁵."
+   },
+   "vars": [
+    {
+     "k": "SVR",
+     "v": {
+      "en": "systemic vascular resistance (dyn·s/cm⁵)"
+     }
+    },
+    {
+     "k": "α1",
+     "v": {
+      "en": "alpha-1 activation (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "svr",
+    "inputs": {
+     "A": "@alpha1-tone"
+    },
+    "expr": "1400 * A",
+    "unit": "dyn·s/cm⁵",
+    "normal": [
+     900,
+     1600
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "co-beta1",
+   "expr": {
+    "en": "CO \\approx CO_0 \\times (0.7 + 0.3\\,\\beta_1)"
+   },
+   "note": {
+    "en": "The heart's β1 reserve: full blockade trims resting output by about a quarter (the 0.7 floor is the intrinsic, sympathetically denerved heart), while doubling β1 drive lifts it toward 6.5 L/min.dobutamine lives on this slider."
+   },
+   "vars": [
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "β1",
+     "v": {
+      "en": "beta-1 activation (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "co",
+    "inputs": {
+     "B": "@beta1-tone"
+    },
+    "expr": "5 * (0.7 + 0.3 * B)",
+    "unit": "L/min",
+    "normal": [
+     4,
+     8
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "pupil-balance",
+   "expr": {
+    "en": "pupil Ø ≈ min(9, 1.5 + 3.5 × α1 + 3.5 × (1 − M3))"
+   },
+   "note": {
+    "en": "Two muscles, one aperture: the adrenergic dilator (α1) widens, the cholinergic constrictor (M3) narrows. Phenylephrine drops and atropine drops are the mydriatic pair in the eye clinic — one recruits the dilator, the other silences the constrictor, and together they hit the model's ceiling."
+   },
+   "vars": [
+    {
+     "k": "pupil Ø",
+     "v": {
+      "en": "pupillary diameter (mm)"
+     }
+    },
+    {
+     "k": "dilator",
+     "v": {
+      "en": "iris radial muscle, α1-driven"
+     }
+    },
+    {
+     "k": "constrictor",
+     "v": {
+      "en": "iris sphincter, M3-driven"
+     }
+    }
+   ],
+   "calc": {
+    "result": "pupil",
+    "inputs": {
+     "A": "@alpha1-tone",
+     "M": "@muscarinic-tone"
+    },
+    "expr": "min(9, 1.5 + 3.5 * A + 3.5 * (1 - M))",
+    "unit": "mm",
+    "normal": [
+     2.5,
+     6
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "airway-poiseuille",
+   "expr": {
+    "en": "R_{\\text{airway}} \\approx R_0 \\times \\beta_2^{-4}"
+   },
+   "note": {
+    "en": "Poiseuille's fourth power is why β2 agonists are so dramatic: double the effective airway caliber (albuterol) and resistance falls sixteen-fold; halve it and resistance multiplies sixteen-fold — the physics of asthma attack and its rescue inhaler in one exponent."
+   },
+   "vars": [
+    {
+     "k": "resistance",
+     "v": {
+      "en": "airway resistance (× baseline)"
+     }
+    },
+    {
+     "k": "β2",
+     "v": {
+      "en": "bronchodilator tone (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "airwayR",
+    "inputs": {
+     "F": "@beta2-tone"
+    },
+    "expr": "pow(1 / F, 4)",
+    "unit": "× baseline R",
+    "normal": [
+     0.3,
+     1.5
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "renin-beta1",
+   "expr": {
+    "en": "\\text{renin release} \\approx 100\\% \\times \\beta_1"
+   },
+   "note": {
+    "en": "Juxtaglomerular cells carry β1 like heart cells: sympathetic drive releases renin, feeding angiotensin II and aldosterone. Beta-blockers lower pressure partly through this renal arm — an antihypertensive effect written in the kidney, not the chest."
+   },
+   "vars": [
+    {
+     "k": "renin",
+     "v": {
+      "en": "JG-cell renin release (% baseline)"
+     }
+    },
+    {
+     "k": "β1",
+     "v": {
+      "en": "beta-1 activation (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "renin",
+    "inputs": {
+     "B": "@beta1-tone"
+    },
+    "expr": "100 * B",
+    "unit": "% baseline",
+    "normal": [
+     70,
+     130
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "nm-occupancy",
+   "expr": {
+    "en": "\\text{occupancy} = \\frac{[ACh]}{[ACh] + K}"
+   },
+   "note": {
+    "en": "Bench model of myasthenia arithmetic: inhibit acetylcholinesterase and cleft [ACh] rises (modeled as 0.4 ÷ AChE activity), so each nerve impulse occupies more of the receptors the antibodies have not blocked. Neostigmine's window: too much inhibition and the plateau depolarizes — cholinergic weakness masquerading as the disease it treats."
+   },
+   "vars": [
+    {
+     "k": "[ACh]",
+     "v": {
+      "en": "acetylcholine concentration in the cleft"
+     }
+    },
+    {
+     "k": "K",
+     "v": {
+      "en": "apparent dissociation constant of the NM receptor"
+     }
+    },
+    {
+     "k": "AChE",
+     "v": {
+      "en": "acetylcholinesterase activity (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "occupancy",
+    "inputs": {
+     "A": "0.4 / E",
+     "E": "@ache-activity",
+     "K": 0.1
+    },
+    "expr": "A / (A + K)",
+    "unit": "fraction",
+    "normal": [
+     0.7,
+     0.95
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "epi-vs-ne-fingerprint",
+   "expr": {
+    "en": "\\text{epinephrine} = \\alpha_1\\,\\alpha_2\\,\\beta_1\\,\\beta_2;\\quad \\text{norepinephrine} = \\alpha_1\\,\\alpha_2\\,\\beta_1"
+   },
+   "note": {
+    "en": "The two catecholamines differ at exactly one receptor class, and it shows in the cuff: low-dose epinephrine's β2 vasodilation lowers diastolic pressure and widens pulse pressure; norepinephrine constricts everywhere, raising both numbers and provoking reflex bradycardia. β2 is also why only epinephrine stops anaphylaxis — bronchi and mast cells answer to it."
+   },
+   "vars": [
+    {
+     "k": "epinephrine",
+     "v": {
+      "en": "adrenal medullary hormone, β2-capable"
+     }
+    },
+    {
+     "k": "norepinephrine",
+     "v": {
+      "en": "sympathetic transmitter, β2-poor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "alpha2-brake",
+   "expr": {
+    "en": "\\alpha_2 \\Rightarrow \\downarrow \\text{NE release} \\Rightarrow \\downarrow \\text{sympathetic tone}"
+   },
+   "note": {
+    "en": "The presynaptic α2 receptor is the synapse's own thermostat: stimulating it (clonidine) throttles norepinephrine release and lowers blood pressure and arousal — an antihypertensive built from the brake pedal. Block it (yohimbine) and the sympathetic engine revs. α2 also lives on beta cells, suppressing insulin."
+   },
+   "vars": [
+    {
+     "k": "α2",
+     "v": {
+      "en": "presynaptic autoreceptor, Gi-coupled"
+     }
+    },
+    {
+     "k": "clonidine",
+     "v": {
+      "en": "central α2 agonist, sympatholytic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nn-vs-nm",
+   "expr": {
+    "en": "NN = \\text{ganglia} + \\text{adrenal medulla};\\quad NM = \\text{neuromuscular endplate}"
+   },
+   "note": {
+    "en": "Two nicotinic receptors, two pharmacologies: ganglionic blockers (hexamethonium, historical) hit every autonomic synapse at once and are unusably blunt; neuromuscular blockers (rocuronium) hit only the endplate — and neostigmine can reverse them, because the NM junction's enzyme is the accessible lever."
+   },
+   "vars": [
+    {
+     "k": "NN",
+     "v": {
+      "en": "neuronal nicotinic receptor of ganglia"
+     }
+    },
+    {
+     "k": "NM",
+     "v": {
+      "en": "muscle nicotinic receptor of the endplate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sweat-cholinergic-exception",
+   "expr": {
+    "en": "\\text{thermoregulatory sweat} = \\text{sympathetic}_{\\text{cholinergic}}\\ (M_3)"
+   },
+   "note": {
+    "en": "The autonomic system's favorite exception: sweat glands are innervated by sympathetic fibers that release acetylcholine onto M3 receptors. Atropine therefore abolishes sweating (anhidrosis, overheating) while every other sympathetic target stays dry-consistent; botulinum toxin exploits the same synapse to stop axillary sweating — and acetylcholine release everywhere it is injected."
+   },
+   "vars": [
+    {
+     "k": "M3 sweat",
+     "v": {
+      "en": "muscarinic receptor on eccrine glands"
+     }
+    },
+    {
+     "k": "anhidrosis",
+     "v": {
+      "en": "loss of sweating under anticholinergics"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sympathomimetic-ladder",
+   "expr": {
+    "en": "\\text{isoproterenol} = \\beta\\ \\text{only};\\quad \\text{phenylephrine} = \\alpha_1\\ \\text{only}"
+   },
+   "note": {
+    "en": "Pharmacology built its receptor map with selective keys: isoproterenol, a pure β agonist, races the heart and drops diastolic pressure; phenylephrine, pure α1, does the exact opposite. Between them and the two endogenous catecholamines, every receptor in the map was inferred from the body's answer."
+   },
+   "vars": [
+    {
+     "k": "isoproterenol",
+     "v": {
+      "en": "nonselective β agonist, the classic probe"
+     }
+    },
+    {
+     "k": "selective key",
+     "v": {
+      "en": "a drug cut for one receptor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "therapeutic-index",
+   "expr": {
+    "en": "TI = TD50 ÷ ED50"
+   },
+   "note": {
+    "en": "The margin of safety in one ratio: the dose that harms half the population over the dose that helps half. Below 2-3 (digoxin, lithium, warfarin) means measuring levels and respecting the window; above 10 means a forgiving drug. Autonomic drugs span the whole range — atropine is old precisely because its TI is modest."
+   },
+   "vars": [
+    {
+     "k": "TI",
+     "v": {
+      "en": "therapeutic index"
+     }
+    },
+    {
+     "k": "TD50",
+     "v": {
+      "en": "dose toxic in 50% of subjects"
+     }
+    },
+    {
+     "k": "ED50",
+     "v": {
+      "en": "dose effective in 50% of subjects"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ti",
+    "inputs": {
+     "TD": 75,
+     "ED": 5
+    },
+    "expr": "TD / ED",
+    "unit": "ratio",
+    "normal": [
+     5,
+     100
+    ],
+    "digits": 1
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "anaphylaxis-run",
+   "label": {
+    "en": "Anaphylaxis — IM epinephrine"
+   },
+   "values": {
+    "alpha1-tone": 2,
+    "beta1-tone": 1.8,
+    "beta2-tone": 2,
+    "muscarinic-tone": 1,
+    "ne-reuptake": 1,
+    "ache-activity": 1
+   },
+   "question": {
+    "en": "A bee sting collapses a patient's pressure and airway. Why epinephrine rather than norepinephrine?"
+   },
+   "options": {
+    "en": [
+     "Only epinephrine's β2 effect opens bronchi and switches off mast-cell mediator release",
+     "Norepinephrine has no α1 effect",
+     "Epinephrine lasts longer",
+     "Norepinephrine would stop the heart"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Both drugs restore α1 tone and β1 output, but only epinephrine is β2-rich: bronchodilation for the wheeze and a cAMP surge in mast cells that halts further histamine and leukotriene release. Norepinephrine would squeeze the vessels while the airway kept closing and the mast cells kept firing. The bench shows the shared α/β1 rise; the β2 slider is the difference between the two syringes."
+   },
+   "structure": "bronchioles"
+  },
+  {
+   "id": "atropine-run",
+   "label": {
+    "en": "Atropine for bradycardia — muscarinic to 0"
+   },
+   "values": {
+    "muscarinic-tone": 0,
+    "alpha1-tone": 1,
+    "beta1-tone": 1,
+    "beta2-tone": 1,
+    "ne-reuptake": 1,
+    "ache-activity": 1
+   },
+   "question": {
+    "en": "A post-op patient's heart runs at 38 bpm; atropine is given. What else should the team expect?"
+   },
+   "options": {
+    "en": [
+     "Dry mouth, dilated pupils, dry skin, a sluggish gut and urinary retention",
+     "Bronchospasm and diarrhea",
+     "Sweating with miosis",
+     "Nothing — atropine touches only the heart"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Lifting the vagal brake (M2) is the goal; M3 blockade everywhere else is the bill: salivary and sweat glands go quiet, accommodation and the constrictor relax (mydriasis, cycloplegia), gut motility slows toward ileus, and the bladder outlet tightens. In angle-closure glaucoma the dilated pupil is not a side effect but a threat — the iris blocks the drainage angle."
+   },
+   "structure": "iris"
+  },
+  {
+   "id": "propranolol-asthma-run",
+   "label": {
+    "en": "Nonselective β-blockade in an asthmatic"
+   },
+   "values": {
+    "beta1-tone": 0.15,
+    "beta2-tone": 0.15,
+    "alpha1-tone": 1,
+    "muscarinic-tone": 1,
+    "ne-reuptake": 1,
+    "ache-activity": 1
+   },
+   "question": {
+    "en": "An asthmatic hypertensive is started on propranolol. What does the bench predict?"
+   },
+   "options": {
+    "en": [
+     "Heart rate near 50 with airway resistance climbing — swap to a cardioselective blocker",
+     "Bronchodilation from the blocked β2",
+     "Hypertension from unopposed β2",
+     "No autonomic consequences at all"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Propranolol does not read the fine print: β1 blockade slows the node toward 50 bpm, but β2 blockade tightens airway smooth muscle — the Poiseuille calculator's fourth power turns a small constriction into a large resistance, and an inhaler-dependent patient into an emergency. Cardioselective metoprolol (β1-sparing) is the compromise; even it deserves caution in severe asthma."
+   },
+   "structure": "sa-node"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "ans-sc1",
+   "question": {
+    "en": "Phenylephrine raises blood pressure yet slows the heart. Why?"
+   },
+   "options": {
+    "en": [
+     "Baroreflex: the pressure rise at carotid sinus and aortic arch provokes vagal bradycardia",
+     "Phenylephrine blocks β1 receptors",
+     "α1 stimulation directly suppresses the SA node",
+     "The heart slows to conserve oxygen automatically"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The drug is a pure α1 agonist — it has no direct negative chronotropic effect. The baroreceptors feel the squeezed vessels, the medulla reads the stretch as too much pressure, and vagal outflow slows the node within one or two beats. Reflexes, not receptors, wrote the bradycardia."
+   }
+  },
+  {
+   "id": "ans-sc2",
+   "question": {
+    "en": "Why does atropine abolish sweating while epinephrine cannot induce it?"
+   },
+   "options": {
+    "en": [
+     "Thermoregulatory sweat glands are sympathetic cholinergic — they answer to M3, not β",
+     "Sweat glands have no innervation",
+     "Epinephrine is destroyed in sweat glands",
+     "Sweating is controlled by aldosterone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The famous exception: eccrine sweat glands are wired to sympathetic neurons that release acetylcholine onto muscarinic M3 receptors. Atropine blocks them (anhidrosis, heat-stroke risk in the overheated worker); epinephrine finds no adrenergic receptor to open the duct. Botulinum toxin silences the same synapse for months — the cosmetic and hyperhidrosis use of an AGENT of cholinergic blockade."
+   }
+  },
+  {
+   "id": "ans-sc3",
+   "question": {
+    "en": "Neostigmine improves myasthenic strength but must be titrated, because too much causes…"
+   },
+   "options": {
+    "en": [
+     "Cholinergic crisis — depolarization blockade of the endplate with SLUDGE effects",
+     "Permanent receptor destruction",
+     "Direct α1 blockade",
+     "A pure placebo effect"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "AChE inhibition raises cleft acetylcholine until it crowds the receptors that antibodies have not blocked — strength returns. Push further and the endplate stays depolarized: sodium channels inactivate, weakness returns (now indistinguishable from the disease), and muscarinic overflow adds salivation, lacrimation, bronchorrhea and gut cramps. The therapeutic window is the whole clinical art of myasthenia."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "One receptor map predicts every autonomic drug: α1 vessels and pupil, β1 heart, β2 airway, M3 glands and gut.",
+   "Blood-pressure effects decompose into CO and SVR — phenylephrine buys pressure with resistance, dobutamine with flow.",
+   "Anaphylaxis demands epinephrine's β2 arm: bronchodilation plus mast-cell stabilization that norepinephrine cannot deliver."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "15.4",
+  "topic": "Drugs that Affect the Autonomic System"
+ }
+}

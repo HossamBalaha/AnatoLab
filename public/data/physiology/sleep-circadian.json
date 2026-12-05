@@ -1,0 +1,830 @@
+{
+ "topic": "sleep-circadian",
+ "title": {
+  "en": "Sleep & Circadian Rhythm — Two Process Model"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "sleep-hypnogram",
+ "summary": {
+  "en": "Two clocks fight for your night: sleep pressure — adenosine accumulating every waking hour — and the circadian wave of alertness sweeping out of the suprachiasmatic nucleus. Fall asleep when they agree, count the cost when they don't. Walk a hypnogram stage by stage, N1 through REM, and see why an all-nighter and a double espresso are both just arithmetic."
+ },
+ "objectives": {
+  "en": [
+   "Contrast homeostatic sleep pressure with the circadian drive.",
+   "Read a hypnogram: N1-N3 percentages, REM share, 90-minute cycles.",
+   "Predict how caffeine, sleep debt and shift work distort the two-process model."
+  ]
+ },
+ "params": [
+  {
+   "id": "hours-awake",
+   "label": {
+    "en": "Time awake"
+   },
+   "unit": "h",
+   "min": 0,
+   "max": 48,
+   "step": 0.5,
+   "default": 16,
+   "normal": [
+    12,
+    18
+   ]
+  },
+  {
+   "id": "circadian-phase",
+   "label": {
+    "en": "Circadian phase (clock hour)"
+   },
+   "unit": "h",
+   "min": 0,
+   "max": 24,
+   "step": 0.5,
+   "default": 22
+  },
+  {
+   "id": "caffeine",
+   "label": {
+    "en": "Caffeine dose"
+   },
+   "unit": "mg",
+   "min": 0,
+   "max": 400,
+   "step": 25,
+   "default": 0
+  },
+  {
+   "id": "sleep-debt",
+   "label": {
+    "en": "Sleep debt"
+   },
+   "unit": "h",
+   "min": 0,
+   "max": 16,
+   "step": 0.5,
+   "default": 2,
+   "normal": [
+    0,
+    4
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "two-processes",
+   "label": {
+    "en": "Two processes, one night"
+   },
+   "narration": {
+    "en": "Borbély's two-process model splits sleep into a homeostat and a clock. Process S is sleep pressure: it rises steadily while you are awake and drains during sleep — adenosine is its chemical face. Process C is the circadian drive: a near-24-hour wave of alertness from the suprachiasmatic nucleus that peaks in the evening and troughs before dawn. You sleep when rising S crosses falling C; you stay irresistibly awake when both run high — the wake-maintenance zone."
+   },
+   "duration": 7,
+   "highlight": [
+    "hypothalamus",
+    "reticular-formation"
+   ],
+   "diagram": [
+    "sleep-pressure",
+    "circadian-drive"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "scn-pacemaker",
+   "label": {
+    "en": "The SCN — master clock"
+   },
+   "narration": {
+    "en": "The suprachiasmatic nucleus — about 20,000 neurons sitting above the optic chiasm in the hypothalamus — is the body's master pacemaker. Its neurons tick intrinsically near 24.2 hours; without light input they free-run and drift later every day. Light striking the retina sends a direct retinohypothalamic tract into the SCN, resetting the hands each morning. Under SCN command the pineal gland secretes melatonin in darkness — the chemical announcement of biological night."
+   },
+   "duration": 7,
+   "highlight": [
+    "hypothalamus"
+   ],
+   "diagram": [
+    "scn",
+    "melatonin-release"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.8
+  },
+  {
+   "id": "adenosine-meter",
+   "label": {
+    "en": "Adenosine — the sleep meter"
+   },
+   "narration": {
+    "en": "Every waking hour, ATP burned by the busy brain leaves adenosine behind, and extracellular adenosine in the basal forebrain rises almost linearly. That accumulation is process S made chemical: it inhibits the wake-promoting cholinergic neurons and biases the whole system toward sleep. Caffeine is an adenosine receptor antagonist — it blocks the meter without draining the tank. Remove the block and the full debt, plus interest, comes due."
+   },
+   "duration": 6,
+   "highlight": [
+    "reticular-formation",
+    "hypothalamus"
+   ],
+   "diagram": [
+    "sleep-pressure"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "hypnogram-cycles",
+   "label": {
+    "en": "Reading the hypnogram"
+   },
+   "narration": {
+    "en": "A night of sleep is 4-6 cycles of roughly 90 minutes, each descending through N1, N2, N3 and back up to REM. Across a full night: N1 about 5%, N2 about 45-55%, slow-wave N3 15-25%, and REM 20-25%. N1 is the door — alpha rhythm fragments into theta, muscles slacken, hypnic jerks fire. Watch the trace in the diagram: deep N3 dominates the first two cycles, REM stretches longer and longer toward morning."
+   },
+   "duration": 7,
+   "highlight": [
+    "thalamus"
+   ],
+   "diagram": [
+    "hypnogram-trace",
+    "stage-n1"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "n2-n3",
+   "label": {
+    "en": "N2 spindles, N3 slow waves"
+   },
+   "narration": {
+    "en": "N2 announces itself with sleep spindles — 12-14 Hz bursts — and K-complexes, huge slow defences that keep the thalamus gated shut against the world. N3, slow-wave sleep, is the deepest station: 0.5-4 Hz delta waves sweep the cortex, growth hormone pulses from the anterior pituitary, and memory traces are consolidated from hippocampal replay. N3 is front-loaded into the first cycles because that is when sleep pressure — and adenosine — peak."
+   },
+   "duration": 7,
+   "highlight": [
+    "thalamus",
+    "hippocampus"
+   ],
+   "diagram": [
+    "stage-n2",
+    "stage-n3"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "rem-switch",
+   "label": {
+    "en": "REM — paralyzed cortex"
+   },
+   "narration": {
+    "en": "About 90 minutes in, the brain flips into REM: the cortex runs fast, desynchronized, near-waking EEG while pontine circuits gag every motor neuron with glycine inhibition — the body is paralyzed so dreams cannot be acted out. Breathing and pulse lose their regularity; eyes dart behind closed lids. First REM lasts ~10 minutes; by the last cycle it runs near an hour. Alcohol suppresses REM early in the night — and the debt returns as vivid rebound dreams."
+   },
+   "duration": 7,
+   "highlight": [
+    "pons",
+    "medulla-oblongata"
+   ],
+   "diagram": [
+    "stage-rem"
+   ],
+   "flow": "none",
+   "flowRate": 0.6
+  },
+  {
+   "id": "dawn-handoff",
+   "label": {
+    "en": "The dawn handoff"
+   },
+   "narration": {
+    "en": "Morning is a negotiation. Melatonin release (its onset, DLMO, begins ~2 hours before habitual sleep) shuts off under morning light. Core body temperature bottoms out around 4-5 a.m. — the circadian trough where night-shift workers crash — and climbs as cortisol surges on the SCN's schedule, opening the day. Morning light advances the clock, evening screen light delays it: the same two-hour rule that makes Monday morning miserable after a weekend of late nights."
+   },
+   "duration": 6,
+   "highlight": [
+    "hypothalamus",
+    "reticular-formation"
+   ],
+   "diagram": [
+    "melatonin-release",
+    "circadian-drive"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "two-process-model",
+   "expr": {
+    "en": "Sleep tendency = S(t) + C(t)"
+   },
+   "note": {
+    "en": "Borbély's two-process model in one line: sleep tendency is the sum of a homeostatic pressure S that saturates exponentially while awake and decays in sleep, plus a circadian drive C oscillating on a near-24-hour cycle. Strong sleep happens when both favor it — high S, low C."
+   },
+   "vars": [
+    {
+     "k": "S(t)",
+     "v": {
+      "en": "homeostatic sleep pressure (adenosine proxy)"
+     }
+    },
+    {
+     "k": "C(t)",
+     "v": {
+      "en": "circadian alertness drive (~24 h wave)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "adenosine-buildup",
+   "expr": {
+    "en": "S = 100 × (1 − e^(−t ÷ 12 h))"
+   },
+   "note": {
+    "en": "Sleep pressure accumulates like a charging battery with a time constant near half a day: 12 hours awake fills ~63% of the tank, 24 hours ~86%. Caffeine blocks the receptors reading this gauge but never lowers the level itself."
+   },
+   "vars": [
+    {
+     "k": "S",
+     "v": {
+      "en": "sleep pressure (% of maximum)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "continuous hours awake"
+     }
+    }
+   ],
+   "calc": {
+    "result": "S",
+    "inputs": {
+     "H": "@hours-awake"
+    },
+    "expr": "100 * (1 - exp(-H / 12))",
+    "unit": "%",
+    "normal": [
+     60,
+     85
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "caffeine-decay",
+   "expr": {
+    "en": "C(t) = C₀ × e^(−0.693 t ÷ 5 h)"
+   },
+   "note": {
+    "en": "Caffeine is eliminated by first-order kinetics with a half-life near 5 hours (3-7 h range, longer on oral contraceptives). A 4 p.m. double espresso still has half its caffeine at 9 p.m. and a quarter at 2 a.m. — competing at A1 and A2A adenosine receptors all night."
+   },
+   "vars": [
+    {
+     "k": "C(t)",
+     "v": {
+      "en": "caffeine remaining (mg)"
+     }
+    },
+    {
+     "k": "C₀",
+     "v": {
+      "en": "dose taken (mg)"
+     }
+    },
+    {
+     "k": "t½",
+     "v": {
+      "en": "half-life ≈ 5 h"
+     }
+    }
+   ],
+   "calc": {
+    "result": "caf",
+    "inputs": {
+     "Dose": "@caffeine"
+    },
+    "expr": "Dose * exp(-0.693 * 6 / 5)",
+    "unit": "mg at bedtime",
+    "normal": [
+     0,
+     50
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "sleep-latency",
+   "expr": {
+    "en": "L ≈ 120 × e^(−S ÷ 32)"
+   },
+   "note": {
+    "en": "Sleep latency — minutes to fall asleep — collapses as sleep pressure fills. Well-rested and relaxed: 15-20 minutes. After an all-nighter: under two minutes, with microsleeps intruding into wakefulness. Sleep-onset latency below 8 minutes on a daytime nap test is clinical evidence of sleep deprivation."
+   },
+   "vars": [
+    {
+     "k": "L",
+     "v": {
+      "en": "sleep latency (min)"
+     }
+    },
+    {
+     "k": "S",
+     "v": {
+      "en": "sleep pressure (%) from the buildup equation"
+     }
+    }
+   ],
+   "calc": {
+    "result": "L",
+    "inputs": {
+     "H": "@hours-awake",
+     "S": "100 * (1 - exp(-H / 12))"
+    },
+    "expr": "120 * exp(-S / 32)",
+    "unit": "min",
+    "normal": [
+     10,
+     20
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "rem-share",
+   "expr": {
+    "en": "REM\\% = \\frac{REM}{TST} \\times 100"
+   },
+   "note": {
+    "en": "REM normally claims 20-25% of total sleep time — about 100 minutes for an adult. The share rises across the night: short early bouts after ~90 minutes, then longer episodes toward morning, which is why dreams crowd the alarm clock."
+   },
+   "vars": [
+    {
+     "k": "REM",
+     "v": {
+      "en": "minutes of REM sleep"
+     }
+    },
+    {
+     "k": "TST",
+     "v": {
+      "en": "total sleep time (min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "remPct",
+    "inputs": {
+     "Rem": 100,
+     "Tst": 450
+    },
+    "expr": "100 * Rem / Tst",
+    "unit": "%",
+    "normal": [
+     20,
+     25
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "cycle-count",
+   "expr": {
+    "en": "N = TST ÷ 90 min"
+   },
+   "note": {
+    "en": "Sleep runs in ultradian cycles of roughly 90 minutes — the basic unit from N1 down to N3 up to REM and back. A 7.5-hour night buys exactly five cycles; a 6-hour night buys four and lops off the REM-rich morning tail."
+   },
+   "vars": [
+    {
+     "k": "N",
+     "v": {
+      "en": "number of sleep cycles"
+     }
+    },
+    {
+     "k": "TST",
+     "v": {
+      "en": "total sleep time (min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "N",
+    "inputs": {
+     "Tst": 450
+    },
+    "expr": "Tst / 90",
+    "unit": "cycles",
+    "normal": [
+     4,
+     6
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "sleep-efficiency",
+   "expr": {
+    "en": "SE = TST ÷ TIB × 100"
+   },
+   "note": {
+    "en": "Sleep efficiency divides sleep by time in bed. Healthy adults land at 85-95%; insomnia patients below 80% spend the night staring at the ceiling. stimulus-control therapy works by shrinking time-in-bed until the ratio recovers."
+   },
+   "vars": [
+    {
+     "k": "SE",
+     "v": {
+      "en": "sleep efficiency (%)"
+     }
+    },
+    {
+     "k": "TST",
+     "v": {
+      "en": "total sleep time (min)"
+     }
+    },
+    {
+     "k": "TIB",
+     "v": {
+      "en": "time in bed (min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "SE",
+    "inputs": {
+     "Tst": 450,
+     "Tib": 480
+    },
+    "expr": "100 * Tst / Tib",
+    "unit": "%",
+    "normal": [
+     85,
+     95
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "n3-age-decline",
+   "expr": {
+    "en": "N3\\% \\approx 25 - 0.3 \\times (\\text{age} - 20)"
+   },
+   "note": {
+    "en": "Slow-wave sleep melts with age: from ~25% of the night in young adults toward 10% or less after 60, as growth hormone secretion falls in parallel. The elderly complain of light, fragmented sleep because their trace barely dips into N3."
+   },
+   "vars": [
+    {
+     "k": "N3%",
+     "v": {
+      "en": "share of night in slow-wave sleep (%)"
+     }
+    },
+    {
+     "k": "age",
+     "v": {
+      "en": "years of age"
+     }
+    }
+   ],
+   "calc": {
+    "result": "n3pct",
+    "inputs": {
+     "Age": 40
+    },
+    "expr": "25 - 0.3 * (Age - 20)",
+    "unit": "%",
+    "normal": [
+     13,
+     25
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "phase-response-curve",
+   "expr": {
+    "en": "\\Delta\\varphi_{\\text{evening}} \\approx +2;\\quad \\Delta\\varphi_{\\text{morning}} \\approx -2"
+   },
+   "note": {
+    "en": "The phase response curve: bright light in the late evening delays the clock — you drift later; the same light after the core-temperature minimum (roughly 5 a.m.) advances it — you wake earlier. Night-shift workers live on the wrong arm of this curve, which is why dawn light exposure after a shift is sabotage Units: hours of circadian phase shift."
+   },
+   "vars": [
+    {
+     "k": "Δφ",
+     "v": {
+      "en": "phase shift of the circadian clock (h)"
+     }
+    },
+    {
+     "k": "t_light",
+     "v": {
+      "en": "clock time of the light pulse"
+     }
+    }
+   ]
+  },
+  {
+   "id": "core-temp-rhythm",
+   "expr": {
+    "en": "T_{\\text{core}} = 36.8 + 0.4 \\times \\sin(\\omega t)"
+   },
+   "note": {
+    "en": "Core temperature is the cleanest circadian marker: trough near 36.4-36.5 °C around 4-5 a.m., peak near 37.2 °C in the late afternoon. The trough is the zone of minimum alertness — where single-hander sailors and night nurses fall asleep standing up."
+   },
+   "vars": [
+    {
+     "k": "T_core",
+     "v": {
+      "en": "core body temperature (°C)"
+     }
+    },
+    {
+     "k": "sinusoid",
+     "v": {
+      "en": "~24 h oscillation driven by the SCN"
+     }
+    }
+   ]
+  },
+  {
+   "id": "swa-decay",
+   "expr": {
+    "en": "SWA = SWA_0 \\times e^{-t_{\\text{asleep}}/4}"
+   },
+   "note": {
+    "en": "Slow-wave activity — the EEG signature of N3 — decays exponentially across the night as sleep pressure discharges. By morning it is a small fraction of its opening value, while REM expands to fill the freed space. The two processes trade the night between them in real time Units: slow-wave activity decays with a ≈ 4 h time constant."
+   },
+   "vars": [
+    {
+     "k": "SWA",
+     "v": {
+      "en": "slow-wave activity (% of night start)"
+     }
+    },
+    {
+     "k": "t_asleep",
+     "v": {
+      "en": "hours asleep"
+     }
+    }
+   ],
+   "calc": {
+    "result": "swa",
+    "inputs": {
+     "T": 8
+    },
+    "expr": "100 * exp(-T / 4)",
+    "unit": "% of start",
+    "normal": [
+     5,
+     40
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "wake-maintenance-zone",
+   "expr": {
+    "en": "Alertness = 1 + 0.9 × e^(−(P − 20)² ÷ 9)"
+   },
+   "note": {
+    "en": "In the early evening — just before habitual bedtime — circadian alertness peaks even as sleep pressure runs high. This wake-maintenance zone is why an all-nighter gets a second wind around 9 p.m., and why going to bed earlier than usual so often fails."
+   },
+   "vars": [
+    {
+     "k": "Alertness",
+     "v": {
+      "en": "circadian alertness multiplier"
+     }
+    },
+    {
+     "k": "P",
+     "v": {
+      "en": "circadian phase (clock hour)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "alert",
+    "inputs": {
+     "P": "@circadian-phase"
+    },
+    "expr": "1 + 0.9 * exp(-pow(P - 20, 2) / 9)",
+    "unit": "× alertness",
+    "normal": [
+     1,
+     1.9
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "debt-liquidation",
+   "expr": {
+    "en": "Recovery TST ≈ habitual TST + debt ÷ 2"
+   },
+   "note": {
+    "en": "Sleep debt is repaid at a discount: an eight-hour deficit demands roughly four extra hours split across recovery nights, with slow-wave sleep rebounding first and REM second. You cannot bank sleep in advance — the meter only reads backwards."
+   },
+   "vars": [
+    {
+     "k": "TST_rec",
+     "v": {
+      "en": "recovery-night total sleep time"
+     }
+    },
+    {
+     "k": "debt",
+     "v": {
+      "en": "accumulated hours of lost sleep"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "all-nighter",
+   "label": {
+    "en": "All-nighter — 36 hours awake"
+   },
+   "values": {
+    "hours-awake": 36,
+    "sleep-debt": 10,
+    "caffeine": 0,
+    "circadian-phase": 8
+   },
+   "question": {
+    "en": "Exam cramming keeps you up 36 straight hours. When you finally collapse at 8 a.m., your sleep will be…"
+   },
+   "options": {
+    "en": [
+     "Fast to arrive and dominated by huge N3 slow waves — with microsleeps already leaked into the day",
+     "Normal in structure — the brain forgives one night",
+     "Nearly impossible to initiate despite exhaustion",
+     "Pure REM from the first minute"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 36 hours awake, sleep pressure reads above 90% and sleep latency collapses under two minutes; microsleep intrusions begin involuntarily. The recovery night shows rebound slow-wave activity first — N3 deepens and lengthens — with REM rebound following a night later. Adenosine does not negotiate."
+   },
+   "structure": "hypothalamus"
+  },
+  {
+   "id": "night-shift-dawn",
+   "label": {
+    "en": "Night shift — sleeping at dawn"
+   },
+   "values": {
+    "circadian-phase": 6,
+    "hours-awake": 22,
+    "caffeine": 200,
+    "sleep-debt": 6
+   },
+   "question": {
+    "en": "A nurse finishes a 12-hour shift at 6:30 a.m. and tries to sleep. Despite exhaustion, the sleep is…"
+   },
+   "options": {
+    "en": [
+     "Short and shallow — circadian alertness is rising and morning light is advancing her clock",
+     "Deep and long — tiredness beats the clock every time",
+     "Impossible to enter at all — REM cannot occur in daylight",
+     "Indistinguishable from night sleep"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Process S screams sleep, but process C is climbing toward its daytime alert plateau while cortisol rises and daylight hits the SCN. Typical day-sleep after a night shift runs 4-5 hours with reduced N3 and REM. Blackout curtains, quiet wind-down routines and fixed shift schedules claw some of it back."
+   },
+   "structure": "reticular-formation"
+  },
+  {
+   "id": "late-double-espresso",
+   "label": {
+    "en": "6 p.m. double espresso"
+   },
+   "values": {
+    "caffeine": 400,
+    "hours-awake": 16,
+    "circadian-phase": 23,
+    "sleep-debt": 3
+   },
+   "question": {
+    "en": "A 400 mg jolt of caffeine at 6 p.m., bedtime at midnight. What does the night look like?"
+   },
+   "options": {
+    "en": [
+     "Latency stretches and N3 is shaved — roughly a quarter of the dose is still on board at bedtime",
+     "Sleep is completely prevented for 24 hours",
+     "Nothing changes — caffeine is cleared in 1 hour",
+     "Only REM is enhanced, doubling dream vividness"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "With a 5-hour half-life, about 175 mg — over 40% of the dose — is still blocking adenosine receptors at midnight. Sleep latency lengthens, slow-wave sleep is reduced, and night-time awakenings multiply. The adenosine meter was never drained, only masked."
+   },
+   "structure": "hypothalamus"
+  },
+  {
+   "id": "teen-weekend-recovery",
+   "label": {
+    "en": "Teenager sleeps until noon"
+   },
+   "values": {
+    "sleep-debt": 8,
+    "hours-awake": 11,
+    "circadian-phase": 12,
+    "caffeine": 0
+   },
+   "question": {
+    "en": "After a week of 6-hour school nights, a teenager sleeps 11 hours until noon on Saturday. The cost is…"
+   },
+   "options": {
+    "en": [
+     "Debt repaid, but the circadian phase drifts later — Monday 6 a.m. becomes brutal",
+     "Pure profit — extra sleep is stored for the week",
+     "Circadian rhythm is unchanged by sleep timing",
+     "The SCN resets instantly to the new schedule"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Long morning sleep pays down process S but the late wake time plus late-night light push the SCN clock later — adolescent clocks already drift late by biology. Monday morning forces a phase advance of several hours against the drift: social jetlag, the Monday-morning misery by another name."
+   },
+   "structure": "hypothalamus"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "A healthy adult spends roughly what share of the night in REM sleep?"
+   },
+   "options": {
+    "en": [
+     "5%",
+     "20-25%",
+     "45-55%",
+     "75%"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "REM claims 20-25% of total sleep time — about 100 minutes across the night. N2 is the bulk carrier at 45-55%, N1 a brief 5%, and N3 15-25%. The proportions matter clinically: REM loss and N3 loss have different causes and consequences."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "The first REM episode of the night normally begins about…"
+   },
+   "options": {
+    "en": [
+     "10-15 minutes after sleep onset",
+     "90 minutes after sleep onset",
+     "4 hours after sleep onset",
+     "Only after waking in the morning"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The first REM onset lands near the end of the first 90-minute cycle. REM-onset within 15 minutes of sleep — seen in narcolepsy — is the sleep-onset REM that sleep clinics hunt for on a daytime nap test."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "The body's master circadian clock resides in the…"
+   },
+   "options": {
+    "en": [
+     "suprachiasmatic nucleus of the hypothalamus",
+     "pineal gland",
+     "frontal lobe",
+     "reticular formation"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The SCN — 20,000 neurons above the optic chiasm — runs the ~24.2-hour master rhythm and entrains every peripheral clock via neural and hormonal signals. The pineal gland is its subcontractor for melatonin, not the clock itself."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Sleep is two processes: adenosine pressure rises, circadian drive waves — sleep when both agree.",
+   "Nights are 4-6 ultradian cycles of ~90 min: N3 front-loaded, REM back-loaded.",
+   "Caffeine masks the adenosine meter for hours — the debt survives the mask."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "13.2 + 4.5",
+  "topic": "The Central Nervous System — Sleep and Circadian Rhythms"
+ }
+}

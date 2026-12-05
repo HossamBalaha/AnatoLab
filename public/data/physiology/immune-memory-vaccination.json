@@ -1,0 +1,480 @@
+{
+ "topic": "immune-memory-vaccination",
+ "title": {
+  "en": "Immune Memory — the Second Encounter"
+ },
+ "system": "lymphatic",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "lymphatic-map",
+ "summary": {
+  "en": "Why you rarely catch the same thing twice: naive B and T cells meet antigen in the lymph node, clonal selection explodes them into plasma and memory cells, and the primary IgM response of day 7–14 becomes a 10–100× IgG response in 1–3 days. Affinity matures in the germinal center — and enough immune memories in a population sets the herd threshold at 1 − 1/R₀."
+ },
+ "objectives": {
+  "en": [
+   "Trace a naive B cell from antigen encounter to plasma and memory progeny.",
+   "Contrast the primary and secondary antibody responses in timing, class and titre.",
+   "Explain affinity maturation and compute the herd-immunity threshold from R₀."
+  ]
+ },
+ "params": [
+  {
+   "id": "antigen-dose",
+   "label": {
+    "en": "Antigen dose"
+   },
+   "unit": "µg",
+   "min": 1,
+   "max": 500,
+   "step": 1,
+   "default": 50,
+   "normal": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "days-since-priming",
+   "label": {
+    "en": "Days since exposure"
+   },
+   "unit": "d",
+   "min": 1,
+   "max": 60,
+   "step": 1,
+   "default": 14,
+   "normal": [
+    5,
+    28
+   ]
+  },
+  {
+   "id": "memory-b-cell-fraction",
+   "label": {
+    "en": "Memory B-cell fraction"
+   },
+   "unit": "fraction",
+   "min": 0.05,
+   "max": 0.95,
+   "step": 0.01,
+   "default": 0.4,
+   "normal": [
+    0.25,
+    0.6
+   ]
+  },
+  {
+   "id": "r0",
+   "label": {
+    "en": "Basic reproduction number"
+   },
+   "unit": "R₀",
+   "min": 1.1,
+   "max": 18,
+   "step": 0.1,
+   "default": 2.5,
+   "normal": [
+    1.5,
+    5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "naive-encounter",
+   "label": {
+    "en": "Naive cells meet antigen"
+   },
+   "narration": {
+    "en": "It starts with a dendritic cell doing courier duty. Antigen from a vaccine depot or an inflamed tonsil drains through afferent lymphatics into the node, where dendritic cells present peptide on MHC to naive T cells in the paracortex. Naive B cells arrive through high-endothelial venules and probe for their cognate shape. Every lymphocyte carries exactly one receptor, drawn from a repertoire in the billions — clonal selection is about to pick the rare cells whose receptor fits, and only those. Activation also demands co-stimulation and T-cell help: the immune system double-checks before it commits."
+   },
+   "duration": 6,
+   "highlight": [
+    "dendritic-cells",
+    "high-endothelial-venules",
+    "lymph-nodes"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "clonal-expansion",
+   "label": {
+    "en": "Clonal expansion"
+   },
+   "narration": {
+    "en": "A B cell that finds its antigen and gets T-cell help does what it was selected for: divide. In the germinal center a B cell can cycle every 6–8 hours — three or four divisions a day — and a single founder yields thousands of descendants within days; watch the calculator turn days into exponential cell counts. T cells clonally expand in parallel. The clone then forks down two tracks: short-lived plasmablasts that secrete antibody immediately, and the memory compartment that will wait, sometimes for a lifetime. Expansion is the engine; differentiation chooses the destination."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "germinal-center",
+    "b-lymphocytes",
+    "lymph-nodes"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "primary-response",
+   "label": {
+    "en": "The primary response"
+   },
+   "narration": {
+    "en": "The first response is a slow burn. IgM appears within days but peaks only around day 7–14; class-switched IgG follows. Titres are modest — the founding clone is small and its affinity is naive-grade — and the antigen is largely cleared before the peak even arrives. You feel this lag as the week of illness before recovery, and it is why post-exposure prophylaxis can miss its window. The primary response is the tuition fee; the memory compartment is what you buy with it."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "plasma-cells",
+    "antibodies",
+    "lymph-nodes"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "affinity-maturation",
+   "label": {
+    "en": "Affinity maturation"
+   },
+   "narration": {
+    "en": "Inside the germinal center, activated B cells mutate their own antibody genes — somatic hypermutation, roughly one mutation per division in the variable region — then compete for antigen held on follicular dendritic cells. Mutants that bind tighter survive and recycle; the rest apoptose. Iterate for days and the average affinity of the clone climbs 10- to 100-fold. The memory pool that graduates is not merely larger than the naive founder — it is sharper. Every booster repeats the cycle, and each pass compounds."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "germinal-center",
+    "b-lymphocytes",
+    "dendritic-cells"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "memory-compartment",
+   "label": {
+    "en": "The memory compartment"
+   },
+   "narration": {
+    "en": "Memory persists because it is distributed. Long-lived plasma cells settle in the bone marrow and secrete antibody at low levels for years — the standing titre on a serology panel. Memory B cells patrol for the next encounter. Memory T cells specialise by address: central memory homes to lymph nodes and re-proliferates on rechallenge; resident memory parks permanently in the tissue where the fight happened — lung, gut, skin; effector memory circulates in blood, ready to kill without delay. A small standing army, positioned at every gate."
+   },
+   "duration": 6,
+   "highlight": [
+    "memory-lymphocytes",
+    "bone-marrow",
+    "t-lymphocytes"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 0.8
+  },
+  {
+   "id": "secondary-response",
+   "label": {
+    "en": "The secondary response"
+   },
+   "narration": {
+    "en": "Re-exposure is a different war. Memory cells skip the naive activation bottleneck: within hours memory B cells divide and re-enter germinal centers, and by day 1–3 class-switched IgG titres are climbing steeply. Peak titres run 10–100× the primary response — a larger clone, affinity-matured, already switched to IgG and IgA. Often the pathogen is cleared before symptoms begin. That is what immunity feels like from the inside: a secondary response so fast you never notice it happened."
+   },
+   "duration": 6,
+   "highlight": [
+    "memory-lymphocytes",
+    "plasma-cells",
+    "antibodies"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1.5
+  },
+  {
+   "id": "vaccination-herd",
+   "label": {
+    "en": "Vaccination & herd immunity"
+   },
+   "narration": {
+    "en": "A vaccine is a rehearsal of this whole script with the danger edited out — live-attenuated, inactivated, toxoid, subunit or mRNA, the design brief never changes: deliver antigen, recruit T-cell help, seed memory. Schedules space the doses so the memory pool can consolidate and mature — MMR at 12–15 months and again at 4–6 years. And at population scale, memory becomes arithmetic: a pathogen with basic reproduction number R₀ is stopped when the immune fraction passes 1 − 1/R₀. Measles, at R₀ ≈ 12–18, demands roughly 92–94% — which is why small dips in coverage are enough to kindle outbreaks."
+   },
+   "duration": 7,
+   "highlight": [
+    "lymph-nodes",
+    "spleen",
+    "thoracic-duct"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "herd-immunity",
+   "name": {
+    "en": "Herd-immunity threshold"
+   },
+   "expr": {
+    "en": "H = 1 - \\frac{1}{R_0}"
+   },
+   "note": {
+    "en": "The immune fraction that pushes the effective reproduction number below 1. Measles (R₀ ≈ 12–18) needs ~92–94% coverage; pandemic influenza (R₀ ≈ 1.3–2) far less. Drag the R₀ slider and watch the threshold sprint toward 95%."
+   },
+   "vars": [
+    {
+     "k": "H",
+     "v": {
+      "en": "herd-immunity threshold (immune fraction, 0–1)"
+     }
+    },
+    {
+     "k": "R_0",
+     "v": {
+      "en": "basic reproduction number of the pathogen"
+     }
+    }
+   ],
+   "calc": {
+    "result": "H",
+    "inputs": {
+     "R0": "@r0"
+    },
+    "expr": "100 * (1 - 1 / R0)",
+    "unit": "%",
+    "normal": [
+     50,
+     95
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "clonal-burst",
+   "name": {
+    "en": "Clonal expansion"
+   },
+   "expr": {
+    "en": "N = N_0 \\cdot 2^{r \\cdot t}"
+   },
+   "note": {
+    "en": "Germinal-center B cells divide every 6–8 h, so r ≈ 3 divisions/day. Shown per 1,000 founding cells and capped at the ~5-day expansion phase — exponentials are best watched in absolute cell counts."
+   },
+   "vars": [
+    {
+     "k": "N",
+     "v": {
+      "en": "cells descended from the founding clone"
+     }
+    },
+    {
+     "k": "N_0",
+     "v": {
+      "en": "founding cells that found antigen (model: 1,000)"
+     }
+    },
+    {
+     "k": "r",
+     "v": {
+      "en": "divisions per day (≈ 3 in the germinal center)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "days since exposure"
+     }
+    }
+   ],
+   "calc": {
+    "result": "N",
+    "inputs": {
+     "N0": 1000,
+     "R": 3,
+     "D": "@days-since-priming"
+    },
+    "expr": "N0 * pow(2, R * min(5, D))",
+    "unit": "cells",
+    "normal": [
+     1000000,
+     50000000
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "primary-vs-secondary",
+   "name": {
+    "en": "Primary vs secondary kinetics"
+   },
+   "expr": {
+    "en": "t^{(1)}_{peak} \\approx 7-14\\,d \\ (IgM), \\quad t^{(2)}_{peak} \\approx 1-3\\,d \\ (IgG)"
+   },
+   "note": {
+    "en": "The anamnestic law: the second response is faster, higher and classier — IgG instead of IgM, titres 10–100-fold, affinity matured by germinal-center selection. Serology dates an infection by exactly this signature."
+   },
+   "vars": [
+    {
+     "k": "t^{(1)}_{peak}",
+     "v": {
+      "en": "primary-response peak time (IgM-dominated)"
+     }
+    },
+    {
+     "k": "t^{(2)}_{peak}",
+     "v": {
+      "en": "secondary-response peak time (IgG, 10–100× titre)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "affinity-maturation",
+   "name": {
+    "en": "Affinity maturation"
+   },
+   "expr": {
+    "en": "K_D^{(2)} \\ll K_D^{(1)} \\quad (10\\text{–}100\\times\\ \\text{tighter binding})"
+   },
+   "note": {
+    "en": "Somatic hypermutation plus selection grinds the clone toward lower K_D — better binding per antibody molecule, not just more antibodies. Booster doses repeat the cycle; titre, affinity and duration all rise together."
+   },
+   "vars": [
+    {
+     "k": "K_D^{(1)}",
+     "v": {
+      "en": "naive-receptor dissociation constant (primary)"
+     }
+    },
+    {
+     "k": "K_D^{(2)}",
+     "v": {
+      "en": "matured-receptor dissociation constant (secondary)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "measles-outbreak",
+   "label": {
+    "en": "Measles in an under-vaccinated school"
+   },
+   "values": {
+    "antigen-dose": 250,
+    "days-since-priming": 2,
+    "memory-b-cell-fraction": 0.7,
+    "r0": 14
+   },
+   "question": {
+    "en": "A school is 85% MMR-covered; measles has R₀ ≈ 14. What happens when one case arrives?"
+   },
+   "options": {
+    "en": [
+     "Transmission chains grow — 85% sits below the ~93% herd threshold",
+     "Herd immunity holds — 85% exceeds the required threshold",
+     "The index case cannot transmit at all once 50% are immune",
+     "Only the unvaccinated 15% can be infected and the outbreak stops there"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "H = 1 − 1/14 ≈ 93%. At 85% coverage the effective reproduction number stays above 1, so each case seeds more than one successor. Measles (R₀ 12–18, the most contagious common pathogen) needs ~92–94% immunity to stop — which is why small pockets of refusal are enough to restart chains of transmission through mostly-vaccinated schools."
+   },
+   "structure": "lymph-nodes"
+  },
+  {
+   "id": "late-booster",
+   "label": {
+    "en": "Tetanus booster, decades later"
+   },
+   "values": {
+    "antigen-dose": 30,
+    "days-since-priming": 1,
+    "memory-b-cell-fraction": 0.45,
+    "r0": 3
+   },
+   "question": {
+    "en": "A 45-year-old cut by rusty metal had her primary series 20 years ago. What does a booster elicit?"
+   },
+   "options": {
+    "en": [
+     "Rapid class-switched IgG within 1–3 days from the memory compartment",
+     "A slow week-long IgM response, as after a first-ever dose",
+     "No response — memory cells die within a few years",
+     "Only T-cell memory, since B cells do not persist"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Memory B cells and bone-marrow plasma cells can persist for decades. The booster meets pre-existing memory: titres climb within 1–3 days, the antibody is class-switched IgG, affinity-matured, and 10–100× higher than a primary response would reach. Waning titre, not lost memory, is the reason adult boosters exist."
+   },
+   "structure": "bone-marrow"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-igm",
+   "question": {
+    "en": "Serology shows IgM rising with little IgG. What does that pattern indicate?"
+   },
+   "options": {
+    "en": [
+     "A primary immune response — first encounter with the antigen",
+     "A secondary response from memory cells",
+     "Vaccine failure with no immunity generated",
+     "A pure T-cell response with no antibody"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "IgM-first is the signature of a naive clone's first attempt: no class switch yet, slow rise, modest titre. A memory response produces class-switched IgG almost immediately — so an IgM-dominant rise dates the exposure as the first one."
+   }
+  },
+  {
+   "id": "sc-affinity",
+   "question": {
+    "en": "Where does affinity maturation happen, and by what mechanism?"
+   },
+   "options": {
+    "en": [
+     "Germinal centers — somatic hypermutation plus selection",
+     "Thymus — positive and negative selection",
+     "Bone marrow — clonal deletion of self-reactive cells",
+     "Blood — complement-mediated lysis of weak binders"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Germinal-center B cells hypermutate their variable regions, then compete for antigen held on follicular dendritic cells. Only higher-affinity mutants survive and recycle — the clone's average binding tightens 10–100× over days of iteration."
+   }
+  },
+  {
+   "id": "sc-tmemory",
+   "question": {
+    "en": "Which memory T-cell subset stays parked in the tissue where the infection occurred?"
+   },
+   "options": {
+    "en": [
+     "Resident memory T cells",
+     "Central memory T cells",
+     "Effector memory T cells",
+     "Naive T cells"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Resident memory (T_RM) never recirculates — it holds the ground where the fight happened, which is why barrier tissues resist reinfection locally. Central memory homes to lymph nodes and expands on rechallenge; effector memory patrols blood and periphery."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Memory is the dividend of the primary response: a larger, class-switched, affinity-matured clone on standby for decades.",
+   "The secondary response is faster (1–3 days), higher (10–100× titre) and better (IgG, high affinity) — the anamnestic law.",
+   "Vaccines rehearse the infection before the pathogen arrives; at population scale that memory must reach 1 − 1/R₀."
+  ]
+ }
+}

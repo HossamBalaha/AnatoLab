@@ -1,0 +1,17 @@
+# Keep the toolchain fresh — weekly dependency bump PRs for the npm
+# packages and the GitHub Actions used by the workflows (deploy, release,
+# ci). Each bump arrives as a normal PR that must pass the quality gate
+# (typecheck, lint, content contracts, i18n audit, tests, build) before it
+# can merge — and a merge to main redeploys the site automatically.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

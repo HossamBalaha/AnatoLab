@@ -1,0 +1,489 @@
+{
+  "topic": "olfaction-smell",
+  "title": {
+    "en": "Olfaction — the Sense That Skips the Thalamus"
+  },
+  "system": "nervous",
+  "modes": [
+    "narrated",
+    "lab",
+    "diagram"
+  ],
+  "diagram": "nervous-system-map",
+  "summary": {
+    "en": "From sniff to perception in two synapses: odorants dissolve in a mucus blanket, odorant-binding proteins ferry them to GPCRs, cAMP opens CNG channels, and Ca²⁺-calmodulin turns the gain back down. The receptor neurons are disposable — replaced every 30-60 days — and their axons wire straight into the brain: the one sensory path whose first cortical relay skips the thalamus."
+  },
+  "objectives": {
+    "en": [
+      "Trace an odorant from the sniff through the GPCR cascade to an action potential.",
+      "Explain how Ca²⁺-calmodulin feedback adapts the receptor within seconds.",
+      "Map the olfactory pathway and name the relay every other sense requires but smell skips."
+    ]
+  },
+  "params": [
+    {
+      "id": "odor-concentration",
+      "label": {
+        "en": "Odorant concentration"
+      },
+      "unit": "ppm",
+      "min": 0.001,
+      "max": 1000,
+      "step": 0.01,
+      "default": 1,
+      "normal": [
+        0.5,
+        50
+      ]
+    },
+    {
+      "id": "orn-pool",
+      "label": {
+        "en": "Olfactory receptor neurons"
+      },
+      "unit": "×10⁶",
+      "min": 2,
+      "max": 15,
+      "step": 0.1,
+      "default": 10,
+      "normal": [
+        6,
+        12
+      ]
+    },
+    {
+      "id": "airflow-rate",
+      "label": {
+        "en": "Sniff airflow"
+      },
+      "unit": "L/min",
+      "min": 2,
+      "max": 60,
+      "step": 0.5,
+      "default": 20,
+      "normal": [
+        10,
+        40
+      ]
+    },
+    {
+      "id": "adaptation-time",
+      "label": {
+        "en": "Adaptation half-time"
+      },
+      "unit": "s",
+      "min": 5,
+      "max": 120,
+      "step": 1,
+      "default": 30,
+      "normal": [
+        15,
+        60
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "the-sniff",
+      "label": {
+        "en": "The sniff"
+      },
+      "narration": {
+        "en": "Smell starts as fluid mechanics. A sharp sniff — up to half a litre of air in half a second — pulls flow through the nasal vault, and the turbulence stirred up by the conchae throws odorant molecules toward the roof of the cavity. There, in the olfactory cleft, a few square centimetres of olfactory epithelium wait. Only a small share of nasal airflow ever reaches it — which is exactly why we sniff: the nose doubles its sampling flow on demand."
+      },
+      "duration": 5,
+      "highlight": [
+        "nasal-cavity",
+        "nasal-conchae"
+      ],
+      "diagram": [],
+      "flow": "air",
+      "flowRate": 1.5
+    },
+    {
+      "id": "mucus-capture",
+      "label": {
+        "en": "Dissolve or be ignored"
+      },
+      "narration": {
+        "en": "Odorants are mostly small, hydrophobic molecules — they would simply bounce off a watery layer. The mucus blanket solves this chemistry: odorant-binding proteins of the lipocalin family shuttle hydrophobic odorants across the mucus to the receptor cilia, then carry them off to degrading enzymes for disposal. No dissolution means no transduction — a dry or inflamed nose smells poorly for exactly this reason."
+      },
+      "duration": 5,
+      "highlight": [
+        "olfactory-epithelium",
+        "nasal-septum"
+      ],
+      "diagram": [],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "gpcr-cascade",
+      "label": {
+        "en": "The GPCR cascade"
+      },
+      "narration": {
+        "en": "Each cilium carries one type of odorant receptor — a GPCR from the largest gene family in the human genome. Humans deploy roughly 400 functional receptor types (of ~1000 OR genes; the rest are pseudogenes), and each receptor neuron expresses exactly one. Odorant bound, the receptor activates its private G protein, Golf, which switches on adenylyl cyclase III — and cAMP piles up in the ciliary cytoplasm within milliseconds."
+      },
+      "duration": 6,
+      "highlight": [
+        "olfactory-epithelium"
+      ],
+      "diagram": [],
+      "flow": "none",
+      "flowRate": 0.4
+    },
+    {
+      "id": "cng-current",
+      "label": {
+        "en": "cAMP gates the channel"
+      },
+      "narration": {
+        "en": "cAMP has a single job here: gate. It binds cyclic-nucleotide-gated (CNG) channels in the ciliary membrane, and Na⁺ and Ca²⁺ pour in — the cilia depolarize. The receptor current spreads to the soma, and once threshold is crossed the neuron spikes. Concentration sets the grade; spikes carry the code. A chemical-to-electrical transducer hangs from the roof of your nose."
+      },
+      "duration": 5,
+      "highlight": [
+        "olfactory-epithelium"
+      ],
+      "diagram": [],
+      "flow": "impulse",
+      "flowRate": 1.4
+    },
+    {
+      "id": "calmodulin-adaptation",
+      "label": {
+        "en": "The Ca-calmodulin dimmer"
+      },
+      "narration": {
+        "en": "The Ca²⁺ that entered as signal doubles as feedback. It binds calmodulin, and the Ca²⁺-calmodulin complex clamps the CNG channel's affinity for cAMP — the same cAMP now opens fewer channels. Add phosphodiesterase chewing cAMP back down, and a steady odor fades from perception within tens of seconds. The odor never left the room; the receptor simply turned its own gain down. That is adaptation — why you stop smelling your own office."
+      },
+      "duration": 6,
+      "highlight": [
+        "olfactory-epithelium"
+      ],
+      "diagram": [],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "neuron-turnover",
+      "label": {
+        "en": "Neurons, reborn"
+      },
+      "narration": {
+        "en": "Olfactory receptor neurons live at the body's front door — dried, oxidized, infected air — and they pay for it: they die and are replaced from basal stem cells on a cycle of roughly 30-60 days, one of the very few neuronal populations the adult human routinely regenerates. The newborn neuron must then grow an axon that finds its one correct glomerulus again — a navigation feat that keeps the smell map stable under constant turnover."
+      },
+      "duration": 5.5,
+      "highlight": [
+        "olfactory-epithelium"
+      ],
+      "diagram": [],
+      "flow": "none",
+      "flowRate": 0.2
+    },
+    {
+      "id": "bulb-to-cortex",
+      "label": {
+        "en": "Straight to the brain"
+      },
+      "narration": {
+        "en": "The neurons' thin unmyelinated axons — cranial nerve I — funnel through the cribriform plate of the ethmoid bone and synapse in the olfactory bulb's glomeruli: all the axons of one receptor type, thousands of them, converge onto just one or two glomeruli. Mitral cells relay that code directly to piriform cortex, amygdala and hippocampus — olfaction is the one sensory system whose first cortical relay SKIPS the thalamus. A later thalamic stop (mediodorsal nucleus to orbitofrontal cortex) refines conscious discrimination, but the direct limbic line is why smell is the sense of memory and emotion."
+      },
+      "duration": 7,
+      "highlight": [
+        "cn-i-olfactory",
+        "olfactory-bulb",
+        "temporal-lobe",
+        "limbic-system"
+      ],
+      "diagram": [],
+      "flow": "impulse",
+      "flowRate": 1.2
+    }
+  ],
+  "formulas": [
+    {
+      "id": "glomerular-convergence",
+      "expr": {
+        "en": "N_{glom} = \\frac{N_{ORN}}{n_{types} \\times n_{glom}}"
+      },
+      "note": {
+        "en": "All ~25,000 neurons of one receptor type pool their axons into a single pair of glomeruli — a convergence that averages away noise and lifts the faintest whiff above threshold. Lose the pool (age, viruses, toxins) and the gain falls with it."
+      },
+      "vars": [
+        {
+          "k": "N_glom",
+          "v": {
+            "en": "receptor axons converging per glomerulus (~12,500 in humans)"
+          }
+        },
+        {
+          "k": "N_ORN",
+          "v": {
+            "en": "total olfactory receptor neurons (~10 million)"
+          }
+        },
+        {
+          "k": "n_types",
+          "v": {
+            "en": "functional receptor types (~400 in humans)"
+          }
+        },
+        {
+          "k": "n_glom",
+          "v": {
+            "en": "glomeruli per receptor type per bulb (≈ 2)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "N_glom",
+        "inputs": {
+          "N": "@orn-pool",
+          "T": 400,
+          "G": 2
+        },
+        "expr": "N * 1000000 / (T * G)",
+        "unit": "axons",
+        "normal": [
+          4000,
+          25000
+        ],
+        "digits": 2
+      }
+    },
+    {
+      "id": "suprathreshold-margin",
+      "expr": {
+        "en": "\\Delta = \\log_{10} \\frac{C}{C_{thr}}"
+      },
+      "note": {
+        "en": "Smelling is not detecting: recognition typically needs 1-3 decades of concentration above the detection threshold. Below zero decades the odor is sub-threshold noise; above three it is overwhelming. Real thresholds span parts per trillion to parts per million by molecule — C_thr here is a mid-range odorant."
+      },
+      "vars": [
+        {
+          "k": "Δ",
+          "v": {
+            "en": "decades of concentration above the detection threshold"
+          }
+        },
+        {
+          "k": "C",
+          "v": {
+            "en": "odorant concentration at the epithelium (ppm)"
+          }
+        },
+        {
+          "k": "C_thr",
+          "v": {
+            "en": "detection threshold (~0.05 ppm for a mid-range odorant)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "Δ",
+        "inputs": {
+          "C": "@odor-concentration"
+        },
+        "expr": "log(C / 0.05) / 2.303",
+        "unit": "decades",
+        "normal": [
+          1,
+          3
+        ],
+        "digits": 2
+      }
+    },
+    {
+      "id": "dose-response",
+      "expr": {
+        "en": "f_{ORN} = f_{max} \\cdot \\frac{[O]^n}{[O]^n + K_{1/2}^n}"
+      },
+      "note": {
+        "en": "The receptor neuron's dose-response is a sigmoid on a log axis — Hill slope n ≈ 1-2, half-maximal in the µM-mM range. Far below K_1/2 firing tracks concentration almost linearly; far above it the receptor saturates, which is why 'more concentrated' stops meaning 'smellier'."
+      },
+      "vars": [
+        {
+          "k": "f_ORN",
+          "v": {
+            "en": "spike frequency of the receptor neuron (spikes/s)"
+          }
+        },
+        {
+          "k": "f_max",
+          "v": {
+            "en": "saturated firing (~80-100 spikes/s)"
+          }
+        },
+        {
+          "k": "[O]",
+          "v": {
+            "en": "odorant concentration at the cilia (µM)"
+          }
+        },
+        {
+          "k": "K_1/2",
+          "v": {
+            "en": "concentration giving half-maximal firing (µM)"
+          }
+        },
+        {
+          "k": "n",
+          "v": {
+            "en": "Hill coefficient ≈ 1-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-neuron-one-receptor",
+      "expr": {
+        "en": "1\\ \\text{ORN} \\to 1\\ \\text{OR} \\to 2\\ \\text{glomeruli}"
+      },
+      "note": {
+        "en": "Each neuron expresses exactly one receptor type — one axon, one glomerular line — so an odor is never one channel but a combinatorial pattern across ~400 lines. The brain reads the ratios across glomeruli, not the individual channels; that is how a handful of receptors discriminate an effectively unlimited odor space."
+      },
+      "vars": [
+        {
+          "k": "ORN",
+          "v": {
+            "en": "olfactory receptor neuron — replaced every 30-60 days"
+          }
+        },
+        {
+          "k": "OR",
+          "v": {
+            "en": "odorant receptor — a GPCR, one of ~400 functional types in humans"
+          }
+        },
+        {
+          "k": "glomeruli",
+          "v": {
+            "en": "one to two per receptor type per bulb — the smell map's pixels"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "head-strike-anosmia",
+      "label": {
+        "en": "Head strike — anosmia"
+      },
+      "values": {
+        "odor-concentration": 10,
+        "orn-pool": 8,
+        "airflow-rate": 20,
+        "adaptation-time": 30
+      },
+      "question": {
+        "en": "In a head-on collision, acceleration shears the fine CN I axons crossing the cribriform plate. The patient's smell will…"
+      },
+      "options": {
+        "en": [
+          "Vanish or blunt — the severed axons cannot carry the code, though regenerating neurons may partially rewire over months",
+          "Be lost permanently with zero chance of any recovery",
+          "Improve — fewer axons means less noise and a cleaner signal",
+          "Be unaffected — smell travels with the optic nerve"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "CN I axons are among the thinnest, most fragile fibers in the skull and shear against the hard cribriform plate in acceleration-deceleration injury. Because the receptor neurons regenerate every 30-60 days, recovery is possible when epithelium and bulb survive and new axons re-find their glomeruli — a process of months, not days. Classic exam link: cribriform plate fracture, anosmia, and CSF leaking through the nose."
+      },
+      "structure": "cn-i-olfactory"
+    },
+    {
+      "id": "post-viral-hyposmia",
+      "label": {
+        "en": "Post-viral hyposmia"
+      },
+      "values": {
+        "odor-concentration": 1,
+        "orn-pool": 5,
+        "airflow-rate": 15,
+        "adaptation-time": 45
+      },
+      "question": {
+        "en": "After a viral infection the olfactory neuron pool is halved. A fixed, above-threshold odor now…"
+      },
+      "options": {
+        "en": [
+          "Smells weaker — half the converging neurons means half the pooled signal at the glomerulus",
+          "Smells identical — a single neuron can carry the whole code",
+          "Smells stronger — the surviving neurons fire faster to compensate",
+          "Cannot be smelled at all until every neuron regenerates"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Convergence is the amplifier: thousands of like-typed neurons average into one glomerular line, lifting faint signals out of noise. Halve the pool and the same odorant drives a smaller mitral-cell response — a weaker percept and an effectively higher threshold. Because ORNs regenerate every 30-60 days, post-viral hyposmia often — though not always — recovers over weeks to months."
+      },
+      "structure": "olfactory-epithelium"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "Which sensory system's first cortical relay bypasses the thalamus?"
+      },
+      "options": {
+        "en": [
+          "Olfaction — mitral cells project straight to piriform cortex and limbic structures",
+          "Vision",
+          "Hearing",
+          "Touch"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Every other sense hands its first cortical relay to the thalamus — lateral geniculate (vision), medial geniculate (hearing), ventral posterior (touch). Olfaction goes bulb to piriform cortex, amygdala and hippocampus directly; the thalamus only joins later, via the mediodorsal nucleus to orbitofrontal cortex, for conscious identification."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "The second messenger that opens the CNG channel in olfactory transduction is…"
+      },
+      "options": {
+        "en": [
+          "cAMP — made by adenylyl cyclase III downstream of Golf",
+          "IP3",
+          "cGMP",
+          "Ca²⁺ — it is a first messenger here, not a second"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "OR to Golf to adenylyl cyclase III to cAMP to CNG channel. Ca²⁺ enters THROUGH the channel as the depolarizing current, then feeds back via calmodulin to desensitize the very channel that let it in — signal and brake in one ion."
+      }
+    },
+    {
+      "id": "sc-s3",
+      "question": {
+        "en": "Roughly how often is your stock of olfactory receptor neurons replaced?"
+      },
+      "options": {
+        "en": [
+          "Every 30-60 days, from basal stem cells",
+          "Every 5-7 days, like gut epithelium",
+          "Every decade or so",
+          "Never — olfactory neurons are lifelong"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "30-60 days — one of the few neuronal populations the adult body routinely regenerates. It is why smell can recover after infections that would permanently silence other sensory neurons, and why newborn axons must continuously re-navigate to their correct glomeruli."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "Olfaction is the one sense whose first cortical relay skips the thalamus — smell reaches cortex and limbic structures directly, which is why it tugs at memory and emotion.",
+      "Transduction is a GPCR story — OR to Golf to ACIII to cAMP to CNG channel — and Ca²⁺-calmodulin turns the gain back down within seconds.",
+      "The receptor neurons are disposable: replaced every 30-60 days by basal stem cells, yet the glomerular map they rewire into stays stable."
+    ]
+  }
+}

@@ -1,0 +1,614 @@
+{
+ "topic": "gas-exchange-transport",
+ "title": {
+  "en": "Gas Exchange & Transport — Gradient to Hemoglobin"
+ },
+ "system": "respiratory",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "respiratory-map",
+ "summary": {
+  "en": "Oxygen travels by pure diffusion down a partial-pressure staircase, then rides hemoglobin's cooperative curve out to the tissues. Set inspired oxygen, ventilation, hemoglobin and affinity, and three calculators trace the whole chain — alveolar PO2, arterial content, whole-body delivery. Then break each link in turn: altitude, anemia, carbon monoxide, hyperventilation, and find the bottleneck."
+ },
+ "objectives": {
+  "en": [
+   "Compute alveolar PO2 with the alveolar gas equation, including the CO2 correction.",
+   "Explain the sigmoid oxygen–hemoglobin curve and its shifts with pH, temperature and 2,3-BPG.",
+   "Trace carbon dioxide transport as bicarbonate and couple the Bohr and Haldane effects."
+  ]
+ },
+ "params": [
+  {
+   "id": "fio2",
+   "label": {
+    "en": "Inspired O2 fraction"
+   },
+   "unit": "%",
+   "min": 10,
+   "max": 100,
+   "step": 1,
+   "default": 21
+  },
+  {
+   "id": "va",
+   "label": {
+    "en": "Alveolar ventilation"
+   },
+   "unit": "L/min",
+   "min": 2,
+   "max": 12,
+   "step": 0.5,
+   "default": 4.8,
+   "normal": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "hb",
+   "label": {
+    "en": "Hemoglobin"
+   },
+   "unit": "g/dL",
+   "min": 8,
+   "max": 18,
+   "step": 0.5,
+   "default": 15,
+   "normal": [
+    12,
+    17
+   ]
+  },
+  {
+   "id": "p50",
+   "label": {
+    "en": "O2–Hb affinity (P50)"
+   },
+   "unit": "mmHg",
+   "min": 20,
+   "max": 40,
+   "step": 1,
+   "default": 27,
+   "normal": [
+    24,
+    30
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "ventilation-sets-stage",
+   "label": {
+    "en": "Ventilation sets the stage"
+   },
+   "narration": {
+    "en": "About 4.8 litres of air per minute reach the alveoli at rest, and only the fresh share of each breath matters — the rest is dead space already loaded with CO2. Ventilation continuously restocks alveolar oxygen and washes out carbon dioxide, holding alveolar gas nearly constant between breaths. Breathe harder and CO2 falls; hypoventilate, and everything downstream on this bench slides with it."
+   },
+   "duration": 6,
+   "highlight": [
+    "lungs"
+   ],
+   "diagram": [
+    "lungs",
+    "alveoli"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "blood-air-barrier",
+   "label": {
+    "en": "The blood–air barrier"
+   },
+   "narration": {
+    "en": "Between alveolar gas and capillary blood sits the respiratory membrane: type I alveolar cells and capillary endothelium fused into a sheet roughly half a micrometre thick, spread over a surface the size of a tennis court. Oxygen crosses it down a gradient of about 60 mmHg; carbon dioxide returns down a far gentler gradient of about 5 mmHg, moving as easily as it does because it is some twenty times more soluble."
+   },
+   "duration": 7,
+   "highlight": [
+    "alveoli",
+    "respiratory-membrane"
+   ],
+   "diagram": [
+    "alveoli"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "vq-matching",
+   "label": {
+    "en": "Matching flow to flow"
+   },
+   "narration": {
+    "en": "Perfusion must match ventilation, and where it does not, the body notices. Over-ventilated alveoli waste their gradient on blood that is already nearly full; under-ventilated ones let venous blood slip past unventilated membrane — an effective shunt. The lung's answer is hypoxic vasoconstriction: arterioles tighten where oxygen is low, redirecting blood toward the alveoli that are actually working."
+   },
+   "duration": 7,
+   "highlight": [
+    "lungs",
+    "alveoli"
+   ],
+   "diagram": [
+    "lungs",
+    "alveoli"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "loading-hemoglobin",
+   "label": {
+    "en": "Loading the hemoglobin"
+   },
+   "narration": {
+    "en": "Dissolved oxygen alone would carry a few millilitres per litre of blood — nowhere near the roughly 250 millilitres per minute the body burns at rest. Hemoglobin solves the problem: each molecule carries four heme groups that bind oxygen cooperatively, and each gram of hemoglobin holds about 1.34 millilitres of O2. Fifteen grams per decilitre turns thin plasma into a twenty-millilitre-per-decilitre oxygen tanker."
+   },
+   "duration": 7,
+   "highlight": [
+    "lungs"
+   ],
+   "diagram": [
+    "alveoli",
+    "lungs"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "sigmoid-curve",
+   "label": {
+    "en": "The sigmoid curve and its shifts"
+   },
+   "narration": {
+    "en": "Plot saturation against PO2 and hemoglobin draws its famous lazy-S. The plateau above a PO2 of about 60 mmHg means blood loads almost fully even when alveolar oxygen dips; the steep middle means working tissue, down at 20 to 40 mmHg, strips oxygen away with only a small pressure change. Acid, heat and 2,3-BPG push the curve right — unloading harder; alkalosis and cold pull it left — hoarding."
+   },
+   "duration": 8,
+   "highlight": [
+    "lungs",
+    "alveoli"
+   ],
+   "diagram": [
+    "lungs"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "co2-bicarbonate",
+   "label": {
+    "en": "CO2 rides as bicarbonate"
+   },
+   "narration": {
+    "en": "Carbon dioxide travels mostly in disguise. In the red cell, carbonic anhydrase hydrates CO2 into carbonic acid, which splits into bicarbonate and a proton; the bicarbonate exports into plasma in exchange for chloride — the chloride shift — while hemoglobin buffers the proton. Roughly seventy percent of CO2 rides this way, about twenty percent binds hemoglobin directly as carbamino compounds, and only a few percent dissolve freely."
+   },
+   "duration": 7,
+   "highlight": [
+    "alveoli",
+    "lungs"
+   ],
+   "diagram": [
+    "alveoli",
+    "lungs"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "bohr-haldane",
+   "label": {
+    "en": "Bohr and Haldane, coupled"
+   },
+   "narration": {
+    "en": "The two gases are handcuffed together. In acid, CO2-rich tissue, the oxygen curve shifts right — the Bohr effect — forcing hemoglobin to unload exactly where it matters most. In the lungs, oxygenation shoves protons and CO2 off hemoglobin — the Haldane effect — so the very breath that loads oxygen simultaneously unloads carbon dioxide. One protein, two passengers, a single coupled exchange."
+   },
+   "duration": 7,
+   "highlight": [
+    "alveoli",
+    "respiratory-membrane"
+   ],
+   "diagram": [
+    "alveoli"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "delivery-bottom-line",
+   "label": {
+    "en": "The bottom line: delivery"
+   },
+   "narration": {
+    "en": "What the tissues actually receive is arterial content times cardiac output — normally about twenty millilitres per decilitre times five litres per minute, roughly a litre of oxygen every minute against a resting consumption of 250 millilitres. That four-fold margin is why anemia and altitude are tolerated on the couch and exposed by stairs. Follow the calculators: PAO2 sets saturation, saturation times hemoglobin sets content, content times flow sets delivery."
+   },
+   "duration": 7,
+   "highlight": [
+    "lungs",
+    "diaphragm"
+   ],
+   "diagram": [
+    "lungs",
+    "diaphragm"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  }
+ ],
+ "formulas": [
+  {
+   "id": "alveolar-gas",
+   "expr": {
+    "en": "PAO2 = FiO2 × (760 − 47) − PaCO2 ÷ 0.8"
+   },
+   "note": {
+    "en": "The alveolar gas equation. Barometric pressure minus water vapour leaves the dry inspired pressure; subtract the CO2 share — PaCO2 over the respiratory quotient R = 0.8 — and you get the oxygen tension actually available at the alveolus. This model couples PaCO2 to the ventilation slider (PaCO2 ≈ 40 × 4.8/VA), exactly as in life, so hypoventilation poisons PAO2: at the default VA of 4.8 L/min, PaCO2 is 40 mmHg and PAO2 ≈ 100 mmHg on room air."
+   },
+   "vars": [
+    {
+     "k": "PAO2",
+     "v": {
+      "en": "alveolar oxygen partial pressure, mmHg"
+     }
+    },
+    {
+     "k": "FiO2",
+     "v": {
+      "en": "inspired oxygen fraction slider, % (21 = room air)"
+     }
+    },
+    {
+     "k": "760 − 47",
+     "v": {
+      "en": "dry inspired pressure at sea level, mmHg"
+     }
+    },
+    {
+     "k": "PaCO2",
+     "v": {
+      "en": "arterial CO2, estimated as 40 × 4.8/VA — rises when ventilation falls"
+     }
+    },
+    {
+     "k": "R = 0.8",
+     "v": {
+      "en": "respiratory quotient: CO2 produced per O2 consumed"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PAO2",
+    "inputs": {
+     "fio2": "@fio2",
+     "va": "@va"
+    },
+    "expr": "fio2/100 * 713 - (40 * 4.8 / va) / 0.8",
+    "unit": "mmHg",
+    "normal": [
+     80,
+     100
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "dissociation-curve",
+   "expr": {
+    "en": "SaO2 = 100 ÷ (1 + (P50 ÷ PO2)^2.7)"
+   },
+   "note": {
+    "en": "The Hill equation compresses the whole sigmoid curve into one line: 2.7 is the cooperativity coefficient of adult hemoglobin, and P50 — the PO2 at half saturation, normally 26–27 mmHg — positions the curve. A high P50 is a right-shifted, unloading-friendly curve; a low P50 is the left-shifted hoarder seen in alkalosis, cold, and carbon-monoxide-shaped states."
+   },
+   "vars": [
+    {
+     "k": "SaO2",
+     "v": {
+      "en": "hemoglobin oxygen saturation, %"
+     }
+    },
+    {
+     "k": "P50",
+     "v": {
+      "en": "PO2 at 50% saturation — the affinity slider; higher = right shift"
+     }
+    },
+    {
+     "k": "n = 2.7",
+     "v": {
+      "en": "Hill cooperativity coefficient of adult hemoglobin"
+     }
+    },
+    {
+     "k": "PO2",
+     "v": {
+      "en": "capillary oxygen tension, approximated here as 0.9 × PAO2 (normal A–a gradient)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arterial-content",
+   "expr": {
+    "en": "CaO2 = 1.34 × Hb × SaO2 + 0.003 × PAO2"
+   },
+   "note": {
+    "en": "Arterial oxygen content: the hemoglobin-bound bulk — 1.34 mL of O2 per gram — plus the trivial dissolved fraction, 0.003 mL/dL per mmHg. Saturation and PAO2 are computed inside this calculator from the Hill equation with the A–a correction, so it responds to all four sliders at once. Normal content is 16–20 mL/dL."
+   },
+   "vars": [
+    {
+     "k": "CaO2",
+     "v": {
+      "en": "arterial oxygen content, mL/dL (normal 16–20)"
+     }
+    },
+    {
+     "k": "1.34",
+     "v": {
+      "en": "Hüfner constant — mL of O2 carried per gram of hemoglobin"
+     }
+    },
+    {
+     "k": "Hb",
+     "v": {
+      "en": "hemoglobin slider, g/dL"
+     }
+    },
+    {
+     "k": "SaO2",
+     "v": {
+      "en": "Hill-equation saturation at 0.9 × PAO2, %"
+     }
+    },
+    {
+     "k": "0.003",
+     "v": {
+      "en": "dissolved oxygen per mmHg of PO2, mL/dL"
+     }
+    }
+   ],
+   "calc": {
+    "result": "CaO2",
+    "inputs": {
+     "hb": "@hb",
+     "fio2": "@fio2",
+     "va": "@va",
+     "p50": "@p50"
+    },
+    "expr": "1.34 * hb * (100 / (1 + pow(p50 / (0.9 * (fio2/100 * 713 - (40 * 4.8 / va) / 0.8)), 2.7))) / 100 + 0.003 * (fio2/100 * 713 - (40 * 4.8 / va) / 0.8)",
+    "unit": "mL/dL",
+    "normal": [
+     16,
+     20
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "oxygen-delivery",
+   "expr": {
+    "en": "DO_2 = C_{aO_2} \\times CO"
+   },
+   "note": {
+    "en": "Delivery is content times flow. With cardiac output fixed at 5 L/min (50 dL/min), a normal 19–20 mL/dL content delivers roughly a litre of oxygen per minute against a resting consumption of 250 mL. When DO2 falls toward consumption — by anemia, altitude, or a failing pump — there is no margin left anywhere in the chain Units: resting cardiac output ≈ 5 L/min."
+   },
+   "vars": [
+    {
+     "k": "DO2",
+     "v": {
+      "en": "oxygen delivery, mL/min"
+     }
+    },
+    {
+     "k": "CaO2",
+     "v": {
+      "en": "arterial oxygen content from the calculator above, mL/dL"
+     }
+    },
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output, fixed at 5 L/min = 50 dL/min for the unit arithmetic"
+     }
+    }
+   ],
+   "calc": {
+    "result": "DO2",
+    "inputs": {
+     "hb": "@hb",
+     "fio2": "@fio2",
+     "va": "@va",
+     "p50": "@p50"
+    },
+    "expr": "50 * (1.34 * hb * (100 / (1 + pow(p50 / (0.9 * (fio2/100 * 713 - (40 * 4.8 / va) / 0.8)), 2.7))) / 100 + 0.003 * (fio2/100 * 713 - (40 * 4.8 / va) / 0.8))",
+    "unit": "mL/min",
+    "normal": [
+     900,
+     1100
+    ],
+    "digits": 0
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "altitude-hypoxia",
+   "label": {
+    "en": "High altitude — thin air"
+   },
+   "values": {
+    "fio2": 13,
+    "va": 8,
+    "hb": 15,
+    "p50": 27
+   },
+   "question": {
+    "en": "You land at 3,500 m, where inspired oxygen is equivalent to about 13%, and you compensate by breathing harder (VA 8 L/min). Predict the chain."
+   },
+   "options": {
+    "en": [
+     "PAO2 falls to ~63 mmHg and saturation to ~88% — hypoxemia that hyperventilation only partly buys back",
+     "PAO2 rises above 100, because hyperventilation adds oxygen",
+     "Saturation stays 96% — the curve's plateau protects completely",
+     "Hypoxemia is impossible if hemoglobin is normal"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Thin air cuts the inspired term, but doubling ventilation halves the CO2 term: PAO2 = 0.13 × 713 − 30 ≈ 63 mmHg instead of the low 40s it would reach breathing normally up there. Saturation lands near 88%, on the steep part of the curve, and delivery slips to roughly 890 mL/min. Over weeks, erythropoietin raises hemoglobin and rising 2,3-BPG shifts the curve right: acclimatization."
+   },
+   "structure": "lungs"
+  },
+  {
+   "id": "anemia",
+   "label": {
+    "en": "Anemia — the oximeter's blind spot"
+   },
+   "values": {
+    "fio2": 21,
+    "va": 4.8,
+    "hb": 8,
+    "p50": 27
+   },
+   "question": {
+    "en": "Chronic blood loss leaves hemoglobin at 8 g/dL with healthy lungs. The pulse oximeter reads…"
+   },
+   "options": {
+    "en": [
+     "SaO2 ~96% — normal saturation, but CaO2 collapses to ~10.6 mL/dL",
+     "SaO2 ~60% — the oximeter shows the anemia directly",
+     "CaO2 stays normal because saturation is normal",
+     "PAO2 falls, because there is less hemoglobin in the blood"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Anemia is a content disease, not a pressure disease. PAO2 and saturation remain normal — the carriers that remain are fully loaded — but at 8 g/dL there are barely half as many of them: CaO2 ≈ 10.6 mL/dL and delivery ≈ 530 mL/min. A pulse oximeter will read a reassuring 96% while the patient is pale and breathless on the stairs."
+   },
+   "structure": "alveoli"
+  },
+  {
+   "id": "co-left-shift",
+   "label": {
+    "en": "Carbon monoxide — the left-shifted curve"
+   },
+   "values": {
+    "fio2": 21,
+    "va": 4.8,
+    "hb": 15,
+    "p50": 20
+   },
+   "question": {
+    "en": "Carbon monoxide left-shifts the curve (model P50 = 20 mmHg) and saturation reads high. Why is the tissue still starving?"
+   },
+   "options": {
+    "en": [
+     "The left-shifted curve clamps oxygen onto hemoglobin — loading is fine, unloading at tissue PO2 is crippled",
+     "Saturation falls, so no oxygen loads in the lungs",
+     "PAO2 collapses below 60 mmHg",
+     "Hemoglobin concentration drops within minutes"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "With P50 near 20, the model reports about 98% saturation — deceptively healthy. But the same high affinity that loads hemoglobin greedily in the lungs refuses to let go in the tissues, where PO2 sits at 20–40 mmHg on the steep slope. Real carbon monoxide is crueler still: it occupies binding sites outright, and standard oximetry cannot tell COHb from O2Hb — treat with 100% oxygen or hyperbaric pressure."
+   },
+   "structure": "respiratory-membrane"
+  },
+  {
+   "id": "hyperventilation",
+   "label": {
+    "en": "Hyperventilation — you can't buy oxygen"
+   },
+   "values": {
+    "fio2": 21,
+    "va": 10,
+    "hb": 15,
+    "p50": 27
+   },
+   "question": {
+    "en": "An anxious patient doubles alveolar ventilation (VA 10 L/min). What does the oxygen chain do?"
+   },
+   "options": {
+    "en": [
+     "PAO2 rises to ~125 mmHg but saturation barely moves — hemoglobin was already nearly full",
+     "Delivery doubles along with ventilation",
+     "PAO2 falls, because CO2 is being exhaled",
+     "The curve right-shifts and tissue unloading improves"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Blowing off CO2 drops PaCO2 to about 19 mmHg, so PAO2 climbs to 0.21 × 713 − 24 ≈ 126 mmHg — but the curve's plateau means saturation only inches from 96% toward 98%. Hyperventilation cannot purchase meaningful oxygen; its real costs are respiratory alkalosis and a left-shifted curve that actually hampers unloading, plus the tingling of hypocapnia."
+   },
+   "structure": "lungs"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "The respiratory membrane averages about how thick?"
+   },
+   "options": {
+    "en": [
+     "~0.5 µm",
+     "~5 µm",
+     "~50 µm",
+     "~0.05 µm"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Fused alveolar and capillary walls total roughly half a micrometre — thin enough that oxygen crosses comfortably within the fraction of a second a red cell spends in a pulmonary capillary, and thin enough that fluid or fibrosis quickly matters."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Most carbon dioxide in venous blood is carried as…"
+   },
+   "options": {
+    "en": [
+     "Bicarbonate in plasma, after the chloride shift",
+     "Dissolved gas",
+     "Carbaminohemoglobin",
+     "Carbonic acid inside red cells"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "About seventy percent rides as bicarbonate generated by red-cell carbonic anhydrase and exported to plasma in exchange for chloride; roughly twenty percent binds hemoglobin as carbamino compounds, and only a few percent travel dissolved — the same few percent that drive the ventilatory drive."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Which change shifts the oxygen–hemoglobin curve to the RIGHT?"
+   },
+   "options": {
+    "en": [
+     "Fever, acidosis, or rising 2,3-BPG",
+     "Hypothermia",
+     "Respiratory alkalosis",
+     "Carbon monoxide binding"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Acid (the Bohr effect), heat and 2,3-BPG all destabilize the oxygen-bound state, raising P50 and helping hemoglobin unload in needy tissue. Cold, alkalosis and carbon monoxide do the opposite — a left shift that hoards oxygen precisely where it is needed."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Oxygen moves by gradient but travels by hemoglobin: PAO2 sets saturation, hemoglobin sets content, cardiac output sets delivery.",
+   "The sigmoid curve is the design: plateau for loading security, steep slope for unloading generosity — pH, temperature and 2,3-BPG reposition it.",
+   "O2 and CO2 exchange is one coupled event: the Bohr effect unloads oxygen in acid tissue, the Haldane effect unloads CO2 in oxygen-rich lungs."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "22.4-22.5",
+  "topic": "Gas Exchange and Transport of Gases"
+ }
+}

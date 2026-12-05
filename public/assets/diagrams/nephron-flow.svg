@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" role="img" aria-labelledby="t d" class="al-diagram">
+<title id="t">Nephron — filtrate path</title>
+<desc id="d">Nephron — filtrate path</desc>
+<style>
+  .al-bg { fill: none; }
+  .al-soft { fill: var(--al-diag-soft, #ece7db); }
+  .al-line { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .al-thin { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 3 4; }
+  .al-ink { fill: var(--al-diag-ink, #3a423b); }
+  .al-mut { fill: var(--al-diag-muted, #8b958c); }
+  .al-cap { font: 600 9px var(--font-sans, system-ui); fill: var(--al-diag-muted, #8b958c); letter-spacing: 0.06em; }
+  [data-struct] { fill: var(--al-diag-struct, #cfe8e4); stroke: var(--al-diag-struct-line, #0e8f86); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+  [data-struct]:hover { fill: var(--al-diag-struct-hot, #a8ddd6); }
+  .al-a { fill: var(--al-diag-art, #e2b3ad); stroke: var(--al-diag-art-line, #c25b52); }
+  .al-v { fill: var(--al-diag-ven, #b9c4e4); stroke: var(--al-diag-ven-line, #5a77c9); }
+  .al-bone { fill: var(--al-diag-bone, #f0e9d8); stroke: var(--al-diag-bone-line, #c9bfa5); }
+  .al-mus { fill: var(--al-diag-mus, #e7c1bb); stroke: var(--al-diag-mus-line, #c25b52); }
+  .al-ner { fill: var(--al-diag-ner, #f2e3b8); stroke: var(--al-diag-ner-line, #c1a23a); }
+  .al-org { fill: var(--al-diag-org, #ecd7d2); stroke: var(--al-diag-org-line, #b97a72); }
+  .al-lung { fill: var(--al-diag-lung, #f3d9dd); stroke: var(--al-diag-lung-line, #d69aa4); }
+  .al-liv { fill: var(--al-diag-liv, #d9b8a9); stroke: var(--al-diag-liv-line, #a6765f); }
+  .al-bra { fill: var(--al-diag-bra, #ecd9c9); stroke: var(--al-diag-bra-line, #b98d73); }
+</style>
+<text x="14" y="18" class="al-cap" text-anchor="start">FILTRATE PATH — GLOMERULUS TO CALYX</text><g data-struct="glomerulus" role="button" aria-label="Glomerulus — filter: ~180 L/day primary" tabindex="0"><g ><ellipse cx="60" cy="60" rx="24" ry="22" class="" /><path d="M48 60 C54 50, 62 50, 68 60 C62 70, 54 70, 48 60" class="al-thin" /><path d="M40 52 C34 58, 34 64, 40 70" class="al-a" /></g></g><g data-struct="pct" role="button" aria-label="PCT — reabsorbs ~65% (glucose, Na, water)" tabindex="0"><path d="M84 60 C92 54, 100 66, 108 60 C116 54, 124 66, 130 62" class="" /></g><g data-struct="loop-desc" role="button" aria-label="Descending limb — water leaves, filtrate concentrates" tabindex="0"><path d="M130 62 C138 70, 142 84, 138 102 C134 122, 130 140, 136 158" class="" /></g><g data-struct="loop-asc" role="button" aria-label="Ascending limb — salt out, water stays (diluting)" tabindex="0"><path d="M136 158 C142 142, 146 126, 142 110 C138 94, 134 84, 128 76" class="" /></g><g data-struct="dct" role="button" aria-label="DCT — fine tuning: Na/K, Ca" tabindex="0"><path d="M128 76 C120 70, 110 70, 102 74 C94 78, 86 76, 80 70" class="" /></g><g data-struct="cd" role="button" aria-label="Collecting duct — ADH decides the final volume" tabindex="0"><path d="M80 70 C76 90, 76 110, 74 130" class="" /><rect x="70" y="130" width="10" height="50" rx="3" class="" /></g><g data-struct="out" role="button" aria-label="To the calyx → ureter → bladder" tabindex="0"><path d="M74 180 L74 200" class="" /><ellipse cx="74" cy="210" rx="16" ry="12" class="al-soft" /></g><text x="190" y="40" class="al-cap" text-anchor="start">Net: 180 L filtered, ~1.5 L voided.</text><text x="190" y="60" class="al-cap" text-anchor="start">Reabsorption is the story.</text><text x="190" y="84" class="al-cap" text-anchor="start">ADH + aldosterone act here (dots).</text>
+</svg>

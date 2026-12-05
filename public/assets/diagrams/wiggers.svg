@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" role="img" aria-labelledby="t d" class="al-diagram">
+<title id="t">Cardiac cycle — Wiggers diagram</title>
+<desc id="d">Cardiac cycle — Wiggers diagram</desc>
+<style>
+  .al-bg { fill: none; }
+  .al-soft { fill: var(--al-diag-soft, #ece7db); }
+  .al-line { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .al-thin { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 3 4; }
+  .al-ink { fill: var(--al-diag-ink, #3a423b); }
+  .al-mut { fill: var(--al-diag-muted, #8b958c); }
+  .al-cap { font: 600 9px var(--font-sans, system-ui); fill: var(--al-diag-muted, #8b958c); letter-spacing: 0.06em; }
+  [data-struct] { fill: var(--al-diag-struct, #cfe8e4); stroke: var(--al-diag-struct-line, #0e8f86); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+  [data-struct]:hover { fill: var(--al-diag-struct-hot, #a8ddd6); }
+  .al-a { fill: var(--al-diag-art, #e2b3ad); stroke: var(--al-diag-art-line, #c25b52); }
+  .al-v { fill: var(--al-diag-ven, #b9c4e4); stroke: var(--al-diag-ven-line, #5a77c9); }
+  .al-bone { fill: var(--al-diag-bone, #f0e9d8); stroke: var(--al-diag-bone-line, #c9bfa5); }
+  .al-mus { fill: var(--al-diag-mus, #e7c1bb); stroke: var(--al-diag-mus-line, #c25b52); }
+  .al-ner { fill: var(--al-diag-ner, #f2e3b8); stroke: var(--al-diag-ner-line, #c1a23a); }
+  .al-org { fill: var(--al-diag-org, #ecd7d2); stroke: var(--al-diag-org-line, #b97a72); }
+  .al-lung { fill: var(--al-diag-lung, #f3d9dd); stroke: var(--al-diag-lung-line, #d69aa4); }
+  .al-liv { fill: var(--al-diag-liv, #d9b8a9); stroke: var(--al-diag-liv-line, #a6765f); }
+  .al-bra { fill: var(--al-diag-bra, #ecd9c9); stroke: var(--al-diag-bra-line, #b98d73); }
+</style>
+<text x="14" y="18" class="al-cap" text-anchor="start">CARDIAC CYCLE — PRESSURES AND VOLUME (WIGGERS)</text><line x1="60" y1="40" x2="60" y2="190" class="al-line" /><line x1="60" y1="190" x2="480" y2="190" class="al-line" /><text x="10" y="44" class="al-cap" text-anchor="start">mmHg</text><text x="486" y="194" class="al-cap" text-anchor="start">t</text><g data-struct="atrial-systole" role="button" aria-label="Atrial systole — the last 20% of filling, “a” kick" tabindex="0"><rect x="85.2" y="40" width="33.6" height="150" rx="3" class="al-soft" opacity="0.5"/></g><g data-struct="ivc" role="button" aria-label="Isovolumic contraction — both valves shut, pressure climbs, volume fixed" tabindex="0"><rect x="118.8" y="40" width="54.6" height="150" rx="3" class="al-soft" opacity="0.5"/></g><g data-struct="ejection" role="button" aria-label="Ejection — aortic valve open, rapid then reduced" tabindex="0"><rect x="173.4" y="40" width="147" height="150" rx="3" class="al-soft" opacity="0.5"/></g><g data-struct="ivd" role="button" aria-label="Isovolumic relaxation — pressure falls, volume fixed again" tabindex="0"><rect x="320.4" y="40" width="42" height="150" rx="3" class="al-soft" opacity="0.5"/></g><g data-struct="rapid-filling" role="button" aria-label="Rapid + diastasis filling — elastic recoil sucks blood in" tabindex="0"><rect x="362.4" y="40" width="117.6" height="150" rx="3" class="al-soft" opacity="0.5"/></g><path d="M 60 150 C 81 150, 85.2 138, 110.4 136 L 118.80000000000001 132 C 144 128, 160.8 120, 173.4 96 C 202.8 66, 249 58, 291 60 L 320.4 74 C 333 90, 345.6 116, 362.4 132 L 396 142 C 438 148, 459 150, 480 150" class="al-a" stroke-width="2.4"/><path d="M 60 158 C 102 158, 270 158, 320.4 158" class="al-thin" /><path d="M 60 118 C 102 118, 144 112, 173.4 88 C 228 56, 291 52, 320.4 56 C 354 62, 396 104, 438 116 L 480 118" class="al-ner" stroke-width="2"/><path d="M 60 66 L 118.80000000000001 60 L 173.4 60 L 270 120 L 320.4 150 L 362.4 150 L 480 70" class="al-v" stroke-width="2"/><text x="14" y="34" class="al-cap" text-anchor="start">red: LV pressure · gold: aorta · blue: LV volume (inverted)</text><text x="85.2" y="204" class="al-cap" text-anchor="start">AS</text><text x="123" y="204" class="al-cap" text-anchor="start">IVC</text><text x="219.6" y="204" class="al-cap" text-anchor="start">EJECTION</text><text x="328.8" y="204" class="al-cap" text-anchor="start">IVR</text><text x="387.6" y="204" class="al-cap" text-anchor="start">FILLING</text><circle cx="118.8" cy="44" r="3" class="al-mut" /><circle cx="320.4" cy="44" r="3" class="al-mut" /><text x="110.4" y="38" class="" text-anchor="end">S1</text><text x="320.4" y="38" class="al-cap" text-anchor="start">S2</text>
+</svg>

@@ -1,0 +1,842 @@
+{
+ "topic": "bile-liver-transport",
+ "title": {
+  "en": "Bile & the Enterohepatic Loop — Recycling Detergent"
+ },
+ "system": "digestive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "digestion-path-diagram",
+ "summary": {
+  "en": "The liver brews a detergent from cholesterol, the gallbladder concentrates it, the duodenum spends it on fat, and the ileum steals 95% back — the same 3-gram pool of bile salts loops through the gut 6-8 times a day. This lab follows the loop, traces bilirubin from dead red cells to the brown of stool, and splits jaundice into its pre-hepatic, hepatic and post-hepatic signatures using live calculators."
+ },
+ "objectives": {
+  "en": [
+   "Trace a bile salt from hepatocyte synthesis to ileal reclamation and back.",
+   "Follow bilirubin from heme breakdown to stool pigment and urine urobilin.",
+   "Classify jaundice as pre-hepatic, hepatic or post-hepatic from lab values."
+  ]
+ },
+ "params": [
+  {
+   "id": "bile-pool",
+   "label": {
+    "en": "Bile salt pool"
+   },
+   "unit": "g",
+   "min": 1,
+   "max": 6,
+   "step": 0.1,
+   "default": 3,
+   "normal": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "cycles-per-day",
+   "label": {
+    "en": "Enterohepatic cycles"
+   },
+   "unit": "/day",
+   "min": 2,
+   "max": 12,
+   "step": 0.5,
+   "default": 6.5,
+   "normal": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "recycle-fraction",
+   "label": {
+    "en": "Ileal reclamation"
+   },
+   "unit": "fraction",
+   "min": 0.5,
+   "max": 0.99,
+   "step": 0.01,
+   "default": 0.96,
+   "normal": [
+    0.93,
+    0.98
+   ]
+  },
+  {
+   "id": "rbc-turnover",
+   "label": {
+    "en": "Red cell breakdown"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 4,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.4
+   ]
+  },
+  {
+   "id": "hepatic-uptake",
+   "label": {
+    "en": "Hepatic conjugation"
+   },
+   "unit": "%",
+   "min": 5,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    70,
+    100
+   ]
+  },
+  {
+   "id": "duct-patency",
+   "label": {
+    "en": "Bile duct patency"
+   },
+   "unit": "fraction",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cholesterol-source",
+   "label": {
+    "en": "Brewing detergent from cholesterol"
+   },
+   "narration": {
+    "en": "A hepatocyte takes cholesterol — the molecule every cardiologist warns you about — and oxidises it into bile acid through a cascade whose first and rate-limiting step is 7-alpha-hydroxylase (CYP7A1). This is not a side reaction: converting cholesterol to bile salts and discarding them in stool is the only significant route by which the body permanently eliminates cholesterol. The enzyme listens to the portal vein: bile salts returning from the gut repress it, so synthesis drops when recycling works and surges when it fails. Roughly a litre of bile flows out of the canaliculi each day, an alkaline (pH 7.6-8.6) mix of bile salts, phospholipid, cholesterol, bicarbonate and pigment."
+   },
+   "duration": 7,
+   "highlight": [
+    "liver",
+    "hepatic-lobules",
+    "portal-triad"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "gallbladder-store",
+   "label": {
+    "en": "The gallbladder concentrates the stock"
+   },
+   "narration": {
+    "en": "Between meals the hepatopancreatic sphincter (sphincter of Oddi) stays closed, and the thin hepatic bile is diverted up the cystic duct into the gallbladder. There the mucosa pumps out sodium and water, concentrating bile salts five- to ten-fold until a 30-50 mL pear holds essentially the whole bile salt pool. This is why cholecystectomy is survivable without drama: the pool still cycles, only unconcentrated — fat tolerance drops but does not vanish. Ask a gallbladder patient about a fried meal and you will hear what a contracting gallbladder against a stone feels like."
+   },
+   "duration": 6,
+   "highlight": [
+    "gallbladder",
+    "bile-duct",
+    "liver"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "duodenal-release",
+   "label": {
+    "en": "CCK fires the dose"
+   },
+   "narration": {
+    "en": "Fat and protein in the duodenum make I cells release cholecystokinin, and CCK writes three orders at once: the gallbladder contracts, the sphincter of Oddi relaxes, and the pancreas is told to send enzymes. Concentrated bile floods the duodenum, where bile salts act as detergents — their hydrophobic face binds fat, hydrophilic face binds water, shattering a big globule into a fine emulsion whose surface area has multiplied a thousand-fold. Lipase cannot attack a fat lake, only a shoreline; bile builds the shoreline."
+   },
+   "duration": 7,
+   "highlight": [
+    "gallbladder",
+    "duodenum",
+    "pancreas"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.8
+  },
+  {
+   "id": "enterohepatic-loop",
+   "label": {
+    "en": "The ileum steals 95% back"
+   },
+   "narration": {
+    "en": "Bile salts are too valuable to waste. In the terminal ileum, the apical sodium-dependent bile acid transporter (ASBT) reclaims roughly 95% of them, and the portal vein delivers them straight back to the hepatocyte, whose NTCP carriers reload them into new bile. The same 2-4 gram pool spins 6-8 laps per day, moving over 20 grams of detergent on a 3-gram inventory. Break the loop — Crohn disease, ileal resection, bile-acid resins — and the liver must brew replacement from blood cholesterol while the colon receives raw bile salts that wring water out of its wall: bile acid diarrhea."
+   },
+   "duration": 8,
+   "highlight": [
+    "ileum",
+    "hepatic-portal-vein",
+    "liver",
+    "jejunum"
+   ],
+   "diagram": [
+    "ileum",
+    "absorb"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 0.6
+  },
+  {
+   "id": "bilirubin-line",
+   "label": {
+    "en": "Bilirubin: the pigment riding along"
+   },
+   "narration": {
+    "en": "Old red cells (lifespan about 120 days) are dismantled by macrophages in spleen and liver; heme oxygenase splits the porphyrin ring into biliverdin (green), which is reduced to bilirubin (yellow). Unconjugated bilirubin is lipid-soluble and rides albumin — the liver unloads it, glues on glucuronic acid with UGT1A1, and excretes the now water-soluble conjugate into bile. Gut bacteria then strip it again into urobilinogen: about a fifth is reabsorbed and re-excreted by the liver, a sliver escapes in urine as urobilin, and the rest oxidises to stercobilin — the brown of stool. Every color change in jaundice is a station on this line."
+   },
+   "duration": 8,
+   "highlight": [
+    "erythrocytes",
+    "kupffer-cells",
+    "liver",
+    "spleen"
+   ],
+   "diagram": [
+    "colon"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.5
+  },
+  {
+   "id": "jaundice-triage",
+   "label": {
+    "en": "Jaundice: where the pipeline broke"
+   },
+   "narration": {
+    "en": "Read jaundice as a plumbing diagram. Pre-hepatic (hemolysis): production overwhelms conjugation — unconjugated bilirubin rises, stool stays dark, urine urobilinogen increases, and the bilirubin itself never appears in urine because it is still albumin-bound. Hepatic (hepatitis, cirrhosis, Gilbert syndrome): uptake and conjugation fail — mixed fractions, dark urine, pale-ish stool. Post-hepatic (stone, tumor): conjugated bile is dammed behind the block and regurgitates into blood — dark urine, clay-colored stool (no stercobilin), itching from bile salts in skin. Gallstones form when bile is supersaturated with cholesterol — the lithogenic index — helped by nucleation and gallbladder stasis."
+   },
+   "duration": 8,
+   "highlight": [
+    "liver",
+    "gallbladder",
+    "bile-duct"
+   ],
+   "diagram": [
+    "colon"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "pool-turnover",
+   "expr": {
+    "en": "\\text{daily handling} = N_{\\text{pool}} \\times f_{\\text{cycles}}"
+   },
+   "note": {
+    "en": "The 2-4 gram bile salt pool cycles 6-8 times a day, so 12-30 grams of detergent move through the gut daily on a tiny inventory — the enterohepatic loop is the body's most aggressive recycling program."
+   },
+   "vars": [
+    {
+     "k": "pool",
+     "v": {
+      "en": "total bile salt inventory (g)"
+     }
+    },
+    {
+     "k": "cycles",
+     "v": {
+      "en": "enterohepatic laps per day"
+     }
+    },
+    {
+     "k": "daily handling",
+     "v": {
+      "en": "bile salt mass secreted per day (g)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "turnover",
+    "inputs": {
+     "Pool": "@bile-pool",
+     "C": "@cycles-per-day"
+    },
+    "expr": "Pool * C",
+    "unit": "g/day",
+    "normal": [
+     12,
+     30
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "synthesis-need",
+   "expr": {
+    "en": "synthesis = pool × cycles × (1 − reclamation)"
+   },
+   "note": {
+    "en": "Whatever the ileum fails to reclaim, the liver must rebuild from cholesterol — classically 0.2-0.6 g/day in health. Shut down reclamation and synthesis climbs toward grams per day: the drain statins and resins exploit."
+   },
+   "vars": [
+    {
+     "k": "synthesis",
+     "v": {
+      "en": "new bile salt made per day (g)"
+     }
+    },
+    {
+     "k": "reclamation",
+     "v": {
+      "en": "fraction recovered by the ileum (~0.95)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "synthesis",
+    "inputs": {
+     "Pool": "@bile-pool",
+     "C": "@cycles-per-day",
+     "R": "@recycle-fraction"
+    },
+    "expr": "Pool * C * (1 - R)",
+    "unit": "g/day",
+    "normal": [
+     0.2,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "cholesterol-exit",
+   "expr": {
+    "en": "\\text{cholesterol loss} \\approx \\text{bile-salt loss} + \\text{biliary cholesterol}"
+   },
+   "note": {
+    "en": "Bile carries cholesterol out two ways: dissolved in bile as free cholesterol, and rebuilt as bile salts. Together they make up essentially the body's only meaningful cholesterol exit — about a gram a day — which is why interrupting bile recycling lowers LDL."
+   },
+   "vars": [
+    {
+     "k": "bile-salt loss",
+     "v": {
+      "en": "bile salts escaping in stool (g/day)"
+     }
+    },
+    {
+     "k": "biliary cholesterol",
+     "v": {
+      "en": "free cholesterol secreted in bile"
+     }
+    }
+   ]
+  },
+  {
+   "id": "heme-to-bilirubin",
+   "expr": {
+    "en": "\\text{bilirubin} \\approx 0.035 \\times \\text{hemoglobin}"
+   },
+   "note": {
+    "en": "Heme oxygenase opens the porphyrin ring, releasing iron (recycled) and carbon monoxide and leaving biliverdin; biliverdin reductase then makes bilirubin. The 35 mg per gram ratio links hemolysis severity to the jaundice load the liver must conjugate Units: 1 g hemoglobin yields about 35 mg bilirubin."
+   },
+   "vars": [
+    {
+     "k": "hemoglobin",
+     "v": {
+      "en": "heme protein released by red cell breakdown (g)"
+     }
+    },
+    {
+     "k": "bilirubin",
+     "v": {
+      "en": "yellow pigment produced (mg)"
+     }
+    },
+    {
+     "k": "biliverdin",
+     "v": {
+      "en": "green intermediate of heme cleavage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bilirubin-production",
+   "expr": {
+    "en": "\\text{bilirubin} \\approx 250 \\times f_{\\text{turnover}}"
+   },
+   "note": {
+    "en": "A healthy adult makes 250-300 mg bilirubin daily, over 80% of it from aged red cells and the rest from ineffective erythropoiesis and other heme proteins. Multiply by the red-cell breakdown slider and watch the load the conjugation line must clear Units: baseline bilirubin production ≈ 250 mg/day."
+   },
+   "vars": [
+    {
+     "k": "bilirubin",
+     "v": {
+      "en": "daily bilirubin production (mg)"
+     }
+    },
+    {
+     "k": "turnover",
+     "v": {
+      "en": "red cell destruction multiplier (1 = normal)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "production",
+    "inputs": {
+     "T": "@rbc-turnover"
+    },
+    "expr": "250 * T",
+    "unit": "mg/day",
+    "normal": [
+     200,
+     300
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "serum-bilirubin-model",
+   "expr": {
+    "en": "total ≈ 0.55×turnover + 2.2×(1−patency) + 1.2×(1−conjugation/100)"
+   },
+   "note": {
+    "en": "Bench model of the three failure modes: hemolysis floods the unconjugated fraction, duct obstruction dams conjugated bilirubin back into blood, and failing hepatocytes cannot clear either. Scleral icterus becomes visible above about 2.5-3 mg/dL."
+   },
+   "vars": [
+    {
+     "k": "total",
+     "v": {
+      "en": "serum total bilirubin (mg/dL)"
+     }
+    },
+    {
+     "k": "patency",
+     "v": {
+      "en": "bile duct openness (1 = free)"
+     }
+    },
+    {
+     "k": "conjugation",
+     "v": {
+      "en": "hepatic UGT1A1 capacity (%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "serumTotal",
+    "inputs": {
+     "T": "@rbc-turnover",
+     "D": "@duct-patency",
+     "H": "@hepatic-uptake"
+    },
+    "expr": "0.55 * T + 2.2 * (1 - D) + 1.2 * (1 - H / 100)",
+    "unit": "mg/dL",
+    "normal": [
+     0.3,
+     1.2
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "urine-urobilinogen",
+   "expr": {
+    "en": "\\text{urine urobilinogen} \\approx 250 \\times 0.016 \\times f_{\\text{turnover}} \\times f_{\\text{patency}}"
+   },
+   "note": {
+    "en": "About 20% of colonic urobilinogen is reabsorbed and roughly 8% of that escapes hepatic re-excretion into urine (normal ≤4 mg/day). Hemolysis drives it up; complete obstruction starves the colon of bilirubin and flattens it to zero — one of the sharpest discriminations in the jaundice workup."
+   },
+   "vars": [
+    {
+     "k": "urine urobilinogen",
+     "v": {
+      "en": "urobilinogen excreted in urine (mg/day)"
+     }
+    },
+    {
+     "k": "patency",
+     "v": {
+      "en": "fraction of bilirubin reaching the gut"
+     }
+    }
+   ],
+   "calc": {
+    "result": "urineUro",
+    "inputs": {
+     "T": "@rbc-turnover",
+     "D": "@duct-patency"
+    },
+    "expr": "250 * T * 0.016 * D",
+    "unit": "mg/day",
+    "normal": [
+     0.5,
+     4
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "jaundice-thresholds",
+   "expr": {
+    "en": "\\text{visible icterus}\\colon \\text{bilirubin} > 2.5\\text{--}3"
+   },
+   "note": {
+    "en": "Elastin in the sclera has an affinity for bilirubin, so the eyes yellow first. Unconjugated bilirubin never reaches urine — it rides albumin and cannot cross the glomerulus — so any bilirubin in urine is conjugated and points hepatic or post-hepatic Units: visible icterus above 2.5–3 mg/dL; urine darkens only with conjugated bilirubin."
+   },
+   "vars": [
+    {
+     "k": "icterus",
+     "v": {
+      "en": "yellowing of sclera then skin"
+     }
+    },
+    {
+     "k": "conjugated",
+     "v": {
+      "en": "water-soluble, glucuronidated bilirubin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lithogenic-index",
+   "expr": {
+    "en": "CSI = \\frac{\\text{cholesterol}}{\\text{maximal soluble}}"
+   },
+   "note": {
+    "en": "Cholesterol is only soluble in bile inside mixed micelles of bile salt and lecithin. The cholesterol saturation index (Admirand-Small) compares what is there with what could dissolve: CSI > 1 means supersaturated bile, the first requirement for a cholesterol stone — the kind in 75% of gallstone disease The denominator is the maximal soluble cholesterol at the given bile-salt and lecithin concentrations."
+   },
+   "vars": [
+    {
+     "k": "CSI",
+     "v": {
+      "en": "cholesterol saturation index of bile"
+     }
+    },
+    {
+     "k": "lecithin",
+     "v": {
+      "en": "phospholipid that stiffens micelles"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gallbladder-concentration",
+   "expr": {
+    "en": "[\\text{bile salt}]_{\\text{gallbladder}} \\approx \\frac{N_{\\text{pool}}}{V_{\\text{storage}}}"
+   },
+   "note": {
+    "en": "The gallbladder holds 30-50 mL but concentrates hepatic bile five- to ten-fold, so the whole pool sits in one small sac at 40-90 mg/mL — around 100-200 mmol/L. That concentration is what a CCK squeeze delivers to a fatty meal."
+   },
+   "vars": [
+    {
+     "k": "storage volume",
+     "v": {
+      "en": "gallbladder capacity (~30-50 mL)"
+     }
+    },
+    {
+     "k": "pool",
+     "v": {
+      "en": "total bile salt inventory (g)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "concentration",
+    "inputs": {
+     "P": "@bile-pool",
+     "V": 40
+    },
+    "expr": "P / V * 1000",
+    "unit": "mg/mL",
+    "normal": [
+     40,
+     90
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "bile-flow-budget",
+   "expr": {
+    "en": "\\text{bile} = \\text{canalicular} + \\text{ductal}"
+   },
+   "note": {
+    "en": "About half of bile flow is bile-salt-dependent — each secreted bile salt drags water osmotically — and half is the bicarbonate-rich ductal secretion driven by secretin. Cholestasis of either arm shows up as conjugated bilirubin backing up Units: ≈ 1 L/day total — canalicular salt-pumped flow plus ductal HCO₃⁻-rich flow."
+   },
+   "vars": [
+    {
+     "k": "canalicular flow",
+     "v": {
+      "en": "hepatocyte-pumped fraction of bile"
+     }
+    },
+    {
+     "k": "ductal flow",
+     "v": {
+      "en": "HCO3-rich secretion from cholangiocytes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sequestrant-drain",
+   "expr": {
+    "en": "\\text{on-resin loss} = N_{\\text{pool}} \\times f_{\\text{cycles}} \\times (1 - 0.8)"
+   },
+   "note": {
+    "en": "Cholestyramine binds bile salts in the gut and holds reclamation to roughly 0.8, so the liver must synthesize grams per day — read the calculator above its normal range: that overshoot is the therapy, draining cholesterol from the blood into stool and dropping LDL 10-20%."
+   },
+   "vars": [
+    {
+     "k": "resin-bound loss",
+     "v": {
+      "en": "bile salt removed from recycling by the resin"
+     }
+    },
+    {
+     "k": "LDL",
+     "v": {
+      "en": "low-density lipoprotein cholesterol"
+     }
+    }
+   ],
+   "calc": {
+    "result": "resinLoss",
+    "inputs": {
+     "Pool": "@bile-pool",
+     "C": "@cycles-per-day",
+     "R": 0.8
+    },
+    "expr": "Pool * C * (1 - R)",
+    "unit": "g/day",
+    "normal": [
+     0.2,
+     1
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "stone-risk-triad",
+   "expr": {
+    "en": "\\text{stone risk} = \\text{supersaturation} \\times \\text{nucleation} \\times \\text{stasis}"
+   },
+   "note": {
+    "en": "Three hits make a stone: bile already supersaturated (CSI > 1), a nidus for crystals to nucleate on (mucin, sloughed cells), and a gallbladder that empties lazily — fasting, pregnancy and rapid weight loss all add the third term."
+   },
+   "vars": [
+    {
+     "k": "supersaturation",
+     "v": {
+      "en": "CSI above 1 — cholesterol exceeds micelle capacity"
+     }
+    },
+    {
+     "k": "stasis",
+     "v": {
+      "en": "sluggish gallbladder emptying"
+     }
+    }
+   ]
+  },
+  {
+   "id": "obstruction-signature",
+   "expr": {
+    "en": "\\text{post-hepatic} = \\uparrow \\text{conjugated} + \\text{pale stool} + \\text{dark urine}"
+   },
+   "note": {
+    "en": "The obstructed pattern in one line: conjugated bilirubin regurgitates into blood (dark urine), never reaches the colon (clay stool, absent urobilinogen), and retained bile salts deposit in skin — pruritus, often the earliest and worst symptom."
+   },
+   "vars": [
+    {
+     "k": "pale stool",
+     "v": {
+      "en": "stool lacking stercobilin pigment"
+     }
+    },
+    {
+     "k": "pruritus",
+     "v": {
+      "en": "itch from bile salts in the dermis"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "hemolysis-run",
+   "label": {
+    "en": "Hemolytic anemia — breakdown at 3.5×"
+   },
+   "values": {
+    "rbc-turnover": 3.5,
+    "duct-patency": 1,
+    "hepatic-uptake": 100,
+    "bile-pool": 3,
+    "cycles-per-day": 6.5,
+    "recycle-fraction": 0.96
+   },
+   "question": {
+    "en": "Red cell breakdown runs at 3.5× normal with a normal liver and open ducts. The urine and stool show…"
+   },
+   "options": {
+    "en": [
+     "Dark stool and high urine urobilinogen, but no bilirubin in urine — the pre-hepatic pattern",
+     "Pale stool with bilirubin in urine",
+     "Pale stool and absent urine urobilinogen",
+     "Normal color; hemolysis never changes pigments"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Flood the line with substrate and everything downstream brightens: conjugated bilirubin delivery to gut rises, stercobilin darkens stool, and reabsorbed urobilinogen lifts urine levels well past 4 mg/day. Unconjugated bilirubin stays albumin-bound, so urine stays free of bilirubin itself — the fingerprint of hemolysis."
+   },
+   "structure": "erythrocytes"
+  },
+  {
+   "id": "stone-run",
+   "label": {
+    "en": "A stone lodges in the common duct"
+   },
+   "values": {
+    "duct-patency": 0.1,
+    "rbc-turnover": 1,
+    "hepatic-uptake": 100,
+    "bile-pool": 3,
+    "cycles-per-day": 6.5,
+    "recycle-fraction": 0.96
+   },
+   "question": {
+    "en": "A cholesterol stone obstructs the bile duct (patency 0.1). Predict the classic triad of findings."
+   },
+   "options": {
+    "en": [
+     "Clay-colored stool, dark bilirubin-positive urine, itching",
+     "Dark stool with high urine urobilinogen",
+     "Unconjugated hyperbilirubinemia with normal stool",
+     "Blue sclera and pale urine"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Conjugated bile is dammed behind the stone: it regurgitates into blood (serum total above 2.5 mg/dL in the model, sclerae yellow) and leaks into urine, turning it tea-dark. No bilirubin reaches the colon, so no stercobilin — the stool goes clay-colored — and retained bile salts itch. Watch the urobilinogen calculator collapse toward zero."
+   },
+   "structure": "gallbladder"
+  },
+  {
+   "id": "ileal-resection-run",
+   "label": {
+    "en": "Terminal ileum resected — reclamation 0.5"
+   },
+   "values": {
+    "recycle-fraction": 0.5,
+    "cycles-per-day": 3,
+    "bile-pool": 1.6,
+    "rbc-turnover": 1,
+    "hepatic-uptake": 100,
+    "duct-patency": 1
+   },
+   "question": {
+    "en": "Crohn surgery removes the terminal ileum; reclamation falls to 50% and the pool shrinks. What follows?"
+   },
+   "options": {
+    "en": [
+     "Steatorrhea, bile acid diarrhea and a cholesterol drain — synthesis must surge",
+     "Cholesterol stones from excess recycling",
+     "Conjugated hyperbilirubinemia with pale stools",
+     "Nothing; the liver stores decades of bile salts"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "With half the detergent lost each lap, the pool collapses toward 1-2 g, fat slips through unemulsified (steatorrhea with fat-soluble vitamin loss), and colon-exposed bile salts pull water into the lumen. The liver answers by spending cholesterol on replacement bile salts — which is also why resins lower LDL."
+   },
+   "structure": "ileum"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "bl-sc1",
+   "question": {
+    "en": "Which bilirubin fraction can appear in urine, and why?"
+   },
+   "options": {
+    "en": [
+     "Conjugated only — glucuronidation makes it water-soluble and filterable",
+     "Unconjugated only — it is smaller",
+     "Both fractions equally",
+     "Neither; urine color comes only from urobilinogen"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Unconjugated bilirubin is tightly albumin-bound and lipid-soluble, so the glomerulus never sees it. Conjugated bilirubin is water-soluble; once plasma levels rise in hepatocellular or obstructive disease it spills into urine — which is why dark urine with pale stool points downstream of the hepatocyte."
+   }
+  },
+  {
+   "id": "bl-sc2",
+   "question": {
+    "en": "Why does bile acid synthesis matter to a patient watching their LDL?"
+   },
+   "options": {
+    "en": [
+     "Bile salts are built from cholesterol, so lost bile salts must be replaced from blood",
+     "Bile salts convert LDL to HDL in the liver",
+     "Bile acids bind LDL directly in plasma",
+     "Synthesis is unrelated to cholesterol"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Fecal bile salt loss is the body's one-way cholesterol exit. Divert bile acids from reabsorption — ileal disease, or deliberately with sequestrant resins — and the hepatocyte must draw on blood cholesterol (upregulating LDL receptors) to rebuild the pool, pulling LDL down 10-20%."
+   }
+  },
+  {
+   "id": "bl-sc3",
+   "question": {
+    "en": "A newborn with brisk hemolysis is at risk of kernicterus because…"
+   },
+   "options": {
+    "en": [
+     "Unconjugated bilirubin is lipid-soluble and crosses the immature blood-brain barrier",
+     "Conjugated bilirubin precipitates in neurons",
+     "Urobilinogen is neurotoxic",
+     "Bile salts dissolve myelin"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The same lipid solubility that keeps unconjugated bilirubin albumin-bound also lets free bilirubin dissolve into neural membranes when albumin is saturated. In newborns — immature conjugation, competitive bilirubin displacement, and a leaky barrier — it deposits in basal ganglia: kernicterus. Phototherapy converts it to water-soluble isomers for renal export."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "A 3-gram bile salt pool recycles 6-8 times daily — 95% reclaimed by the terminal ileum.",
+   "Bilirubin is a heme waste product made water-soluble only by hepatic glucuronidation.",
+   "Jaundice splits into pre-hepatic (unconjugated, dark stool), hepatic (mixed) and post-hepatic (conjugated, pale stool, dark urine)."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "23.6",
+  "topic": "Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder"
+ }
+}

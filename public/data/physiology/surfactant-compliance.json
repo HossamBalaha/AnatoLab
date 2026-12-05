@@ -1,0 +1,959 @@
+{
+ "topic": "surfactant-compliance",
+ "title": {
+  "en": "Surfactant and Compliance - Laplace's Alveolar Squeeze"
+ },
+ "system": "respiratory",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "respiratory-mechanics-diagram",
+ "summary": {
+  "en": "Every alveolus is a wet balloon, and Laplace's law - P = 2T/r - says the small ones should burst their contents into the big ones. Type II pneumocytes save the lung with DPPC, a soap that lowers tension exactly where alveoli are small. Set radius, tension and transpulmonary pressure, compute compliance and the work of breathing, and see why a 27-week preemie and an ARDS lung both become atelectatic pressure hogs."
+ },
+ "objectives": {
+  "en": [
+   "Apply Laplace's law to alveoli of different radii and surface tensions.",
+   "Compute compliance and the elastic plus resistive work of breathing.",
+   "Explain neonatal RDS and ARDS as surfactant failure states."
+  ]
+ },
+ "params": [
+  {
+   "id": "alveolus-radius",
+   "label": {
+    "en": "Alveolus radius"
+   },
+   "unit": "um",
+   "min": 50,
+   "max": 400,
+   "step": 5,
+   "default": 150,
+   "normal": [
+    100,
+    250
+   ]
+  },
+  {
+   "id": "surface-tension",
+   "label": {
+    "en": "Lining surface tension"
+   },
+   "unit": "mN/m",
+   "min": 1,
+   "max": 72,
+   "step": 0.5,
+   "default": 25,
+   "normal": [
+    15,
+    35
+   ]
+  },
+  {
+   "id": "tidal-volume",
+   "label": {
+    "en": "Tidal volume"
+   },
+   "unit": "mL",
+   "min": 100,
+   "max": 1000,
+   "step": 10,
+   "default": 500,
+   "normal": [
+    400,
+    600
+   ]
+  },
+  {
+   "id": "pleural-swing",
+   "label": {
+    "en": "Transpulmonary delta P"
+   },
+   "unit": "cmH2O",
+   "min": 1,
+   "max": 30,
+   "step": 0.5,
+   "default": 5,
+   "normal": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "gestational-age",
+   "label": {
+    "en": "Gestational age"
+   },
+   "unit": "weeks",
+   "min": 22,
+   "max": 42,
+   "step": 1,
+   "default": 40,
+   "normal": [
+    37,
+    42
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "wet-balloon",
+   "label": {
+    "en": "The wet balloon problem"
+   },
+   "narration": {
+    "en": "Your lungs are 300 to 500 million tiny balloons with a combined surface of about 70 square metres, every one lined with a film of water at an air-liquid interface. Water molecules at that surface cling to each other with a tension near 72 mN/m, and Laplace's law says a wet sphere wants to collapse with a pressure of 2T/r. Left alone, the small alveoli would empty into the big ones and the lung would become one sad sac."
+   },
+   "duration": 7,
+   "highlight": [
+    "alveoli",
+    "type-i-pneumocytes"
+   ],
+   "diagram": [
+    "alveoli",
+    "air"
+   ],
+   "flow": "air",
+   "flowRate": 1
+  },
+  {
+   "id": "surfactant-dppc",
+   "label": {
+    "en": "The soap that saves the lung - DPPC"
+   },
+   "narration": {
+    "en": "Type II pneumocytes, scattered between the gas-exchanging type I cells, secrete surfactant from about week 24 of gestation, maturing by weeks 34-35. It is roughly 90 percent phospholipid - chiefly dipalmitoylphosphatidylcholine - and 10 percent proteins SP-A through SP-D. The molecules slot into the water film: as an alveolus shrinks, they crowd together and slash the tension toward single digits. The smallest alveoli get the biggest discount - exactly where it is needed."
+   },
+   "duration": 8,
+   "highlight": [
+    "type-ii-pneumocytes",
+    "surfactant",
+    "alveoli"
+   ],
+   "diagram": [
+    "alveoli"
+   ],
+   "flow": "air",
+   "flowRate": 0.8
+  },
+  {
+   "id": "laplace-squeeze",
+   "label": {
+    "en": "Laplace's squeeze test"
+   },
+   "narration": {
+    "en": "Two alveoli share an airway: one 50 micrometres across, one 200. At equal tension, the small one generates four times the collapsing pressure and would blow itself into the big one. But surfactant is not equal-tension: the small alveolus's crowded film may run at a quarter of the tension, and the pressures equalise. Instability plus feedback becomes stability - the trick the whole lung depends on."
+   },
+   "duration": 7,
+   "highlight": [
+    "alveoli",
+    "alveolar-pore"
+   ],
+   "diagram": [
+    "alveoli",
+    "pleural"
+   ],
+   "flow": "air",
+   "flowRate": 1.2
+  },
+  {
+   "id": "compliance-curve",
+   "label": {
+    "en": "Compliance - the lung's softness"
+   },
+   "narration": {
+    "en": "Compliance is the slope of the pressure-volume curve: delta V over delta P, about 100 mL per cmH2O for the whole respiratory system at rest. Squeeze the slider: doubling the pressure swing doubles the tidal volume only while the curve stays linear - then it flattens. Fibrosis and ARDS drop compliance to 20-40; emphysema raises it, but a flabby lung is not a better pump."
+   },
+   "duration": 7,
+   "highlight": [
+    "lungs",
+    "pleura",
+    "diaphragm"
+   ],
+   "diagram": [
+    "inspiration",
+    "expiration"
+   ],
+   "flow": "air",
+   "flowRate": 1.5
+  },
+  {
+   "id": "hysteresis-loop",
+   "label": {
+    "en": "Hysteresis - inflation is not deflation"
+   },
+   "narration": {
+    "en": "Inflate a lung and deflate it: the two limbs of the curve do not overlap. Inflating a collapsed alveolus first demands an opening pressure - the film has never met surfactant - but once open, the deflation limb runs at lower pressure all the way down. The loop's area is energy spent as heat. This asymmetry is why PEEP keeps alveoli open on the cheap limb instead of paying the opening price every breath."
+   },
+   "duration": 7,
+   "highlight": [
+    "alveoli",
+    "surfactant"
+   ],
+   "diagram": [
+    "inspiration",
+    "expiration"
+   ],
+   "flow": "air",
+   "flowRate": 1
+  },
+  {
+   "id": "rds-ards",
+   "label": {
+    "en": "Two failure states of the same recipe"
+   },
+   "narration": {
+    "en": "Neonatal RDS: the preterm lung has type II cells too young to deliver, so tension runs wild and alveoli collapse on every breath - grunting is the infant's homemade PEEP, exhaling against a partly closed glottis. Antenatal betamethasone between 24 and 34 weeks roughly halves the risk; exogenous surfactant treats it. ARDS is the adult echo: sepsis or trauma breaks the alveolar-capillary membrane, oedema washes out the film, and the lung stiffens to 20-40 mL per cmH2O - ventilate gently, 6 mL per kilogram, with PEEP."
+   },
+   "duration": 8,
+   "highlight": [
+    "type-ii-pneumocytes",
+    "alveoli",
+    "pulmonary-capillaries"
+   ],
+   "diagram": [
+    "alveoli",
+    "pleural"
+   ],
+   "flow": "air",
+   "flowRate": 1.2
+  }
+ ],
+ "formulas": [
+  {
+   "id": "laplace-law",
+   "expr": {
+    "en": "P = 2T / r"
+   },
+   "note": {
+    "en": "The collapsing pressure of a sphere with one air-liquid interface: double the tension or halve the radius, and the squeeze doubles. Every argument in this lab starts here."
+   },
+   "vars": [
+    {
+     "k": "P",
+     "v": {
+      "en": "collapsing pressure (dyn/cm2)"
+     }
+    },
+    {
+     "k": "T",
+     "v": {
+      "en": "surface tension (mN/m = dyn/cm)"
+     }
+    },
+    {
+     "k": "r",
+     "v": {
+      "en": "alveolus radius"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Pcollapse",
+    "inputs": {
+     "T": "@surface-tension",
+     "R": "@alveolus-radius"
+    },
+    "expr": "2 * T / (R / 10000) / 980",
+    "unit": "cmH2O",
+    "digits": 1,
+    "normal": [
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "id": "laplace-ratio",
+   "expr": {
+    "en": "\\frac{P_1}{P_2} = \\frac{T_1/r_1}{T_2/r_2} = \\frac{r_2}{r_1}\\ (\\text{equal } T)"
+   },
+   "note": {
+    "en": "The classic stem: at equal tension, a 50 micrometre alveolus generates four times the pressure of a 200 micrometre sibling and would empty into it. Small alveoli are intrinsically unstable - unless tension stops being equal."
+   },
+   "vars": [
+    {
+     "k": "P1",
+     "v": {
+      "en": "small alveolus pressure"
+     }
+    },
+    {
+     "k": "P2",
+     "v": {
+      "en": "large alveolus pressure"
+     }
+    },
+    {
+     "k": "r",
+     "v": {
+      "en": "alveolus radii"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Ratio",
+    "inputs": {
+     "R1": 50,
+     "R2": 200
+    },
+    "expr": "R2 / R1",
+    "unit": "x",
+    "digits": 1,
+    "normal": [
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "id": "surfactant-compensation",
+   "expr": {
+    "en": "P_{\\text{small}} = P_{\\text{big}}\\ \\text{when}\\ T \\propto r"
+   },
+   "note": {
+    "en": "Surfactant turns the instability around: the smaller the alveolus, the more crowded the film and the lower the tension. Six mN/m in the small sac versus 24 in the big one makes the two pressures equal - stability by feedback."
+   },
+   "vars": [
+    {
+     "k": "T1",
+     "v": {
+      "en": "tension in the small alveolus"
+     }
+    },
+    {
+     "k": "T2",
+     "v": {
+      "en": "tension in the large alveolus"
+     }
+    },
+    {
+     "k": "r1, r2",
+     "v": {
+      "en": "paired radii"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Stability",
+    "inputs": {
+     "T1": 6,
+     "R1": 50,
+     "T2": 24,
+     "R2": 200
+    },
+    "expr": "(T1 / R1) / (T2 / R2)",
+    "unit": "x",
+    "digits": 2,
+    "normal": [
+     0.9,
+     1.1
+    ]
+   }
+  },
+  {
+   "id": "compliance-def",
+   "expr": {
+    "en": "C = delta V / delta P"
+   },
+   "note": {
+    "en": "The lung's price tag: how many millilitres a centimetre of water pressure buys. Around 100 mL per cmH2O for the respiratory system at rest - halve it and the diaphragm pays double for every breath, in oxygen."
+   },
+   "vars": [
+    {
+     "k": "C",
+     "v": {
+      "en": "compliance (mL/cmH2O)"
+     }
+    },
+    {
+     "k": "delta V",
+     "v": {
+      "en": "volume change (mL)"
+     }
+    },
+    {
+     "k": "delta P",
+     "v": {
+      "en": "pressure change (cmH2O)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Compliance",
+    "inputs": {
+     "V": "@tidal-volume",
+     "P": "@pleural-swing"
+    },
+    "expr": "V / P",
+    "unit": "mL/cmH2O",
+    "digits": 0,
+    "normal": [
+     60,
+     150
+    ]
+   }
+  },
+  {
+   "id": "work-of-breathing",
+   "expr": {
+    "en": "W = P \\times \\Delta V"
+   },
+   "note": {
+    "en": "The energy of a breath is the area under the pressure-volume curve. Quiet breathing costs 3 to 5 percent of the body's oxygen budget; in severe COPD the bill can approach 30 percent - the diaphragm becomes its own best customer Units: 1 cmH₂O·L = 0.098 J of respiratory work."
+   },
+   "vars": [
+    {
+     "k": "W",
+     "v": {
+      "en": "work per breath (J)"
+     }
+    },
+    {
+     "k": "P",
+     "v": {
+      "en": "average pressure swing (cmH2O)"
+     }
+    },
+    {
+     "k": "delta V",
+     "v": {
+      "en": "tidal volume (L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Work",
+    "inputs": {
+     "P": "@pleural-swing",
+     "V": "@tidal-volume"
+    },
+    "expr": "P * V / 1000 / 10.2",
+    "unit": "J",
+    "digits": 2,
+    "normal": [
+     0.1,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "breathing-power",
+   "expr": {
+    "en": "\\mathcal{P} = W \\times RR"
+   },
+   "note": {
+    "en": "The per-minute invoice: a quarter of a joule at twelve breaths is trivial; the same work in a stiff lung, breathing thirty times a minute, multiplies tenfold. This is where the failing lung tips into fatigue."
+   },
+   "vars": [
+    {
+     "k": "Power",
+     "v": {
+      "en": "work per minute (J/min)"
+     }
+    },
+    {
+     "k": "W",
+     "v": {
+      "en": "work per breath (J)"
+     }
+    },
+    {
+     "k": "rate",
+     "v": {
+      "en": "breaths per minute"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Power",
+    "inputs": {
+     "W": 0.245,
+     "F": 12
+    },
+    "expr": "W * F",
+    "unit": "J/min",
+    "digits": 1,
+    "normal": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "id": "minute-ventilation",
+   "expr": {
+    "en": "VE = TV x RR"
+   },
+   "note": {
+    "en": "Total ventilation at rest: 500 mL times twelve breaths is six litres a minute. Track it whenever you set a ventilator - it is the throughput every other number depends on."
+   },
+   "vars": [
+    {
+     "k": "VE",
+     "v": {
+      "en": "minute ventilation (L/min)"
+     }
+    },
+    {
+     "k": "TV",
+     "v": {
+      "en": "tidal volume (mL)"
+     }
+    },
+    {
+     "k": "RR",
+     "v": {
+      "en": "respiratory rate"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VE",
+    "inputs": {
+     "TV": "@tidal-volume",
+     "RR": 12
+    },
+    "expr": "TV * RR / 1000",
+    "unit": "L/min",
+    "digits": 1,
+    "normal": [
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "alveolar-ventilation",
+   "expr": {
+    "en": "V_A = (V_T - V_D) \\times RR"
+   },
+   "note": {
+    "en": "Only air that passes beyond the 150 mL of anatomical dead space reaches blood: 350 mL x 12 is about 4.2 L/min. Rapid shallow breathing spends its tides on the dead space - the reason big breaths beat fast ones Units: the anatomic dead space V_D ≈ 150 mL."
+   },
+   "vars": [
+    {
+     "k": "VA",
+     "v": {
+      "en": "alveolar ventilation (L/min)"
+     }
+    },
+    {
+     "k": "VD",
+     "v": {
+      "en": "anatomical dead space (mL)"
+     }
+    },
+    {
+     "k": "RR",
+     "v": {
+      "en": "respiratory rate"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VA",
+    "inputs": {
+     "TV": "@tidal-volume",
+     "VD": 150,
+     "RR": 12
+    },
+    "expr": "(TV - VD) * RR / 1000",
+    "unit": "L/min",
+    "digits": 1,
+    "normal": [
+     3,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "frc-composition",
+   "expr": {
+    "en": "FRC = ERV + RV \\approx 2300"
+   },
+   "note": {
+    "en": "Functional residual capacity: the equilibrium where lung recoil pulling in balances chest-wall recoil pulling out. Below it, small airways begin to close - the closing capacity the supine, anaesthetised, postoperative patient slides beneath Units: ≈ 2300 mL at functional residual capacity."
+   },
+   "vars": [
+    {
+     "k": "FRC",
+     "v": {
+      "en": "functional residual capacity (mL)"
+     }
+    },
+    {
+     "k": "ERV",
+     "v": {
+      "en": "expiratory reserve ~1100 mL"
+     }
+    },
+    {
+     "k": "RV",
+     "v": {
+      "en": "residual volume ~1200 mL"
+     }
+    }
+   ],
+   "calc": {
+    "result": "FRC",
+    "inputs": {
+     "Erv": 1100,
+     "Rv": 1200
+    },
+    "expr": "Erv + Rv",
+    "unit": "mL",
+    "digits": 0,
+    "normal": [
+     2000,
+     2600
+    ]
+   }
+  },
+  {
+   "id": "surfactant-recipe",
+   "expr": {
+    "en": "\\approx 90\\%\\ \\text{phospholipid} + 10\\%\\ \\text{protein}"
+   },
+   "note": {
+    "en": "The recipe needs its emulsifiers: SP-B deficiency causes lethal neonatal RDS even with normal lipid production, and SP-A and SP-D double as immune collectins. Surfactant is chemistry AND immunology."
+   },
+   "vars": [
+    {
+     "k": "DPPC",
+     "v": {
+      "en": "dipalmitoylphosphatidylcholine - the workhorse"
+     }
+    },
+    {
+     "k": "SP-B",
+     "v": {
+      "en": "the essential surfactant protein"
+     }
+    },
+    {
+     "k": "SP-A, SP-D",
+     "v": {
+      "en": "collectins - innate immunity"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Recipe",
+    "inputs": {
+     "Lipid": 90,
+     "Protein": 10
+    },
+    "expr": "Lipid + Protein",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "surfactant-maturity-gap",
+   "expr": {
+    "en": "t_{\\text{maturity}} \\approx 34\\text{--}35"
+   },
+   "note": {
+    "en": "Type II cells switch on around weeks 24-28 and reach competence by 34-35. Antenatal betamethasone between 24 and 34 weeks accelerates the programme and roughly halves RDS risk - the cheapest life-saving drug in obstetrics. Slide gestational age down and watch the gap widen Units: weeks of gestation."
+   },
+   "vars": [
+    {
+     "k": "week 24-28",
+     "v": {
+      "en": "surfactant production begins"
+     }
+    },
+    {
+     "k": "week 34-35",
+     "v": {
+      "en": "functional maturity"
+     }
+    },
+    {
+     "k": "betamethasone",
+     "v": {
+      "en": "antenatal accelerator"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Immaturity",
+    "inputs": {
+     "Weeks": "@gestational-age"
+    },
+    "expr": "max(0, 35 - Weeks)",
+    "unit": "weeks short",
+    "digits": 0,
+    "normal": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "ards-compliance",
+   "expr": {
+    "en": "C_{\\text{ARDS}} \\approx 20\\text{--}40"
+   },
+   "note": {
+    "en": "The stiff-lung signature of ARDS: oedema inactivates surfactant, hyaline membranes stiffen the wall, and the pressure needed for a normal breath would over-distend the survivors. Hence the ARDSNet recipe: 6 mL per kilogram tides, plateau under 30, PEEP to hold the open limb Units: respiratory compliance in mL/cmH₂O."
+   },
+   "vars": [
+    {
+     "k": "C",
+     "v": {
+      "en": "compliance in ARDS (mL/cmH2O)"
+     }
+    },
+    {
+     "k": "6 mL/kg",
+     "v": {
+      "en": "protective tidal volume"
+     }
+    },
+    {
+     "k": "PEEP",
+     "v": {
+      "en": "holds recruited alveoli open"
+     }
+    }
+   ],
+   "calc": {
+    "result": "CARDS",
+    "inputs": {
+     "V": 400,
+     "P": 14
+    },
+    "expr": "V / P",
+    "unit": "mL/cmH2O",
+    "digits": 0,
+    "normal": [
+     20,
+     40
+    ]
+   }
+  },
+  {
+   "id": "grunt-physiology",
+   "expr": {
+    "en": "Expiratory grunt = home-made PEEP"
+   },
+   "note": {
+    "en": "The RDS infant exhales against a partly closed glottis, holding a few centimetres of positive pressure through expiration to keep alveoli above closing volume. Intubation without replacing that pressure lets the lung collapse - the reason CPAP came before ventilators for these babies."
+   },
+   "vars": [
+    {
+     "k": "grunt",
+     "v": {
+      "en": "auto-PEEP against a partially closed glottis"
+     }
+    },
+    {
+     "k": "CPAP",
+     "v": {
+      "en": "the engineered version"
+     }
+    },
+    {
+     "k": "closing volume",
+     "v": {
+      "en": "the threshold the grunt defends"
+     }
+    }
+   ]
+  },
+  {
+   "id": "alveolar-area",
+   "expr": {
+    "en": "N \\approx 300\\text{--}500\\ \\text{million};\\quad A \\approx 70"
+   },
+   "note": {
+    "en": "Half a tennis court folded into a chest - every square centimetre water-filmed and surfactant-dependent. The sheer area is why a few mN/m of tension are worth a dedicated organ of chemistry Units: about 300–500 million alveoli and 70 m² of interface."
+   },
+   "vars": [
+    {
+     "k": "300-500 M",
+     "v": {
+      "en": "alveolar count"
+     }
+    },
+    {
+     "k": "70 m2",
+     "v": {
+      "en": "gas-exchange surface"
+     }
+    },
+    {
+     "k": "folded",
+     "v": {
+      "en": "all of it lined with liquid film"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "preterm-rds",
+   "label": {
+    "en": "Twenty-seven weeks and grunting"
+   },
+   "values": {
+    "gestational-age": 27,
+    "alveolus-radius": 100,
+    "surface-tension": 55,
+    "tidal-volume": 100,
+    "pleural-swing": 12
+   },
+   "question": {
+    "en": "A 27-week infant shows retractions, grunting and cyanosis. Why does each alveolus need so much pressure to open?"
+   },
+   "options": {
+    "en": [
+     "The immature lung lacks DPPC, so the air-water interface runs near water's 72 mN/m and Laplace pressure peaks in the smallest alveoli - collapse and re-collapse with every breath",
+     "The chest wall is simply too soft to splint the lung open",
+     "The ductus arteriosus is stealing pulmonary blood flow",
+     "Excess surfactant is clogging the terminal airways"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Type II cells at 27 weeks deliver too little surfactant, tension stays high, and Laplace's law taxes every small alveolus. The grunt is auto-PEEP; antenatal steroids (had they been given) would have accelerated maturity; exogenous surfactant via the endotracheal tube and CPAP are the rescue."
+   },
+   "structure": "surfactant"
+  },
+  {
+   "id": "ards-stiff-lung",
+   "label": {
+    "en": "Sepsis and a compliance of 27"
+   },
+   "values": {
+    "surface-tension": 45,
+    "alveolus-radius": 120,
+    "tidal-volume": 400,
+    "pleural-swing": 15,
+    "gestational-age": 40
+   },
+   "question": {
+    "en": "A septic patient's respiratory-system compliance computes to about 27 mL per cmH2O (normal ~100). What happened, and what is the ventilation strategy?"
+   },
+   "options": {
+    "en": [
+     "Recruit aggressively with 10 mL/kg breaths to pop alveoli open",
+     "Alveolar-capillary injury flooded and inactivated the surfactant film - ventilate with 6 mL/kg tides and PEEP to hold the open limb",
+     "Diuresis alone restores compliance within hours",
+     "Nebulised surfactant is standard adult therapy"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "ARDS: inflammatory injury leaks protein-rich oedema that inactivates surfactant, and the lung becomes stiff, wet and heterogeneous. Big tides over-distend the few open alveoli (volutrauma); the ARDSNet answer is small tides, plateau pressure under 30, and enough PEEP to keep recruited units on the deflation limb."
+   },
+   "structure": "alveoli"
+  },
+  {
+   "id": "postop-atelectasis",
+   "label": {
+    "en": "Shallow breaths after upper-abdominal surgery"
+   },
+   "values": {
+    "alveolus-radius": 80,
+    "surface-tension": 35,
+    "tidal-volume": 300,
+    "pleural-swing": 3,
+    "gestational-age": 40
+   },
+   "question": {
+    "en": "After gastric surgery a patient breathes 300 mL tides all day and spikes a fever by evening. Which Laplace quantity is at work, and what does incentive spirometry do?"
+   },
+   "options": {
+    "en": [
+     "Nothing - large radius protects the dependent alveoli",
+     "Surface tension is abolished under anaesthesia",
+     "Small alveoli plus shallow tides sink below closing volume; deep breaths recruit them back onto the compliant limb",
+     "Only coughing can reopen alveoli - spirometry is placebo"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Small radius means high collapsing pressure, and shallow tides never reach the opening pressure of dependent units - they fold shut, absorb their residual air and become atelectatic: hypoxaemia and a low-grade fever. Ten deep breaths an hour costs less than any drug on the ward."
+   },
+   "structure": "diaphragm"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-su-1",
+   "question": {
+    "en": "By Laplace's law, the collapsing pressure of an alveolus is:"
+   },
+   "options": {
+    "en": [
+     "Directly proportional to its radius",
+     "Inversely proportional to its radius - small alveoli collapse hardest",
+     "Independent of surface tension",
+     "Zero as long as the film is wet"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "P = 2T/r: halve the radius and the collapsing pressure doubles. That is the built-in instability surfactant exists to cancel - by cutting T exactly where r is small."
+   }
+  },
+  {
+   "id": "sc-su-2",
+   "question": {
+    "en": "Surfactant lowers surface tension MOST when the alveolus is:"
+   },
+   "options": {
+    "en": [
+     "Large - molecules spread out comfortably",
+     "Only during expiration",
+     "Never - tension is fixed by temperature",
+     "Small - the molecules crowd together and slash tension"
+    ]
+   },
+   "answer": 3,
+   "explanation": {
+    "en": "DPPC molecules pack tighter as the alveolus shrinks, driving tension toward single digits exactly when Laplace pressure would otherwise peak. Big alveolus, sparse film, higher tension - but small r never bites there."
+   }
+  },
+  {
+   "id": "sc-su-3",
+   "question": {
+    "en": "Compliance is defined as:"
+   },
+   "options": {
+    "en": [
+     "delta V / delta P",
+     "delta P / delta V",
+     "P x V",
+     "2T / r"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Millilitres bought per centimetre of water pressure - the slope of the pressure-volume curve. Laplace (2T/r) sets one pressure inside it; compliance sums up how the whole lung answers."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "P = 2T/r makes small alveoli inherently unstable; surfactant tracks radius and cancels the penalty.",
+   "Compliance, delta V over delta P, is the lung's price tag - stiff lungs pay in work of breathing.",
+   "Keep alveoli open on the cheap limb: PEEP, grunting, sighs - reopening is always more expensive."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "22.3",
+  "topic": "The Process of Breathing"
+ }
+}

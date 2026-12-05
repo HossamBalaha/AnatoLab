@@ -1,0 +1,511 @@
+{
+ "topic": "gustation-taste-buds",
+ "title": {
+  "en": "Gustation — Five Tastes, Three Nerves"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "nervous-system-map",
+ "summary": {
+  "en": "Taste is chemistry translated into spikes — five qualities, each with its own receptor logic, spread across papillae from tongue tip to epiglottis. Walk a bud from taste pore to afferent: T1R and T2R GPCRs for sweet, umami and bitter, ENaC channels for salt, proton-gated sour. Then ride the chorda tympani, glossopharyngeal and vagus to the nucleus solitarius, thalamus and gustatory cortex. Bend the bench with stimulus concentration, bud count, saliva flow and nerve integrity — and discover why flavour needs a nose as much as a tongue."
+ },
+ "objectives": {
+  "en": [
+   "Map fungiform, foliate and circumvallate papillae to their nerve territories.",
+   "Match each of the five tastes to its receptor mechanism on the bud's cells.",
+   "Trace the gustatory pathway from nucleus solitarius to cortex — and to flavour."
+  ]
+ },
+ "params": [
+  {
+   "id": "stimulus-concentration",
+   "label": {
+    "en": "Stimulus concentration"
+   },
+   "unit": "mM",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "default": 60,
+   "normal": [
+    20,
+    200
+   ]
+  },
+  {
+   "id": "receptor-density",
+   "label": {
+    "en": "Taste bud count"
+   },
+   "unit": "buds",
+   "min": 200,
+   "max": 10000,
+   "step": 100,
+   "default": 5000,
+   "normal": [
+    2000,
+    8000
+   ]
+  },
+  {
+   "id": "saliva-flow",
+   "label": {
+    "en": "Saliva flow"
+   },
+   "unit": "mL/min",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "default": 0.4,
+   "normal": [
+    0.3,
+    0.7
+   ]
+  },
+  {
+   "id": "nerve-integrity",
+   "label": {
+    "en": "Nerve integrity"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "papillae-map",
+   "label": {
+    "en": "Papillae map"
+   },
+   "narration": {
+    "en": "The tongue's surface is not flat — it is a shingled sensory landscape. Fungiform papillae dot the anterior two-thirds like small mushrooms, each carrying one to eight taste buds. Foliate ridges run down the posterior sides, and a V-shaped trench of 8–12 giant circumvallate papillae guards the back, each packing 100–250 buds around its moat. The numerous filiform papillae carry none at all — they grip food. An adult tongue runs 2,000–8,000 buds, a count that quietly falls with age, smoking and zinc deficiency."
+   },
+   "duration": 6.5,
+   "highlight": [
+    "tongue"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "bud-anatomy",
+   "label": {
+    "en": "Inside the bud"
+   },
+   "narration": {
+    "en": "Each taste bud is a 50–150-cell barrel buried in the epithelium, opening to the surface through a microscopic taste pore. Four cell crews run the barrel. Type I sustentacular cells — which also appear to carry the sodium channels behind salt — wrap and support. Type II receptor cells are the GPCR specialists for sweet, umami and bitter. Type III presynaptic cells are the only ones forming classic synapses onto the afferent nerve, handling sour. Type IV basal stem cells divide at the barrel's base: every taste cell is on an 8–12 day lease, replaced twice as fast as skin — which is why your tongue survives scalding coffee."
+   },
+   "duration": 6.5,
+   "highlight": [
+    "taste-buds"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "five-qualities",
+   "label": {
+    "en": "Five transductions"
+   },
+   "narration": {
+    "en": "Five tastes, five mechanisms. Sweet: the T1R2+T1R3 dimer, a class-C GPCR built for sugars. Umami: T1R1+T1R3, binding L-glutamate and hugely potentiated by IMP and GMP. Bitter: a family of ~25 T2R receptors tuned into the micromolar range — the most sensitive quality we own, because an alkaloid poison gets exactly one chance to be detected. Salty: amiloride-sensitive ENaC channels letting Na+ flow straight into the cell. Sour: protons — blocking K+ channels and streaming through the OTOP1 proton channel of type III cells. Type II cells pass their message on as ATP released through calcium-homeostasis-modulator channels, not classical synapses."
+   },
+   "duration": 7,
+   "highlight": [
+    "taste-buds",
+    "tongue"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "three-nerves",
+   "label": {
+    "en": "Three nerves"
+   },
+   "narration": {
+    "en": "Three cranial nerves split the tongue in strictly ordered territories. The chorda tympani of CN VII — detouring through the middle ear on its way from the tongue — takes the anterior two-thirds. CN IX, the glossopharyngeal, claims the posterior third including every circumvallate moat, home of the densest bud fields. CN X, the vagus, covers the epiglottis and the extreme posterior tongue. All three converge on the same brainstem target, so the field is massively redundant: knock out one nerve and the neighbours report for duty, which is why isolated taste-nerve lesions often go unnoticed."
+   },
+   "duration": 6,
+   "highlight": [
+    "cn-vii-facial",
+    "cn-ix-glossopharyngeal",
+    "cn-x-vagus",
+    "tongue"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "nts-relay",
+   "label": {
+    "en": "Nucleus solitarius"
+   },
+   "narration": {
+    "en": "Every gustatory afferent — VII, IX and X alike — synapses first in the rostral nucleus of the solitary tract in the medulla: the gustatory nucleus. Second-order taste neurons then climb the central tegmental tract to the parvocellular ventral posteromedial nucleus of the thalamus, flavour's last relay before cortex. The medulla also wires taste straight into reflexes you never feel: the salivatory nuclei pour saliva matched to the stimulus, and a bitter hit alone can trigger gagging and cough through dorsal medullary circuits. Taste is a brainstem business long before it is a conscious one."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "medulla-oblongata",
+    "brainstem"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "cortical-taste",
+   "label": {
+    "en": "Cortical taste"
+   },
+   "narration": {
+    "en": "From the thalamic relay the axons reach the gustatory cortex — anterior insula and frontal operculum — where taste becomes conscious, hedonic and memorable. The neighbouring orbitofrontal cortex performs the historic merger: there taste meets retronasal smell, and flavour is born. Pinch your nose while eating and retronasal olfaction collapses — chocolate registers as bitter chalk — proving that most of what we call 'taste' was smell all along, delivered from the mouth through the posterior nares. Pure gustation gives only five words; the nose supplies the rest of the dictionary."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "thalamus",
+    "cerebrum"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 0.9
+  },
+  {
+   "id": "saliva-solvent",
+   "label": {
+    "en": "Saliva — the solvent"
+   },
+   "narration": {
+    "en": "Nothing is tasted until it is dissolved. Only molecules in solution can diffuse through the taste pore and reach the receptor cells — a bone-dry tongue, however sugared, tastes of nothing. Unstimulated whole saliva flows at 0.3–0.7 mL/min; a meal or a sour drop pushes it past 2 mL/min, washing the buds and re-exposing them between bites. Dry mouth — Sjögren's syndrome, head-and-neck radiation, hundreds of drugs — flattens taste before any nerve is touched. The classic 'cardboard mouth' of the radiation patient is a solvent problem first, a sensor problem second."
+   },
+   "duration": 6,
+   "highlight": [
+    "salivary-glands",
+    "tongue"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.4
+  }
+ ],
+ "formulas": [
+  {
+   "id": "bud-turnover",
+   "name": {
+    "en": "Taste cell turnover"
+   },
+   "expr": {
+    "en": "r = \\frac{N}{T_{turnover}}"
+   },
+   "note": {
+    "en": "Every taste cell is on an ~10-day lease: at the average adult count of 5,000 buds, the tongue replaces several hundred cells a day, and no taste cell survives the month. Radiation and chemotherapy hit these fast-dividing basal stem cells first — the biology behind the metallic, blunted taste of cancer treatment."
+   },
+   "vars": [
+    {
+     "k": "r",
+     "v": {
+      "en": "cells replaced per day"
+     },
+     "unit": "cells/day"
+    },
+    {
+     "k": "N",
+     "v": {
+      "en": "taste bud count (2,000–8,000 adult)"
+     }
+    },
+    {
+     "k": "T_turnover",
+     "v": {
+      "en": "cell lifetime (~10 days)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "r",
+    "inputs": {
+     "N": "@receptor-density"
+    },
+    "expr": "N / 10",
+    "unit": "cells/day",
+    "normal": [
+     200,
+     800
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "detection-curve",
+   "name": {
+    "en": "Psychometric detection"
+   },
+   "expr": {
+    "en": "P = \\frac{C^{n}}{C^{n} + K^{n}}"
+   },
+   "note": {
+    "en": "Detection is probabilistic, not a switch: at the threshold constant K, half of trials are caught, and a step above, nearly all are. Sucrose needs tens of millimoles, but bitter quinine registers near 8 µM — three orders of magnitude lower. Evolution weighted poison detection far above dessert: the T2R alarm is the most sensitive channel on the tongue."
+   },
+   "vars": [
+    {
+     "k": "P",
+     "v": {
+      "en": "detection probability (%)"
+     },
+     "unit": "%"
+    },
+    {
+     "k": "C",
+     "v": {
+      "en": "stimulus concentration (mM)"
+     }
+    },
+    {
+     "k": "K",
+     "v": {
+      "en": "threshold constant (~12 mM for sugar-class stimuli)"
+     }
+    },
+    {
+     "k": "n",
+     "v": {
+      "en": "psychometric slope exponent (~1.8)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "P",
+    "inputs": {
+     "C": "@stimulus-concentration"
+    },
+    "expr": "100 * pow(C, 1.8) / (pow(C, 1.8) + pow(12, 1.8))",
+    "unit": "% detected",
+    "normal": [
+     50,
+     100
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "umami-synergy",
+   "name": {
+    "en": "Umami synergy"
+   },
+   "expr": {
+    "en": "R = R_{max} \\cdot \\frac{[Glu]}{[Glu] + K_m} \\,(1 + 8\\,[IMP])"
+   },
+   "note": {
+    "en": "IMP alone is nearly tasteless, yet it multiplies the T1R1+T1R3 response to glutamate up to eight-fold — the biochemical trick behind dashi, where kombu glutamate meets bonito IMP. The synergy is why 'more umami, less salt' cooking keeps food tasting loud while the sodium falls."
+   },
+   "vars": [
+    {
+     "k": "R",
+     "v": {
+      "en": "umami response (× glutamate alone)"
+     }
+    },
+    {
+     "k": "[Glu]",
+     "v": {
+      "en": "L-glutamate concentration (mM)"
+     }
+    },
+    {
+     "k": "K_m",
+     "v": {
+      "en": "apparent affinity (~1–3 mM)"
+     }
+    },
+    {
+     "k": "[IMP]",
+     "v": {
+      "en": "inosine monophosphate (mM)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chorda-share",
+   "name": {
+    "en": "Chorda tympani share"
+   },
+   "expr": {
+    "en": "S = 100 \\times (0.65 + 0.35\\,N)"
+   },
+   "note": {
+    "en": "Cut the chorda tympani in middle-ear surgery and whole-mouth taste loses only about a third of one side's input — CN IX and CN X carry the rest, and central compensation papers over the gap within weeks. Many patients never notice; some describe phantom metallic tastes from the deafferented central neurons. Regional testing — tip versus back of tongue — is what exposes the deficit."
+   },
+   "vars": [
+    {
+     "k": "S",
+     "v": {
+      "en": "whole-mouth taste preserved (%)"
+     },
+     "unit": "%"
+    },
+    {
+     "k": "N",
+     "v": {
+      "en": "CN VII taste-nerve integrity (×)"
+     }
+    },
+    {
+     "k": "0.35",
+     "v": {
+      "en": "anterior two-thirds' share of taste input"
+     }
+    }
+   ],
+   "calc": {
+    "result": "S",
+    "inputs": {
+     "N": "@nerve-integrity"
+    },
+    "expr": "100 * (0.65 + 0.35 * N)",
+    "unit": "%",
+    "normal": [
+     90,
+     100
+    ],
+    "digits": 0
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "xerostomia",
+   "label": {
+    "en": "Xerostomia — dry mouth"
+   },
+   "values": {
+    "stimulus-concentration": 100,
+    "receptor-density": 4500,
+    "saliva-flow": 0.05,
+    "nerve-integrity": 1
+   },
+   "question": {
+    "en": "An irradiated Sjögren's patient complains 'everything tastes like cardboard'. What is the dominant failure on this bench?"
+   },
+   "options": {
+    "en": [
+     "Dissolution — too little saliva to carry tastants through the buds' pores",
+     "Receptor loss — every taste bud was destroyed",
+     "Conduction — CN VII fibres were scarred in the ear",
+     "Central — gustatory cortex has shut down"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Saliva at 0.05 mL/min is far below the 0.3–0.7 mL/min unstimulated floor: nothing dissolves, so nothing reaches the receptor cells, however sweet the steak. With ~4,500 buds and intact nerves, this patient's problem is the solvent, not the sensors — which is why sips of water, artificial saliva and salivary stimulants rescue more flavour than any nerve workup. Radiation does cut bud counts too, but the dryness hits first and hardest."
+   },
+   "structure": "salivary-glands"
+  },
+  {
+   "id": "chorda-tympani-cut",
+   "label": {
+    "en": "Chorda tympani cut"
+   },
+   "values": {
+    "stimulus-concentration": 80,
+    "receptor-density": 5000,
+    "saliva-flow": 0.4,
+    "nerve-integrity": 0.1
+   },
+   "question": {
+    "en": "Mastoid surgery severs the left chorda tympani (nerve integrity 0.1). What does the patient actually notice?"
+   },
+   "options": {
+    "en": [
+     "Mild loss on the anterior left tongue only — whole-mouth taste stays mostly intact",
+     "Total taste loss across the entire left half of the tongue",
+     "Complete ageusia — no taste anywhere in the mouth",
+     "Loss of sweet and salty only, with bitter and sour spared"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The chorda tympani carries only the anterior two-thirds of one side, while CN IX and X keep reporting from the back — whole-mouth testing barely dips, and central compensation hides even that within weeks. All five qualities are carried by every taste nerve, so no single quality disappears. The lesson: localising taste lesions demands regional testing — tip versus base of tongue — never a swig of juice."
+   },
+   "structure": "cn-vii-facial"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-cn-ix",
+   "question": {
+    "en": "Taste from the posterior third of the tongue travels in which nerve?"
+   },
+   "options": {
+    "en": [
+      "Glossopharyngeal (CN IX)",
+      "Facial (CN VII)",
+      "Vagus (CN X)",
+      "Hypoglossal (CN XII)"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "CN IX owns the posterior third, including the circumvallate papillae — the densest bud fields on the tongue. CN VII carries the anterior two-thirds via the chorda tympani, CN X the epiglottis; CN XII moves the tongue but tastes nothing."
+   }
+  },
+  {
+   "id": "sc-bitter-threshold",
+   "question": {
+    "en": "Which taste quality has by far the lowest detection threshold?"
+   },
+   "options": {
+    "en": [
+      "Bitter",
+      "Sweet",
+      "Salty",
+      "Umami"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The ~25 T2R bitter receptors detect alkaloid toxins in the micromolar range — quinine near 8 µM against sucrose's tens of millimoles. A poisonous plant is flagged a thousand-fold earlier than dessert: evolution built the tongue's alarm system before its dessert menu."
+   }
+  },
+  {
+   "id": "sc-salt-receptor",
+   "question": {
+    "en": "Which receptor mechanism transduces 'salty'?"
+   },
+   "options": {
+    "en": [
+      "Amiloride-sensitive ENaC sodium channels",
+      "The T1R2+T1R3 GPCR dimer",
+      "The T2R family of GPCRs",
+      "The OTOP1 proton channel"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Na+ flows through amiloride-sensitive ENaC channels and depolarises the taste cell directly — the only classic taste quality that is pure ion flow rather than GPCR logic. OTOP1 belongs to sour; T1R dimers serve sweet and umami; T2Rs serve bitter."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Five tastes, five mechanisms: T1R sweet and umami, T2R bitter, ENaC salt, proton-gated sour — each on its own cell type.",
+   "Three nerves, one medulla: CN VII anterior two-thirds, CN IX posterior third, CN X epiglottis — all converging on the nucleus solitarius.",
+   "No saliva, no taste: a tastant must dissolve before it can be detected, and every taste cell is rebuilt every ~10 days."
+  ]
+ }
+}

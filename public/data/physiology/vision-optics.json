@@ -1,0 +1,409 @@
+{
+  "topic": "vision-optics",
+  "title": {
+    "en": "The Eye as a Camera — Vision Optics"
+  },
+  "system": "nervous",
+  "modes": [
+    "narrated",
+    "lab",
+    "diagram"
+  ],
+  "diagram": "eye-optics",
+  "summary": {
+    "en": "Trace a light ray from a candle flame to a photon-triggered nerve impulse: the cornea does most of the bending, the lens adds the final adjustable diopters, and the retina's rods and cones convert the image into spikes. The bench plots accommodation demand against your remaining amplitude — presbyopia made visible."
+  },
+  "objectives": {
+    "en": [
+      "Compute accommodative demand from object distance.",
+      "Explain how the ciliary muscle and zonule reshape the lens.",
+      "Predict near-point failure as accommodative amplitude declines with age."
+    ]
+  },
+  "params": [
+    {
+      "id": "object-distance-cm",
+      "label": {
+        "en": "Object distance"
+      },
+      "unit": "cm",
+      "min": 10,
+      "max": 600,
+      "step": 5,
+      "default": 25,
+      "normal": [
+        25,
+        600
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cornea",
+      "label": {
+        "en": "Cornea: fixed power"
+      },
+      "narration": {
+        "en": "Light crossing from air into the cornea slows and bends — refraction. Because the cornea borders air on one side, it owns about two thirds of the eye's total refractive power, roughly 43 diopters, and that power is fixed. Its curved front is the objective lens of the camera; the tear film polishes it optically smooth."
+      },
+      "duration": 6,
+      "highlight": [
+        "cornea"
+      ],
+      "diagram": [
+        "cornea"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "pupil",
+      "label": {
+        "en": "Pupil: the aperture"
+      },
+      "narration": {
+        "en": "The iris is a smooth-muscle diaphragm. Its circular sphincter closes the pupil under bright light, its radial dilators open it in the dark — a 2 to 8 millimetre aperture, exactly a camera's f-stop trading brightness against depth of focus. The reflex runs through the brainstem, which is why pupil checks probe brain health."
+      },
+      "duration": 5,
+      "highlight": [
+        "iris"
+      ],
+      "diagram": [
+        "pupil-iris"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "lens-accommodation",
+      "label": {
+        "en": "Lens: the zoom"
+      },
+      "narration": {
+        "en": "Behind the pupil sits the only adjustable element. The lens is wrapped in suspensory ligaments (the zonule) anchored to the ciliary muscle. To read, the ciliary ring contracts, the zonule slackens, and the elastic lens rounds up — adding power. To gaze at the horizon the muscle relaxes, the zonule pulls taut, and the lens flattens. Watch the bench graph: bring the object closer and the demanded diopters climb."
+      },
+      "duration": 8,
+      "highlight": [
+        "lens"
+      ],
+      "diagram": [
+        "lens",
+        "accommodation"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "retina-image",
+      "label": {
+        "en": "Retina: real image"
+      },
+      "narration": {
+        "en": "The system forms a real image on the retina — small, upside down, and reversed left to right. The brain re-flips it in the cortex, so what you perceive is a construction. The vitreous gel behind the lens holds the sensor sheet pressed against its nourishing choroid, which also absorbs stray light like a darkroom wall."
+      },
+      "duration": 5,
+      "highlight": [
+        "eye"
+      ],
+      "diagram": [
+        "retina"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "fovea",
+      "label": {
+        "en": "Fovea: the high-res patch"
+      },
+      "narration": {
+        "en": "Vision is not uniform. At the fovea centralis the retinal layers push aside, exposing a cone-only pit with one-to-one wiring to ganglion cells — the sharp-vision patch your eyes aim at every word you read. The surrounding retina is rod-rich: superb in starlight, blind to color, and motion-sensitive to drag your gaze to a threat."
+      },
+      "duration": 6,
+      "highlight": [
+        "eye"
+      ],
+      "diagram": [
+        "fovea"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "phototransduction",
+      "label": {
+        "en": "Phototransduction"
+      },
+      "narration": {
+        "en": "Photopigments do the sensing. In rods, rhodopsin — a vitamin A derivative (retinal) welded to the protein opsin — splits when a photon lands. The split activates a G-protein cascade that CLOSES sodium channels: light hyperpolarizes the photoreceptor, which then signals its bipolar cells by releasing LESS transmitter. In cones the same machinery is tuned to three wavelength bands: the entire rainbow from three samples."
+      },
+      "duration": 8,
+      "highlight": [],
+      "diagram": [
+        "photoreceptors"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "neural-path",
+      "label": {
+        "en": "To the cortex"
+      },
+      "narration": {
+        "en": "Retinal ganglion axons leave as the optic nerve, cross half their fibres at the chiasm, relay in the lateral geniculate nucleus of the thalamus, and end in the primary visual cortex — where local damage produces blind fields, not dark vision. Along the path the original 100 million photoreceptors have been compressed into about one million fibres: the optic nerve is a data bottleneck the brain routinely fills with inference."
+      },
+      "duration": 6,
+      "highlight": [
+        "optic-nerve",
+        "optic-chiasm",
+        "thalamus",
+        "cerebrum"
+      ],
+      "diagram": [
+        "neural-path"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    }
+  ],
+  "formulas": [
+    {
+      "id": "power",
+      "expr": {
+        "en": "P = \\frac{1}{f}"
+      },
+      "note": {
+        "en": "Refractive power in diopters (D) is the reciprocal of focal length in metres. The eye totals roughly +60 D: about +43 from the cornea and +17 from the lens at rest."
+      },
+      "vars": [
+        {
+          "k": "P",
+          "v": {
+            "en": "refractive power (diopters)"
+          }
+        },
+        {
+          "k": "f",
+          "v": {
+            "en": "focal length (metres)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "thin-lens",
+      "expr": {
+        "en": "\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}"
+      },
+      "note": {
+        "en": "The thin-lens equation: the eye's fixed ~17 mm image distance forces the lens power to track object distance. Sharp on the retina or not at all — there is no partial focus."
+      },
+      "vars": [
+        {
+          "k": "f",
+          "v": {
+            "en": "combined focal length of cornea + lens"
+          }
+        },
+        {
+          "k": "d_o",
+          "v": {
+            "en": "object distance in front of the eye"
+          }
+        },
+        {
+          "k": "d_i",
+          "v": {
+            "en": "image distance — fixed at ~17 mm by eye length"
+          }
+        }
+      ]
+    },
+    {
+      "id": "accommodation-amplitude",
+      "expr": {
+        "en": "A = P_{near} - P_{far}"
+      },
+      "note": {
+        "en": "Accommodation amplitude is the diopter range between fully relaxed (far) and maximally rounded (near) lens. A ten-year-old commands ~10 D; by the mid-forties the lens stiffens until less than ~2 D remains — that is presbyopia, and reading glasses supply the missing diopters."
+      },
+      "vars": [
+        {
+          "k": "A",
+          "v": {
+            "en": "accommodation amplitude (diopters)"
+          }
+        },
+        {
+          "k": "P_near",
+          "v": {
+            "en": "lens power at the near point"
+          }
+        },
+        {
+          "k": "P_far",
+          "v": {
+            "en": "lens power relaxed for infinity"
+          }
+        }
+      ],
+      "calc": {
+        "result": "Demand",
+        "inputs": {
+          "d": "@object-distance-cm"
+        },
+        "expr": "100 / d",
+        "unit": "D",
+        "normal": [
+          0,
+          4
+        ],
+        "digits": 1
+      }
+    },
+    {
+      "id": "correction",
+      "expr": {
+        "en": "P_{corr} = -\\frac{1}{d_{far}}"
+      },
+      "note": {
+        "en": "A myopic eye focuses in front of the retina; its far point sits at finite distance d_far. The correcting lens (diopters, negative) images infinity onto that far point. Hyperopia is corrected with the opposite sign."
+      },
+      "vars": [
+        {
+          "k": "P_corr",
+          "v": {
+            "en": "correcting lens power (negative for myopia)"
+          }
+        },
+        {
+          "k": "d_far",
+          "v": {
+            "en": "farthest distance the unaided eye sees sharply"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acuity",
+      "expr": {
+        "en": "VA = \\frac{1}{\\alpha_{min}}"
+      },
+      "note": {
+        "en": "Visual acuity is the reciprocal of the smallest resolvable visual angle in arc minutes: 20/20 means resolving one arc-minute detail. It is the natural foveal limit set by cone spacing and optical blur."
+      },
+      "vars": [
+        {
+          "k": "VA",
+          "v": {
+            "en": "visual acuity (1.0 = 20/20)"
+          }
+        },
+        {
+          "k": "α_min",
+          "v": {
+            "en": "smallest resolvable detail angle (arc minutes)"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phone-at-10cm",
+      "label": {
+        "en": "Phone at 10 cm"
+      },
+      "values": {
+        "object-distance-cm": 10
+      },
+      "question": {
+        "en": "A student holds a phone 10 cm from the eyes. The demand is…"
+      },
+      "options": {
+        "en": [
+          "10 dioptres — beyond most young adults' amplitude, a genuine strain",
+          "1 dioptre — trivial",
+          "Zero — the lens relaxes",
+          "4 dioptres — exactly the young adult amplitude"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Demand = 100/d cm = 10 D. A healthy 20-year-old has ~10 D; by 40 it is ~4–5 D. Sustained near work at 10 cm is why screens tire eyes."
+      },
+      "structure": "lens"
+    },
+    {
+      "id": "presbyopia",
+      "label": {
+        "en": "Text at 40 cm (age 45)"
+      },
+      "values": {
+        "object-distance-cm": 40
+      },
+      "question": {
+        "en": "At 45 the natural amplitude is ~3.5 D. Reading at 40 cm needs 2.5 D. The margin…"
+      },
+      "options": {
+        "en": [
+          "Is nearly gone — a little fatigue or dim light and the text blurs",
+          "Is huge",
+          "Is irrelevant to vision",
+          "Requires myopia"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "2.5 D of an available 3.5 D leaves almost no reserve — the definition of clinical presbyopia. Reading glasses add the missing dioptres."
+      },
+      "structure": "lens"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "Accommodation for near vision requires the ciliary muscle to…"
+      },
+      "options": {
+        "en": [
+          "Contract, slackening the zonule so the lens rounds up",
+          "Relax, tightening the zonule",
+          "Rotate the eye",
+          "Increase intraocular pressure"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Ciliary contraction releases the zonule's tension; the elastic lens bulges, raising its power. Parasympathetic via CN III."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "Sharpest vision lives at the fovea because it is packed with…"
+      },
+      "options": {
+        "en": [
+          "Rods",
+          "Cones",
+          "Bipolar cells",
+          "Melanocytes"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The fovea is all-cones, one-to-one wired — acuity's private line. Rods own the periphery and dim light."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "The lens is the only variable optical element; everything else is fixed geometry.",
+      "Accommodative amplitude is an age account — spend it wisely at arm's length.",
+      "Demand is just 100/d: distance in centimetres, payment in dioptres."
+    ]
+  }
+}

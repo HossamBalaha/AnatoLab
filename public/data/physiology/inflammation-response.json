@@ -1,0 +1,839 @@
+{
+ "topic": "inflammation-response",
+ "title": {
+  "en": "Acute Inflammation — Four Signs, One Mission"
+ },
+ "system": "lymphatic",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "lymphatic-map",
+ "summary": {
+  "en": "A splinter lands and a script two hundred million years old begins: vessels dilate (red, hot), leak protein-rich exudate (swollen), leukocytes margin, roll, and dive through the wall toward a chemical flare. Walk the four cardinal signs cell by cell, price the fever and the exudate with Starling arithmetic, then read the aftermath — pus, granuloma, CRP and ESR — the numbers a clinic actually orders."
+ },
+ "objectives": {
+  "en": [
+   "Map the four cardinal signs (and lost function) to vascular events and mediators.",
+   "Trace neutrophils through margination, diapedesis and chemotaxis to pus.",
+   "Interpret CRP, ESR and the neutrophil count as systemic readouts of local fire."
+  ]
+ },
+ "params": [
+  {
+   "id": "mediator-level",
+   "label": {
+    "en": "Mediator surge"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "neutrophil-response",
+   "label": {
+    "en": "Marrow neutrophil output"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 4,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.4
+   ]
+  },
+  {
+   "id": "vessel-permeability",
+   "label": {
+    "en": "Vessel permeability"
+   },
+   "unit": "×",
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    1,
+    1.5
+   ]
+  },
+  {
+   "id": "pathogen-burden",
+   "label": {
+    "en": "Pathogen burden"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "id": "esr-hematocrit",
+   "label": {
+    "en": "Hematocrit"
+   },
+   "unit": "%",
+   "min": 20,
+   "max": 55,
+   "step": 1,
+   "default": 42,
+   "normal": [
+    36,
+    48
+   ]
+  },
+  {
+   "id": "fever-setpoint",
+   "label": {
+    "en": "Hypothalamic setpoint"
+   },
+   "unit": "°C",
+   "min": 36,
+   "max": 41,
+   "step": 0.1,
+   "default": 37,
+   "normal": [
+    36.5,
+    37.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cardinal-signs",
+   "label": {
+    "en": "Four signs, written in Latin"
+   },
+   "narration": {
+    "en": "Rubor, calor, tumor, dolor — redness, heat, swelling, pain — and the fifth sign Galen never catalogued: functio laesa, lost function. All five are consequences of one decision: the tissue trades precision for firepower, flooding the injury with plasma and cells. This lab runs that trade on a splinter in a fingertip: watch vessels, plasma and neutrophils take their turns, and see why an inflamed finger will not bend — the swelling and the pain ARE the lost function."
+   },
+   "duration": 6,
+   "highlight": [
+    "skin",
+    "capillaries",
+    "lymphatic-capillaries"
+   ],
+   "diagram": [
+    "lymphatic-capillaries"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "vasodilation",
+   "label": {
+    "en": "First move: open the arterioles"
+   },
+   "narration": {
+    "en": "Histamine and bradykinin relax arteriolar smooth muscle within minutes: more blood per minute through the same tissue — rubor from extra red cells, calor because blood is 37°C and the injured tissue was cooler. Flow slows even as it increases: a wider channel carries more volume at lower velocity, which is not a side effect but the point — slow axial flow is what allows cells to leave the center stream and find the wall. Hyperemia is the opening act that makes everything downstream possible."
+   },
+   "duration": 7,
+   "highlight": [
+    "arterioles",
+    "capillaries"
+   ],
+   "diagram": [
+    "lymphatic-vessels"
+   ],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "permeability-exudate",
+   "label": {
+    "en": "Second move: open the junctions"
+   },
+   "narration": {
+    "en": "Histamine contracts endothelial cells and the junctions gape; bradykinin and leukotrienes keep them open longer. Plasma protein — albumin, fibrinogen, immunoglobulin — pours into the interstitium: this is exudate, protein-rich (over 3 g/dL) unlike the protein-poor transudate of heart failure. Escaping albumin raises interstitial oncotic pressure and water follows: tumor. Fibrin nets wall the injury off. Pain comes twice over — bradykinin and prostaglandins sensitize nociceptors directly, and the swelling presses on pain-sensitive structures. The Starling calculator prices this leak."
+   },
+   "duration": 8,
+   "highlight": [
+    "venules",
+    "capillaries",
+    "endothelium"
+   ],
+   "diagram": [
+    "high-endothelial-venules"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.8
+  },
+  {
+   "id": "neutrophil-extravasation",
+   "label": {
+    "en": "Third move: the cells cross the wall"
+   },
+   "narration": {
+    "en": "Slow flow lets neutrophils marginate to the vessel wall. They roll — selectins on histamine-activated endothelium catching sialyl-Lewis-X sugars on the neutrophil — then firm adhesion as integrins lock onto ICAM-1, then diapedesis: the cell squeezes between junctions, guided by PECAM, and enters tissue on a chemical gradient — C5a, leukotriene B4, IL-8, bacterial peptides. Within hours the battlefield is theirs: they phagocytose opsonized targets (C3b, IgG), fire the NADPH oxidase respiratory burst, and die on schedule. Their corpses plus tissue debris and fibrin are pus; the green is myeloperoxidase. Neutrophils own the first day; monocyte-derived macrophages arrive to dominate the second."
+   },
+   "duration": 9,
+   "highlight": [
+    "leukocytes",
+    "venules",
+    "high-endothelial-venules",
+    "bone-marrow"
+   ],
+   "diagram": [
+    "high-endothelial-venules",
+    "lymphatic-capillaries"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.2
+  },
+  {
+   "id": "mediator-cast",
+   "label": {
+    "en": "The mediators and their signatures"
+   },
+   "narration": {
+    "en": "Histamine: mast-cell granules, immediate, short-lived — the first minutes of itch and vasodilation. Bradykinin: kinin cascade, pain and permeability. Prostaglandins (COX-2): pain sensitization, fever, more vasodilation — the reason aspirin and ibuprofen work at exactly this node. Leukotrienes (5-lipoxygenase): the slow, sustained arm — bronchoconstriction and prolonged permeability. Complement: C3b coats invaders for phagocytosis, C5a is the loudest chemotactic horn and a mast-cell trigger, and the membrane-attack complex punches holes in gram-negative walls. Cytokines IL-1, IL-6 and TNF broadcast the local fire to liver, marrow and hypothalamus — the acute phase response."
+   },
+   "duration": 8,
+   "highlight": [
+    "complement-proteins",
+    "plasma",
+    "dendritic-cells"
+   ],
+   "diagram": [
+    "complement-proteins"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "resolution-vs-chronic",
+   "label": {
+    "en": "Aftermath: resolution, pus or granuloma"
+   },
+   "narration": {
+    "en": "Ending inflammation is active, not passive: lipoxins and resolvins switch the mediator program off, macrophages clear debris, lymphatics drain the exudate through nodes — tender nodes are the drainage stations at work. Destroyed tissue regenerates or scars. If the stimulus persists — a microbe the neutrophils cannot kill, a foreign body — the response granulates: TH1 cytokines (IFN-gamma) activate macrophages into epithelioid cells and fuse them into giant cells that wall the pathogen off; tuberculosis and sarcoidosis are the textbook forms. Systemically the liver answers IL-6 with CRP, fibrinogen rises (ESR follows), the marrow dumps band cells (left shift), and IL-1 drives PGE2-mediated fever — each measurable on this bench."
+   },
+   "duration": 9,
+   "highlight": [
+    "lymph-nodes",
+    "spleen",
+    "t-lymphocytes",
+    "liver"
+   ],
+   "diagram": [
+    "lymph-nodes",
+    "spleen"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "starling-exudate",
+   "expr": {
+    "en": "NFP = (P_c - P_i) - (\\pi_c - \\pi_i)"
+   },
+   "note": {
+    "en": "Starling forces price the swelling: inflammation raises interstitial oncotic pressure (albumin leaks) and lowers plasma oncotic pressure at the same time, so the net outward force climbs from ~9 toward 20 mmHg. That doubling is the tumor of the cardinal signs."
+   },
+   "vars": [
+    {
+     "k": "Pc",
+     "v": {
+      "en": "capillary hydrostatic pressure (mmHg)"
+     }
+    },
+    {
+     "k": "Pi",
+     "v": {
+      "en": "interstitial hydrostatic pressure (mmHg)"
+     }
+    },
+    {
+     "k": "πc",
+     "v": {
+      "en": "plasma oncotic pressure, albumin-driven"
+     }
+    },
+    {
+     "k": "πi",
+     "v": {
+      "en": "interstitial oncotic pressure, rises as protein leaks"
+     }
+    }
+   ],
+   "calc": {
+    "result": "netFiltration",
+    "inputs": {
+     "Pc": 30,
+     "Pi": 5,
+     "pic": "28 - 2 * P",
+     "pii": "6 + 4 * P",
+     "P": "@vessel-permeability"
+    },
+    "expr": "(Pc - Pi) - (pic - pii)",
+    "unit": "mmHg",
+    "normal": [
+     5,
+     12
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "esr-physics",
+   "expr": {
+    "en": "ESR \\approx 8 \\times \\frac{42}{hct} \\times f_{\\text{mediator}}"
+   },
+   "note": {
+    "en": "Westergren physics: red cells fall faster when they stack into rouleaux (fibrinogen and CRP neutralize their zeta charge) and when there are fewer cells to impede them. That is why anemia alone raises ESR — a confounder every clinician carries. Normal: under ~15-20 mm/h (men), ~20-25 (women), higher with age Units: baseline ESR ≈ 8 mm/h."
+   },
+   "vars": [
+    {
+     "k": "ESR",
+     "v": {
+      "en": "erythrocyte sedimentation rate (mm/h)"
+     }
+    },
+    {
+     "k": "rouleaux",
+     "v": {
+      "en": "red cell stacks that settle fast"
+     }
+    },
+    {
+     "k": "hematocrit",
+     "v": {
+      "en": "packed red cell volume (%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "esr",
+    "inputs": {
+     "H": "@esr-hematocrit",
+     "F": "@mediator-level"
+    },
+    "expr": "8 * (42 / H) * F",
+    "unit": "mm/h",
+    "normal": [
+     0,
+     20
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "crp-kinetics",
+   "expr": {
+    "en": "CRP ≈ CRP0 × 2^(t ÷ 8h)"
+   },
+   "note": {
+    "en": "CRP starts near zero, doubles every ~8 hours after injury, peaks by 48 hours — and with a constant ~19-hour half-life it falls as fast as the stimulus dies, which makes it the tracker and ESR the laggard. Above 100 mg/L the classical cut points begin to separate infection from flare."
+   },
+   "vars": [
+    {
+     "k": "CRP",
+     "v": {
+      "en": "C-reactive protein (mg/L)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "hours since the stimulus"
+     }
+    },
+    {
+     "k": "CRP0",
+     "v": {
+      "en": "baseline CRP (mg/L), normally < 5"
+     }
+    }
+   ],
+   "calc": {
+    "result": "crp",
+    "inputs": {
+     "C0": 1,
+     "t": 6
+    },
+    "expr": "C0 * pow(2, t / 8)",
+    "unit": "mg/L",
+    "normal": [
+     0,
+     5
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "neutrophil-count",
+   "expr": {
+    "en": "N \\approx 4.5 \\times 10^{9} \\times f_{\\text{response}}"
+   },
+   "note": {
+    "en": "The marrow answers IL-1/TNF/G-CSF within hours: the storage pool of segmented cells and bands is dumped into blood — a left shift. Bacterial infection commonly doubles to quadruples the count; values over 25-30 ×10⁹/L suggest a leukemoid reaction; a low count with infection is an emergency (neutropenic sepsis) Units: circulating neutrophils per litre of blood."
+   },
+   "vars": [
+    {
+     "k": "neutrophils",
+     "v": {
+      "en": "absolute neutrophil count (×10⁹/L)"
+     }
+    },
+    {
+     "k": "left shift",
+     "v": {
+      "en": "immature band cells released early"
+     }
+    }
+   ],
+   "calc": {
+    "result": "anc",
+    "inputs": {
+     "N": "@neutrophil-response"
+    },
+    "expr": "4.5 * N",
+    "unit": "×10⁹/L",
+    "normal": [
+     2,
+     7.5
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "cell-timeline",
+   "expr": {
+    "en": "t_{\\text{neutrophils}} \\approx 24 < t_{\\text{monocytes}} \\approx 48\\text{--}72"
+   },
+   "note": {
+    "en": "The simplest histologic clock in medicine: a biopsy flooded with neutrophils is days old; one dominated by macrophages, lymphocytes and plasma cells is a week or more. Viral and chronic lesions skew lymphocytic from the start Units: hours after injury."
+   },
+   "vars": [
+    {
+     "k": "24 h",
+     "v": {
+      "en": "neutrophil dominance of acute exudate"
+     }
+    },
+    {
+     "k": "72 h",
+     "v": {
+      "en": "monocyte-derived macrophage takeover"
+     }
+    }
+   ]
+  },
+  {
+   "id": "signs-mechanism-map",
+   "expr": {
+    "en": "rubor/calor ← hyperemia · tumor ← exudate · dolor ← bradykinin/PG + pressure"
+   },
+   "note": {
+    "en": "Each sign is a mechanism, not a mystery: dilation gives two signs, protein leak one, mediator sensitization plus space-occupying swelling the last. Treating the mediator (NSAIDs) treats the sign; draining the pus treats the cause."
+   },
+   "vars": [
+    {
+     "k": "hyperemia",
+     "v": {
+      "en": "increased blood flow through dilated arterioles"
+     }
+    },
+    {
+     "k": "exudate",
+     "v": {
+      "en": "protein-rich inflammatory fluid"
+     }
+    }
+   ]
+  },
+  {
+   "id": "complement-jobs",
+   "expr": {
+    "en": "C3b opsonizes · C5a chemottracts · C5b-9 lyses"
+   },
+   "note": {
+    "en": "Complement is the hinge between innate and cellular immunity: C3b labels targets for phagocytosis, C5a is the strongest neutrophil chemoattractant and also an anaphylatoxin (mast-cell degranulation), and the membrane attack complex finishes gram-negative organisms. Hereditary C5-C9 deficiency = recurrent Neisseria infections."
+   },
+   "vars": [
+    {
+     "k": "C3b",
+     "v": {
+      "en": "the opsonin coat on invaders"
+     }
+    },
+    {
+     "k": "MAC",
+     "v": {
+      "en": "C5b-9 membrane attack complex pore"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fever-metabolic-cost",
+   "expr": {
+    "en": "BMR \\approx 1500 \\times (1 + 0.12 \\times \\Delta T)"
+   },
+   "note": {
+    "en": "Every degree Celsius of fever raises metabolic rate 10-13%: chills are the muscle furnace driving core temperature up to the new setpoint, and sweating breaks the fever when PGE2 falls. The 12% rule explains the catabolic toll of prolonged fever — and why antipyretics do not treat the cause, only the thermostat Units: BMR in kcal/day; ΔT in °C."
+   },
+   "vars": [
+    {
+     "k": "BMR",
+     "v": {
+      "en": "basal metabolic rate (kcal/day)"
+     }
+    },
+    {
+     "k": "ΔT",
+     "v": {
+      "en": "setpoint rise above 37 °C"
+     }
+    },
+    {
+     "k": "PGE2",
+     "v": {
+      "en": "hypothalamic prostaglandin E2, the fever signal"
+     }
+    }
+   ],
+   "calc": {
+    "result": "bmr",
+    "inputs": {
+     "B": 1500,
+     "S": "@fever-setpoint"
+    },
+    "expr": "B * (1 + 0.12 * (S - 37))",
+    "unit": "kcal/day",
+    "normal": [
+     1300,
+     1800
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "pus-and-abscess",
+   "expr": {
+    "en": "\\text{pus} = \\text{neutrophil corpses} + \\text{debris} + \\text{fibrin}"
+   },
+   "note": {
+    "en": "Green-yellow pus is myeloperoxidase, the neutrophil's bleach. When pus collects faster than drainage can clear it, fibrin walls it into an abscess — no blood supply, so antibiotics penetrate poorly: abscesses need drains, not just drugs. Staphylococcus aureus is the classic abscess former (coagulase builds the walls)."
+   },
+   "vars": [
+    {
+     "k": "abscess",
+     "v": {
+      "en": "a collection of pus walled by granulation tissue"
+     }
+    },
+    {
+     "k": "MPO",
+     "v": {
+      "en": "myeloperoxidase, the green enzyme of neutrophils"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lymph-drainage",
+   "expr": {
+    "en": "Q_{\\text{lymph}} \\approx 3 \\times f_{\\text{permeability}}"
+   },
+   "note": {
+    "en": "Everything that leaks must be drained: interstitial fluid, protein, dead cells and bacteria leave via lymphatic capillaries and arrive at draining nodes — which is why the injury's neighborhood nodes swell and hurt. Lymph flow rises several-fold in inflammation, carrying antigen to the nodes where the adaptive response is being briefed Units: baseline lymph flow ≈ 3 L/day."
+   },
+   "vars": [
+    {
+     "k": "lymph flow",
+     "v": {
+      "en": "daily lymph returned to the blood (L/day)"
+     }
+    },
+    {
+     "k": "draining nodes",
+     "v": {
+      "en": "regional lymphadenitis — the tender sentinels"
+     }
+    }
+   ],
+   "calc": {
+    "result": "lymphFlow",
+    "inputs": {
+     "P": "@vessel-permeability"
+    },
+    "expr": "3 * P",
+    "unit": "L/day",
+    "normal": [
+     2,
+     4
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "granuloma-geometry",
+   "expr": {
+    "en": "\\text{persistent antigen} \\Rightarrow T_{H}1 + IFN\\text{-}\\gamma \\Rightarrow \\text{epithelioid macrophages}"
+   },
+   "note": {
+    "en": "When neutrophils cannot finish the job, the body builds a wall: activated macrophages flatten into epithelioid cells and fuse into Langhans giant cells, ringed by lymphocytes, caseating in tuberculosis and non-caseating in sarcoidosis. A granuloma is chronic inflammation with architecture — containment instead of conquest."
+   },
+   "vars": [
+    {
+     "k": "granuloma",
+     "v": {
+      "en": "organized aggregate of activated macrophages"
+     }
+    },
+    {
+     "k": "caseation",
+     "v": {
+      "en": "cheese-like necrosis at the TB granuloma core"
+     }
+    }
+   ]
+  },
+  {
+   "id": "leukocytosis-left-shift",
+   "expr": {
+    "en": "WBC \\approx 4.5\\text{--}11 \\times 10^{9};\\quad \\text{bands} > 3\\text{--}5\\% \\Rightarrow \\text{left shift}"
+   },
+   "note": {
+    "en": "The complete picture of the blood response: total count rises, immature bands appear, and toxic granulation marks rushed production. A normal or low count with a big left shift can mean demand is outstripping supply — the sick, marrowing-out patient."
+   },
+   "vars": [
+    {
+     "k": "bands",
+     "v": {
+      "en": "immature neutrophil precursors in blood"
+     }
+    },
+    {
+     "k": "toxic granulation",
+     "v": {
+      "en": "dark granules of stressed production"
+     }
+    }
+   ]
+  },
+  {
+   "id": "opsonization-burst",
+   "expr": {
+    "en": "C3b/IgG coat → Fc/CR receptors → phagocytosis + NADPH burst"
+   },
+   "note": {
+    "en": "Engulfment is only half the kill: the NADPH oxidase burst converts oxygen to superoxide, then bleach — chronic granulomatous disease (a broken oxidase) leaves children with recurrent catalase-positive abscesses despite normal phagocytosis. Opsonize, ingest, oxidize: a three-step chain with a genetic disease at each link."
+   },
+   "vars": [
+    {
+     "k": "opsonin",
+     "v": {
+      "en": "C3b or IgG coating a target"
+     }
+    },
+    {
+     "k": "respiratory burst",
+     "v": {
+      "en": "the oxidative kill inside the phagolysosome"
+     }
+    }
+   ]
+  },
+  {
+   "id": "resolution-mediators",
+   "expr": {
+    "en": "\\text{lipoxins} + \\text{resolvins} \\Rightarrow \\text{active termination}"
+   },
+   "note": {
+    "en": "Resolution used to look like mediator decay; it is an active program: lipoxins from the COX/LOX crossover and resolvins from omega-3 fatty acids stop further neutrophil recruitment and order macrophages to clean up. Blocking COX wholesale (NSAIDs) relieves symptoms but may delay this finishing program — the yin of treatment against the yang of resolution."
+   },
+   "vars": [
+    {
+     "k": "lipoxins",
+     "v": {
+      "en": "eicosanoid stop signals of inflammation"
+     }
+    },
+    {
+     "k": "resolvins",
+     "v": {
+      "en": "specialized pro-resolving mediators (SPMs)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "splinter-run",
+   "label": {
+    "en": "Splinter in the fingertip — 6 hours in"
+   },
+   "values": {
+    "mediator-level": 2,
+    "vessel-permeability": 2.5,
+    "neutrophil-response": 2.5,
+    "pathogen-burden": 1.5,
+    "esr-hematocrit": 42,
+    "fever-setpoint": 38.2
+   },
+   "question": {
+    "en": "Six hours after a splinter, the finger is red, hot, swollen and will not bend. What is in the exudate?"
+   },
+   "options": {
+    "en": [
+     "Protein-rich fluid and marginating neutrophils streaming toward C5a",
+     "Pure water filtrate with red cells only",
+     "Lymphocytes and plasma cells dominating already",
+     "Fibrin-free serum with platelets"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At six hours the acute script is in full force: histamine and bradykinin have dilated arterioles (red, hot) and gaped the junctions; albumin-rich exudate has swollen the tissue (the Starling calculator reads ~21 mmHg outward force); and neutrophils are rolling, adhering and diving through venules on the C5a gradient. The marrow has already doubled the circulating count. Loss of function is the sum of swelling plus pain."
+   },
+   "structure": "skin"
+  },
+  {
+   "id": "anemia-esr-run",
+   "label": {
+    "en": "ESR 45 with hematocrit 26"
+   },
+   "values": {
+    "esr-hematocrit": 26,
+    "mediator-level": 1.5,
+    "vessel-permeability": 1.2,
+    "neutrophil-response": 1.2,
+    "pathogen-burden": 0.2,
+    "fever-setpoint": 37.2
+   },
+   "question": {
+    "en": "A chronically anemic patient has ESR 45 mm/h with only a modest CRP rise. The ESR is…"
+   },
+   "options": {
+    "en": [
+     "Confounded — anemia alone accelerates settling; CRP is the honest tracker",
+     "Proof of occult infection",
+     "More specific than CRP for active inflammation",
+     "Unaffected by red cell concentration"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Westergren physics: with fewer red cells to slow the column, rouleaux fall faster even without more fibrinogen — hematocrit 26 roughly doubles the sedimentation rate in the bench model. CRP, with its constant half-life and liver-driven kinetics, tracks the actual stimulus. Read both together, and weight the CRP."
+   },
+   "structure": "erythrocytes"
+  },
+  {
+   "id": "granuloma-run",
+   "label": {
+    "en": "A pathogen neutrophils cannot kill"
+   },
+   "values": {
+    "pathogen-burden": 2.5,
+    "neutrophil-response": 0.8,
+    "mediator-level": 1.8,
+    "vessel-permeability": 1.8,
+    "esr-hematocrit": 38,
+    "fever-setpoint": 38
+   },
+   "question": {
+    "en": "Months of low-grade fever and night sweats; biopsy shows epithelioid macrophages and giant cells around a necrotic core. The mechanism is…"
+   },
+   "options": {
+    "en": [
+     "TH1 cytokines activating macrophages to wall off a persistent stimulus — a granuloma",
+     "Uncontrolled neutrophil degranulation",
+     "Complement deficiency with recurrent abscesses",
+     "Mast-cell hyperplasia releasing histamine"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "When the acute army cannot finish the job — Mycobacterium inside macrophages, a foreign body, sarcoid's unknown antigen — the strategy switches from conquest to containment: IFN-gamma from TH1 cells activates macrophages into epithelioid cells that fuse and encircle. Caseous necrosis at the center is the tuberculosis signature. The ESR runs high; the CRP tracks the activity of the wall."
+   },
+   "structure": "lymph-nodes"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "infl-sc1",
+   "question": {
+    "en": "The heat and redness of inflammation come directly from…"
+   },
+   "options": {
+    "en": [
+     "Arteriolar vasodilation — hyperemia delivers warm red blood",
+     "Bacterial metabolism heating the tissue",
+     "Neutrophil respiratory bursts warming the core",
+     "Fever spilling from the blood into the tissue"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Calor and rubor are perfusion signs: dilated arterioles carry more 37°C blood into a tissue whose resting perfusion was lower. Fever is a separate, hypothalamic story — local heat does not require it, and it does not require local heat."
+   }
+  },
+  {
+   "id": "infl-sc2",
+   "question": {
+    "en": "Which order correctly follows the neutrophil's exit from the vessel?"
+   },
+   "options": {
+    "en": [
+     "Margination → rolling (selectins) → adhesion (integrins) → diapedesis → chemotaxis",
+     "Chemotaxis → diapedesis → adhesion → rolling",
+     "Adhesion → margination → chemotaxis → rolling",
+     "Rolling → chemotaxis → margination → adhesion"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Slow flow delivers the cell to the wall (margination); loose selectin bonds let it tumble (rolling); inflammatory activation firms up integrin-ICAM adhesion; the cell squeezes between junctions (diapedesis, guided by PECAM) and then crawls up the C5a/IL-8 gradient. Each step is a named adhesion molecule — and a named immunodeficiency when it fails (LAD-1, missing CD18 integrins)."
+   }
+  },
+  {
+   "id": "infl-sc3",
+   "question": {
+    "en": "Why is CRP a better day-to-day inflammation tracker than ESR?"
+   },
+   "options": {
+    "en": [
+     "CRP rises and falls within hours-days; ESR lags and is confounded by anemia and age",
+     "CRP measures infection directly",
+     "ESR only works in children",
+     "CRP is produced by neutrophils at the site"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "CRP's constant ~19-hour half-life makes it a real-time mirror of the hepatic stimulus — fall of the stimulus, fall of the number. ESR depends on fibrinogen, immunoglobulins, red cell shape and hematocrit, integrating weeks of history and confounds. Track flares with CRP; ESR is the slow, gritty companion."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Dilation gives red and heat; protein leak gives swelling; mediators give pain — one script, four signs.",
+   "Neutrophils own the first 24 hours, macrophages the next 48-72; pus is the residue of the battle.",
+   "CRP tracks the fire in hours; ESR trails it in days — and anemia fakes it."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "21.2",
+  "topic": "Barrier Defenses and the Innate Immune Response"
+ }
+}

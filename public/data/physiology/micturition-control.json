@@ -1,0 +1,516 @@
+{
+ "topic": "micturition-control",
+ "title": {
+  "en": "Micturition — The Bladder Reflex and Its Control"
+ },
+ "system": "urinary",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "urinary-tract",
+ "summary": {
+  "en": "The bladder is a smooth-muscle balloon wired to a reflex arc that a toddler learns to override. This lab fills it at 1 mL/min, tracks the intravesical pressure curve (fill to 500 mL with barely a rise, then a detrusor jump), and walks the pontine storage-switch, the Onuf's nucleus brake and the autonomic wiring that lets civilisation wait."
+ },
+ "objectives": {
+  "en": [
+   "Describe the storage-versus-voiding circuitry from pontine centre to sphincters.",
+   "Explain the plastic compliance curve and the guarding reflex.",
+   "Classify incontinence by mechanism: stress, urge, overflow, functional."
+  ]
+ },
+ "params": [
+  {
+   "id": "fill",
+   "label": {
+    "en": "Bladder volume"
+   },
+   "unit": "mL",
+   "min": 0,
+   "max": 700,
+   "step": 10,
+   "default": 0,
+   "normal": [
+    0,
+    500
+   ]
+  },
+  {
+   "id": "detrusor",
+   "label": {
+    "en": "Detrusor excitability"
+   },
+   "unit": "x",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "id": "outflow",
+   "label": {
+    "en": "Outflow resistance"
+   },
+   "unit": "x",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "id": "neural-lesion",
+   "label": {
+    "en": "Neural control"
+   },
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    70,
+    100
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "filling",
+   "label": {
+    "en": "The compliant balloon"
+   },
+   "narration": {
+    "en": "The detrusor's smooth muscle relaxes as it stretches — plasticity — so pressure barely rises from 100 to 400 mL: a nearly flat curve that keeps renal filtration pressure safe. Low-pressure storage is the organ's whole design brief; a syringe-filling balloon would back-pressure the kidneys. First urge registers near 150-200 mL, strong urge at 400, true capacity 500-600 in an adult."
+   },
+   "duration": 7,
+   "highlight": [
+    "urinary-bladder",
+    "ureter",
+    "kidney"
+   ],
+   "diagram": [
+    "urinary-tract"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.3
+  },
+  {
+   "id": "wiring",
+   "label": {
+    "en": "The wiring diagram"
+   },
+   "narration": {
+    "en": "Storage is sympathetic (beta-3 relaxes detrusor, alpha-1 tightens the bladder neck) plus somatic Onuf's nucleus holding the external sphincter — quiet parasympathetics. Voiding flips all four switches: pontine micturition centre fires parasympathetic S2-S4 (detrusor contracts), sympathetic falls, Onuf relaxes, and the urethra opens. It is a coordinated half-second handover, rehearsed in the brainstem and permitted by the frontal lobes."
+   },
+   "duration": 7,
+   "highlight": [
+    "urinary-bladder",
+    "urethra",
+    "spinal-cord"
+   ],
+   "diagram": [
+    "urinary-tract"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "guarding",
+   "label": {
+    "en": "The guarding reflex"
+   },
+   "narration": {
+    "en": "Cough, sneeze, the doorbell: sudden pressure rises trigger the guarding reflex — external sphincter contraction before leakage, wired through the pudendal loop. It is the reflex that fails in stress incontinence after pelvic floor injury (postpartum, post-prostatectomy), where urethral support and sphincter co-activation can no longer meet the cough's pressure spike."
+   },
+   "duration": 6,
+   "highlight": [
+    "urethra",
+    "urinary-bladder"
+   ],
+   "diagram": [
+    "urinary-tract"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "development",
+   "label": {
+    "en": "Learning to wait"
+   },
+   "narration": {
+    "en": "Infants void on a pure spinal reflex: fill to threshold, detrusor fires, done. Control develops twice over — the brainstem learns to command the switch centrally, then the cortex learns to defer it socially. The timeline (night control by five) is myelin-dependent; enuresis is usually a maturational delay, not psychology."
+   },
+   "duration": 5,
+   "highlight": [
+    "urinary-bladder",
+    "brainstem"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "lesion",
+   "label": {
+    "en": "Reading the lesion"
+   },
+   "narration": {
+    "en": "A spinal cord lesion above the sacral centre first brings spinal shock (retention, atonic bladder), then automatic reflex emptying on schedule (reflex neurogenic bladder). A lesion of the sacral centre or cauda equina kills the arc: a flaccid, over-filling bladder that leaks by overflow with a palpable mass. The pattern of failure names the level of the lesion — urology as neurology."
+   },
+   "duration": 7,
+   "highlight": [
+    "urinary-bladder",
+    "spinal-cord",
+    "dorsal-root-ganglia"
+   ],
+   "diagram": [
+    "urinary-tract"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "bph",
+   "label": {
+    "en": "The obstructed outflow"
+   },
+   "narration": {
+    "en": "Benign prostatic enlargement narrows the urethra: the detrusor hypertrophies to push through it, becomes trabeculated and irritable (frequency, urgency, nocturia), and eventually decompensates into retention with overflow dribble. The pressure-flow study separates obstruction from weak detrusor; the international prostate score tracks the trade the patient is actually living."
+   },
+   "duration": 6,
+   "highlight": [
+    "prostate",
+    "urinary-bladder",
+    "urethra"
+   ],
+   "diagram": [
+    "urinary-tract"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "compliance",
+   "expr": {
+    "en": "C = \\frac{\\Delta V}{\\Delta P} > 20"
+   },
+   "note": {
+    "en": "Low compliance (stiff, fibrotic bladder) endangers the upper tract at low volumes Units: normal bladder compliance > 20 mL/cmH₂O."
+   },
+   "vars": [
+    {
+     "k": "Compliance",
+     "v": {
+      "en": "mL per cmH2O — storage quality metric"
+     }
+    },
+    {
+     "k": "First urge",
+     "v": {
+      "en": "150-200 mL"
+     }
+    },
+    {
+     "k": "Capacity",
+     "v": {
+      "en": "500-600 mL adult"
+     }
+    }
+   ],
+   "calc": {
+    "result": "compliance",
+    "inputs": {
+     "vol": "@fill"
+    },
+    "expr": "vol / max(1, vol * 0.01 + 2)",
+    "unit": "mL/cmH2O",
+    "digits": 1
+   }
+  },
+  {
+   "id": "poiseuille-outflow",
+   "expr": {
+    "en": "Flow ∝ r^4 / length x √(2ΔP)"
+   },
+   "note": {
+    "en": "Why prostate obstruction is a radius problem and why alpha-blockers work in days."
+   },
+   "vars": [
+    {
+     "k": "r",
+     "v": {
+      "en": "urethral radius — the fourth-power variable"
+     }
+    },
+    {
+     "k": "ΔP",
+     "v": {
+      "en": "detrusor pressure above urethra)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "storage-voiding",
+   "expr": {
+    "en": "Storage: sympathetic + pudendal ON · Voiding: parasympathetic ON, both OFF"
+   },
+   "note": {
+    "en": "The four-switch handover; Urodynamics measures each in sequence."
+   },
+   "vars": [
+    {
+     "k": "β3",
+     "v": {
+      "en": "detrusor relaxation (storage)"
+     }
+    },
+    {
+     "k": "α1",
+     "v": {
+      "en": "bladder neck tone (storage)"
+     }
+    },
+    {
+     "k": "S2-S4",
+     "v": {
+      "en": "pelvic nerve detrusor drive (voiding)"
+     }
+    },
+    {
+     "k": "Onuf",
+     "v": {
+      "en": "external sphincter (voluntary)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "flow-rate",
+   "expr": {
+    "en": "Q_{\\max} > 15\\ (\\text{normal});\\quad Q_{\\max} < 10\\ (\\text{obstructed})"
+   },
+   "note": {
+    "en": "The free-flow curve screen; pressure-flow study adds detrusor pressure to separate obstruction from weakness Units: peak flow in mL/s."
+   },
+   "vars": [
+    {
+     "k": "Qmax",
+     "v": {
+      "en": "peak urinary flow rate (mL/s)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "qmax",
+    "inputs": {
+     "vol": "@fill",
+     "t": 25
+    },
+    "expr": "vol / t",
+    "unit": "mL/s",
+    "digits": 1,
+    "normal": [
+     15,
+     40
+    ]
+   }
+  },
+  {
+   "id": "post-void",
+   "expr": {
+    "en": "V_{\\text{residual}} < 50\\ (\\text{normal});\\quad V_{\\text{residual}} > 200 \\Rightarrow \\text{retention}"
+   },
+   "note": {
+    "en": "The bladder scan number that decides catheterisation and follows retention resolution Units: post-void residual in mL."
+   },
+   "vars": [
+    {
+     "k": "PVR",
+     "v": {
+      "en": "post-void residual (mL)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "stress-q",
+   "label": {
+    "en": "A postpartum woman leaks only on coughing and sneezing. What"
+   },
+   "values": {
+    "fill": 300,
+    "detrusor": 1,
+    "outflow": 0.8,
+    "neural-lesion": 100
+   },
+   "question": {
+    "en": "A postpartum woman leaks only on coughing and sneezing. What failed?"
+   },
+   "options": {
+    "en": [
+     "The guarding reflex — pelvic floor and sphincter support cannot meet pressure spikes",
+     "The pontine centre",
+     "Detrusor overactivity",
+     "The sacral reflex arc"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Stress incontinence is a support-and-sphincter failure under load: urethral hypermobility and pelvic floor weakness let intra-abdominal spikes beat urethral pressure. Pelvic floor training is first-line because it rebuilds exactly the co-activation that failed."
+   },
+   "structure": "urethra"
+  },
+  {
+   "id": "spinal-q",
+   "label": {
+    "en": "After a T6 spinal cord injury, the bladder empties reflexive"
+   },
+   "values": {
+    "fill": 350,
+    "detrusor": 1.6,
+    "outflow": 1.2,
+    "neural-lesion": 30
+   },
+   "question": {
+    "en": "After a T6 spinal cord injury, the bladder empties reflexively without warning. Why?"
+   },
+   "options": {
+    "en": [
+     "The sacral reflex arc survives disconnected from pontine and cortical control",
+     "The bladder denervated completely",
+     "The pontine centre overdrives it",
+     "The sphincter paralysed open"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Above the sacral segments, the reflex arc is intact — it simply answers only to local stretch once the brain's modulation is gone. Reflex neurogenic bladder: scheduled voiding, anticholinergics and vigilance for autonomic dysreflexia above T6."
+   },
+   "structure": "spinal-cord"
+  },
+  {
+   "id": "overflow-q",
+   "label": {
+    "en": "An elderly man with hesitancy, dribbling and a palpable blad"
+   },
+   "values": {
+    "fill": 650,
+    "detrusor": 0.4,
+    "outflow": 2.5,
+    "neural-lesion": 95
+   },
+   "question": {
+    "en": "An elderly man with hesitancy, dribbling and a palpable bladder has a residual of 600 mL. The mechanism?"
+   },
+   "options": {
+    "en": [
+     "Chronic outflow obstruction decompensated the detrusor into overflow retention",
+     "Stress incontinence",
+     "Detrusor overactivity",
+     "Psychogenic retention"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The hypertrophied detrusor pushed against the narrowed prostate until it failed; the bladder over-fills and leaks at its elastic limit. Relieve the obstruction (catheter, then prostate surgery) before the detrusor's decompensation becomes irreversible — pressure has been backing into the kidneys the whole time."
+   },
+   "structure": "prostate"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "mc-1",
+   "question": {
+    "en": "Which nervous system division contracts the detrusor?"
+   },
+   "options": {
+    "en": [
+     "Parasympathetic pelvic nerves (S2-S4)",
+     "Sympathetic hypogastric",
+     "Pudendal somatic",
+     "None — it contracts myogenically"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Voiding is parasympathetic: pelvic nerve firing contracts the detrusor body. Sympathetics store (relax body, close neck); the pudendal nerve holds the external sphincter voluntarily. Anticholinergics for overactive bladder block exactly the muscarinic receptors of this contraction."
+   }
+  },
+  {
+   "id": "mc-2",
+   "question": {
+    "en": "Why is bladder compliance clinically critical for the kidneys?"
+   },
+   "options": {
+    "en": [
+     "A low-compliance bladder transmits high storage pressure back up the ureters, damaging renal filtration",
+     "Compliance controls thirst",
+     "It affects only urgency",
+     "It is a purely urodynamic curiosity"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Storage pressure is renal afterload: a stiff bladder at 40 cmH2O pushes backward through the ureters, hydronephrosis follows, and filtration falls. This is why spina bifida and neurogenic bladder management tracks urodynamics, not just symptoms — protect the kidneys, not the dry pants."
+   }
+  },
+  {
+   "id": "mc-3",
+   "question": {
+    "en": "Detrusor overactivity with urgency and nocturia characterises which incontinence?"
+   },
+   "options": {
+    "en": [
+     "Urge incontinence — involuntary detrusor contractions",
+     "Stress incontinence",
+     "Overflow incontinence",
+     "Functional incontinence"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Urge incontinence is a disease of the muscle's brakes: involuntary contractions outrun the sphincter's hold. It is the incontinence of ageing, neurological disease and bladder irritation; anticholinergics and beta-3 agonists are its pharmacology."
+   }
+  },
+  {
+   "id": "mc-4",
+   "question": {
+    "en": "Which structure is unique to the male outflow and explains his retention risk?"
+   },
+   "options": {
+    "en": [
+     "The prostate encircling the prostatic urethra",
+     "The trigone",
+     "The external sphincter",
+     "The urothelium"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The prostate wraps the urethra just below the bladder; its age-related stromal growth compresses the channel. Women trade that risk for stress-incontinence susceptibility from a shorter urethra and pelvic floor childbirth injuries."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Storage is sympathetic and pudendal; voiding is parasympathetic — four switches, one brainstem handover.",
+   "Compliance is renal protection: the bladder stores 500 mL flat so the kidneys filter safely.",
+   "Incontinence type names its mechanism — stress leaks on cough, urge leaks on contraction, overflow leaks on decompensation."
+  ]
+ }
+}

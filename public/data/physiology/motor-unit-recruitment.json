@@ -1,0 +1,807 @@
+{
+ "topic": "motor-unit-recruitment",
+ "title": {
+  "en": "Motor Units — Recruitment & Fatigue"
+ },
+ "system": "muscular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "sarcomere-diagram",
+ "summary": {
+  "en": "A muscle's force is a hiring decision. Small, tireless motor units clock in first — Henneman's size principle — bigger ones join as demand rises, and rate coding turns the dial from single twitch to fused tetanus. Recruit, summate, rotate, fatigue: four levers, one sarcomere doing the pulling. Slide the demand, rate and unit count, and watch the force and the clock run out together."
+ },
+ "objectives": {
+  "en": [
+   "Explain the size principle and why recruitment is orderly.",
+   "Separate recruitment from rate coding as force levers.",
+   "Predict endurance and fatigue from unit type and duty cycle."
+  ]
+ },
+ "params": [
+  {
+   "id": "recruitment-threshold",
+   "label": {
+    "en": "Force demand"
+   },
+   "unit": "%MVC",
+   "min": 5,
+   "max": 100,
+   "step": 5,
+   "default": 40,
+   "normal": [
+    20,
+    60
+   ]
+  },
+  {
+   "id": "firing-rate",
+   "label": {
+    "en": "Firing rate"
+   },
+   "unit": "Hz",
+   "min": 5,
+   "max": 50,
+   "step": 1,
+   "default": 20,
+   "normal": [
+    8,
+    30
+   ]
+  },
+  {
+   "id": "motor-unit-count",
+   "label": {
+    "en": "Motor units"
+   },
+   "unit": "units",
+   "min": 100,
+   "max": 1000,
+   "step": 20,
+   "default": 400,
+   "normal": [
+    150,
+    800
+   ]
+  },
+  {
+   "id": "fatigue-rate",
+   "label": {
+    "en": "Fatigue rate"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.5,
+    1.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "unit-anatomy",
+   "label": {
+    "en": "What a motor unit is"
+   },
+   "narration": {
+    "en": "One α-motor neuron in the ventral horn, plus every skeletal muscle fiber its axon commands — that is a motor unit, the quantum of voluntary force. The innervation ratio sets the currency: extraocular muscles run 3-10 fibers per unit for micrometer precision, while the gastrocnemius packs 1000-2000 fibers per unit for raw power. A biceps-scale muscle owns a few hundred units; count them with the slider and feel the difference between 120 and 1000."
+   },
+   "duration": 6,
+   "highlight": [
+    "motor-unit",
+    "neuromuscular-junction",
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "relaxed",
+    "z-disc"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.5
+  },
+  {
+   "id": "size-principle",
+   "label": {
+    "en": "Henneman's size principle"
+   },
+   "narration": {
+    "en": "Recruitment is not a committee decision — it is electrical geometry. Small motor neurons have high input resistance: the same synaptic current drives their membrane potential further, so they reach threshold first. The size principle follows: slow, oxidative type I units are hired at the lowest forces, fast type II units only as demand climbs, and the giants fire near maximum. De-recruitment happens in exact reverse — precision and thrift in one rule."
+   },
+   "duration": 7,
+   "highlight": [
+    "motor-unit",
+    "sarcomere"
+   ],
+   "diagram": [
+    "crossbridge"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "recruitment-cascade",
+   "label": {
+    "en": "The recruitment cascade"
+   },
+   "narration": {
+    "en": "Up to roughly half of maximal voluntary force, the CNS mostly adds units — more motor units, more sarcomeres in parallel, more force. Watch the sarcomere diagram: each newly hired unit adds its crossbridge racket. Beyond ~50% MVC nearly all units are online, and the remaining force comes from firing faster. The strongest type IIx fibers wait at the top of the ladder — which is why maximal efforts are brief ones."
+   },
+   "duration": 7,
+   "highlight": [
+    "motor-unit",
+    "myofibrils"
+   ],
+   "diagram": [
+    "contracted"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.5
+  },
+  {
+   "id": "rate-coding",
+   "label": {
+    "en": "Rate coding — twitch to tetanus"
+   },
+   "narration": {
+    "en": "One action potential buys one twitch lasting 20-100 ms depending on fiber type. Fire again before the twitch dies and the forces stack: 5-10 Hz gives a ripple of unfused twitches, 20 Hz a coarse tremble, and 40-60 Hz a smooth, fused tetanus at three to four times twitch tension — because Ca²⁺ never fully clears and crossbridges never fully let go. That is the second force dial: how fast the motor neuron talks."
+   },
+   "duration": 7,
+   "highlight": [
+    "sarcomere",
+    "sarcoplasmic-reticulum"
+   ],
+   "diagram": [
+    "contracted",
+    "crossbridge"
+   ],
+   "flow": "impulse",
+   "flowRate": 2
+  },
+  {
+   "id": "asynchronous-rotation",
+   "label": {
+    "en": "Asynchronous rotation — the shift work"
+   },
+   "narration": {
+    "en": "Hold a cup of coffee at 15% effort and you can hold it for an hour. The trick is never letting one crew carry the whole load: the CNS rotates motor units on and off asynchronously, each resting while neighbors pull. Every unit in the rotation runs a duty cycle below one, and fatigue is deferred almost indefinitely. The 8-12 Hz physiological tremor is the rotation clock leaking through — visible in every outstretched hand."
+   },
+   "duration": 6,
+   "highlight": [
+    "motor-unit",
+    "muscle-spindle"
+   ],
+   "diagram": [
+    "relaxed"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.8
+  },
+  {
+   "id": "fatigue-metabolism",
+   "label": {
+    "en": "Fatigue — running the tank dry"
+   },
+   "narration": {
+    "en": "Fatigue is fuel economics per fiber type. Phosphocreatine bankrolls the first 5-8 seconds; anaerobic glycolysis carries 30-90 seconds before H⁺ and inorganic phosphate gum the crossbridges and the SERCA pumps — the burn; oxidative type I units cruise for hours on fat and sugar. Type IIx empties in tens of seconds. The size principle is therefore also an endurance plan: it hires the fuel-guzzlers last and fires them first when relaxation comes."
+   },
+   "duration": 7,
+   "highlight": [
+    "creatine-phosphate-system",
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "relaxed",
+    "crossbridge"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "size-principle-spectrum",
+   "expr": {
+    "en": "F_i = F_1 \\times \\left( \\frac{F_{\\max}}{F_1} \\right)^{i/N}"
+   },
+   "note": {
+    "en": "Motor unit forces are distributed nearly exponentially: each successively recruited unit is stronger than the last by a fixed factor. Recruiting to 40% of a 400-unit pool puts you ~6 units-of-force up a 100-fold spectrum — the just-hired unit already pulls six times harder than the smallest."
+   },
+   "vars": [
+    {
+     "k": "F_i",
+     "v": {
+      "en": "force of the i-th recruited unit"
+     }
+    },
+    {
+     "k": "F₁",
+     "v": {
+      "en": "force of the smallest unit"
+     }
+    },
+    {
+     "k": "F_max",
+     "v": {
+      "en": "force of the largest unit (~100 × F₁)"
+     }
+    },
+    {
+     "k": "i ÷ N",
+     "v": {
+      "en": "rank fraction through the pool"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Fi",
+    "inputs": {
+     "T": "@recruitment-threshold",
+     "N": "@motor-unit-count",
+     "I": "N * T / 100"
+    },
+    "expr": "pow(100, I / N)",
+    "unit": "× weakest",
+    "digits": 1
+   }
+  },
+  {
+   "id": "force-decomposition",
+   "expr": {
+    "en": "F = 0.5 \\times R_{\\%} + 50 \\times \\frac{f - 8}{42}"
+   },
+   "note": {
+    "en": "A working model of the two levers: recruitment delivers about half of maximal force (units online), rate coding delivers the rest as firing climbs from 8 to 50 Hz. At low demands the first term dominates; at high demands, with every unit already hired, only the second can grow."
+   },
+   "vars": [
+    {
+     "k": "F",
+     "v": {
+      "en": "expressed force (%MVC)"
+     }
+    },
+    {
+     "k": "recruit%",
+     "v": {
+      "en": "fraction of the pool recruited"
+     }
+    },
+    {
+     "k": "f",
+     "v": {
+      "en": "mean motor unit firing rate (Hz)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "F",
+    "inputs": {
+     "T": "@recruitment-threshold",
+     "f": "@firing-rate"
+    },
+    "expr": "min(100, 0.5 * T + 50 * max(0, f - 8) / 42)",
+    "unit": "%MVC",
+    "digits": 1
+   }
+  },
+  {
+   "id": "fusion-frequency",
+   "expr": {
+    "en": "f_{\\text{fusion}} \\propto \\frac{1}{t_{\\text{twitch}}}"
+   },
+   "note": {
+    "en": "Fusion frequency is set by twitch speed: slow type I fibers (70-90 ms twitches) fuse near 20-25 Hz, while fast type II fibers (30-50 ms) need 40-60 Hz. The duration on the slider is a fiber's own clock — fast fibers need fast talk to reach their maximum."
+   },
+   "vars": [
+    {
+     "k": "f_fusion",
+     "v": {
+      "en": "stimulation rate for fused tetanus (Hz)"
+     }
+    },
+    {
+     "k": "twitch",
+     "v": {
+      "en": "isometric twitch duration (30-90 ms)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "frequency-force",
+   "expr": {
+    "en": "F(f) = F_{\\text{tw}} \\times \\min\\left( 4,\\ 1 + \\frac{3f}{45} \\right)"
+   },
+   "note": {
+    "en": "The frequency-force curve: force multiplies as stimuli arrive before relaxation completes, saturating at the fused-tetanus plateau near four times twitch force. This is why the nervous system doubles force not by doubling recruitment but by firing the same units faster."
+   },
+   "vars": [
+    {
+     "k": "F(f)",
+     "v": {
+      "en": "force at stimulation frequency f"
+     }
+    },
+    {
+     "k": "F_tw",
+     "v": {
+      "en": "single twitch force"
+     }
+    },
+    {
+     "k": "f",
+     "v": {
+      "en": "stimulation/firing rate (Hz)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Ff",
+    "inputs": {
+     "f": "@firing-rate"
+    },
+    "expr": "20 * min(4, 1 + 3 * f / 45)",
+    "unit": "N",
+    "digits": 0
+   }
+  },
+  {
+   "id": "innervation-ratio",
+   "expr": {
+    "en": "IR = fibers ÷ units"
+   },
+   "note": {
+    "en": "The innervation ratio divides a muscle's fiber count by its motor unit count — 250,000 fibers over 400 units is 625 fibers per unit. Low ratios buy precision (extraocular, 3-10), high ratios buy power (gastrocnemius, 1000-2000). After reinnervation from nerve injury, sprouting axons claim orphaned fibers and the ratio — and the dexterity — suffers."
+   },
+   "vars": [
+    {
+     "k": "IR",
+     "v": {
+      "en": "fibers per motor unit"
+     }
+    },
+    {
+     "k": "fibers",
+     "v": {
+      "en": "total muscle fibers"
+     }
+    },
+    {
+     "k": "units",
+     "v": {
+      "en": "motor units in the muscle"
+     }
+    }
+   ],
+   "calc": {
+    "result": "IR",
+    "inputs": {
+     "Fibers": 250000,
+     "N": "@motor-unit-count"
+    },
+    "expr": "Fibers / N",
+    "unit": "fibers/unit",
+    "normal": [
+     10,
+     2000
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "endurance-time",
+   "expr": {
+    "en": "T_{\\text{end}} \\approx 1.2 \\times \\left( \\frac{100}{\\%MVC} \\right)^{2.8}"
+   },
+   "note": {
+    "en": "Rohmert-style endurance: a 100% MVC grip lasts barely a minute, 50% holds about ten minutes, 20% can run for hours. The exponent is brutal — halve the force and endurance multiplies roughly nine-fold, which is what good posture is: staying low on the curve Units: endurance time in minutes."
+   },
+   "vars": [
+    {
+     "k": "T_end",
+     "v": {
+      "en": "time to task failure (min)"
+     }
+    },
+    {
+     "k": "%MVC",
+     "v": {
+      "en": "sustained force level"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Tend",
+    "inputs": {
+     "T": "@recruitment-threshold"
+    },
+    "expr": "1.2 * pow(100 / T, 2.8)",
+    "unit": "min",
+    "digits": 1
+   }
+  },
+  {
+   "id": "fatigue-index",
+   "expr": {
+    "en": "FI = (P₀ − P_t) ÷ P₀ × 100"
+   },
+   "note": {
+    "en": "The fatigue index measures force lost over a standard contraction: peak force at the start minus force at time t, over peak. A healthy 40% hold loses about 10% per five minutes; double the metabolic demand and the decay doubles. Peripheral fatigue is metabolite accumulation; central fatigue is the CNS lowering its own drive."
+   },
+   "vars": [
+    {
+     "k": "FI",
+     "v": {
+      "en": "fatigue index (%)"
+     }
+    },
+    {
+     "k": "P₀",
+     "v": {
+      "en": "initial peak force"
+     }
+    },
+    {
+     "k": "P_t",
+     "v": {
+      "en": "force at time t"
+     }
+    }
+   ],
+   "calc": {
+    "result": "FI",
+    "inputs": {
+     "Fat": "@fatigue-rate",
+     "t": 5
+    },
+    "expr": "100 * (1 - exp(-0.02 * Fat * t))",
+    "unit": "% in 5 min",
+    "normal": [
+     0,
+     20
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "duty-cycle",
+   "expr": {
+    "en": "f_{\\text{duty}} = \\frac{N_{\\text{active}}}{N_{\\text{total}}}"
+   },
+   "note": {
+    "en": "Asynchronous rotation is duty-cycled labor: at 40% recruitment each unit rests while 60% of its neighbors pull. Low duty cycles are why light grips outlast heavy ones — the same muscle, a completely different work schedule per cell."
+   },
+   "vars": [
+    {
+     "k": "duty",
+     "v": {
+      "en": "fraction of time each unit is active"
+     }
+    },
+    {
+     "k": "active",
+     "v": {
+      "en": "motor units currently firing"
+     }
+    },
+    {
+     "k": "total",
+     "v": {
+      "en": "whole motor unit pool"
+     }
+    }
+   ],
+   "calc": {
+    "result": "duty",
+    "inputs": {
+     "T": "@recruitment-threshold",
+     "N": "@motor-unit-count",
+     "Act": "N * T / 100"
+    },
+    "expr": "Act / N",
+    "unit": "fraction",
+    "normal": [
+     0.2,
+     0.6
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "emg-amplitude",
+   "expr": {
+    "en": "EMG_{\\text{RMS}} \\propto m_{\\text{recruited}} \\times f"
+   },
+   "note": {
+    "en": "Surface EMG roughly tracks the motor neuron command: amplitude grows steeply with recruitment and further with rate coding, compressing near maximum. A normalized EMG-to-force curve is the lab readout of everything this lesson teaches — see the force number fall when units rotate off."
+   },
+   "vars": [
+    {
+     "k": "RMS EMG",
+     "v": {
+      "en": "root-mean-square surface EMG (µV)"
+     }
+    },
+    {
+     "k": "recruited mass",
+     "v": {
+      "en": "muscle mass behind active units"
+     }
+    }
+   ],
+   "calc": {
+    "result": "emg",
+    "inputs": {
+     "T": "@recruitment-threshold",
+     "N": "@motor-unit-count"
+    },
+    "expr": "800 * pow(T / 100, 1.2) * N / 400",
+    "unit": "µV",
+    "digits": 0
+   }
+  },
+  {
+   "id": "specific-tension",
+   "expr": {
+    "en": "F \\approx 30 \\times PCSA"
+   },
+   "note": {
+    "en": "Striated muscle produces a design constant of 20-40 newtons per square centimeter of physiological cross-sectional area — nearly the same in a mouse and an elephant. Strength differences between people are mostly geometry (fiber packing) and neural drive (how many units, how fast), not better sarcomeres Units: ≈ 30 N/cm² of specific tension."
+   },
+   "vars": [
+    {
+     "k": "F",
+     "v": {
+      "en": "maximal muscle force (N)"
+     }
+    },
+    {
+     "k": "PCSA",
+     "v": {
+      "en": "physiological cross-sectional area (cm²)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pcr-recovery",
+   "expr": {
+    "en": "PCr(t) = 1 − e^(−t ÷ 25 s)"
+   },
+   "note": {
+    "en": "Phosphocreatine — spent in the first seconds of intense work — is rebuilt aerobically with a half-time near 25 seconds: about 90% restored a minute after stopping, which is why interval training works. Faster fatigue rates stretch that time constant: the resynthesis curve flattens when oxidative supply cannot keep pace."
+   },
+   "vars": [
+    {
+     "k": "PCr(t)",
+     "v": {
+      "en": "phosphocreatine restored (%)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "recovery time (s)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "pcr",
+    "inputs": {
+     "Fat": "@fatigue-rate",
+     "t": 60
+    },
+    "expr": "100 * (1 - exp(-t / (25 / Fat)))",
+    "unit": "% restored",
+    "normal": [
+     80,
+     100
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "treppe-warmup",
+   "expr": {
+    "en": "T_{n+1} > T_n\\ (\\text{same stimulus})"
+   },
+   "note": {
+    "en": "Treppe, the staircase effect: repeated identical stimuli at low rate produce stepwise stronger twitches as residual Ca²⁺ speeds enzyme kinetics and warms the machinery. Muscle remembers its recent work for seconds — one reason the second set of an exercise feels stronger than the first."
+   },
+   "vars": [
+    {
+     "k": "twitch n",
+     "v": {
+      "en": "successive twitch amplitudes"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "marathon-soleus",
+   "label": {
+    "en": "Marathoner's soleus"
+   },
+   "values": {
+    "recruitment-threshold": 20,
+    "firing-rate": 12,
+    "motor-unit-count": 900,
+    "fatigue-rate": 0.2
+   },
+   "question": {
+    "en": "The soleus — 80% slow oxidative fibers — postures the footstrike for four hours. Its motor units run…"
+   },
+   "options": {
+    "en": [
+     "Low-threshold type I units at modest rates, rotating duty cycles — hours of endurance",
+     "Full recruitment at 50 Hz the entire race",
+     "Type IIx fibers with constant 100% duty",
+     "No recruitment; elastic recoil alone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Postural muscles live at 10-25% MVC: only the smallest type I units are online, firing 8-15 Hz and rotating off-shift. Their mitochondrial density, capillary supply and myoglobin keep ATP oxidative, so the endurance formula gives many hours. The size principle is a fuel-saving device — it never hires the guzzlers when the sippers suffice."
+   },
+   "structure": "soleus"
+  },
+  {
+   "id": "sprint-max",
+   "label": {
+    "en": "100 m sprint — everything online"
+   },
+   "values": {
+    "recruitment-threshold": 100,
+    "firing-rate": 50,
+    "motor-unit-count": 600,
+    "fatigue-rate": 2
+   },
+   "question": {
+    "en": "Out of the blocks, every motor unit fires at 50 Hz. What does the fatigue clock read?"
+   },
+   "options": {
+    "en": [
+     "Phosphocreatine carries ~6-8 s, glycolysis another ~60 — the race is over before the burn peaks",
+     "Oxidative metabolism covers the whole race",
+     "Fatigue is impossible at maximal recruitment",
+     "Type I fibers fail first"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Full recruitment at fused-tetanus rates is the most expensive state a muscle can enter: every crossbridge and every SERCA pump runs flat out. PCr buys the first seconds, anaerobic glycolysis the rest, and H⁺ accumulation would stop the contraction within 60-80 seconds — the 100 m finishes in 10, the 400 m hurts precisely because it doesn't."
+   },
+   "structure": "quadriceps-femoris"
+  },
+  {
+   "id": "precision-pinch",
+   "label": {
+    "en": "Surgeon's precision pinch"
+   },
+   "values": {
+    "recruitment-threshold": 8,
+    "firing-rate": 8,
+    "motor-unit-count": 120,
+    "fatigue-rate": 0.5
+   },
+   "question": {
+    "en": "Holding a needle with a first-dorsal-interosseus-grade muscle (120 small units). The control resolution is…"
+   },
+   "options": {
+    "en": [
+     "Excellent — each unit is a small force step, and rotation makes the pinch nearly fatigue-free",
+     "Poor — few units mean crude control",
+     "Impossible without type IIx fibers",
+     "The muscle fatigues in seconds"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Small pools of small units give fine gradation: recruiting one more of 120 units raises force by under 1% of maximum, and 8% demand keeps duty cycles tiny. The hand's motor map in the cortex is proportionally huge because these little pools do the brain's finest work — power is the gastrocnemius's department."
+   },
+   "structure": "motor-unit"
+  },
+  {
+   "id": "stuck-deadlift",
+   "label": {
+    "en": "Maximal deadlift hold"
+   },
+   "values": {
+    "recruitment-threshold": 85,
+    "firing-rate": 35,
+    "motor-unit-count": 500,
+    "fatigue-rate": 1.5
+   },
+   "question": {
+    "en": "A lifter stalls at 85% MVC for a grinding hold. What must the nervous system deliver?"
+   },
+   "options": {
+    "en": [
+     "Near-total recruitment plus high rates — with endurance time under a minute and visible tremor",
+     "Only 30% of units, firing slowly",
+     "Rotation into pure type I fibers",
+     "Reduced firing to conserve ATP"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 85% MVC almost the entire pool is recruited, firing 30-50 Hz; there is no rotation slack left, so duty cycles approach one and metabolites pile up fast. The endurance formula gives well under a minute, and asynchronous rotation can no longer hide itself — the 8-12 Hz tremor becomes a shudder. Maximal force is maximal fragility."
+   },
+   "structure": "motor-unit"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "According to the size principle, the first motor units recruited are…"
+   },
+   "options": {
+    "en": [
+     "The largest, fastest type IIx units",
+     "The smallest, lowest-threshold type I units",
+     "Randomly chosen",
+     "The units closest to the tendon"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Small motor neurons have high input resistance, so a given synaptic current depolarizes them past threshold first. Recruitment therefore runs from small slow oxidative units to large fast glycolytic ones — an orderly queue that spares the fuel-hungry giants until they are genuinely needed."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Fused (complete) tetanus in human skeletal muscle typically requires stimulation near…"
+   },
+   "options": {
+    "en": [
+     "5-10 Hz",
+     "15-20 Hz",
+     "40-60 Hz",
+     "200 Hz"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Twitches fuse when stimuli arrive faster than relaxation: for fast human fibers that is roughly 40-60 Hz (slow fibers fuse nearer 20 Hz). Below fusion the force ripples; at fusion Ca²⁺ stays high and crossbridges hold continuous tension — about four times twitch force."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Asynchronous motor-unit rotation during a light sustained contraction exists mainly to…"
+   },
+   "options": {
+    "en": [
+     "Increase peak force beyond MVC",
+     "Let units take turns so fatigue is delayed almost indefinitely",
+     "Generate the physiological tremor on purpose",
+     "Cool the muscle"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Rotating units on and off keeps every fiber's duty cycle low — each rests while neighbors carry the load — so a 15% MVC hold can run for an hour. The same clock leaks as 8-12 Hz physiological tremor, but the tremor is a by-product, not the goal."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Recruitment is orderly: small slow units first, big fast units only near maximum.",
+   "Force has two dials — how many units fire, and how fast they fire.",
+   "Rotation buys endurance: sharing the load lets each unit rest on the job."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "10.4",
+  "topic": "Nervous System Control of Muscle Tension"
+ }
+}

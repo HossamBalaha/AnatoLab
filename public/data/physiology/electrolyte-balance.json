@@ -1,0 +1,612 @@
+{
+ "topic": "electrolyte-balance",
+ "title": {
+  "en": "Sodium & Potassium Balance — The Electrolyte Ledger"
+ },
+ "system": "urinary",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "nephron-flow",
+ "summary": {
+  "en": "Sodium is the volume hormone of the body — aldosterone and ANP argue over every millimole; potassium is the membrane's life support, kept in a 35:1 intracellular-to-extracellular gradient that every heartbeat depends on. This lab runs both ledgers at once: intake, renal handling, shifts and the ECG-visible consequences of potassium gone wrong."
+ },
+ "objectives": {
+  "en": [
+   "Quantify daily sodium and potassium flux through intake, kidney and gut loss.",
+   "Explain the insulin/acidosis/beta-agonist machinery that shifts potassium across membranes.",
+   "Predict the ECG trajectory as plasma potassium climbs or collapses."
+  ]
+ },
+ "params": [
+  {
+   "id": "na-intake",
+   "label": {
+    "en": "Sodium intake"
+   },
+   "unit": "mmol/day",
+   "min": 40,
+   "max": 400,
+   "step": 10,
+   "default": 150,
+   "normal": [
+    65,
+    150
+   ]
+  },
+  {
+   "id": "k-intake",
+   "label": {
+    "en": "Potassium intake"
+   },
+   "unit": "mmol/day",
+   "min": 20,
+   "max": 200,
+   "step": 5,
+   "default": 80,
+   "normal": [
+    40,
+    120
+   ]
+  },
+  {
+   "id": "aldo",
+   "label": {
+    "en": "Aldosterone tone"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "insulin",
+   "label": {
+    "en": "Insulin (K+ shift)"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "id": "gfr",
+   "label": {
+    "en": "GFR"
+   },
+   "unit": "mL/min",
+   "min": 15,
+   "max": 125,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    90,
+    125
+   ]
+  },
+  {
+   "id": "ph",
+   "label": {
+    "en": "Arterial pH"
+   },
+   "unit": "pH",
+   "min": 7,
+   "max": 7.6,
+   "step": 0.02,
+   "default": 7.4,
+   "normal": [
+    7.35,
+    7.45
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "sodium-ledger",
+   "label": {
+    "en": "The sodium ledger"
+   },
+   "narration": {
+    "en": "A Western diet delivers 100-200 mmol of sodium a day; the kidney filters all of it — 25,000 mmol — and reclaims over 99.5%. The proximal tubule takes two-thirds almost unconditionally, the loop another quarter driven by its concentration engine, and the distal nephron holds the adjustable purse strings: aldosterone opens ENaC channels, ANP closes the whole shop. Sodium balance IS extracellular volume balance — every oedematous patient is, by definition, in positive sodium balance."
+   },
+   "duration": 7,
+   "highlight": [
+    "proximal-tubule",
+    "collecting-duct",
+    "kidney"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.9
+  },
+  {
+   "id": "aldosterone",
+   "label": {
+    "en": "Aldosterone: the distal gatekeeper"
+   },
+   "narration": {
+    "en": "Angiotensin II or rising potassium releases aldosterone from the zona glomerulosa. In the collecting duct principal cells it builds ENaC channels and Na/K pumps — sodium in, potassium out, hydrogen along for the ride. This is why aldosterone excess causes not just hypertension but hypokalaemic metabolic alkalosis: the same electrochemical trade sits behind all three findings."
+   },
+   "duration": 6,
+   "highlight": [
+    "collecting-duct",
+    "adrenal-cortex",
+    "zona-glomerulosa"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.7
+  },
+  {
+   "id": "potassium-grab",
+   "label": {
+    "en": "The 98% problem"
+   },
+   "narration": {
+    "en": "Only 2% of the body's 3,500 mmol of potassium sits outside cells — 70 mmol, of which plasma holds a scant 15. That tiny pool is what sets membrane potential, so the body defends it with two systems at different speeds: a shift system (insulin, catecholamines, acid-base) moving potassium in and out of cells within minutes, and the renal system, which needs hours to days. Hyperkalaemia therapy exploits both: insulin-and-glucose shifts, dialysis removes."
+   },
+   "duration": 7,
+   "highlight": [
+    "erythrocytes",
+    "collecting-duct"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.5
+  },
+  {
+   "id": "shifts",
+   "label": {
+    "en": "Acid, alkali and the beta door"
+   },
+   "narration": {
+    "en": "Acidosis moves hydrogen into cells in exchange for potassium out — a 0.6 mmol/L rise per 0.1 pH drop. Insulin drives potassium inward with glucose following; beta-2 agonists pump it in via the Na/K pump; cell lysis dumps it out wholesale — tumour lysis and rhabdomyolysis are hyperkalaemia with the lid off. Digoxin poisons the very pump that keeps potassium where it belongs."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes",
+    "myocardium"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "ecg",
+   "label": {
+    "en": "The ECG reads potassium"
+   },
+   "narration": {
+    "en": "At 6 mmol/L the T waves peak into tent shapes. At 7 the PR stretches and QRS widens as conduction slows. At 8-plus the complex degenerates toward a sine wave and the heart stops — not with a fibrillating scream but a widening whisper. Hypokalaemia reverses the picture: flat T waves, visible U waves, and ectopic beats from a hyper-excitable myocardium. The ECG is a potassium meter with leads."
+   },
+   "duration": 7,
+   "highlight": [
+    "myocardium",
+    "purkinje-fibers",
+    "sa-node"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 0.6
+  },
+  {
+   "id": "renal-k",
+   "label": {
+    "en": "The kidney's slow valve"
+   },
+   "narration": {
+    "en": "Renal potassium excretion couples filtration, reabsorption and — crucially — distal secretion, tuned by aldosterone, flow rate and sodium delivery. A patient in acute kidney injury cannot excrete the 80 mmol on their breakfast tray: hyperkalaemia arrives with arithmetic certainty. And chronic kidney disease patients on potassium-sparing diuretics sit at the same cliff edge from the other side."
+   },
+   "duration": 6,
+   "highlight": [
+    "distal-tubule",
+    "collecting-duct"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.8
+  }
+ ],
+ "formulas": [
+  {
+   "id": "na-filtered",
+   "expr": {
+    "en": "Filtered Na^{+} \\approx GFR \\times 1.44 \\times P_{Na}"
+   },
+   "note": {
+    "en": "~25,200 mmol/day filtered; >99.5% reabsorbed — the proximal 65%, loop 25%, distal adjustable remainder."
+   },
+   "vars": [
+    {
+     "k": "Filtered Na+",
+     "v": {
+      "en": "sodium presented to the nephron (mmol/day)"
+     }
+    },
+    {
+     "k": "PNa",
+     "v": {
+      "en": "plasma sodium ~140 mmol/L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "naFilt",
+    "inputs": {
+     "gfr": "@gfr"
+    },
+    "expr": "gfr * 1.44 * 140",
+    "unit": "mmol/day",
+    "digits": 0
+   }
+  },
+  {
+   "id": "na-excreted",
+   "expr": {
+    "en": "Na+ excretion ≈ intake − gut/losses"
+   },
+   "note": {
+    "en": "In balance, urine sodium mirrors intake; in hypovolaemia it should fall below 20 mmol/day."
+   },
+   "vars": [
+    {
+     "k": "Na+ excreted",
+     "v": {
+      "en": "urinary sodium (mmol/day)"
+     }
+    },
+    {
+     "k": "Intake",
+     "v": {
+      "en": "dietary sodium (mmol/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "naExcreted",
+    "inputs": {
+     "naIntake": "@na-intake"
+    },
+    "expr": "naIntake * 0.98",
+    "unit": "mmol/day",
+    "digits": 0
+   }
+  },
+  {
+   "id": "k-gradient",
+   "expr": {
+    "en": "E_K = -61.5 \\times \\log_{10} \\frac{K_i}{K_o} \\approx -95"
+   },
+   "note": {
+    "en": "The potassium battery of the resting membrane; extracellular rise depolarises it toward zero Units: the Nernst potential for potassium (61.5 mV per decade at 37 °C) is about −90 to −95 mV at Ki/Ko = 140/4."
+   },
+   "vars": [
+    {
+     "k": "E(K)",
+     "v": {
+      "en": "potassium equilibrium potential"
+     }
+    },
+    {
+     "k": "Ki/Ko",
+     "v": {
+      "en": "intracellular:extracellular K+ ratio"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ek",
+    "inputs": {
+     "ki": 140,
+     "ko": 4
+    },
+    "expr": "-61.5 * log(ki / ko) / log(10)",
+    "unit": "mV",
+    "digits": 1
+   }
+  },
+  {
+   "id": "ph-shift",
+   "expr": {
+    "en": "\\Delta K^{+} \\approx 0.6 \\ \\text{per}\\ 0.1\\ \\Delta pH"
+   },
+   "note": {
+    "en": "Acidaemia shifts K+ out of cells; alkalaemia pulls it in. Respiratory shifts are weaker than metabolic Units: ≈ 0.6 mmol/L of potassium per 0.1 fall in pH."
+   },
+   "vars": [
+    {
+     "k": "ΔK+",
+     "v": {
+      "en": "plasma potassium shift (mmol/L)"
+     }
+    },
+    {
+     "k": "ΔpH",
+     "v": {
+      "en": "deviation from 7.4)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "kShift",
+    "inputs": {
+     "ph": "@ph"
+    },
+    "expr": "(7.4 - ph) * 6",
+    "unit": "mmol/L",
+    "digits": 2,
+    "normal": [
+     -0.6,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "transtubular",
+   "expr": {
+    "en": "TTKG = \\frac{U_K \\times P_{Osm}}{P_K \\times U_{Osm}}"
+   },
+   "note": {
+    "en": "Distal potassium secretion index: a potassium-replete adult runs 6–12; under 7 in hyperkalaemia means renal under-excretion."
+   },
+   "vars": [
+    {
+     "k": "TTKG",
+     "v": {
+      "en": "transtubular potassium gradient"
+     }
+    },
+    {
+     "k": "U_K",
+     "v": {
+      "en": "urine potassium"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ttkg",
+    "inputs": {
+     "uk": 50,
+     "pk": 4,
+     "posm": 290,
+     "uOsm": 600
+    },
+    "expr": "(uk * posm) / (pk * uOsm)",
+    "unit": "index",
+    "digits": 1,
+    "normal": [
+     6,
+     12
+    ]
+   }
+  },
+  {
+   "id": "fe-na",
+   "expr": {
+    "en": "FE_{Na} = \\frac{U_{Na} \\times P_{Cr}}{P_{Na} \\times U_{Cr}} \\times 100"
+   },
+   "note": {
+    "en": "Fractional excretion of sodium: <1% = prerenal (the tubules still grabbing), >2% = tubular injury."
+   },
+   "vars": [
+    {
+     "k": "FE_Na",
+     "v": {
+      "en": "fractional sodium excretion (%)"
+     }
+    },
+    {
+     "k": "U/P",
+     "v": {
+      "en": "urine-to-plasma ratios)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "feNa",
+    "inputs": {
+     "uNa": 25,
+     "pCr": 100,
+     "pNa": 140,
+     "uCr": 8000
+    },
+    "expr": "(uNa * pCr) / (pNa * uCr) * 100",
+    "unit": "%",
+    "digits": 2
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "hyperk-q",
+   "label": {
+    "en": "Potassium is 7.2 mmol/L with peaked T waves. Which pair acts"
+   },
+   "values": {
+    "k-intake": 80,
+    "insulin": 0.3,
+    "aldo": 0.6,
+    "gfr": 25,
+    "ph": 7.28,
+    "na-intake": 150
+   },
+   "question": {
+    "en": "Potassium is 7.2 mmol/L with peaked T waves. Which pair acts fastest to protect the heart?"
+   },
+   "options": {
+    "en": [
+     "Intravenous calcium gluconate now, insulin-glucose next",
+     "Sodium polystyrene enema then furosemide",
+     "Loop diuretic plus fluid",
+     "Kayexalate alone and observe"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Calcium restores the gap between resting and threshold potentials within one ECG complex — it protects without lowering. Insulin with glucose shifts potassium into cells within 15-30 minutes. Binders and diuretics remove potassium over hours: the right sequence is stabilise (calcium), shift (insulin), then remove."
+   },
+   "structure": "collecting-duct"
+  },
+  {
+   "id": "acidosis-q",
+   "label": {
+    "en": "Diabetic ketoacidosis with pH 7.10: measured K+ is 5.8. What"
+   },
+   "values": {
+    "ph": 7.1,
+    "insulin": 0.1,
+    "k-intake": 60,
+    "gfr": 90,
+    "aldo": 1.4,
+    "na-intake": 150
+   },
+   "question": {
+    "en": "Diabetic ketoacidosis with pH 7.10: measured K+ is 5.8. What is the body-store truth?"
+   },
+   "options": {
+    "en": [
+     "Total-body potassium is usually DEPLETED despite the high reading",
+     "Potassium stores are genuinely excessive",
+     "The reading is spurious; ignore it",
+     "Only 2% shifted out of cells, so stores are near normal"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Acidaemia shifts potassium out of cells while the osmotic diuresis of ketones has been flushing the real stores down the tubule for days. The 5.8 is a compensated illusion: as insulin corrects the acidosis, potassium plunges — always replace it during DKA treatment or arrest follows."
+   },
+   "structure": "erythrocytes"
+  },
+  {
+   "id": "hypona-q",
+   "label": {
+    "en": "A heart-failure patient on a high-dose loop diuretic develop"
+   },
+   "values": {
+    "na-intake": 100,
+    "aldo": 2.2,
+    "gfr": 60,
+    "k-intake": 60,
+    "insulin": 1,
+    "ph": 7.4
+   },
+   "question": {
+    "en": "A heart-failure patient on a high-dose loop diuretic develops hyponatraemia (Na 122) with normal volume status. The mechanism?"
+   },
+   "options": {
+    "en": [
+     "Free-water retention driven by ADH exceeds sodium loss",
+     "Sodium intake collapsed only",
+     "The diuretic removed pure water",
+     "Excess sodium in the urine is impossible on furosemide"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Effective circulating volume falls, ADH fires despite hypo-osmolality, and retained free water dilutes the remaining sodium — the classic hypervolaemic euvolaemic-looking hyponatraemia of diuretics and heart failure. Treat the volume state and the water follows; correct sodium no faster than 8-10 mmol/L per day or pontine myelinolysis threatens."
+   },
+   "structure": "kidney"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "eb-1",
+   "question": {
+    "en": "Where does most filtered sodium get reabsorbed?"
+   },
+   "options": {
+    "en": [
+     "Proximal tubule (~65%)",
+     "Loop of Henle",
+     "Distal tubule",
+     "Collecting duct"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The proximal tubule is the bulk handler — two-thirds of the sodium load, coupled to glucose, amino acids and bicarbonate. The loop takes ~25% via the NKCC2 transporter. The distal nephron's share is small but it is the ADJUSTABLE one, under aldosterone — which is where the pharmacology lives."
+   }
+  },
+  {
+   "id": "eb-2",
+   "question": {
+    "en": "Why does insulin lower plasma potassium?"
+   },
+   "options": {
+    "en": [
+     "It drives the Na/K pump, shifting K+ into cells with glucose",
+     "It increases renal excretion immediately",
+     "It destroys potassium",
+     "It binds potassium in the gut"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Insulin activates Na/K-ATPase across cell membranes — muscle and liver take up potassium as they take up glucose. Hence insulin-dextrose as the emergency shift therapy, and hence the hyperkalaemia of untreated insulin deficiency."
+   }
+  },
+  {
+   "id": "eb-3",
+   "question": {
+    "en": "Aldosterone excess produces which electrolyte triad?"
+   },
+   "options": {
+    "en": [
+     "Hypernatraemia (mild), hypokalaemia, metabolic alkalosis",
+     "Hyponatraemia, hyperkalaemia, acidosis",
+     "Normal sodium, normal potassium, acidosis",
+     "Hyperkalaemia with alkalosis"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Aldosterone trades sodium for potassium and hydrogen at the distal nephron: sodium retention (mild hypernatraemia plus hypertension), potassium wasting and acid loss. Conn's syndrome is the pure experiment."
+   }
+  },
+  {
+   "id": "eb-4",
+   "question": {
+    "en": "Why is urinary sodium low (<20 mmol/day) in prerenal acute kidney injury?"
+   },
+   "options": {
+    "en": [
+     "The tubules are intact and aldosterone-driven reabsorption is maximal",
+     "The kidneys are destroyed and cannot filter anything",
+     "Sodium hides in the urine",
+     "The patient has eaten no salt"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Prerenal failure is a perfusion problem with healthy plumbing: every surviving nephron grabs sodium under high aldosterone and sympathetic drive. When tubules themselves die (ATN), reabsorption fails and urinary sodium rises above 40 — the FE_Na distinction in one sentence."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Sodium is volume; potassium is membrane potential — each has its own hormonal economy.",
+   "Plasma potassium is 2% of the store: shifts (insulin, pH, beta-2) move it in minutes, the kidney adjusts it in days.",
+   "Read the ECG as a potassium meter: tented T, then wide QRS, then sine wave — act at the first sign."
+  ]
+ }
+}

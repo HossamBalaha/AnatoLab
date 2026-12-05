@@ -1,0 +1,471 @@
+{
+ "topic": "force-velocity-power",
+ "title": {
+  "en": "Force–Velocity & Power — Hill's Hyperbola"
+ },
+ "system": "muscular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "sarcomere-diagram",
+ "summary": {
+  "en": "A muscle can be strong or fast — never both at once. Hill's 1938 hyperbola says the faster a muscle shortens, the less force it holds, and the product of the two peaks near one-third of maximal force. Drive the afterload and shortening velocity here, watch power ring the bell curve, and understand why sprinters, cyclists and pitchers all live at ~30% of their one-rep maximum."
+ },
+ "objectives": {
+  "en": [
+   "Apply the Hill relation: compute shortening velocity for any load fraction.",
+   "Show that power P = F × v peaks near one-third of maximal force.",
+   "Explain the trade-off's crossbridge basis and the fiber-type Vmax spread."
+  ]
+ },
+ "params": [
+  {
+   "id": "load-fraction",
+   "label": {
+    "en": "Load (F/F₀)"
+   },
+   "unit": "fraction",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.4,
+   "normal": [
+    0.2,
+    0.6
+   ]
+  },
+  {
+   "id": "vmax",
+   "label": {
+    "en": "Max shortening velocity"
+   },
+   "unit": "L₀/s",
+   "min": 2,
+   "max": 10,
+   "step": 0.5,
+   "default": 6,
+   "normal": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "hill-a",
+   "label": {
+    "en": "Hill constant a/F₀"
+   },
+   "unit": "a/F₀",
+   "min": 0.15,
+   "max": 0.4,
+   "step": 0.05,
+   "default": 0.25,
+   "normal": [
+    0.2,
+    0.3
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "afterload",
+   "label": {
+    "en": "The afterloaded muscle"
+   },
+   "narration": {
+    "en": "Hang a load on a biceps and let it contract: the load is an afterload — felt only once the muscle starts to lift. A light load flies; a heavy load crawls; the maximal load (F₀) cannot be moved at all. Archibald Hill measured frog muscle releasing isotonic lever lengths against graded loads in 1938 and got a hyperbola, not a line — the single most quoted curve in muscle physiology."
+   },
+   "duration": 5,
+   "highlight": [
+    "biceps-brachii",
+    "sarcomere"
+   ],
+   "diagram": [
+    "relaxed",
+    "myosin"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "hill-hyperbola",
+   "label": {
+    "en": "The hyperbola and its constants"
+   },
+   "narration": {
+    "en": "(F + a)(v + b) = (F₀ + a) b: a rectangular hyperbola between force and velocity, with a ≈ 0.25 F₀ and b ≈ 0.25 v_max in typical fast muscle. Zero load, maximum velocity; at F₀ the muscle shortens not at all — the isometric point. The curvature constant a/F₀ ~ 0.25 says the curve's shape, not just its endpoints, is conserved across muscles — from frog sartorius to human quadriceps."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "sarcomere",
+    "actin-myofilaments"
+   ],
+   "diagram": [
+    "crossbridge",
+    "contracted"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "isometric-limit",
+   "label": {
+    "en": "The isometric dead end"
+   },
+   "narration": {
+    "en": "At F/F₀ = 1 velocity is zero — the crossbridges hold without stepping, which is why your maximal 'hold' at the sticking point of a bench press generates huge force and zero power. Mechanical power is force times velocity: an isometric contraction, however heroic, delivers exactly none. The dead end has a use: postures and joints are held isometrically because holding is cheap — no shortening, no work loop."
+   },
+   "duration": 5,
+   "highlight": [
+    "triceps-brachii",
+    "sarcomere"
+   ],
+   "diagram": [
+    "contracted"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "power-bell",
+   "label": {
+    "en": "Power — the product's bell"
+   },
+   "narration": {
+    "en": "Multiply the two curves' axes and power P = F × v traces a bell that peaks near x ≈ 0.3: fast enough to be moving, loaded enough to be pushing. At either extreme the product dies — v = 0 at maximal load, F → 0 at free shortening. This is the arithmetic every throwing arm and pedal stroke rides: peak power lives at roughly one-third of maximal force, and it's the load, not the effort, that puts you there."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "quadriceps-femoris",
+    "gastrocnemius"
+   ],
+   "diagram": [
+    "relaxed",
+    "actin"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "fiber-type-spread",
+   "label": {
+    "en": "Fiber types set Vmax"
+   },
+   "narration": {
+    "en": "The curve's endpoints are fiber-type property: type II myosin isoforms turn over ATP roughly twice as fast as type I, so fast fibers carry Vmax near 8 L₀/s where slow fibers sit near 4. Both obey the same hyperbola shape — only the speed axis rescales. Same muscle mass, different gearing: that is why sprinters are recruited fast-fiber-rich and marathoners slow — and why Vmax, unlike F₀, cannot be trained much."
+   },
+   "duration": 5,
+   "highlight": [
+    "type-ii-fibers",
+    "type-i-fibers"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "training-window",
+   "label": {
+    "en": "The 30% rule in the gym and the clinic"
+   },
+   "narration": {
+    "en": "Cyclists grind at the crank cadence that puts leg muscles near their power peak; a pitcher's arm accelerates a light ball at the velocity end; a physiotherapist prescribes 30–40% of one-rep-max contractions moved with maximal intent, because power output — not force — is what declines first with age and sarcopenia, and power training restores fall-risk mechanics faster than slow heavy lifting. The bell curve decides the prescription."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "quadriceps-femoris",
+    "biceps-brachii",
+    "deltoid"
+   ],
+   "diagram": [
+    "relaxed",
+    "contracted"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "hill-velocity",
+   "expr": {
+    "en": "v = V_{max} \\times \\frac{a}{F_0} \\times \\frac{1 - x}{x + a/F_0}"
+   },
+   "note": {
+    "en": "Hill's hyperbola solved for velocity: x = F/F₀ is the load fraction. At x = 0 the muscle shortens at Vmax; at x = 1 it is isometric (v = 0); at the power load x ≈ 0.3 it shortens at ~2/3 of Vmax."
+   },
+   "vars": [
+    {
+     "k": "v",
+     "v": {
+      "en": "shortening velocity (L₀/s)"
+     }
+    },
+    {
+     "k": "V_max",
+     "v": {
+      "en": "maximal unloaded shortening velocity"
+     }
+    },
+    {
+     "k": "x",
+     "v": {
+      "en": "load fraction F/F₀ (0–1)"
+     }
+    },
+    {
+     "k": "a/F₀",
+     "v": {
+      "en": "Hill curvature constant (~0.25)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "v",
+    "inputs": {
+     "X": "@load-fraction",
+     "VMAX": "@vmax",
+     "A": "@hill-a"
+    },
+    "expr": "VMAX * A * (1 - X) / (X + A)",
+    "unit": "L₀/s",
+    "normal": [
+     0.5,
+     2
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "power-output",
+   "expr": {
+    "en": "P = F \\times v = x\\,F_0 \\times v"
+   },
+   "note": {
+    "en": "The bell: power peaks at x ≈ 0.3 with roughly 9% of the theoretical F₀ × Vmax product — at the default curve, ~0.55 F₀·L₀/s. Zero at both extremes, maximal in the fast-loaded middle."
+   },
+   "vars": [
+    {
+     "k": "P",
+     "v": {
+      "en": "mechanical power output (F₀·L₀/s)"
+     }
+    },
+    {
+     "k": "F",
+     "v": {
+      "en": "the afterload the muscle shortens against (fraction of F₀)"
+     }
+    },
+    {
+     "k": "v",
+     "v": {
+      "en": "shortening velocity"
+     }
+    }
+   ],
+   "calc": {
+    "result": "P",
+    "inputs": {
+     "X": "@load-fraction",
+     "VMAX": "@vmax",
+     "A": "@hill-a"
+    },
+    "expr": "X * VMAX * A * (1 - X) / (X + A)",
+    "unit": "F₀·L₀/s",
+    "normal": [
+     0.4,
+     0.65
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "hill-original",
+   "expr": {
+    "en": "(F + a)(v + b) = (F_0 + a)\\,b"
+   },
+   "note": {
+    "en": "Hill's own 1938 form — a rectangular hyperbola whose asymptotes are −a and −b. The constants carry heat: a and b are the enthalpy of the shortening heat Hill was chasing when he found the curve."
+   },
+   "vars": [
+    {
+     "k": "a",
+     "v": {
+      "en": "Hill constant a — load-axis intercept of the hyperbola (dimensionless)"
+     }
+    },
+    {
+     "k": "b",
+     "v": {
+      "en": "velocity-axis intercept (~0.25 Vmax)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "optimum-load",
+   "expr": {
+    "en": "x_{opt} = \\sqrt{a + a^2} - a \\approx 0.3 \\; (a/F_0 = 0.25)"
+   },
+   "note": {
+    "en": "Where the bell peaks: maximise x(1−x)/(x+a/F₀) and the answer is √(a+a²) − a — 0.31 for a typical muscle. One-third of maximal force is the maximal-power load, whatever the species or the muscle."
+   },
+   "vars": [
+    {
+     "k": "x_opt",
+     "v": {
+      "en": "power-optimal load fraction"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "max-power-set",
+   "label": {
+    "en": "Bench throws at 35% 1RM"
+   },
+   "values": {
+    "load-fraction": 0.35,
+    "vmax": 6,
+    "hill-a": 0.25
+   },
+   "question": {
+    "en": "A trainer prescribes bench-press throws at 35% of 1RM moved with maximal intent. Why this load?"
+   },
+   "options": {
+    "en": [
+     "It sits at the peak of the power bell — the fastest useful shortening the muscle can drive",
+     "It is the only load where force is maximal",
+     "It minimizes velocity to protect the joints",
+     "The Hill curve is flat there, so any load nearby is identical"
+    ]
+   },
+    "answer": 0,
+    "explanation": {
+    "en": "At x = 0.35 the calculator gives ~0.55 F₀·L₀/s — essentially the top of the bell (peak 0.31). Force-only lifting leaves velocity on the table; velocity-only lifting leaves force on it. Power training rides the peak, which is why ballistic intent at a third of max force recruits the high-Vmax type II fibers best."
+   },
+   "structure": "quadriceps-femoris"
+  },
+  {
+   "id": "sprint-window",
+   "label": {
+    "en": "Sprint push-off — 15% of max force"
+   },
+   "values": {
+    "load-fraction": 0.15,
+    "vmax": 8,
+    "hill-a": 0.25
+   },
+   "question": {
+    "en": "At toe-off a sprinter's calf muscles work near 15% of max force with fast-fiber Vmax. What does the curve predict?"
+   },
+   "options": {
+    "en": [
+     "Velocity near 4.3 L₀/s — over half of Vmax at moderate force, right on the power peak",
+     "Velocity near zero — light loads paralyze muscle",
+     "Force and velocity both maximal simultaneously",
+     "Power falls to zero because the load is small"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "v = Vmax·a(1−x)/(x+a) = 8 × 0.25 × 0.85 / 0.4 ≈ 4.25 L₀/s — more than half of Vmax while still loaded. Power x·v ≈ 0.64, right at the bell's peak: sprint mechanics keep plantarflexion loads low precisely to buy speed at near-maximal power per step."
+   },
+   "structure": "gastrocnemius"
+  },
+  {
+   "id": "sticking-point",
+   "label": {
+    "en": "Sticking point at 95% 1RM"
+   },
+   "values": {
+    "load-fraction": 0.95,
+    "vmax": 6,
+    "hill-a": 0.25
+   },
+   "question": {
+    "en": "Near the sticking point the load is ~95% of maximal. What is happening mechanically?"
+   },
+   "options": {
+    "en": [
+     "Velocity ~0.05 L₀/s and power ~0.05 — a near-isometric grind with almost no power output",
+     "Velocity is maximal because effort is maximal",
+     "Power peaks here because force is highest",
+     "The muscle fails because ATP runs out instantly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "v = 6 × 0.25 × 0.05 / 1.2 ≈ 0.06 L₀/s: the bar crawls at a twentieth of free speed, and P = F × v ≈ 0.06 F₀·L₀/s — a tenth of the power bell's peak. Maximal force ≠ maximal output; grinding reps train force, not power, which is exactly why strength athletes and power athletes look different."
+   },
+   "structure": "triceps-brachii"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-v1",
+   "question": {
+    "en": "Why can't a muscle exert maximal force AND shorten at maximal velocity at the same time?"
+   },
+   "options": {
+    "en": [
+     "Attached crossbridges must detach and re-cock to step — each cycle takes ATP time, so speed costs force",
+     "The tendon lengthens to absorb the difference",
+     "Calcium release cannot keep pace with fast shortening",
+     "Muscle simply runs out of oxygen at speed"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Force needs attached, load-bearing bridges; shortening needs bridges that detach, re-cock (AM·ADP·Pi → cocked), and re-attach. Faster shortening forces detachment before full force develops per bridge — fewer effective bridges per instant. The hyperbola is crossbridge cycling-rate arithmetic."
+   }
+  },
+  {
+   "id": "sc-v2",
+   "question": {
+    "en": "A cyclist wants maximal mechanical power from the quads. The load fraction to aim for is about:"
+   },
+   "options": {
+    "en": [
+     "0.3 — near the peak of the power bell",
+     "0.9 — as close to maximal force as possible",
+     "0.05 — as fast as possible",
+     "It does not matter, power is constant"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "P = F × v is a bell between the two zeros; for a typical a/F₀ = 0.25 it peaks at x ≈ 0.31. Gearing exists to keep the pedal load in that window across speeds — the bicycle's derailleur is a force–velocity optimizer."
+   }
+  },
+  {
+   "id": "sc-v3",
+   "question": {
+    "en": "Which property is set mainly by the myosin isoform and barely trainable?"
+   },
+   "options": {
+    "en": [
+     "Vmax — maximal unloaded shortening velocity",
+     "F₀ — maximal isometric force",
+     "Muscle cross-sectional area",
+     "The curvature constant a/F₀"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Vmax rides myosin ATPase isoform identity (fast II ~2× slow I). Force scales with fiber number and area — very trainable. So a sprinter's speed ceiling is largely born; their force ceiling is built in the weight room."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Hill's hyperbola: speed and force trade against each other — (F + a)(v + b) = (F₀ + a)b.",
+   "Power = force × velocity rings a bell that peaks at ~⅓ of maximal force.",
+   "Vmax is fiber-type destiny (II ≈ 2 × I); F₀ is what training buys."
+  ]
+ }
+}

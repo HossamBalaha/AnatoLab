@@ -1,0 +1,529 @@
+{
+ "topic": "adrenal-stress",
+ "title": {
+  "en": "The HPA Axis & Adrenal Response — Cortisol Under Fire"
+ },
+ "system": "endocrine",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "endocrine-axis-diagram",
+ "summary": {
+  "en": "Stress reaches the paraventricular nucleus, CRH fires, ACTH follows, and within minutes the zona fasciculata pours out cortisol — the hormone that reroutes fuel, restrains inflammation and keeps the blood pressure up. This lab runs the hypothalamic-pituitary-adrenal loop from circadian baseline through surgery, sepsis and steroid therapy, and shows why the adrenal medulla and cortex are two organs pretending to be one."
+ },
+ "objectives": {
+  "en": [
+   "Lay out the HPA axis with its circadian rhythm and stress gains.",
+   "Enumerate cortisol's metabolic, immune and vascular actions — and their prices.",
+   "Explain steroid withdrawal, adrenal crisis and the dexamethasone test logic."
+  ]
+ },
+ "params": [
+  {
+   "id": "crh",
+   "label": {
+    "en": "CRH drive"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "acth",
+   "label": {
+    "en": "ACTH"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "cortisol",
+   "label": {
+    "en": "Plasma cortisol"
+   },
+   "unit": "nmol/L",
+   "min": 20,
+   "max": 1600,
+   "step": 10,
+   "default": 350,
+   "normal": [
+    170,
+    720
+   ]
+  },
+  {
+   "id": "stress",
+   "label": {
+    "en": "Stress load"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 0,
+   "normal": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "steroid-dose",
+   "label": {
+    "en": "Exogenous steroid"
+   },
+   "unit": "mg pred",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "default": 0
+  }
+ ],
+ "steps": [
+  {
+   "id": "axis",
+   "label": {
+    "en": "Three stations to the bloodstream"
+   },
+   "narration": {
+    "en": "The paraventricular nucleus releases CRH into the portal system; corticotrophs answer with ACTH (cut from the POMC precursor along with MSH fragments); ACTH rides to the adrenal zona fasciculata and, within minutes, cortisol rises. The loop closes on both the pituitary and hypothalamus. Under the stress of surgery or sepsis the gain climbs several-fold: cortisol can exceed 1,500 nmol/L — the body spending its metabolic reserve account."
+   },
+   "duration": 7,
+   "highlight": [
+    "hypothalamus",
+    "anterior-pituitary",
+    "adrenal-cortex"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "circadian",
+   "label": {
+    "en": "The morning mountain"
+   },
+   "narration": {
+    "en": "Cortisol peaks on waking — 400-700 nmol/L at 8 a.m. — and troughs near midnight below 150. That rhythm organises the day's metabolism: dawn gluconeogenesis, immune restraint during activity, tissue repair at night when it falls. Shift work, jet lag and Cushing's all flatten the mountain; a single midnight cortisol above 50 nmol/L is one of the most specific Cushing's signals — sampling the trough, not the peak, exposes the disease."
+   },
+   "duration": 6,
+   "highlight": [
+    "adrenal-cortex",
+    "zona-fasciculata"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "actions",
+   "label": {
+    "en": "What cortisol buys"
+   },
+   "narration": {
+    "en": "Cortisol is permissive and catabolic: it raises blood glucose (gluconeogenesis plus insulin resistance), mobilises amino acids from muscle and glycerol from fat, restrains the immune and inflammatory machinery (NF-kB down, cytokines down, lymphocytes down), maintains vascular response to catecholamines, and modulates mood and cognition. Every one of these is useful for hours of crisis and pathological for months of excess — the same molecule, read by different clocks."
+   },
+   "duration": 7,
+   "highlight": [
+    "zona-fasciculata",
+    "liver",
+    "lymph-nodes"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "medulla",
+   "label": {
+    "en": "The other adrenal: minutes vs hours"
+   },
+   "narration": {
+    "en": "The medulla is modified sympathetic tissue — chromaffin cells firing adrenaline into the bloodstream within seconds of a threat. Cortex and medulla are a two-speed response: the catecholamine spike for the tiger's leap, the cortisol wave for the hours after. Aldosterone runs on its own renin-angiotensin clock underneath both — the adrenal is three endocrine organs in one capsule."
+   },
+   "duration": 6,
+   "highlight": [
+    "adrenal-medulla",
+    "adrenal-cortex",
+    "sympathetic-chain"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "withdrawal",
+   "label": {
+    "en": "The suppressed axis"
+   },
+   "narration": {
+    "en": "Two weeks of supraphysiological steroid is enough to suppress CRH and shrink the corticotroph response; the zona fasciculula itself atrophies for want of ACTH. Withdraw the steroid too fast and the patient meets stress with an adrenal that cannot answer: hypotension, hyponatraemia, hypoglycaemia — adrenal crisis. Tapering is not superstition; it is the loop's recovery time."
+   },
+   "duration": 6,
+   "highlight": [
+    "anterior-pituitary",
+    "adrenal-cortex"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "testing",
+   "label": {
+    "en": "Probing the loop"
+   },
+   "narration": {
+    "en": "The dexamethasone suppression test borrows a potent synthetic cortisol: in health it suppresses ACTH and morning cortisol; in Cushing's disease (pituitary adenoma) partial resistance survives low-dose but breaks to high-dose; in adrenal tumours and ectopic ACTH, nothing suppresses at any dose. The cosyntropin test works from the other end: inject ACTH and measure whether the gland can still mount a cortisol response — the test for adrenal insufficiency."
+   },
+   "duration": 7,
+   "highlight": [
+    "adrenal-cortex",
+    "anterior-pituitary"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "cortisol-rhythm",
+   "expr": {
+    "en": "\\text{cortisol}_{\\text{8 a.m.}} \\approx 2 \\times \\text{cortisol}_{\\text{4 p.m.}},\\quad \\text{cortisol}_{\\text{midnight}} < \\tfrac{1}{2}\\,\\text{cortisol}_{\\text{8 a.m.}}"
+   },
+   "note": {
+    "en": "The circadian mountain; flattening is the earliest endocrine signature of Cushing's Units: 8 a.m. cortisol 400–700 nmol/L, about half by 4 p.m., below 150 nmol/L at midnight."
+   },
+   "vars": [
+    {
+     "k": "8 a.m.",
+     "v": {
+      "en": "morning peak"
+     }
+    },
+    {
+     "k": "Midnight",
+     "v": {
+      "en": "trough — the diagnostic sampling point"
+     }
+    }
+   ]
+  },
+  {
+   "id": "acth-pattern",
+   "expr": {
+    "en": "ACTH ↑ + cortisol ↑ = pituitary/ectopic · ACTH ↓ + cortisol ↑ = adrenal"
+   },
+   "note": {
+    "en": "Read the pair: an inappropriately normal ACTH with high cortisol means the source is above the gland."
+   },
+   "vars": [
+    {
+     "k": "ACTH",
+     "v": {
+      "en": "the pituitary's signal"
+     }
+    },
+    {
+     "k": "Cortisol",
+     "v": {
+      "en": "the gland's output"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex-suppression",
+   "expr": {
+    "en": "\\text{dexamethasone} \\Rightarrow \\text{cortisol}_{\\text{8 a.m.}} < \\tfrac{1}{8} \\times \\text{cortisol}_{\\text{baseline}}"
+   },
+   "note": {
+    "en": "Failure to suppress screens for Cushing's; higher doses separate pituitary from ectopic Units: 1 mg dexamethasone at 23:00; normal suppression is an 8 a.m. cortisol < 50 nmol/L."
+   },
+   "vars": [
+    {
+     "k": "1 mg overnight",
+     "v": {
+      "en": "the screening dose"
+     }
+    },
+    {
+     "k": "Suppression",
+     "v": {
+      "en": "cortisol < 50 nmol/L = normal loop)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "taper-rule",
+   "expr": {
+    "en": "\\text{suppression risk} \\propto \\text{dose} \\times \\text{duration}"
+   },
+   "note": {
+    "en": "Below one week, taper freely; beyond three weeks, taper over weeks-months to allow axis recovery Units: suppression risk rises above 2–3 weeks of prednisolone > 7.5 mg daily."
+   },
+   "vars": [
+    {
+     "k": "7.5 mg",
+     "v": {
+      "en": "prednisolone equivalent to daily cortisol output"
+     }
+    }
+   ],
+   "calc": {
+    "result": "predEq",
+    "inputs": {
+     "dose": "@steroid-dose"
+    },
+    "expr": "dose",
+    "unit": "mg prednisolone",
+    "digits": 0
+   }
+  },
+  {
+   "id": "cortisol-equivalent",
+   "expr": {
+    "en": "\\text{cortisol}_{20} \\approx \\text{prednisolone}_{5} \\approx \\text{dexamethasone}_{0.75}"
+   },
+   "note": {
+    "en": "The glucocorticoid equivalence ladder — dose by effect, taper by axis risk Units: equivalent anti-inflammatory doses — cortisol 20 mg ≈ prednisolone 5 mg ≈ dexamethasone 0.75 mg."
+   },
+   "vars": [
+    {
+     "k": "Equivalence",
+     "v": {
+      "en": "anti-inflammatory equipotency"
+     }
+    },
+    {
+     "k": "Axis suppression",
+     "v": {
+      "en": "follows dose x duration"
+     }
+    }
+   ],
+   "calc": {
+    "result": "predToCortisol",
+    "inputs": {
+     "pred": "@steroid-dose"
+    },
+    "expr": "pred * 4",
+    "unit": "mg cortisol-eq",
+    "digits": 0
+   }
+  },
+  {
+   "id": "aldosterone-split",
+   "expr": {
+    "en": "\\text{aldosterone} \\propto \\text{renin},\\quad \\text{aldosterone} \\perp \\text{ACTH}"
+   },
+   "note": {
+    "en": "ACTH loss spares the zona glomerulosa early — secondary adrenal failure lacks the salt-wasting of Addison's."
+   },
+   "vars": [
+    {
+     "k": "Renin-angiotensin",
+     "v": {
+      "en": "the aldosterone axis"
+     }
+    },
+    {
+     "k": "ACTH",
+     "v": {
+      "en": "the cortisol axis"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "addison-q",
+   "label": {
+    "en": "A patient on long-term steroids stops abruptly and collapses"
+   },
+   "values": {
+    "crh": 0.3,
+    "acth": 0.3,
+    "cortisol": 60,
+    "stress": 2.5,
+    "steroid-dose": 0
+   },
+   "question": {
+    "en": "A patient on long-term steroids stops abruptly and collapses with hypotension. What is the mechanism?"
+   },
+   "options": {
+    "en": [
+     "Suppressed CRH-ACTH has left the fasciculata atrophic — no cortisol answer to stress",
+     "Aldosterone suddenly rose",
+     "Adrenaline depletion",
+     "Thyroid storm"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Exogenous glucocorticoid suppressed the axis; the zona fasciculata shrank for want of ACTH. Sudden withdrawal leaves the patient unable to mount cortisol under stress — vascular collapse (cortisol maintains catecholamine responsiveness), hypoglycaemia and hyponatraemia. Hydrocortisone now, slow taper later."
+   },
+   "structure": "adrenal-cortex"
+  },
+  {
+   "id": "cushing-q",
+   "label": {
+    "en": "Cortisol is 850 nmol/L at midnight with ACTH 80 ng/L. Where "
+   },
+   "values": {
+    "cortisol": 850,
+    "acth": 2.6,
+    "crh": 1.2,
+    "stress": 0,
+    "steroid-dose": 0
+   },
+   "question": {
+    "en": "Cortisol is 850 nmol/L at midnight with ACTH 80 ng/L. Where does the problem sit?"
+   },
+   "options": {
+    "en": [
+     "Above the adrenal — pituitary adenoma or ectopic ACTH; the gland is being told to work",
+     "In the adrenal cortex itself",
+     "In the medulla",
+     "Nowhere — this is normal"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "High cortisol with NON-suppressed ACTH means the signal chain is driving the gland: either a corticotroph adenoma (Cushing's disease) or ectopic ACTH (classically small-cell lung cancer). The adrenal itself would suppress ACTH to nothing. High-dose dexamethasone and inferior petrosal sampling separate the two."
+   },
+   "structure": "anterior-pituitary"
+  },
+  {
+   "id": "sepsis-q",
+   "label": {
+    "en": "In septic shock, cortisol rises to 1,200 nmol/L. Why give MO"
+   },
+   "values": {
+    "stress": 3,
+    "cortisol": 1200,
+    "acth": 2.2,
+    "crh": 2,
+    "steroid-dose": 0
+   },
+   "question": {
+    "en": "In septic shock, cortisol rises to 1,200 nmol/L. Why give MORE hydrocortisone?"
+   },
+   "options": {
+    "en": [
+     "Critical-illness corticosteroid insufficiency: the response is inappropriately LOW for the stress level",
+     "Cortisol is destroyed in sepsis",
+     "The adrenal is destroyed permanently",
+     "It replaces aldosterone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The right question is not 'is cortisol high?' but 'is cortisol high ENOUGH for this stress?' When the maximal stress response should be 5-10x baseline, a relative deficiency exists. Hydrocortisone at stress doses (~200 mg/day) restores vascular responsiveness and vasopressor sensitivity in refractory shock."
+   },
+   "structure": "zona-fasciculata"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "hp-1",
+   "question": {
+    "en": "Which adrenal zone responds to ACTH with cortisol?"
+   },
+   "options": {
+    "en": [
+     "Zona fasciculata",
+     "Zona glomerulosa",
+     "Zona reticularis",
+     "Medulla"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The fasciculata is the cortisol workhorse — the widest zone, lipid-laden cords of cells under ACTH command. The glomerulosa answers to angiotensin II (aldosterone); the reticularis makes androgens; the medulla is catecholamine tissue entirely."
+   }
+  },
+  {
+   "id": "hp-2",
+   "question": {
+    "en": "Why must a metyrapone or insulin-tolerance test never precede cortisol replacement in suspected hypopituitarism?"
+   },
+   "options": {
+    "en": [
+     "Testing the axis before replacing cortisol can precipitate adrenal crisis",
+     "The tests are too expensive",
+     "Metyrapone is addictive",
+     "Cortisol interferes with assay machines"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Stress tests deliberately provoke the axis; if cortisol reserve is absent, provocation is dangerous. Confirm adequate cortisol first (and replace it if low) before any dynamic testing — the first rule of pituitary medicine."
+   }
+  },
+  {
+   "id": "hp-3",
+   "question": {
+    "en": "Cortisol's immune effect is best described as…"
+   },
+   "options": {
+    "en": [
+     "Anti-inflammatory and immunosuppressive — cytokines, lymphocytes and mast cells restrained",
+     "Pro-inflammatory in all doses",
+     "Immune-neutral",
+     "Only affects B cells"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Glucocorticoids restrain NF-kB-driven transcription of interleukins, tumour necrosis factor and adhesion molecules, and redistribute lymphocytes out of the circulation. This is their therapeutic power in asthma, transplant and autoimmunity — and their infection risk."
+   }
+  },
+  {
+   "id": "hp-4",
+   "question": {
+    "en": "Why is secondary adrenal insufficiency spared the hyperpigmentation of Addison's?"
+   },
+   "options": {
+    "en": [
+     "ACTH is LOW, so no POMC/MSH fragments are made to darken skin",
+     "Melanocytes need cortisol",
+     "The skin thickens in Addison's",
+     "Primary disease destroys skin pigment directly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "In primary failure the pituitary makes massive POMC to compensate; its MSH-activity fragments darken creases and scars. In secondary (pituitary) failure POMC production itself is low — the skin stays pale and, notably, aldosterone is also spared (renin still works)."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "The HPA axis is a three-station loop with a circadian mountain and a stress gain — sample the trough to catch disease.",
+   "Cortisol reroutes fuel and restrains immunity for hours; the same actions for months are Cushing's.",
+   "Steroids suppress the axis by dose x duration — tapering is the loop's recovery time, not ritual."
+  ]
+ }
+}

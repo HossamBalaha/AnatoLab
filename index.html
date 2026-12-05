@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AnatoLab — 3D Anatomy & Physiology Lab</title>
+    <meta
+      name="description"
+      content="AnatoLab: an open 3D atlas of the human body for bioengineering students. Explore every system in 3D, study textbook-depth reference cards, take quizzes, and run interactive physiology labs — blood flow, cardiac cycle, nephron function and more. 100% original, code-built content."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f6f1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1210" />
+    <!-- No static robots meta: the runtime-injected meta below (driven by the
+         Settings → Search & sharing "Allow search indexing" preference) is the
+         single source of truth (SET-05). -->
+    <link rel="canonical" href="https://anatolab.example/" />
+    <!-- Open Graph + Twitter cards — route-aware at runtime (RouteSeo) -->
+    <meta property="og:site_name" content="AnatoLab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AnatoLab — 3D Anatomy & Physiology Lab" />
+    <meta
+      property="og:description"
+      content="An open 3D atlas of the human body: 257 structures across 11 systems, real-body meshes, X-ray and cross-section views, 359+ quiz questions and 23 interactive physiology labs."
+    />
+    <meta property="og:image" content="assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AnatoLab — 3D Anatomy & Physiology Lab" />
+    <meta
+      name="twitter:description"
+      content="Interactive 3D anatomy atlas, quiz center and physiology simulation labs for bioengineering students."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AnatoLab",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "A 3D anatomy and physiology study app: interactive atlas with real-body meshes, quiz center with 359+ explained questions, and 23 interactive physiology labs.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+        "learningResourceType": ["simulation", "assessment", "diagram", "dataset"]
+      }
+    </script>
+    <!-- Favicon suite (the "AnatoSlice A" mark:
+         CT-slice ring + legs + crossbar with the coral specimen heart):
+         ICO for legacy engines, SVG for modern ones, PNGs per size, Apple
+         touch tile, Safari pinned-tab mask + Microsoft tiles below. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="mask-icon" href="/mask-icon.svg" color="#0e8f86" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Microsoft tile config: the metas below cover IE11/legacy Edge —
+         modern Chromium Edge reads the manifest icons, so no
+         browserconfig.xml is shipped. -->
+    <meta name="msapplication-TileColor" content="#0e8f86" />
+    <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
+    <script>
+      // Apply saved theme + accessibility prefs before first paint (no flash)
+      try {
+        var p = JSON.parse(localStorage.getItem('al-prefs') || 'null')
+        if (!p && localStorage.getItem('al-theme') === 'dark') p = { theme: 'night' }
+        var id = p && p.theme ? p.theme : 'clinical'
+        // migrate ids retired with the curated catalog refresh
+        if (id === 'paper') id = 'paperwhite'
+        if (id === 'arcade') id = 'night'
+        var dark = ['night', 'forest', 'sunset', 'ocean'].indexOf(id) >= 0
+        if (id === 'custom' && p && p.customDark) dark = true
+        var r = document.documentElement
+        r.dataset.theme = id
+        if (dark) r.classList.add('dark')
+        if (p && p.fontScale) r.style.fontSize = Math.round(p.fontScale * 100) + '%'
+        if (p && p.readableFont) r.classList.add('font-readable')
+        else if (p && p.fontPair) r.dataset.font = p.fontPair
+        if (p && p.reduceMotion) r.classList.add('al-reduce-motion')
+        if (p && p.colorblind) r.classList.add('al-cb-deutan')
+        if (p && p.focusRings) r.classList.add('al-focus-lg')
+        // robots meta follows the saved indexing preference pre-boot (SET-05)
+        // — the app's prefs store re-asserts it once React hydrates.
+        var robotsMeta = document.createElement('meta')
+        robotsMeta.setAttribute('name', 'robots')
+        robotsMeta.setAttribute('content', p && p.seoIndexing === false ? 'noindex, nofollow' : 'index, follow')
+        document.head.appendChild(robotsMeta)
+        // custom theme: derive the palette from the saved accent (pre-paint,
+        // compact copy of src/lib/color.ts so there is no flash of default)
+        if (id === 'custom' && p && p.accent) {
+          var m = /^#?([0-9a-f]{6})$/i.exec(p.accent)
+          if (m) {
+            var n = parseInt(m[1], 16)
+            var rr = ((n >> 16) & 255) / 255, gg = ((n >> 8) & 255) / 255, bb = (n & 255) / 255
+            var mx = Math.max(rr, gg, bb), mn = Math.min(rr, gg, bb)
+            var ll = (mx + mn) / 2, hh = 0, ss = 0
+            if (mx !== mn) {
+              var dd = mx - mn
+              ss = ll > 0.5 ? dd / (2 - mx - mn) : dd / (mx + mn)
+              if (mx === rr) hh = (gg - bb) / dd + (gg < bb ? 6 : 0)
+              else if (mx === gg) hh = (bb - rr) / dd + 2
+              else hh = (rr - gg) / dd + 4
+              hh = Math.round(hh * 60)
+            }
+            ss = Math.max(38, Math.min(96, Math.round(ss * 100)))
+            ll = Math.max(32, Math.min(58, Math.round(ll * 100)))
+            var h2 = (hh + 24) % 360
+            r.style.setProperty('--primary', 'hsl(' + hh + ' ' + ss + '% ' + ll + '%)')
+            r.style.setProperty('--primary-ink', ll > 55 ? '#101512' : '#ffffff')
+            r.style.setProperty('--primary-soft', 'hsl(' + hh + ' ' + ss + '% ' + ll + '% / 0.16)')
+            r.style.setProperty('--accent', 'hsl(' + h2 + ' ' + ss + '% ' + Math.min(72, ll + 14) + '%)')
+            r.style.setProperty('--accent-soft', 'hsl(' + h2 + ' ' + ss + '% ' + ll + '% / 0.16)')
+            r.style.setProperty('--ring', 'hsl(' + hh + ' ' + ss + '% ' + ll + '% / 0.5)')
+          }
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      /* Browser-support gate — self-contained so even a legacy engine can render it */
+      #al-unsupported {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: none;
+        box-sizing: border-box;
+        padding: 24px;
+        background: #f8f6f1;
+        color: #20261f;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.55;
+        overflow: auto;
+      }
+      #al-unsupported .al-box {
+        max-width: 560px;
+        margin: 8vh auto 0;
+        background: #ffffff;
+        border: 1px solid #e3ded2;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 12px 40px -12px rgba(32, 38, 31, 0.25);
+      }
+      #al-unsupported h1 { font-size: 22px; margin: 0 0 8px; }
+      #al-unsupported p { font-size: 14px; margin: 8px 0; color: #56615a; }
+      #al-unsupported ul { font-size: 14px; color: #56615a; padding-left: 20px; }
+      #al-unsupported a { color: #0e8f86; font-weight: 600; }
+      #al-unsupported .al-badge {
+        display: inline-block;
+        background: #fdeae7;
+        color: #a63d2f;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="position:fixed;inset:0;background:#f8f6f1;color:#20261f;font-family:system-ui,Arial,sans-serif;padding:24px;overflow:auto;z-index:9999">
+        <div style="max-width:560px;margin:8vh auto 0;background:#fff;border:1px solid #e3ded2;border-radius:16px;padding:32px">
+          <h1 style="font-size:22px;margin:0 0 8px">JavaScript is turned off</h1>
+          <p style="font-size:14px;color:#56615a;margin:8px 0">
+            AnatoLab is an interactive 3D study app — it needs JavaScript to render the atlas,
+            quizzes and physiology labs. Please enable JavaScript in your browser settings and
+            reload this page.
+          </p>
+        </div>
+      </div>
+    </noscript>
+    <script>
+      // ——— Browser support gate ———
+      // AnatoLab ships an ES2020 bundle and relies on modern web platform APIs.
+      // Browsers too old to provide them get a clear, friendly "please upgrade"
+      // screen instead of a blank page or a broken app.
+      (function () {
+        function supported() {
+          try {
+            return (
+              'fetch' in window &&
+              typeof window.fetch === 'function' &&
+              typeof window.Promise === 'function' &&
+              typeof window.Promise.allSettled === 'function' &&
+              typeof window.globalThis === 'object' &&
+              typeof window.ResizeObserver === 'function' &&
+              typeof window.matchMedia === 'function' &&
+              typeof window.requestAnimationFrame === 'function' &&
+              typeof CSS !== 'undefined' &&
+              typeof CSS.supports === 'function' &&
+              CSS.supports('color', 'var(--al-test)')
+            )
+          } catch (e) {
+            return false
+          }
+        }
+        function showGate() {
+          var gate = document.getElementById('al-unsupported')
+          if (!gate) return
+          gate.style.display = 'block'
+          var root = document.getElementById('root')
+          if (root) root.style.display = 'none'
+        }
+        if (!supported()) {
+          window.addEventListener('DOMContentLoaded', showGate)
+          return // stop here — the app bundle will not run usefully
+        }
+        // webviews / exotic engines that pass the basics but cannot parse
+        // ES2020 syntax are caught here: the probe function below uses
+        // optional chaining + nullish coalescing, a syntax-level ES2020 check.
+        try {
+          var probe = new Function('a', 'return a?.b ?? 1')
+          if (probe(undefined) !== 1) throw new Error('es2020')
+        } catch (e) {
+          window.addEventListener('DOMContentLoaded', showGate)
+        }
+      })()
+    </script>
+    <div id="al-unsupported" role="alertdialog" aria-labelledby="al-unsupported-title">
+      <div class="al-box">
+        <span class="al-badge">BROWSER NOT SUPPORTED</span>
+        <h1 id="al-unsupported-title">Your browser is too old for AnatoLab</h1>
+        <p>
+          AnatoLab uses modern web technology — WebGL 3D graphics, modern JavaScript and
+          installable-app features — that this browser does not provide, so the app cannot
+          start here.
+        </p>
+        <p><strong>Please install a current browser</strong> (all of them are free):</p>
+        <ul>
+          <li><a href="https://www.google.com/chrome/">Google Chrome</a></li>
+          <li><a href="https://www.mozilla.org/firefox/new/">Mozilla Firefox</a></li>
+          <li><a href="https://www.microsoft.com/edge">Microsoft Edge</a></li>
+          <li><a href="https://support.apple.com/downloads/safari">Apple Safari</a> (via macOS updates)</li>
+        </ul>
+        <p>
+          After updating, reopen this page — your progress and settings are stored on your
+          device and will still be there.
+        </p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

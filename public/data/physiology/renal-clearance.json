@@ -1,0 +1,574 @@
+{
+ "topic": "renal-clearance",
+ "title": {
+  "en": "Renal Clearance — Creatinine, PAH and the GFR Proxy"
+ },
+ "system": "urinary",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "nephron-flow",
+ "summary": {
+  "en": "Clearance asks one clean question: how much plasma is completely cleared of a substance per minute? For creatinine it approximates GFR; for PAH it approaches renal plasma flow; for glucose it is zero until the transporter saturates. This lab runs all three probes through the same nephron and shows how two blood tests and a urine sample measure the whole kidney."
+ },
+ "objectives": {
+  "en": [
+   "Define clearance and compute it from urine and plasma concentrations.",
+   "Use creatinine as the GFR proxy and know its biases.",
+   "Estimate GFR with the CKD-EPI equation and stage chronic kidney disease."
+  ]
+ },
+ "params": [
+  {
+   "id": "gfr",
+   "label": {
+    "en": "GFR"
+   },
+   "unit": "mL/min",
+   "min": 10,
+   "max": 130,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    90,
+    125
+   ]
+  },
+  {
+   "id": "rpf",
+   "label": {
+    "en": "Renal plasma flow"
+   },
+   "unit": "mL/min",
+   "min": 100,
+   "max": 800,
+   "step": 20,
+   "default": 600,
+   "normal": [
+    500,
+    750
+   ]
+  },
+  {
+   "id": "creatinine",
+   "label": {
+    "en": "Serum creatinine"
+   },
+   "unit": "µmol/L",
+   "min": 40,
+   "max": 900,
+   "step": 10,
+   "default": 80,
+   "normal": [
+    60,
+    110
+   ]
+  },
+  {
+   "id": "urea",
+   "label": {
+    "en": "Urea"
+   },
+   "unit": "mmol/L",
+   "min": 1,
+   "max": 40,
+   "step": 0.5,
+   "default": 5.5,
+   "normal": [
+    2.5,
+    7.5
+   ]
+  },
+  {
+   "id": "urine-flow",
+   "label": {
+    "en": "Urine flow"
+   },
+   "unit": "mL/min",
+   "min": 0.2,
+   "max": 10,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.5,
+    2
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "concept",
+   "label": {
+    "en": "The clearance idea"
+   },
+   "narration": {
+    "en": "If a substance leaves the plasma entirely by the kidney, the volume of plasma cleared per minute — its clearance — equals excretion rate divided by plasma concentration. A single equation (U x V / P) unifies filtration, reabsorption and secretion into one measurable number. Clearance is the central computational trick of renal physiology, and everything else in the field is a special case of it."
+   },
+   "duration": 7,
+   "highlight": [
+    "kidney",
+    "glomerulus",
+    "nephron"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.8
+  },
+  {
+   "id": "creatinine",
+   "label": {
+    "en": "The creatinine workhorse"
+   },
+   "narration": {
+    "en": "Creatine metabolism in muscle yields creatinine at a near-constant rate proportional to muscle mass; it filters freely, secretes a little (overestimating GFR by 10-20%), and reabsorbs never. Serum creatinine is thus an inverse function of GFR — but a poor early-warning one: GFR can halve before creatinine leaves the range's upper half. This asymmetry is why eGFR equations and cystatin C exist."
+   },
+   "duration": 7,
+   "highlight": [
+    "glomerulus",
+    "bowman-capsule"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.6
+  },
+  {
+   "id": "pah",
+   "label": {
+    "en": "PAH and plasma flow"
+   },
+   "narration": {
+    "en": "Para-aminohippurate is filtered AND almost completely secreted by the organic-anion pathway — so completely that renal venous concentration approaches zero. Its clearance therefore measures renal plasma flow, and with the haematocrit, total renal blood flow (about 1.1 L/min, a fifth of the cardiac output). PAH and creatinine together measure the whole organ: flow and filtration."
+   },
+   "duration": 6,
+   "highlight": [
+    "peritubular-capillaries",
+    "proximal-tubule"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.7
+  },
+  {
+   "id": "filtration-vs-excretion",
+   "label": {
+    "en": "Filtered, reabsorbed, secreted"
+   },
+   "narration": {
+    "en": "Compare filtered load (GFR x P) with excretion (U x V): equal = filtration only (inulin); excretion less = reabsorption (glucose below threshold, sodium); excretion more = secretion (PAH, penicillin). This triangle of comparisons classifies every renal handling pattern from one data set. Glucose's clearance is zero until plasma passes ~10-11 mmol/L and then rises — the splay of the titration curve."
+   },
+   "duration": 7,
+   "highlight": [
+    "proximal-tubule",
+    "collecting-duct"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.5
+  },
+  {
+   "id": "egfr",
+   "label": {
+    "en": "The clinical equations"
+   },
+   "narration": {
+    "en": "CKD-EPI folds creatinine, age, sex and (in newer versions) cystatin C into an eGFR that stages chronic kidney disease from G1 (normal) to G5 (failure below 15). Albuminuria adds the A1-A3 axis — the KDIGO grid — because filtered protein is the toxicity that progresses disease. The equations assume steady state: in acute kidney injury creatinine lags the true GFR by a day or more."
+   },
+   "duration": 6,
+   "highlight": [
+    "glomerulus",
+    "nephron"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "urea",
+   "label": {
+    "en": "Urea, the dehydration tell"
+   },
+   "narration": {
+    "en": "Urea is reabsorbed passively with water, so its clearance underestimates GFR — but that dependence makes the urea-to-creatinine ratio a volume marker: prerenal states with avid proximal reabsorption raise it above 20:1, while intrinsic tubular damage lets it fall. Two cheap molecules, one differential diagnosis: the kidney's own starvation versus its destruction."
+   },
+   "duration": 6,
+   "highlight": [
+    "proximal-tubule",
+    "collecting-duct"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "clearance",
+   "expr": {
+    "en": "C_x = (U_x x V) / P_x"
+   },
+   "note": {
+    "en": "The master equation: plasma volume completely cleared of x per minute."
+   },
+   "vars": [
+    {
+     "k": "U_x",
+     "v": {
+      "en": "urine concentration"
+     }
+    },
+    {
+     "k": "V",
+     "v": {
+      "en": "urine flow (mL/min)"
+     }
+    },
+    {
+     "k": "P_x",
+     "v": {
+      "en": "plasma concentration"
+     }
+    }
+   ],
+   "calc": {
+    "result": "clearance",
+    "inputs": {
+     "u": 12,
+     "v": "@urine-flow",
+     "p": "@creatinine"
+    },
+    "expr": "(u * v * 1000) / p",
+    "unit": "mL/min",
+    "digits": 0
+   }
+  },
+  {
+   "id": "inulin-gfr",
+   "expr": {
+    "en": "C_{\\text{inulin}} = GFR"
+   },
+   "note": {
+    "en": "The gold standard GFR probe — infuse, measure, done; clinically replaced by creatinine's convenience."
+   },
+   "vars": [
+    {
+     "k": "Inulin",
+     "v": {
+      "en": "fructose polymer, ideal filtration marker)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pah-rpf",
+   "expr": {
+    "en": "C_{\\text{PAH}} \\approx RPF"
+   },
+   "note": {
+    "en": "Effective renal plasma flow; RBF = RPF / (1 − haematocrit)."
+   },
+   "vars": [
+    {
+     "k": "RPF",
+     "v": {
+      "en": "renal plasma flow ~600 mL/min"
+     }
+    },
+    {
+     "k": "RBF",
+     "v": {
+      "en": "renal blood flow ~1.1 L/min — 20-25% of CO"
+     }
+    }
+   ],
+   "calc": {
+    "result": "rpf",
+    "inputs": {
+     "u": 650,
+     "v": 1,
+     "p": 0.011
+    },
+    "expr": "(u / 100 * v) / p",
+    "unit": "mL/min",
+    "digits": 0,
+    "normal": [
+     500,
+     750
+    ]
+   }
+  },
+  {
+   "id": "filtered-load",
+   "expr": {
+    "en": "Filtered = GFR x P_x"
+   },
+   "note": {
+    "en": "Compare with excretion to classify handling: equal (neutral), less (reabsorbed), more (secreted)."
+   },
+   "vars": [
+    {
+     "k": "Filtered load",
+     "v": {
+      "en": "amount presented per min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "filteredNa",
+    "inputs": {
+     "gfr": "@gfr"
+    },
+    "expr": "gfr * 0.14",
+    "unit": "mmol/min",
+    "digits": 2
+   }
+  },
+  {
+   "id": "ckd-epi",
+   "expr": {
+    "en": "eGFR = f(\\text{creatinine},\\ \\text{age},\\ \\text{sex})\\ (CKD\\text{-}EPI)"
+   },
+   "note": {
+    "en": "Stages: G1 ≥90 · G2 60-89 · G3a 45-59 · G3b 30-44 · G4 15-29 · G5 <15 mL/min/1.73m²."
+   },
+   "vars": [
+    {
+     "k": "eGFR",
+     "v": {
+      "en": "estimated GFR (mL/min/1.73m²)"
+     }
+    },
+    {
+     "k": "Stages",
+     "v": {
+      "en": "G1-G5 with albuminuria A1-A3 = the KDIGO grid"
+     }
+    }
+   ],
+   "calc": {
+    "result": "egfr",
+    "inputs": {
+     "creatinine": "@creatinine",
+     "age": 40
+    },
+    "expr": "min(120, 8000 / (creatinine * max(1, age / 40)))",
+    "unit": "mL/min/1.73m²",
+    "digits": 0,
+    "normal": [
+     90,
+     125
+    ]
+   }
+  },
+  {
+   "id": "fe-na",
+   "expr": {
+    "en": "FE_{Na} = \\frac{U_{Na} \\times P_{Cr}}{P_{Na} \\times U_{Cr}} \\times 100"
+   },
+   "note": {
+    "en": "Below 1% = prerenal; above 2% = intrinsic tubular injury. FE_Urea (<35% prerenal) resists diuretics."
+   },
+   "vars": [
+    {
+     "k": "FE_Na",
+     "v": {
+      "en": "fractional excretion of sodium (%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "feNa",
+    "inputs": {
+     "uNa": 30,
+     "pCr": "@creatinine",
+     "pNa": 140,
+     "uCr": 9000
+    },
+    "expr": "(uNa * pCr) / (pNa * uCr) * 100",
+    "unit": "%",
+    "digits": 2
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "prerenal-q",
+   "label": {
+    "en": "Creatinine 180 µmol/L, urea 15 mmol/L, urine sodium 12 mmol/"
+   },
+   "values": {
+    "gfr": 45,
+    "creatinine": 180,
+    "urea": 15,
+    "rpf": 350,
+    "urine-flow": 0.4
+   },
+   "question": {
+    "en": "Creatinine 180 µmol/L, urea 15 mmol/L, urine sodium 12 mmol/L. What is the pattern?"
+   },
+   "options": {
+    "en": [
+     "Prerenal — avid tubular reabsorption with intact plumbing (ratio > 20:1, FE_Na < 1%)",
+     "Acute tubular necrosis",
+     "Postrenal obstruction",
+     "Chronic glomerulonephritis"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The kidney is starving, not broken: volume depletion keeps the tubules working hard, reabsorbing sodium, urea and water maximally. The urea-creatinine ratio above 20 and the low urine sodium name the prerenal state — treat the volume, and the creatinine follows within days."
+   },
+   "structure": "proximal-tubule"
+  },
+  {
+   "id": "atn-q",
+   "label": {
+    "en": "Three days of sepsis: creatinine 340, urine sodium 55, muddy"
+   },
+   "values": {
+    "gfr": 22,
+    "creatinine": 340,
+    "urea": 18,
+    "rpf": 300,
+    "urine-flow": 0.8
+   },
+   "question": {
+    "en": "Three days of sepsis: creatinine 340, urine sodium 55, muddy brown casts. What cleared the way for this diagnosis?"
+   },
+   "options": {
+    "en": [
+     "Urine sodium and microscopy — tubular injury means reabsorption has failed (FE_Na > 2%)",
+     "The urea ratio alone",
+     "The eGFR",
+     "The urine volume"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "In acute tubular necrosis the tubular cells are dead: sodium reabsorption collapses, urine sodium rises above 40, and shed cells appear as muddy-brown casts. The kidney fails to concentrate or conserve — the mirror image of prerenal physiology."
+   },
+   "structure": "nephron"
+  },
+  {
+   "id": "ckd-q",
+   "label": {
+    "en": "A 70-year-old with eGFR 38 mL/min and ACR 300 mg/g. What sta"
+   },
+   "values": {
+    "gfr": 38,
+    "creatinine": 160,
+    "urea": 12,
+    "rpf": 350,
+    "urine-flow": 1
+   },
+   "question": {
+    "en": "A 70-year-old with eGFR 38 mL/min and ACR 300 mg/g. What stage and what does the albuminuria add?"
+   },
+   "options": {
+    "en": [
+     "G3b with A3 albuminuria — moderate-severe CKD with high progression risk (the KDIGO grid)",
+     "G1, normal",
+     "Acute kidney injury",
+     "G5, dialysis candidacy"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The eGFR stage is G3b (30-44); the albuminuria category A3 (>300 mg/g) independently predicts progression and cardiovascular death — filtered protein is nephrotoxic and vascular-toxic. KDIGO colour-codes the grid red for exactly this combination: ACE inhibitor or ARB, SGLT2 inhibitor and blood-pressure control follow."
+   },
+   "structure": "glomerulus"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "rc-1",
+   "question": {
+    "en": "Which substance's clearance equals GFR exactly?"
+   },
+   "options": {
+    "en": [
+     "Inulin — freely filtered, neither reabsorbed nor secreted",
+     "PAH",
+     "Glucose",
+     "Creatinine exactly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Inulin is the perfect filtration probe: it crosses the barrier freely and the tubule ignores it completely. Creatinine comes close but secretion inflates it 10-20%; glucose is reabsorbed to zero clearance below threshold; PAH's clearance exceeds GFR by design."
+   }
+  },
+  {
+   "id": "rc-2",
+   "question": {
+    "en": "Why does serum creatinine rise late in early kidney disease?"
+   },
+   "options": {
+    "en": [
+     "The creatinine-production vs GFR relationship is a rectangular hyperbola — GFR can halve before creatinine doubles",
+     "Creatinine is stored in the kidney",
+     "Assays fail at low GFR",
+     "Muscle compensates"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Creatinine rises as GFR falls but along a curve whose flat early limb hides damage: at high GFR, big filtration changes move creatinine little. By the time creatinine doubles, half the function may be gone — the eGFR and cystatin C exist to straighten this curve."
+   }
+  },
+  {
+   "id": "rc-3",
+   "question": {
+    "en": "A drug's renal elimination doubles its half-life. Which handling pattern predicts this best?"
+   },
+   "options": {
+    "en": [
+     "Net tubular secretion (like penicillin) — secretion saturates and declines with renal function",
+     "Pure filtration only",
+     "Complete reabsorption",
+     "Hepatic clearance"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Secreted drugs (organic anion/cation pathways: penicillins, metformin, digoxin) clear faster than filtration alone — and lose that margin as tubular mass and peritubular flow decline. Dose-adjustment nomograms assume exactly this pharmacokinetic relationship."
+   }
+  },
+  {
+   "id": "rc-4",
+   "question": {
+    "en": "Why is urea clearance lower than GFR?"
+   },
+   "options": {
+    "en": [
+     "Urea is passively reabsorbed with water, especially in the medullary collecting duct",
+     "It is not filtered",
+     "It is destroyed in the kidney",
+     "It binds albumin"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "About 40-50% of filtered urea returns to blood with water reabsorption, so its clearance systematically underestimates GFR. But that water-dependence is a feature: the urea-creatinine ratio is the dehydration detector."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Clearance = (U x V) / P — one equation, three probes: inulin (GFR), PAH (flow), creatinine (clinical GFR).",
+   "Creatinine's hyperbola hides early loss — stage CKD with eGFR equations and albuminuria, not creatinine alone.",
+   "Urea-to-creatinine and FE_Na read the tubules' honest report: starving kidneys conserve, dead ones leak."
+  ]
+ }
+}

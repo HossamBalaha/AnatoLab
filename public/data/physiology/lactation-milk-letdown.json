@@ -1,0 +1,460 @@
+{
+ "topic": "lactation-milk-letdown",
+ "title": {
+  "en": "Lactation & Milk Let-Down — Prolactin vs Oxytocin"
+ },
+ "system": "reproductive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "ovarian-cycle",
+ "summary": {
+  "en": "Milk is two hormones, two jobs: prolactin builds it in the alveoli, oxytocin fires it down the ducts — the let-down reflex. The breast is also a demand-driven factory whose output is set by how often and how well it is emptied. Drive suckling frequency, emptying efficiency and the postpartum days here, watch the 700 mL/day supply curve, and see why scheduled feeds starve a milk supply while skin-to-skin builds one."
+ },
+ "objectives": {
+  "en": [
+   "Separate the two lactation hormones: prolactin (synthesis) and oxytocin (ejection).",
+   "Compute daily milk output from suckling frequency, emptying and postpartum day.",
+   "Explain FIL autocrine control, engorgement, and lactational amenorrhea."
+  ]
+ },
+ "params": [
+  {
+   "id": "suckling-frequency",
+   "label": {
+    "en": "Suckling frequency"
+   },
+   "unit": "feeds/d",
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "default": 8,
+   "normal": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "emptying-efficiency",
+   "label": {
+    "en": "Emptying per feed"
+   },
+   "unit": "fraction",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.9,
+   "normal": [
+    0.8,
+    1
+   ]
+  },
+  {
+   "id": "days-postpartum",
+   "label": {
+    "en": "Days postpartum"
+   },
+   "unit": "day",
+   "min": 1,
+   "max": 30,
+   "step": 1,
+   "default": 7,
+   "normal": [
+    2,
+    21
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "mammary-architecture",
+   "label": {
+    "en": "The gland: alveoli, ducts, myoepithelium"
+   },
+   "narration": {
+    "en": "The lactating breast is 15–20 lobes of alveoli — hollow spheres of milk-secreting epithelial cells wrapped in a bascket of myoepithelial cells — draining through ducts to the nipple. Milk is synthesized IN the alveolar cells from blood precursors: lactose from glucose, casein and whey from amino acids, fat droplets assembled in the Golgi. Milk ejection is the myoepithelial squeeze. Two cell populations, two hormones, two jobs — build it and push it out."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "mammary-glands"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "prolactin-synthesis",
+   "label": {
+    "en": "Prolactin — the build signal"
+   },
+   "narration": {
+    "en": "Suckling on the nipple fires a neuroendocrine reflex: afferents reach the hypothalamus, which lifts its dopamine brake on the anterior pituitary — and prolactin surges up to tenfold within minutes. Prolactin drives alveolar cells to transcribe milk protein genes: casein, whey, lactose synthesis, and immunoglobulin A pumping. Each feed secretes its own build signal — which is why the hormone's daily area-under-curve scales with the number of feeds, and why the factory follows the demand."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "mammary-glands"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "oxytocin-letdown",
+   "label": {
+    "en": "Oxytocin — the ejection signal"
+   },
+   "narration": {
+    "en": "The same suckling afferents trigger the posterior pituitary to release oxytocin, which contracts the myoepithelial basket within seconds: milk is squeezed from deep alveoli into ducts and sinuses — the let-down reflex. The reflex is conditioned: an infant's cry or the mother's own schedule can fire it before a mouth touches the nipple. It is also stress-inhibited: catecholamines constrict ductal vessels — an anxious feed genuinely delivers less, which is the physiology behind 'relax, and the milk comes'."
+   },
+   "duration": 6,
+   "highlight": [
+    "mammary-glands"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "fil-feedback",
+   "label": {
+    "en": "FIL — the breast's own throttle"
+   },
+   "narration": {
+    "en": "Beyond the hormones, the breast throttles itself locally: feedback inhibitor of lactation — a whey protein — builds in retained milk and switches OFF secretion in exactly the alveoli holding it. Full breast, stopped factory; drained breast, running factory. This autocrine loop is the local thermostat: unilateral weaning works (one breast dries while the other keeps producing), overfull breasts down-regulate, and frequent thorough emptying is the only message the gland reads as 'build more'."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "mammary-glands"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "supply-demand",
+   "label": {
+    "en": "The first weeks — 30 mL to 800 mL"
+   },
+   "narration": {
+    "en": "Day 1: ~50 mL of colostrum, thick with secretory IgA and leukocytes — a vaccine, not a meal. Days 2–3: progesterone's fall lifts the brake and 'milk comes in', volumes climb through transitional to mature milk. By 2–4 weeks a well-drained breast delivers 700–800 mL/day — supply set almost purely by demand, since every millilitre removed dictates the next one's synthesis. The calculator mirrors this: output is frequency × emptying × postpartum maturation; miss the 8–12 feeds of the early window and the factory calibrates low, and re-building a supply takes days of diligent emptying."
+   },
+   "duration": 6,
+   "highlight": [
+    "mammary-glands"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "lactational-amenorrhea",
+   "label": {
+    "en": "The suppressed ovary"
+   },
+   "narration": {
+    "en": "Frequent suckling holds the hypothalamus's GnRH pulse generator down: prolactin's intermittent surges suppress kisspeptin output, so pituitary LH stays low, follicles stay quiet, and the ovaries remain functionally quiescent — lactational amenorrhea, nature's spacing of pregnancies. The effect is frequency-dependent: 8+ effective feeds per day buys ~98% contraception protection for the first six months; scheduled feeds with supplements do not. A missed period in an exclusively breastfeeding mother is more often the factory working than the ovary waking."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "ovaries",
+    "uterus",
+    "mammary-glands"
+   ],
+   "diagram": [
+    "follicular"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "daily-milk-output",
+   "expr": {
+    "en": "V = \\left[100 + 800\\left(1 - e^{-(d-1)/3}\\right)\\right] \\times F_{freq} \\times E"
+   },
+   "note": {
+    "en": "Daily output as the factory runs it: a postpartum maturation term (colostrum 100 mL day 1 → ~900 by day 10+), a frequency factor normalized at 8 feeds/day, and the emptying fraction. Exclusive breastfeeding lands 700–800 mL/day; the same breast on 5 partial feeds delivers roughly half."
+   },
+   "vars": [
+    {
+     "k": "V",
+     "v": {
+      "en": "daily milk output (mL/d)"
+     }
+    },
+    {
+     "k": "d",
+     "v": {
+      "en": "days postpartum"
+     }
+    },
+    {
+     "k": "F_freq",
+     "v": {
+      "en": "frequency factor (0.48 at 2 feeds → 1.0 at 8+)"
+     }
+    },
+    {
+     "k": "E",
+     "v": {
+      "en": "fraction of available milk emptied per feed"
+     }
+    }
+   ],
+   "calc": {
+    "result": "V",
+    "inputs": {
+     "DPP": "@days-postpartum",
+     "FREQ": "@suckling-frequency",
+     "EFF": "@emptying-efficiency",
+     "FREQF": "min(1, (1 - exp(-FREQ / 3.5)) / 0.9)"
+    },
+    "expr": "(100 + 800 * (1 - exp(-(DPP - 1) / 3))) * FREQF * EFF",
+    "unit": "mL/d",
+    "normal": [
+     500,
+     850
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "feed-interval",
+   "expr": {
+    "en": "\\Delta t = \\frac{24}{n}"
+   },
+   "note": {
+    "en": "The interval follows from frequency: 8 feeds/day is one feed every 3 hours; 12 demands one every 2. Newborn stomachs empty in ~2–3 h, so a newborn's own clock is the schedule the breast's output should be matched to."
+   },
+   "vars": [
+    {
+     "k": "Δt",
+     "v": {
+      "en": "interval between feeds (h)"
+     }
+    },
+    {
+     "k": "n",
+     "v": {
+      "en": "feeds per day"
+     }
+    }
+   ],
+   "calc": {
+    "result": "dt",
+    "inputs": {
+     "N": "@suckling-frequency"
+    },
+    "expr": "24 / N",
+    "unit": "h",
+    "normal": [
+     2,
+     4
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "letdown-efficiency",
+   "expr": {
+    "en": "E_{letdown} = 1 - 0.5\\,e^{-n/4}"
+   },
+   "note": {
+    "en": "Oxytocin's conditioned reflex sharpens with practice: brisk let-downs at 8+ feeds a day (efficiency ≈ 0.93), sluggish at infrequent or stressful feeds (≈ 0.70 at 2/day). Anxiety's catecholamines are its known antagonist — a relaxed mother is a physiological variable, not a mood."
+   },
+   "vars": [
+    {
+     "k": "E_letdown",
+     "v": {
+      "en": "milk-ejection efficiency (fraction of ductal delivery)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "E_letdown",
+    "inputs": {
+     "N": "@suckling-frequency"
+    },
+    "expr": "1 - 0.5 * exp(-N / 4)",
+    "unit": "fraction",
+    "normal": [
+     0.8,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "fil-autocrine",
+   "expr": {
+    "en": "Rate_{synthesis} \\propto (V_{max} - V_{alveolar})"
+   },
+   "note": {
+    "en": "The breast's local thermostat: secretion rate tracks how EMPTY the alveoli are (FIL builds in retained milk and switches secretion off, alveolus by alveolus). Emptying is the message; retention — engorgement — is the off switch, and the reason a missed feed is felt as both fullness and a smaller next day's supply."
+   },
+   "vars": [
+    {
+     "k": "V_alveolar",
+     "v": {
+      "en": "milk currently held in the alveoli"
+     }
+    },
+    {
+     "k": "V_max",
+     "v": {
+      "en": "the gland's storage capacity (breast-specific)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "scheduled-feeding",
+   "label": {
+    "en": "Hospital schedule — 5 partial feeds"
+   },
+   "values": {
+    "suckling-frequency": 5,
+    "emptying-efficiency": 0.6,
+    "days-postpartum": 10
+   },
+   "question": {
+    "en": "A mother feeds her infant 5 times a day on a 1970s-style schedule, each feed partly emptying the breast (60%). What happens to her supply?"
+   },
+   "options": {
+    "en": [
+     "Output sags toward ~430 mL/day — infrequent partial emptying tells the gland to down-regulate",
+     "Output is fixed at 800 mL/day — the breast produces what the infant needs regardless",
+     "Output rises — scheduled feeds make milk richer and more abundant",
+     "Nothing changes as long as she drinks enough fluids"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The factory reads demand through emptying: 5 feeds with 60% removal is under half the message of 8 feeds at 90%. The calculator's output falls to roughly 430 mL/day; FIL accumulates in the retained fraction and switches alveoli off, prolactin's daily signal shrinks with fewer surges, and the infant drifts onto supplements — which drops frequency further. The loop is why demand feeding replaced schedules."
+   },
+   "structure": "mammary-glands"
+  },
+  {
+   "id": "exclusive-demand",
+   "label": {
+    "en": "Exclusive on-demand — 9 effective feeds"
+   },
+   "values": {
+    "suckling-frequency": 9,
+    "emptying-efficiency": 0.95,
+    "days-postpartum": 14
+   },
+   "question": {
+    "en": "A mother demand-feeds 9 times a day with effective latch and near-complete emptying by day 14. Where does her supply sit?"
+   },
+   "options": {
+    "en": [
+     "Near 840 mL/day — a fully mature supply, plus amenorrhea protection",
+     "She has oversupply and must wean immediately",
+     "Around 200 mL/day — the breast caps at one feed's worth",
+     "Supply depends only on her pre-pregnancy breast size"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Maturation complete (~890 mL available), frequency factor at its cap, emptying near-perfect: ~840 mL/day delivered. At 9 effective feeds the GnRH suppression also holds — lactational amenorrhea at its most reliable, roughly 98% contraception protection in the first six months with exclusive feeding. Frequency did all of it: one physiology, two benefits."
+   },
+   "structure": "mammary-glands"
+  },
+  {
+   "id": "abrupt-weaning",
+   "label": {
+    "en": "Missed feeds — engorgement path"
+   },
+   "values": {
+    "suckling-frequency": 2,
+    "emptying-efficiency": 0.5,
+    "days-postpartum": 21
+   },
+   "question": {
+    "en": "A mother with an established supply abruptly drops to 2 brief feeds a day. What is the immediate physiology?"
+   },
+   "options": {
+    "en": [
+     "Engorgement first — retained milk builds FIL and pressure, then secretion shuts down and the gland involutes",
+     "Milk is reabsorbed instantly with no fullness",
+     "Supply rises because the breast stores what is not removed",
+     "Oxytocin rises sharply with the longer intervals"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The mismatch runs the physics: a mature gland synthesizing ~800 mL/day now removed at 2 × 50% — alveoli distend, lymphatic and venous drainage is compressed, and the breast engorges painfully. FIL in retained milk plus alveolar distension switch synthesis off over days; the tight connective framework collapses around shrinking alveoli — involution. Gradual weaning walks down the curve; abrupt weaning slams into it (and the engorgement is why cabbage leaves and cold compresses have jobs)."
+   },
+   "structure": "mammary-glands"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-l1",
+   "question": {
+    "en": "Which hormone builds milk, and which ejects it?"
+   },
+   "options": {
+    "en": [
+     "Prolactin synthesizes in the alveolar epithelium; oxytocin contracts myoepithelial cells to let it down",
+     "Oxytocin synthesizes; prolactin ejects",
+     "Both are made in the breast itself",
+     "Estrogen does both after delivery"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Prolactin (anterior pituitary, dopamine-controlled) is the gene-activator driving milk protein synthesis; oxytocin (posterior pituitary) is the 10-second myoepithelial squeeze of the let-down reflex. Low prolactin = no milk; failed oxytocin = milk an infant cannot extract without the squeeze."
+   }
+  },
+  {
+   "id": "sc-l2",
+   "question": {
+    "en": "A missed feed leaves the breast full. The DIRECT local brake on synthesis is:"
+   },
+   "options": {
+    "en": [
+     "Feedback inhibitor of lactation — a whey protein that builds in retained milk and switches secretion off",
+     "A rise in maternal estrogen",
+     "The infant's own saliva absorbed through the nipple",
+     "Progesterone from the corpus luteum"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "FIL is autocrine control: its concentration tracks retained milk, and it halts synthesis alveolus-by-alveolus — empty the breast, remove FIL, restart the factory. Prolactin is the central signal; FIL is the local thermostat that makes emptying itself the message."
+   }
+  },
+  {
+   "id": "sc-l3",
+   "question": {
+    "en": "Why does exclusive, frequent breastfeeding delay the return of ovulation?"
+   },
+   "options": {
+    "en": [
+     "Suckling-driven prolactin surges suppress hypothalamic GnRH pulsatility, keeping LH — and follicles — quiet",
+     "Milk drains estrogen from the blood into the milk",
+     "The pituitary is physically exhausted by prolactin release",
+     "Oxytocin directly poisons the ovarian follicles"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The suckling reflex holds the kisspeptin–GnRH pulse generator down; LH stays low and the ovary remains quiescent — lactational amenorrhea. It is frequency-dependent: the ~98% contraceptive protection of the LAM method requires exclusive, frequent feeding (8+ effective feeds, day and night) in the first six months."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Prolactin builds, oxytocin ejects: two hormones, two cell populations, two jobs.",
+   "The breast is a demand factory — output is set by frequency × emptying; FIL makes emptying itself the message.",
+   "Frequent suckling suppresses GnRH: lactational amenorrhea is frequency-dose-dependent contraception."
+  ]
+ }
+}

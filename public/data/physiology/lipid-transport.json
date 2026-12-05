@@ -1,0 +1,828 @@
+{
+ "topic": "lipid-transport",
+ "title": {
+  "en": "Lipid Transport — Chylomicrons to LDL"
+ },
+ "system": "digestive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "digestion-path-diagram",
+ "summary": {
+  "en": "Fat refuses to travel alone. Dietary lipid is emulsified by bile, ferried in micelles, rebuilt into chylomicrons that ride the lymph — not the portal vein — then stripped by lipoprotein lipase at the capillaries. The liver re-exports the leftovers as VLDL, which decays to LDL: the cholesterol truck your arteries love to keep. Run the pipeline and compute a real Friedewald LDL from your sliders."
+ },
+ "objectives": {
+  "en": [
+   "Follow a triglyceride from plate to micelle to chylomicron to lymph.",
+   "Explain why LDL rises when LDL-receptor density falls.",
+   "Compute Friedewald LDL, non-HDL and the TC/HDL ratio."
+  ]
+ },
+ "params": [
+  {
+   "id": "fat-load",
+   "label": {
+    "en": "Dietary fat load"
+   },
+   "unit": "g",
+   "min": 0,
+   "max": 120,
+   "step": 5,
+   "default": 40,
+   "normal": [
+    20,
+    80
+   ]
+  },
+  {
+   "id": "lpl-activity",
+   "label": {
+    "en": "LPL activity"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.4
+   ]
+  },
+  {
+   "id": "ldl-receptor",
+   "label": {
+    "en": "LDL-receptor density"
+   },
+   "unit": "×",
+   "min": 0.05,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "vldl-output",
+   "label": {
+    "en": "Hepatic VLDL output"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "mouth-and-chyme",
+   "label": {
+    "en": "Mouth and stomach — the warm-up"
+   },
+   "narration": {
+    "en": "Fat digestion starts before the gut: lingual lipase in saliva and gastric lipase in the stomach tackle a modest 10-15% of the triglyceride load while the teeth and stomach churn big globules into a coarse emulsion. Fat is the slow food of chyme — it buffers gastric emptying via CCK, which is why a fry-up sits in your stomach for hours. What enters the duodenum is still mostly unhydrolyzed fat, awaiting the professionals."
+   },
+   "duration": 6,
+   "highlight": [
+    "oral-cavity",
+    "stomach",
+    "tongue"
+   ],
+   "diagram": [
+    "mouth",
+    "stomach"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.8
+  },
+  {
+   "id": "bile-and-lipase",
+   "label": {
+    "en": "Duodenum — emulsify and attack"
+   },
+   "narration": {
+    "en": "Fat in the duodenum triggers CCK: the gallbladder contracts, bile salts pour in, and the pancreas answers with lipase and its helper colipase. Bile salts are detergents — they shatter fat globules into droplets small enough that lipase can work the surface, multiplying the attack area thousands-fold. Products — 2-monoglycerides and free fatty acids — are swept into micelles, bile-salt shuttles that diffuse through the unstirred water layer to the enterocyte's door."
+   },
+   "duration": 7,
+   "highlight": [
+    "duodenum",
+    "pancreas",
+    "gallbladder"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.9
+  },
+  {
+   "id": "chylomicron-lymph",
+   "label": {
+    "en": "Enterocyte — the lymph detour"
+   },
+   "narration": {
+    "en": "Inside the enterocyte the fat is reassembled — as if digested for nothing — into triglycerides, packed with apoB-48, cholesterol and phospholipid into chylomicrons, the body's largest lipoproteins. Too fat for a capillary, they are exocytosed into the lacteals and ride the lymphatic tree up the thoracic duct into the subclavian vein. This is THE exception to portal-first absorption: sugars and amino acids visit the liver first; dietary fat takes the scenic bypass straight into the systemic circulation."
+   },
+   "duration": 7,
+   "highlight": [
+    "intestinal-villi",
+    "small-intestine",
+    "ileum"
+   ],
+   "diagram": [
+    "absorb",
+    "ileum"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 0.6
+  },
+  {
+   "id": "lpl-stripping",
+   "label": {
+    "en": "Capillaries — LPL strips the cargo"
+   },
+   "narration": {
+    "en": "Circulating chylomicrons immediately meet lipoprotein lipase — LPL — anchored to the capillary walls of muscle and adipose tissue and switched on by the apoC-II they carry. LPL hydrolyzes the triglyceride core, releasing fatty acids that muscle burns and fat cells store; insulin directs the traffic by upregulating LPL in adipose after a meal. The shrunken chylomicron remnant, now cholesterol-rich, is cleared by the liver within minutes — the first recycle of the evening."
+   },
+   "duration": 7,
+   "highlight": [
+    "liver",
+    "hepatic-sinusoids"
+   ],
+   "diagram": [
+    "absorb"
+   ],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "vldl-to-ldl",
+   "label": {
+    "en": "Liver — VLDL and the LDL endgame"
+   },
+   "narration": {
+    "en": "The liver packages its own surplus — de novo triglyceride, cholesterol, apoB-100 — into VLDL and exports it to the same LPL stripping line. VLDL shrinks to IDL, then to LDL: a small, dense particle that is mostly cholesterol ester. LDL is the delivery truck with a return address — 70% of it is cleared by hepatic LDL receptors that bind apoB-100 and swallow the particle whole. When receptor density falls, the truck circulates: days instead of hours, oxidizing in the arterial wall, seeding plaque."
+   },
+   "duration": 7,
+   "highlight": [
+    "liver",
+    "hepatic-lobules",
+    "portal-triad"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "bile-recycling",
+   "label": {
+    "en": "Ileum and colon — the bile savings account"
+   },
+   "narration": {
+    "en": "Bile salts are too valuable to waste: the terminal ileum reabsorbs 95% of them, returning them to the liver through the portal vein for another round — the enterohepatic circulation spins the same 4-gram pool 4-6 times a day. Only ~5% escapes into the colon, and that 0.2-0.5 g of lost bile salt is the only route cholesterol permanently leaves the body. Soluble fiber and bile-acid resins interrupt the recycling — the liver must then drain blood cholesterol to brew more bile."
+   },
+   "duration": 6,
+   "highlight": [
+    "ileum",
+    "large-intestine",
+    "ascending-colon"
+   ],
+   "diagram": [
+    "colon"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "friedewald-ldl",
+   "expr": {
+    "en": "LDL = TC − HDL − TG ÷ 5"
+   },
+   "note": {
+    "en": "The Friedewald estimate: LDL cholesterol is what remains of total cholesterol after subtracting HDL and the cholesterol carried inside VLDL, approximated as triglycerides divided by five (mg/dL). Valid only when fasting triglycerides are below 400 mg/dL — beyond that, order a direct LDL."
+   },
+   "vars": [
+    {
+     "k": "LDL",
+     "v": {
+      "en": "low-density lipoprotein cholesterol (mg/dL)"
+     }
+    },
+    {
+     "k": "TC",
+     "v": {
+      "en": "total cholesterol (mg/dL)"
+     }
+    },
+    {
+     "k": "HDL",
+     "v": {
+      "en": "high-density lipoprotein cholesterol (mg/dL)"
+     }
+    },
+    {
+     "k": "TG",
+     "v": {
+      "en": "fasting triglycerides (mg/dL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "LDL",
+    "inputs": {
+     "TC": "150 + 40*V - 25*R",
+     "HDL": "55 - 10*V + 8*R",
+     "TG": "120 + 80*V - 30*L",
+     "V": "@vldl-output",
+     "R": "@ldl-receptor",
+     "L": "@lpl-activity"
+    },
+    "expr": "TC - HDL - TG / 5",
+    "unit": "mg/dL",
+    "normal": [
+     50,
+     130
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "atherogenic-ratio",
+   "expr": {
+    "en": "TC ÷ HDL < 4.5"
+   },
+   "note": {
+    "en": "Total cholesterol divided by HDL compresses the lipid panel into one risk number: below 3.5 is ideal, above 4.5 (men) or 4.0 (women) marks elevated atherosclerotic risk. The ratio works because HDL is the return courier — it drains cholesterol from arteries back to the liver."
+   },
+   "vars": [
+    {
+     "k": "TC",
+     "v": {
+      "en": "total cholesterol (mg/dL)"
+     }
+    },
+    {
+     "k": "HDL",
+     "v": {
+      "en": "HDL cholesterol (mg/dL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ratio",
+    "inputs": {
+     "TC": "150 + 40*V - 25*R",
+     "HDL": "55 - 10*V + 8*R",
+     "V": "@vldl-output",
+     "R": "@ldl-receptor"
+    },
+    "expr": "TC / HDL",
+    "unit": "ratio",
+    "normal": [
+     1,
+     4.5
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "non-hdl-cholesterol",
+   "expr": {
+    "en": "non-HDL = TC − HDL"
+   },
+   "note": {
+    "en": "Non-HDL is everything atherogenic in one subtraction — LDL, IDL, VLDL, remnants — and it predicts risk as well as apolipoprotein B counts. Target is below 130 mg/dL in primary prevention, below 100 in high risk; unlike Friedewald it stays valid when triglycerides run high."
+   },
+   "vars": [
+    {
+     "k": "non-HDL",
+     "v": {
+      "en": "all cholesterol carried in atherogenic lipoproteins"
+     }
+    },
+    {
+     "k": "TC",
+     "v": {
+      "en": "total cholesterol (mg/dL)"
+     }
+    },
+    {
+     "k": "HDL",
+     "v": {
+      "en": "HDL cholesterol (mg/dL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "nonHdl",
+    "inputs": {
+     "TC": "150 + 40*V - 25*R",
+     "HDL": "55 - 10*V + 8*R",
+     "V": "@vldl-output",
+     "R": "@ldl-receptor"
+    },
+    "expr": "TC - HDL",
+    "unit": "mg/dL",
+    "normal": [
+     0,
+     130
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "chylomicron-clearance",
+   "expr": {
+    "en": "t_{1/2} = \\frac{0.693}{k_{\\text{LPL}}}"
+   },
+   "note": {
+    "en": "Chylomicron triglyceride clears with a half-time of 15-30 minutes in healthy people — LPL is fast when apoC-II activates it. Defective LPL or missing apoC-II stretches the half-life to hours: type I hyperlipoproteinemia, with creamy, fat-layered plasma and pancreatitis before adulthood."
+   },
+   "vars": [
+    {
+     "k": "t½",
+     "v": {
+      "en": "chylomicron TG half-clearance time (min)"
+     }
+    },
+    {
+     "k": "k_LPL",
+     "v": {
+      "en": "LPL-mediated fractional clearance rate (1/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "thalf",
+    "inputs": {
+     "k": "0.05 * L",
+     "L": "@lpl-activity"
+    },
+    "expr": "0.693 / k",
+    "unit": "min",
+    "normal": [
+     10,
+     30
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "fat-energy-density",
+   "expr": {
+    "en": "E \\approx 9 \\times m"
+   },
+   "note": {
+    "en": "Fat carries 9 kcal per gram — more than double carbohydrate or protein — because its carbons are already reduced and it stores dry, without water of hydration. A 40-gram pat-heavy meal packs 360 kcal before the sides arrive; the same energy in glycogen would weigh over twice as much hydrated Units: fat carries ≈ 9 kcal per gram."
+   },
+   "vars": [
+    {
+     "k": "E",
+     "v": {
+      "en": "energy from fat (kcal)"
+     }
+    },
+    {
+     "k": "g",
+     "v": {
+      "en": "grams of fat ingested"
+     }
+    }
+   ],
+   "calc": {
+    "result": "E",
+    "inputs": {
+     "G": "@fat-load"
+    },
+    "expr": "G * 9",
+    "unit": "kcal",
+    "digits": 0
+   }
+  },
+  {
+   "id": "density-ladder",
+   "expr": {
+    "en": "d\\colon\\ \\text{chylomicrons} < 0.95 < \\text{VLDL} < 1.006 < \\text{LDL} < 1.063 < \\text{HDL} < 1.21"
+   },
+   "note": {
+    "en": "Lipoproteins are named by density, set by the protein-to-lipid ratio: chylomicrons are nearly all fat and float, HDL is protein-rich and sinks. As LPL strips triglyceride, particles get smaller, denser and more protein-heavy — which is why the pipeline runs chylomicrons to remnants, VLDL to IDL to LDL Units: densities in g/mL."
+   },
+   "vars": [
+    {
+     "k": "d",
+     "v": {
+      "en": "particle density (g/mL) in salt water"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hmgcoa-flux",
+   "expr": {
+    "en": "J = \\frac{V_{\\max} \\times S}{K_m + S}"
+   },
+   "note": {
+    "en": "Cholesterol synthesis flux through HMG-CoA reductase, the rate-limiting enzyme, follows Michaelis-Menten kinetics: the whole body manufactures roughly 800-1200 mg per day even on a cholesterol-free diet. Statins are competitive inhibitors that cut V_max — and the liver answers by building more LDL receptors."
+   },
+   "vars": [
+    {
+     "k": "J",
+     "v": {
+      "en": "cholesterol synthesis rate (mg/day)"
+     }
+    },
+    {
+     "k": "V_max",
+     "v": {
+      "en": "maximal enzyme capacity"
+     }
+    },
+    {
+     "k": "S",
+     "v": {
+      "en": "substrate concentration (HMG-CoA)"
+     }
+    },
+    {
+     "k": "K_m",
+     "v": {
+      "en": "substrate at half-maximal flux"
+     }
+    }
+   ],
+   "calc": {
+    "result": "J",
+    "inputs": {
+     "Vmax": 1600,
+     "S": 3,
+     "Km": 2
+    },
+    "expr": "Vmax * S / (Km + S)",
+    "unit": "mg/day",
+    "normal": [
+     800,
+     1200
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "bile-pool-turnover",
+   "expr": {
+    "en": "\\text{daily handling} = N_{\\text{pool}} \\times f_{\\text{cycles}}"
+   },
+   "note": {
+    "en": "The 4-gram bile salt pool cycles 4-6 times daily — 20-24 grams of detergent moved per day on a 4-gram inventory. The ileum recovers 95%; the liver must synthesize only 0.2-0.5 g new bile salt daily to cover fecal losses, drawn directly from the blood cholesterol account."
+   },
+   "vars": [
+    {
+     "k": "pool",
+     "v": {
+      "en": "total bile salt inventory (~4 g)"
+     }
+    },
+    {
+     "k": "cycles",
+     "v": {
+      "en": "enterohepatic cycles per day (4-6)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "turnover",
+    "inputs": {
+     "Pool": 4,
+     "Cycles": 5
+    },
+    "expr": "Pool * Cycles",
+    "unit": "g/day",
+    "normal": [
+     16,
+     30
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "vldl-export",
+   "expr": {
+    "en": "\\text{VLDL-TG} \\approx 8 \\times V"
+   },
+   "note": {
+    "en": "On a mixed diet the liver exports roughly 5-12 grams of triglyceride daily inside VLDL — the conveyor belt that becomes IDL and then LDL. Carb surplus and insulin resistance push VLDL output up; the fatty acids arriving from adipose lipolysis are the raw feedstock Units: ≈ 8 g/day at the baseline volume factor."
+   },
+   "vars": [
+    {
+     "k": "VLDL-TG",
+     "v": {
+      "en": "hepatic triglyceride export (g/day)"
+     }
+    },
+    {
+     "k": "V",
+     "v": {
+      "en": "VLDL output multiplier"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tgExport",
+    "inputs": {
+     "V": "@vldl-output"
+    },
+    "expr": "8 * V",
+    "unit": "g TG/day",
+    "normal": [
+     5,
+     12
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "essential-fatty-acids",
+   "expr": {
+    "en": "m_{\\text{linoleate}} \\geq \\frac{(0.01\\text{--}0.02) \\times E_{\\text{intake}}}{9}"
+   },
+   "note": {
+    "en": "Linoleic acid (omega-6) and α-linolenic acid (omega-3) cannot be synthesized — no human desaturase works past carbon 9. About 2-6 grams per day covers the essential fatty acid requirement; deficiency, rare outside long-term lipid-free IV feeding, shows as scaly dermatitis and poor wound healing Units: energy intake E in kcal; fat energy density 9 kcal/g."
+   },
+   "vars": [
+    {
+     "k": "EFA",
+     "v": {
+      "en": "essential fatty acid requirement (g/day)"
+     }
+    },
+    {
+     "k": "energy",
+     "v": {
+      "en": "daily energy intake (kcal)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "efa",
+    "inputs": {
+     "Kcal": 2000,
+     "Pct": 1
+    },
+    "expr": "Kcal * Pct / 100 / 9",
+    "unit": "g/day",
+    "normal": [
+     2,
+     6
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "ldl-turnover",
+   "expr": {
+    "en": "t_{1/2} \\approx \\frac{2.5}{R}"
+   },
+   "note": {
+    "en": "LDL's plasma half-life is set almost entirely by receptor-mediated clearance: 2-3 days when receptors are abundant, stretching toward 50 days when they are absent. In homozygous familial hypercholesterolemia, near-zero receptors mean LDL never leaves — levels top 500 mg/dL and coronary disease arrives in childhood Units: days of LDL turnover against the removal rate R."
+   },
+   "vars": [
+    {
+     "k": "t½",
+     "v": {
+      "en": "LDL plasma half-life (days)"
+     }
+    },
+    {
+     "k": "R",
+     "v": {
+      "en": "LDL-receptor density multiplier"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ldlHalfLife",
+    "inputs": {
+     "R": "@ldl-receptor"
+    },
+    "expr": "2.5 / R",
+    "unit": "days",
+    "normal": [
+     2,
+     4
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "friedewald-limit",
+   "expr": {
+    "en": "\\text{valid} \\Leftrightarrow TG < 400"
+   },
+   "note": {
+    "en": "The TG÷5 term assumes a normal VLDL composition. When fasting triglycerides exceed 400 mg/dL — diabetes, alcohol, familial hypertriglyceridemia — the estimate collapses and a direct LDL measurement is required. Non-HDL cholesterol is the cheap escape hatch: no assumptions, just subtraction Units: triglycerides below 400 mg/dL."
+   },
+   "vars": [
+    {
+     "k": "TG",
+     "v": {
+      "en": "fasting triglycerides (mg/dL)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "fast-food-feast",
+   "label": {
+    "en": "Fast-food feast — 120 g of fat"
+   },
+   "values": {
+    "fat-load": 120,
+    "lpl-activity": 1,
+    "ldl-receptor": 1,
+    "vldl-output": 1.2
+   },
+   "question": {
+    "en": "A 120-gram-fat meal lands at once. For the next several hours the plasma is…"
+   },
+   "options": {
+    "en": [
+     "Milky with chylomicrons — postprandial lipemia that clears over 4-6 hours",
+     "Crystal clear — fat never enters blood",
+     "Loaded with LDL within the hour",
+     "Unchanged; chylomicrons form only during fasting"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Chylomicrons surge within an hour, peaking at 3-4 hours: triglycerides can triple and drawn blood shows a cream layer. LPL handles ~10 g of triglyceride per hour at full tilt, so the 120-gram tide needs half a day to clear — the reason fasting panels require 12 hours without fat."
+   },
+   "structure": "small-intestine"
+  },
+  {
+   "id": "familial-hypercholesterolemia",
+   "label": {
+    "en": "Familial hypercholesterolemia"
+   },
+   "values": {
+    "ldl-receptor": 0.05,
+    "vldl-output": 1.2,
+    "lpl-activity": 1,
+    "fat-load": 40
+   },
+   "question": {
+    "en": "A patient inherits one broken LDL-receptor gene (half the receptors work). Predict the Friedewald LDL."
+   },
+   "options": {
+    "en": [
+     "LDL climbs toward 250-300 mg/dL with tendon xanthomas by middle age",
+     "LDL falls, since VLDL export backs up",
+     "LDL stays near 100 mg/dL",
+     "LDL rises only if dietary fat also rises"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Halve the receptors and LDL's residence time doubles — the delivery trucks keep circulating, oxidizing, and depositing in tendons and arteries. Heterozygous FH (about 1 in 250-500 people) means LDL near 200-400 mg/dL and coronary disease decades early; homozygotes, with almost no receptors, exceed 500 mg/dL in childhood. Set the receptor slider to 0.05 and watch the calculator agree."
+   },
+   "structure": "liver"
+  },
+  {
+   "id": "endurance-training",
+   "label": {
+    "en": "Endurance training effect"
+   },
+   "values": {
+    "lpl-activity": 1.8,
+    "vldl-output": 0.7,
+    "ldl-receptor": 1.2,
+    "fat-load": 60
+   },
+   "question": {
+    "en": "Six weeks of distance running: muscle LPL rises, hepatic VLDL falls. The panel shows…"
+   },
+   "options": {
+    "en": [
+     "Lower triglycerides, lower LDL, higher HDL — the training triad",
+     "Higher triglycerides from fat burning",
+     "No lipid change — diet is everything",
+     "Chylomicrons that never clear"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Training installs more LPL in muscle capillaries and more LDL receptors on hepatocytes, while the liver exports less VLDL. Triglycerides fall 20-30%, LDL drifts down, and HDL rises — partly because LPL action on triglyceride-rich particles transfers surface material to HDL. Exercise is lipid therapy with a good compliance problem."
+   },
+   "structure": "small-intestine"
+  },
+  {
+   "id": "statin-therapy",
+   "label": {
+    "en": "Statin start"
+   },
+   "values": {
+    "vldl-output": 0.8,
+    "ldl-receptor": 1.5,
+    "lpl-activity": 1.1,
+    "fat-load": 40
+   },
+   "question": {
+    "en": "A statin blocks HMG-CoA reductase in the liver. Six weeks later the expected LDL change is…"
+   },
+   "options": {
+    "en": [
+     "Down 40-50% — synthesis falls and receptor density rises to clear the surplus",
+     "Down 5%, since diet matters more",
+     "Up, because less bile acid is made",
+     "Unchanged unless triglycerides also fall"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Hepatocytes starved of de novo cholesterol upregulate LDL-receptor expression — SREBP2 turns the receptor gene on. The double punch (less production, more removal) drops LDL 40-50% for a high-intensity statin, the single most proven drug effect in cardiovascular medicine."
+   },
+   "structure": "liver"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Chylomicrons enter the bloodstream through which route?"
+   },
+   "options": {
+    "en": [
+     "The portal vein",
+     "The lymphatic system (thoracic duct)",
+     "The hepatic artery",
+     "The bile duct"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Chylomicrons are far too large for the intestinal capillary fenestrae. They are exocytosed into lacteals, ride the lymphatic tree through the cisterna chyli and thoracic duct, and join the blood at the subclavian vein — the reason a fatty meal reaches peripheral muscle and fat before the liver ever sees it."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "In Friedewald's LDL = TC − HDL − TG/5, a triglyceride of 150 mg/dL subtracts…"
+   },
+   "options": {
+    "en": [
+     "5 mg/dL",
+     "30 mg/dL",
+     "150 mg/dL",
+     "750 mg/dL"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "TG÷5 estimates the cholesterol carried inside VLDL: 150÷5 = 30 mg/dL. The factor works because VLDL particles carry their cholesterol and triglyceride in a roughly constant 1:5 mass ratio in normal fasting plasma."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Most plasma LDL is removed from blood by…"
+   },
+   "options": {
+    "en": [
+     "Hepatic LDL receptors binding apoB-100",
+     "Renal filtration",
+     "Sweat glands",
+     "Lipoprotein lipase in adipose tissue"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "About 70% of LDL clearance is receptor-mediated endocytosis in the liver, recognizing apoB-100. LPL does not clear LDL — it strips triglycerides from chylomicrons and VLDL before they become LDL. This is why receptor number, not LDL production alone, sets the plasma LDL level."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Dietary fat bypasses the portal vein: micelles to chylomicrons to lymph to blood.",
+   "LPL strips triglyceride at the capillaries; what survives stripping becomes LDL cargo.",
+   "LDL level is set by removal, not just production: receptor density rules the half-life."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "24.3",
+  "topic": "Lipid Metabolism"
+ }
+}

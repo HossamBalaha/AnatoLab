@@ -1,0 +1,920 @@
+{
+ "topic": "baroreflex-bp-control",
+ "title": {
+  "en": "Baroreflex - the 20-Second Blood Pressure Guard"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "lab",
+  "flow3d",
+  "diagram"
+ ],
+ "diagram": "baroreflex-arc",
+ "summary": {
+  "en": "Baroreceptors in the carotid sinus and aortic arch stretch with every pulse and report to the medulla within one heartbeat. Stand up, and half a litre of blood pools in your legs - this arc detects the dip, fires vagal and sympathetic effectors, and restores mean pressure in under half a minute. Drive the reflex with pressure, rate and sensitivity sliders, then stress-test it with tilt, tight collars and haemorrhage."
+ },
+ "objectives": {
+  "en": [
+   "Trace the baroreflex arc from carotid sinus to medullary effectors.",
+   "Compute MAP, pulse pressure and baroreflex sensitivity from vitals.",
+   "Predict the reflex response to standing, carotid massage and blood loss."
+  ]
+ },
+ "params": [
+  {
+   "id": "sbp",
+   "label": {
+    "en": "Systolic pressure"
+   },
+   "unit": "mmHg",
+   "min": 70,
+   "max": 220,
+   "step": 1,
+   "default": 120,
+   "normal": [
+    90,
+    140
+   ]
+  },
+  {
+   "id": "dbp",
+   "label": {
+    "en": "Diastolic pressure"
+   },
+   "unit": "mmHg",
+   "min": 40,
+   "max": 140,
+   "step": 1,
+   "default": 80,
+   "normal": [
+    60,
+    90
+   ]
+  },
+  {
+   "id": "hr",
+   "label": {
+    "en": "Heart rate"
+   },
+   "unit": "bpm",
+   "min": 40,
+   "max": 180,
+   "step": 1,
+   "default": 72,
+   "normal": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "brs",
+   "label": {
+    "en": "Baroreflex sensitivity"
+   },
+   "unit": "ms/mmHg",
+   "min": 0,
+   "max": 30,
+   "step": 0.5,
+   "default": 10,
+   "normal": [
+    6,
+    20
+   ]
+  },
+  {
+   "id": "pooling",
+   "label": {
+    "en": "Venous pooling on standing"
+   },
+   "unit": "mL",
+   "min": 0,
+   "max": 900,
+   "step": 20,
+   "default": 500,
+   "normal": [
+    400,
+    700
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "stretch-sensors",
+   "label": {
+    "en": "Stretch sensors in the great vessels"
+   },
+   "narration": {
+    "en": "Baroreceptors are bare nerve endings in the walls of the carotid sinus, at the bifurcation of the common carotid, and in the aortic arch. They are not pressure meters but strain gauges: more stretch, more firing, up to saturation. Their operating range spans roughly 60 to 180 mmHg, precisely the band a standing, bleeding or exercising body has to defend. Watch the arc light up from vessel wall to brainstem."
+   },
+   "duration": 6,
+   "highlight": [
+    "common-carotid-artery",
+    "aorta"
+   ],
+   "diagram": [
+    "carotid-sinus",
+    "aortic-arch-receptors"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "afferent-traffic",
+   "label": {
+    "en": "Afferent traffic - cranial nerves IX and X"
+   },
+   "narration": {
+    "en": "Carotid sinus fibres ride Hering's nerve into the glossopharyngeal nerve (CN IX); aortic arch fibres travel with the vagus nerve (CN X). Both converge on the nucleus tractus solitarius (NTS) in the medulla within one heartbeat of the pressure change. This is the fastest long-range telemetry in the body - no hormone comes close."
+   },
+   "duration": 6,
+   "highlight": [
+    "cn-ix-glossopharyngeal",
+    "cn-x-vagus",
+    "medulla-oblongata"
+   ],
+   "diagram": [
+    "afferent-nerve",
+    "nts"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.6
+  },
+  {
+   "id": "medulla-switchboard",
+   "label": {
+    "en": "The medullary switchboard"
+   },
+   "narration": {
+    "en": "The NTS compares incoming stretch traffic against a set point near 100 mmHg. High pressure activates the caudal ventrolateral medulla, which brakes the sympathetic vasomotor centre, and fires vagal nuclei that slow the node within one or two beats. Low pressure does the reverse: sympathetic outflow surges from the rostral ventrolateral medulla down the spinal cord and out to heart and vessels. One integrator, two autonomic arms."
+   },
+   "duration": 7,
+   "highlight": [
+    "medulla-oblongata",
+    "sympathetic-chain",
+    "vagus-nerve"
+   ],
+   "diagram": [
+    "setpoint",
+    "sympathetic-outflow",
+    "parasympathetic-outflow"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "orthostatic-challenge",
+   "label": {
+    "en": "The orthostatic challenge"
+   },
+   "narration": {
+    "en": "Stand up suddenly and about 500 mL of blood pools in the leg and splanchnic veins - they are capacitance vessels with paper-thin walls. Venous return and stroke volume sag within two beats, and without the reflex mean pressure would slide 15-30 mmHg. The healthy arc limits the dip to under 10 mmHg of systolic pressure and has it corrected within half a minute; raise the pooling slider and watch the demand on the reflex climb."
+   },
+   "duration": 7,
+   "highlight": [
+    "venules",
+    "capillaries",
+    "sa-node"
+   ],
+   "diagram": [
+    "map-output"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 0.5
+  },
+  {
+   "id": "effector-symphony",
+   "label": {
+    "en": "The effector symphony - a hierarchy of speeds"
+   },
+   "narration": {
+    "en": "The reflex answers with an orchestra, not a soloist. Vagal withdrawal and activation shorten the R-R interval within one or two beats - the immediate tachycardia of standing. Sympathetic drive then raises contractility and constricts arterioles over the next 10-20 s, while venoconstriction shifts unstressed volume back toward the heart. Renin, angiotensin and ADH arrive over minutes to hours. Each arm owns a timescale, which is why the response curve rises in waves."
+   },
+   "duration": 8,
+   "highlight": [
+    "sa-node",
+    "myocardium",
+    "arterioles"
+   ],
+   "diagram": [
+    "effector-heart",
+    "effector-vessels"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.4
+  }
+ ],
+ "formulas": [
+  {
+   "id": "map-formula",
+   "expr": {
+    "en": "MAP = DBP + PP / 3"
+   },
+   "note": {
+    "en": "The bedside estimate of mean arterial pressure: diastole occupies two-thirds of the cycle at rest, so the pulse pressure is weighted one-third. Below about 60 mmHg of MAP, brain and kidneys begin to starve."
+   },
+   "vars": [
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure (mmHg)"
+     }
+    },
+    {
+     "k": "DBP",
+     "v": {
+      "en": "diastolic pressure (mmHg)"
+     }
+    },
+    {
+     "k": "PP",
+     "v": {
+      "en": "pulse pressure (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "MAP",
+    "inputs": {
+     "DBP": "@dbp",
+     "SBP": "@sbp"
+    },
+    "expr": "DBP + (SBP - DBP) / 3",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     70,
+     100
+    ]
+   }
+  },
+  {
+   "id": "pulse-pressure",
+   "expr": {
+    "en": "PP = SBP - DBP"
+   },
+   "note": {
+    "en": "About 40 mmHg at rest. A narrow pulse pressure suggests a failing pump (shock, tamponade); a wide one, a stiff aorta or a run-off lesion - the same physics the baroreceptors feel as stretch."
+   },
+   "vars": [
+    {
+     "k": "PP",
+     "v": {
+      "en": "pulse pressure (mmHg)"
+     }
+    },
+    {
+     "k": "SBP",
+     "v": {
+      "en": "systolic pressure (mmHg)"
+     }
+    },
+    {
+     "k": "DBP",
+     "v": {
+      "en": "diastolic pressure (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PP",
+    "inputs": {
+     "SBP": "@sbp",
+     "DBP": "@dbp"
+    },
+    "expr": "SBP - DBP",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     30,
+     50
+    ]
+   }
+  },
+  {
+   "id": "map-ohm",
+   "expr": {
+    "en": "MAP = CO x SVR + CVP"
+   },
+   "note": {
+    "en": "Ohm's law for the circulation: the reflex can defend MAP by raising cardiac output, resistance, or both. SVR in mmHg.min/L is Wood units - multiply by 80 for the familiar dyn.s/cm5."
+   },
+   "vars": [
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure (mmHg)"
+     }
+    },
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "SVR",
+     "v": {
+      "en": "systemic vascular resistance"
+     }
+    },
+    {
+     "k": "CVP",
+     "v": {
+      "en": "central venous pressure, about 3 mmHg"
+     }
+    }
+   ],
+   "calc": {
+    "result": "MAP",
+    "inputs": {
+     "CO": 6,
+     "SVR": 15,
+     "CVP": 3
+    },
+    "expr": "CO * SVR + CVP",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     70,
+     100
+    ]
+   }
+  },
+  {
+   "id": "rr-interval",
+   "expr": {
+    "en": "RR = 60000 / HR"
+   },
+   "note": {
+    "en": "One cardiac cycle in milliseconds. This is the currency of baroreflex sensitivity: pressure swings are read as millisecond changes from beat to beat."
+   },
+   "vars": [
+    {
+     "k": "RR",
+     "v": {
+      "en": "R-R interval (ms)"
+     }
+    },
+    {
+     "k": "HR",
+     "v": {
+      "en": "heart rate (beats/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "RR",
+    "inputs": {
+     "HR": "@hr"
+    },
+    "expr": "60000 / HR",
+    "unit": "ms",
+    "digits": 0,
+    "normal": [
+     600,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "brs-definition",
+   "expr": {
+    "en": "BRS = delta RR / delta SBP"
+   },
+   "note": {
+    "en": "Baroreflex sensitivity: how many extra milliseconds of R-R each mmHg of systolic rise buys. Healthy young adults manage 10-20 ms/mmHg; after myocardial infarction or with age it can fall under 5, leaving pressure unbuffered and arrhythmia risk higher."
+   },
+   "vars": [
+    {
+     "k": "BRS",
+     "v": {
+      "en": "baroreflex sensitivity (ms per mmHg)"
+     }
+    },
+    {
+     "k": "delta RR",
+     "v": {
+      "en": "change in R-R interval (ms)"
+     }
+    },
+    {
+     "k": "delta SBP",
+     "v": {
+      "en": "change in systolic pressure (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "BRS",
+    "inputs": {
+     "dRR": 150,
+     "dSBP": 15
+    },
+    "expr": "dRR / dSBP",
+    "unit": "ms/mmHg",
+    "digits": 1,
+    "normal": [
+     6,
+     20
+    ]
+   }
+  },
+  {
+   "id": "orthostatic-drop",
+   "expr": {
+    "en": "\\Delta SBP = SBP_{\\text{supine}} - SBP_{\\text{standing}}"
+   },
+   "note": {
+    "en": "Orthostatic hypotension is defined as a fall of at least 20 mmHg systolic (or 10 diastolic) within three minutes of standing. A healthy baroreflex keeps the drop under 10; watch how far you can push the pooling slider before the arc is overwhelmed."
+   },
+   "vars": [
+    {
+     "k": "delta SBP",
+     "v": {
+      "en": "orthostatic systolic drop (mmHg)"
+     }
+    },
+    {
+     "k": "SBP supine",
+     "v": {
+      "en": "systolic pressure lying (mmHg)"
+     }
+    },
+    {
+     "k": "SBP standing",
+     "v": {
+      "en": "systolic pressure upright (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Drop",
+    "inputs": {
+     "Supine": 128,
+     "Standing": 120
+    },
+    "expr": "Supine - Standing",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "id": "cv-response-time",
+   "expr": {
+    "en": "Response(t) = 1 - e^(-t / tau)"
+   },
+   "note": {
+    "en": "Autonomic compensation behaves like a first-order filter. The vagal arm has a time constant of a few seconds; sympathetic vasoconstriction builds with a tau near 6 s, so roughly 95 percent of the correction is complete by three time constants - the origin of the 'under 30 seconds' promise."
+   },
+   "vars": [
+    {
+     "k": "Response",
+     "v": {
+      "en": "fraction of full correction (0-1)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "time since the disturbance (s)"
+     }
+    },
+    {
+     "k": "tau",
+     "v": {
+      "en": "time constant of the effector arm (s)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Complete",
+    "inputs": {
+     "t": 20,
+     "Tau": 6
+    },
+    "expr": "100 * (1 - exp(-t / Tau))",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     90,
+     100
+    ]
+   }
+  },
+  {
+   "id": "carotid-sinus-hypersensitivity",
+   "expr": {
+    "en": "CSH\\colon t_{\\text{pause}} > 3 \\ \\text{or}\\ \\Delta SBP > 50"
+   },
+   "note": {
+    "en": "Carotid sinus hypersensitivity: the strain gauges misfire at normal pressure. A tight collar, shaving or massage mimics hypertension that does not exist, and the medulla orders bradycardia plus vasodilation - enough to faint. The diagnostic criteria are an asystolic pause over 3 seconds or a systolic fall over 50 mmHg Units: pause > 3 s or SBP fall > 50 mmHg on carotid massage."
+   },
+   "vars": [
+    {
+     "k": "CSH",
+     "v": {
+      "en": "carotid sinus hypersensitivity"
+     }
+    },
+    {
+     "k": "pause",
+     "v": {
+      "en": "asystolic pause on massage (s)"
+     }
+    },
+    {
+     "k": "SBP fall",
+     "v": {
+      "en": "systolic drop on massage (mmHg)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "blood-volume",
+   "expr": {
+    "en": "V_{\\text{blood}} \\approx 70 \\times m"
+   },
+   "note": {
+    "en": "Why 500 mL of pooling is roughly 10 percent of everything: a 70-kg adult circulates about 5 litres. Lose a litre and the reflex is already running near its comfortable limit Units: ≈ 70 mL per kilogram of body mass."
+   },
+   "vars": [
+    {
+     "k": "Blood volume",
+     "v": {
+      "en": "total circulating volume (mL)"
+     }
+    },
+    {
+     "k": "mass",
+     "v": {
+      "en": "body mass (kg)"
+     }
+    },
+    {
+     "k": "70 mL/kg",
+     "v": {
+      "en": "rule-of-thumb volume per kilogram"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Volume",
+    "inputs": {
+     "Mass": 70
+    },
+    "expr": "Mass * 70",
+    "unit": "mL",
+    "digits": 0,
+    "normal": [
+     4500,
+     5500
+    ]
+   }
+  },
+  {
+   "id": "hr-max",
+   "expr": {
+    "en": "HR_{\\max} = 208 - 0.7 \\times \\text{age}"
+   },
+   "note": {
+    "en": "The age-predicted ceiling (Tanaka formula). The baroreflex operates entirely below this line; at the ceiling itself the vagal arm is fully withdrawn and reflex range is spent."
+   },
+   "vars": [
+    {
+     "k": "HR max",
+     "v": {
+      "en": "predicted maximum heart rate (bpm)"
+     }
+    },
+    {
+     "k": "age",
+     "v": {
+      "en": "age in years"
+     }
+    }
+   ],
+   "calc": {
+    "result": "HRmax",
+    "inputs": {
+     "Age": 40
+    },
+    "expr": "208 - 0.7 * Age",
+    "unit": "bpm",
+    "digits": 0,
+    "normal": [
+     140,
+     200
+    ]
+   }
+  },
+  {
+   "id": "cerebral-perfusion",
+   "expr": {
+    "en": "CPP = MAP - ICP"
+   },
+   "note": {
+    "en": "The reason the reflex exists: the brain is a pressure snob. Cerebral perfusion must hold 60-80 mmHg; the baroreflex keeps MAP above 70 so that a normal intracranial pressure of 10-15 still leaves the brain solvent."
+   },
+   "vars": [
+    {
+     "k": "CPP",
+     "v": {
+      "en": "cerebral perfusion pressure (mmHg)"
+     }
+    },
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure (mmHg)"
+     }
+    },
+    {
+     "k": "ICP",
+     "v": {
+      "en": "intracranial pressure (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "CPP",
+    "inputs": {
+     "MAP": 90,
+     "ICP": 10
+    },
+    "expr": "MAP - ICP",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     60,
+     80
+    ]
+   }
+  },
+  {
+   "id": "baroreceptor-curve",
+   "expr": {
+    "en": "f(MAP) = fmax / (1 + e^-(MAP - P50)/k)"
+   },
+   "note": {
+    "en": "One way to draw the receptors' operating curve: a sigmoid centred near 100 mmHg. Firing is near-silent below about 60 mmHg and saturated above about 180 - that whole span is the reflex's dynamic range."
+   },
+   "vars": [
+    {
+     "k": "f",
+     "v": {
+      "en": "baroreceptor firing rate (spikes/s)"
+     }
+    },
+    {
+     "k": "fmax",
+     "v": {
+      "en": "saturated firing (spikes/s)"
+     }
+    },
+    {
+     "k": "P50",
+     "v": {
+      "en": "pressure at half-maximal firing (mmHg)"
+     }
+    },
+    {
+     "k": "k",
+     "v": {
+      "en": "slope factor (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Firing",
+    "inputs": {
+     "MAP": 120,
+     "Fmax": 100,
+     "P50": 100,
+     "K": 15
+    },
+    "expr": "Fmax / (1 + exp(-(MAP - P50) / K))",
+    "unit": "spikes/s",
+    "digits": 0,
+    "normal": [
+     10,
+     90
+    ]
+   }
+  },
+  {
+   "id": "effector-speed-hierarchy",
+   "expr": {
+    "en": "t_{\\text{vagal}} \\ll t_{\\text{sympathetic}} \\ll t_{\\text{RAAS}}"
+   },
+   "note": {
+    "en": "The timing rule of the reflex: vagal fibres reset the R-R interval within one or two beats, sympathetic vasoconstriction builds over 10-20 seconds, and the renin-angiotensin-aldosterone arm arrives over hours. Every baroreflex physiology question is secretly a kinetics question Units: one beat for vagal, 10–20 s for sympathetic, hours for RAAS."
+   },
+   "vars": [
+    {
+     "k": "t vagal",
+     "v": {
+      "en": "vagal latency - one to two beats"
+     }
+    },
+    {
+     "k": "t sympathetic",
+     "v": {
+      "en": "sympathetic vascular latency (s)"
+     }
+    },
+    {
+     "k": "t RAAS",
+     "v": {
+      "en": "hormonal compensation timescale"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baroreflex-reset",
+   "expr": {
+    "en": "t_{\\text{reset}} \\approx 1\\text{--}2"
+   },
+   "note": {
+    "en": "The reflex is a guard, not a cure: faced with sustained hypertension the receptors re-anchor within one to two days and thereafter defend the high pressure as zealously as they once defended the normal one. That is why chronic hypertension needs drugs, not willpower Units: receptors reset to the new set point within 1–2 days."
+   },
+   "vars": [
+    {
+     "k": "reset",
+     "v": {
+      "en": "adaptation of the operating curve to sustained pressure"
+     }
+    },
+    {
+     "k": "set point",
+     "v": {
+      "en": "the pressure the medulla defends (mmHg)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "orthostatic-hypotension",
+   "label": {
+    "en": "Elderly autonomic neuropathy - stand-up test"
+   },
+   "values": {
+    "sbp": 105,
+    "dbp": 60,
+    "hr": 88,
+    "brs": 3,
+    "pooling": 750
+   },
+   "question": {
+    "en": "An 80-year-old with diabetic autonomic neuropathy stands up: 750 mL pools in the legs and baroreflex sensitivity is 3 ms/mmHg. What happens?"
+   },
+   "options": {
+    "en": [
+     "MAP sags below 60 mmHg - dizziness or syncope because the reflex cannot recruit tone fast enough",
+     "MAP rises because pooling squeezes blood upward",
+     "Nothing changes - elderly veins are too stiff to pool blood",
+     "Heart rate falls reflexively to protect the brain"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "A healthy arc limits the systolic drop to under 10 mmHg; with BRS of 3 and blunted sympathetic vasoconstriction, the drop exceeds 20 mmHg - orthostatic hypotension. Add a slow vagal arm and the classic picture is pre-syncope on standing, falls, and fractured hips."
+   },
+   "structure": "common-carotid-artery"
+  },
+  {
+   "id": "carotid-sinus-hypersensitivity-scenario",
+   "label": {
+    "en": "Tight collar on an oversensitive sinus"
+   },
+   "values": {
+    "sbp": 145,
+    "dbp": 85,
+    "hr": 64,
+    "brs": 26,
+    "pooling": 500
+   },
+   "question": {
+    "en": "A 74-year-old feels faint while wearing a tight shirt collar. The collar presses on an oversensitive carotid sinus. What does the medulla 'believe', and what does it order?"
+   },
+   "options": {
+    "en": [
+     "A genuine hypertensive crisis - it raises pressure further",
+     "Haemorrhage - it accelerates the heart",
+     "Nothing - carotid receptors only sense oxygen",
+     "A hypertension that does not exist - it orders bradycardia and vasodilation, and the patient faints"
+    ]
+   },
+   "answer": 3,
+   "explanation": {
+    "en": "Baroreceptors are dumb strain gauges: mechanical pressure from a collar, a shave or carotid massage mimics hypertension. The NTS responds with vagal slowing and sympathetic withdrawal, dropping pressure and rate - carotid sinus syncope. Diagnostic criteria: a pause over 3 s or an SBP fall over 50 mmHg on massage."
+   },
+   "structure": "vagus-nerve"
+  },
+  {
+   "id": "hemorrhage-compensation",
+   "label": {
+    "en": "Trauma unit - a litre gone"
+   },
+   "values": {
+    "sbp": 96,
+    "dbp": 58,
+    "hr": 118,
+    "brs": 12,
+    "pooling": 650
+   },
+   "question": {
+    "en": "A trauma patient has lost about a litre - a fifth of blood volume. Vitals: 96/58, HR 118. What is the baroreflex doing, and when does it fail?"
+   },
+   "options": {
+    "en": [
+     "It shuts down under pain to protect the heart",
+     "It holds MAP with tachycardia, inotropy and venoconstriction - until roughly a third of volume is lost",
+     "It restores blood volume by triggering thirst within minutes",
+     "It lowers heart rate to conserve oxygen"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Falling stretch silences the receptors; sympathetic outflow surges: heart rate and contractility rise, veins constrict and mobilise splanchnic reservoir, arterioles clamp. MAP is defended until roughly 30-35 percent volume loss, when venous return can no longer keep up and decompensation - hypotension despite maximal drive - begins. Thirst, ADH and RAAS are the slow repair crew."
+   },
+   "structure": "medulla-oblongata"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-brs-1",
+   "question": {
+    "en": "Which cranial nerves carry baroreceptor afferents to the medulla?"
+   },
+   "options": {
+    "en": [
+     "Glossopharyngeal (IX) from the carotid sinus and vagus (X) from the aortic arch",
+     "Trigeminal (V) and facial (VII)",
+     "Accessory (XI) and hypoglossal (XII)",
+     "Optic (II) and oculomotor (III)"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Carotid sinus fibres join CN IX via Hering's nerve; aortic arch fibres ride the vagus. Both land in the nucleus tractus solitarius - the intake port of the medullary switchboard."
+   }
+  },
+  {
+   "id": "sc-brs-2",
+   "question": {
+    "en": "A post-MI patient has a baroreflex sensitivity of 4 ms/mmHg where a young adult runs 15. This means:"
+   },
+   "options": {
+    "en": [
+     "The heart will stop within days",
+     "Pressure swings are barely buffered - labile blood pressure and higher arrhythmic risk",
+     "The patient is a trained athlete",
+     "The SA node has been surgically denervated"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Each mmHg of pressure change buys only 4 ms of R-R change instead of 15: the reflex gain is low, so pressure wobbles uncorrected and the heart drifts toward arrhythmia. Low BRS after infarction is a prognostic red flag."
+   }
+  },
+  {
+   "id": "sc-brs-3",
+   "question": {
+    "en": "During slow haemorrhage, mean arterial pressure holds nearly normal until roughly what fraction of blood volume is lost?"
+   },
+   "options": {
+    "en": [
+     "About 5 percent",
+     "About 50 percent",
+     "About 30-35 percent",
+     "Only after 60 percent"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Compensation - tachycardia, venoconstriction, vasoconstriction - keeps MAP presentable until roughly a third of volume is gone. Beyond that, venous return fails and pressure collapses despite maximal sympathetic drive: the decompensation of class III-IV haemorrhage."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Baroreceptors are strain gauges, not pressure thermometers - a tight collar can fool the entire arc.",
+   "Speed hierarchy: vagus in one beat, sympathetic in 10-20 s, RAAS in hours.",
+   "The reflex is a short-term guard - it resets within days and fails at a third of blood volume."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "20.4",
+  "topic": "Homeostatic Regulation of the Cardiovascular Center"
+ }
+}

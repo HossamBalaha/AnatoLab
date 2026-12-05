@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" role="img" aria-labelledby="t d" class="al-diagram">
+<title id="t">Digestion — transit and stations</title>
+<desc id="d">Digestion — transit and stations</desc>
+<style>
+  .al-bg { fill: none; }
+  .al-soft { fill: var(--al-diag-soft, #ece7db); }
+  .al-line { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .al-thin { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 3 4; }
+  .al-ink { fill: var(--al-diag-ink, #3a423b); }
+  .al-mut { fill: var(--al-diag-muted, #8b958c); }
+  .al-cap { font: 600 9px var(--font-sans, system-ui); fill: var(--al-diag-muted, #8b958c); letter-spacing: 0.06em; }
+  [data-struct] { fill: var(--al-diag-struct, #cfe8e4); stroke: var(--al-diag-struct-line, #0e8f86); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+  [data-struct]:hover { fill: var(--al-diag-struct-hot, #a8ddd6); }
+  .al-a { fill: var(--al-diag-art, #e2b3ad); stroke: var(--al-diag-art-line, #c25b52); }
+  .al-v { fill: var(--al-diag-ven, #b9c4e4); stroke: var(--al-diag-ven-line, #5a77c9); }
+  .al-bone { fill: var(--al-diag-bone, #f0e9d8); stroke: var(--al-diag-bone-line, #c9bfa5); }
+  .al-mus { fill: var(--al-diag-mus, #e7c1bb); stroke: var(--al-diag-mus-line, #c25b52); }
+  .al-ner { fill: var(--al-diag-ner, #f2e3b8); stroke: var(--al-diag-ner-line, #c1a23a); }
+  .al-org { fill: var(--al-diag-org, #ecd7d2); stroke: var(--al-diag-org-line, #b97a72); }
+  .al-lung { fill: var(--al-diag-lung, #f3d9dd); stroke: var(--al-diag-lung-line, #d69aa4); }
+  .al-liv { fill: var(--al-diag-liv, #d9b8a9); stroke: var(--al-diag-liv-line, #a6765f); }
+  .al-bra { fill: var(--al-diag-bra, #ecd9c9); stroke: var(--al-diag-bra-line, #b98d73); }
+</style>
+<text x="14" y="18" class="al-cap" text-anchor="start">TRANSIT MAP — MOUTH TO COLON</text><g data-struct="mouth" role="button" aria-label="Mouth — mechanical + salivary amylase" tabindex="0"><g ><ellipse cx="50" cy="60" rx="18" ry="12" class="" /><text x="36" y="64" class="" text-anchor="start">mouth</text><text x="36" y="78" class="" text-anchor="start">saliva + amylase</text></g></g><g data-struct="stomach" role="button" aria-label="Stomach — acid, pepsin, chyme" tabindex="0"><g ><path d="M 90 100 C 102.8 101.28, 118.48 92.48, 130 104 C 141.52 115.52, 134.32 123.84, 126 136 C 117.68 148.16, 114.88 145.2, 104 142 C 93.12 138.8, 95.84 131.12, 92 126 Z Z" class="" /><text x="90" y="160" class="" text-anchor="start">HCl + pepsin, chyme</text></g></g><g data-struct="duodenum" role="button" aria-label="Duodenum — bile + enzymes arrive" tabindex="0"><g ><ellipse cx="160" cy="150" rx="20" ry="14" class="" /><text x="146" y="154" class="" text-anchor="start">duodenum</text><text x="146" y="168" class="" text-anchor="start">bile + pancreatic enzymes</text></g></g><g data-struct="jejunum" role="button" aria-label="Jejunum — most absorption" tabindex="0"><g ><path d="M190 150 C210 140, 230 160, 250 150" class="al-line" stroke-width="2.6"/><text x="200" y="136" class="" text-anchor="start">jejunum — bulk absorption</text></g></g><g data-struct="ileum" role="button" aria-label="Ileum — B12 + bile salts, ends at the valve" tabindex="0"><g ><path d="M250 150 C270 160, 290 140, 310 150" class="al-line" stroke-width="2.6"/><text x="260" y="168" class="" text-anchor="start">ileum + B12 (ileocecal valve)</text></g></g><g data-struct="colon" role="button" aria-label="Colon — water reclaim, microbiome" tabindex="0"><g ><path d="M320 150 C340 120, 360 110, 380 122" class="al-line" stroke-width="2.6"/><text x="330" y="106" class="" text-anchor="start">colon: water + K/Na</text><text x="330" y="190" class="" text-anchor="start">microbiome ferments the rest</text></g></g><g data-struct="absorb" role="button" aria-label="Absorption — portal vein, liver first" tabindex="0"><g ><path d="M104 142 C110 176, 130 200, 160 210" class="al-thin" stroke-dasharray="5 4"/><text x="150" y="226" class="" text-anchor="start">→ portal vein → liver first-pass</text></g></g><path d="M50 72 C60 84, 72 92, 88 100" class="al-thin" /><path d="M126 130 C136 138, 144 144, 152 146" class="al-thin" /><text x="400" y="60" class="al-cap" text-anchor="start">Transit: stomach ~1-4 h,</text><text x="400" y="78" class="al-cap" text-anchor="start">small bowel ~3-5 h,</text><text x="400" y="96" class="al-cap" text-anchor="start">colon 12-48 h.</text>
+</svg>

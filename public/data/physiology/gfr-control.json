@@ -1,0 +1,482 @@
+{
+ "topic": "gfr-control",
+ "title": {
+  "en": "GFR Control — the Glomerular Tap"
+ },
+ "system": "urinary",
+ "modes": [
+  "narrated",
+  "lab"
+ ],
+ "diagram": "nephron-flow",
+ "summary": {
+  "en": "Glomerular filtration is a Starling balancing act between afferent and efferent tone. Set resistances and perfusion pressure on the lab bench, toggle tubuloglomerular feedback, and watch the GFR-vs-pressure curve defend its plateau."
+ },
+ "objectives": {
+  "en": [
+   "Explain how afferent and efferent tone set glomerular capillary pressure.",
+   "Read the autoregulation plateau and predict when it fails.",
+   "Describe tubuloglomerular feedback as a local safety brake."
+  ]
+ },
+ "params": [
+  {
+   "id": "ra",
+   "label": {
+    "en": "Afferent resistance"
+   },
+   "unit": "×",
+   "min": 1,
+   "max": 4,
+   "step": 0.1,
+   "default": 2,
+   "normal": [
+    1.5,
+    2.5
+   ]
+  },
+  {
+   "id": "re",
+   "label": {
+    "en": "Efferent resistance"
+   },
+   "unit": "×",
+   "min": 1,
+   "max": 4,
+   "step": 0.1,
+   "default": 2,
+   "normal": [
+    1.5,
+    2.5
+   ]
+  },
+  {
+   "id": "pa",
+   "label": {
+    "en": "Mean arterial pressure"
+   },
+   "unit": "mmHg",
+   "min": 50,
+   "max": 200,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    70,
+    105
+   ]
+  },
+  {
+   "id": "tgf",
+   "label": {
+    "en": "Tubuloglomerular feedback"
+   },
+   "unit": "on/off",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 1
+  }
+ ],
+ "steps": [
+  {
+   "id": "starling",
+   "label": {
+    "en": "The two taps"
+   },
+   "narration": {
+    "en": "Think of the glomerulus as a pressure chamber between two taps. The afferent arteriole sets what pressure GETS IN; the efferent sets what pressure STAYS. GFR ≈ Kf × (P_glom − P_bs − Π). The nephron filters 180 L/day here — all downstream work is reclamation."
+   },
+   "duration": 7,
+   "highlight": [
+    "nephron",
+    "kidney"
+   ],
+   "diagram": [
+    "glomerulus"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.8
+  },
+  {
+   "id": "afferent-game",
+   "label": {
+    "en": "Constrict the afferent"
+   },
+   "narration": {
+    "en": "Raise afferent resistance to 3.5×: flow into the glomerulus drops, P_glom drops, and GFR falls with it. This is the pre-renal tap — hypovolemia, NSAIDs and renal artery stenosis all pull this handle. Watch the operating point slide down the autoregulation curve."
+   },
+   "duration": 7,
+   "highlight": [
+    "nephron"
+   ],
+   "diagram": [
+    "glomerulus"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.5
+  },
+  {
+   "id": "efferent-game",
+   "label": {
+    "en": "Constrict the efferent"
+   },
+   "narration": {
+    "en": "Now squeeze the OUTLET instead: efferent resistance 3.5×. Pressure is trapped in the glomerulus, so GFR initially RISES — until flow falls so far that the filter starves. ACE inhibitors relax exactly this vessel: GFR dips a little, which is why they are monitored in renal impairment."
+   },
+   "duration": 7,
+   "highlight": [
+    "nephron"
+   ],
+   "diagram": [
+    "glomerulus"
+   ],
+   "flow": "filtrate",
+   "flowRate": 1
+  },
+  {
+   "id": "autoreg",
+   "label": {
+    "en": "The plateau"
+   },
+   "narration": {
+    "en": "Sweep MAP from 50 to 200 with TGF ON: GFR barely moves between ~80 and 180 mmHg. The macula densa senses tubular flow and retunes the afferent arteriole within seconds — a local control loop, no nerves needed. Turn TGF OFF and the plateau collapses into a pressure-passive line. That is the shape exam questions draw."
+   },
+   "duration": 8,
+   "highlight": [
+    "kidney",
+    "nephron"
+   ],
+   "diagram": [
+    "glomerulus"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.8
+  }
+ ],
+ "formulas": [
+  {
+   "id": "gfr-equation",
+   "expr": {
+    "en": "GFR = K_f × (P_{GC} − P_{BS} − \\Pi_{GC})"
+   },
+   "note": {
+    "en": "~125 mL/min at rest — 180 L/day filtered, > 99% reclaimed."
+   },
+   "vars": [
+    {
+     "k": "GFR",
+     "v": {
+      "en": "glomerular filtration rate (~125 mL/min)"
+     }
+    },
+    {
+     "k": "K_f",
+     "v": {
+      "en": "ultrafiltration coefficient — permeability × area"
+     }
+    },
+    {
+     "k": "P_GC",
+     "v": {
+      "en": "glomerular capillary pressure (~55 mmHg) — the push"
+     }
+    },
+    {
+     "k": "P_BS",
+     "v": {
+      "en": "Bowman-space pressure (~15 mmHg) — the back-push"
+     }
+    },
+    {
+     "k": "Π_GC",
+     "v": {
+      "en": "capillary oncotic pressure (~30 mmHg) — protein pull"
+     }
+    }
+   ]
+  },
+  {
+   "id": "filtration-fraction",
+   "expr": {
+    "en": "FF = \\frac{GFR}{RPF} \\approx 20\\%"
+   },
+   "note": {
+    "en": "How hard the filter is being pushed: plasma flow versus filtration."
+   },
+   "vars": [
+    {
+     "k": "FF",
+     "v": {
+      "en": "filtration fraction"
+     }
+    },
+    {
+     "k": "GFR",
+     "v": {
+      "en": "filtration rate"
+     }
+    },
+    {
+     "k": "RPF",
+     "v": {
+      "en": "renal plasma flow (~625 mL/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "FF",
+    "inputs": {
+     "GFR": 125,
+     "RPF": 625
+    },
+    "expr": "100 * GFR / RPF",
+    "unit": "%",
+    "normal": [
+     16,
+     24
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "filtered-load",
+   "expr": {
+    "en": "L_x = GFR × P_x"
+   },
+   "note": {
+    "en": "Filtered load of solute x — glucose at 1 mg/mL: 125 mg/min, all reabsorbed until the carriers saturate (T_m ≈ 375 mg/min)."
+   },
+   "vars": [
+    {
+     "k": "L_x",
+     "v": {
+      "en": "filtered load of substance x"
+     }
+    },
+    {
+     "k": "GFR",
+     "v": {
+      "en": "filtration rate"
+     }
+    },
+    {
+     "k": "P_x",
+     "v": {
+      "en": "plasma concentration of x"
+     }
+    }
+   ],
+   "calc": {
+    "result": "L",
+    "inputs": {
+     "GFR": 125,
+     "P": 90
+    },
+    "expr": "GFR * P * 14.4 / 1000",
+    "unit": "g/day",
+    "digits": 1
+   }
+  },
+  {
+   "id": "renal-flow",
+   "expr": {
+    "en": "RBF = \\frac{MAP - RVP}{R_{renal}}"
+   },
+   "note": {
+    "en": "Renal blood flow (~1.1 L/min, a fifth of cardiac output) follows Ohm's law like every other bed — but the kidney is the organ that autoregulates its resistance hardest, holding flow nearly flat between MAP 80 and 180 mmHg."
+   },
+   "vars": [
+    {
+     "k": "RBF",
+     "v": {
+      "en": "renal blood flow"
+     }
+    },
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure"
+     }
+    },
+    {
+     "k": "RVP",
+     "v": {
+      "en": "renal venous pressure (≈ 0)"
+     }
+    },
+    {
+     "k": "R_renal",
+     "v": {
+      "en": "renal vascular resistance"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gfr-typical",
+   "expr": {
+    "en": "GFR \\approx 125 \\Rightarrow 180"
+   },
+   "note": {
+    "en": "The entire plasma volume is filtered ~60 times a day; the tubules then reabsorb more than 99% of it. Filtration is cheap, reclamation is the expensive part Units: GFR ≈ 125 mL/min — 180 L/day filtered."
+   },
+   "vars": [
+    {
+     "k": "GFR",
+     "v": {
+      "en": "glomerular filtration rate"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "afferent-constriction",
+   "label": {
+    "en": "Sympathetic clamp — afferent 3.5×"
+   },
+   "values": {
+    "ra": 3.5,
+    "re": 2,
+    "pa": 100,
+    "tgf": 1
+   },
+   "question": {
+    "en": "Strong sympathetic tone constricts the afferent arteriole. GFR will…"
+   },
+   "options": {
+    "en": [
+     "Fall — less plasma reaches the glomerulus and capillary pressure drops",
+     "Rise — pressure backs up in the glomerulus",
+     "Stay fixed by autoregulation regardless",
+     "Become infinite"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Afferent constriction chokes inflow: glomerular capillary pressure and renal plasma flow both fall, so filtration drops. Severe version: acute kidney injury in shock."
+   },
+   "structure": "nephron"
+  },
+  {
+   "id": "efferent-mild",
+   "label": {
+    "en": "Mild efferent constriction 3.5×"
+   },
+   "values": {
+    "ra": 2,
+    "re": 3.5,
+    "pa": 100,
+    "tgf": 1
+   },
+   "question": {
+    "en": "An angiotensin-II-style mild squeeze of the efferent arteriole does what to GFR?"
+   },
+   "options": {
+    "en": [
+     "Rises slightly — glomerular pressure is backed up while flow still escapes",
+     "Falls to zero",
+     "Does not change at all",
+     "Depends only on systemic pressure"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Mild efferent tone dams the outflow, raising filtration pressure and GFR a touch — that is how the kidney defends filtration when perfusion dips. Extreme constriction eventually strangles flow and GFR falls."
+   },
+   "structure": "nephron"
+  },
+  {
+   "id": "hypotension",
+   "label": {
+    "en": "Hypotension — MAP 55"
+   },
+   "values": {
+    "ra": 2,
+    "re": 2,
+    "pa": 55,
+    "tgf": 1
+   },
+   "question": {
+    "en": "Mean pressure falls to 55 mmHg. What happens to GFR?"
+   },
+   "options": {
+    "en": [
+     "It falls sharply — the autoregulation plateau is being left behind",
+     "It rises — low pressure is easier to filter",
+     "It holds perfectly until MAP is 0",
+     "It becomes negative"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Autoregulation defends GFR between roughly 80–180 mmHg. Below that window there is not enough arterial pressure to hold glomerular capillary pressure, and filtration heads toward zero — the anuria of shock."
+   },
+   "structure": "nephron"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "A healthy kidney filters about how much plasma per minute?"
+   },
+   "options": {
+    "en": [
+     "12.5 mL",
+     "125 mL",
+     "1250 mL",
+     "1.25 mL"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "GFR ≈ 125 mL/min — 180 litres a day, of which all but ~1.5 L is reclaimed downstream."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Filtration fraction, the share of renal plasma flow that becomes filtrate, is normally…"
+   },
+   "options": {
+    "en": [
+     "2%",
+     "20%",
+     "50%",
+     "80%"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "FF = GFR / RPF ≈ 125 / 625 ≈ 20%. One fifth of the plasma entering the glomerulus leaves through the filter."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Tubuloglomerular feedback senses what, where?"
+   },
+   "options": {
+    "en": [
+     "NaCl delivery at the macula densa of the distal tubule",
+     "Glucose in the bladder",
+     "Protein in the Bowman capsule",
+     "Blood pressure in the renal vein"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The macula densa sniffs the salt arriving in the distal tubule. Too much flow → afferent constriction (and renin release when flow is low) — a local, tubule-side brake on filtration."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "GFR is a pressure argument: inflow tone minus outflow tone across a leaky capillary.",
+   "Autoregulation holds GFR flat between ~80–180 mmHg — outside that window it fails fast.",
+   "The macula densa is the kidney's flow sensor: tubuloglomerular feedback plus renin, one neighbourhood watch."
+  ]
+ }
+}

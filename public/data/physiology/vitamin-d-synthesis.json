@@ -1,0 +1,481 @@
+{
+ "topic": "vitamin-d-synthesis",
+ "title": {
+  "en": "Cutaneous Vitamin D Synthesis — UVB to Cholecalciferol"
+ },
+ "system": "integumentary",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "skin-layers",
+ "summary": {
+  "en": "Skin is the body's vitamin D factory: UVB photons crack 7-dehydrocholesterol in epidermal membranes into previtamin D3, body heat isomerizes it to cholecalciferol, and sunlight itself caps the output. Drive the factory here — UV index, minutes, melanin and age — and see why the same noon sun makes 1000 IU in one person and 100 in another."
+ },
+ "objectives": {
+  "en": [
+   "Trace the photochemical cascade: 7-DHC → previtamin D3 → cholecalciferol.",
+   "Compute cutaneous vitamin D yield from UV index, exposure, melanin and age.",
+   "Explain why more sun does not overdose vitamin D — and why dermatologists still object."
+  ]
+ },
+ "params": [
+  {
+   "id": "uv-index",
+   "label": {
+    "en": "UV index"
+   },
+   "unit": "UVI",
+   "min": 0,
+   "max": 12,
+   "step": 0.5,
+   "default": 6,
+   "normal": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "exposure-min",
+   "label": {
+    "en": "Exposure time"
+   },
+   "unit": "min",
+   "min": 5,
+   "max": 60,
+   "step": 5,
+   "default": 15,
+   "normal": [
+    10,
+    30
+   ]
+  },
+  {
+   "id": "melanin-spf",
+   "label": {
+    "en": "Melanin (SPF-like)"
+   },
+   "unit": "SPF",
+   "min": 1,
+   "max": 15,
+   "step": 0.5,
+   "default": 3,
+   "normal": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "age-years",
+   "label": {
+    "en": "Age"
+   },
+   "unit": "yr",
+   "min": 5,
+   "max": 85,
+   "step": 1,
+   "default": 30,
+   "normal": [
+    18,
+    65
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "uvb-window",
+   "label": {
+    "en": "The UVB window"
+   },
+   "narration": {
+    "en": "Only the narrow UVB band — 290 to 315 nanometres — makes vitamin D, and the atmosphere enforces a curfew: below a solar elevation of about 45°, ozone scatters UVB away and the photons reaching you are UVA-rich and D-poor. That is 'no vitamin D before 10 a.m. or after 3 p.m.' in the winter-temperate version of the rule, and none at all beyond ~37° latitude from November to March. A UV index of 6 at midday is a working factory; a UV index of 1 in December is a locked one."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "skin",
+    "epidermis"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "basal-photochemistry",
+   "label": {
+    "en": "7-DHC meets a photon"
+   },
+   "narration": {
+    "en": "7-Dehydrocholesterol sits in the membranes of keratinocytes of the stratum basale and spinosum — the deepest living layers, exactly where the UVB that survives the upper stratum corneum still penetrates. One absorbed photon opens the B-ring: the steroid cracks into previtamin D3, a 9,10-seco-steroid. Both the substrate and the product absorb in the same band, which matters in a moment."
+   },
+   "duration": 5,
+   "highlight": [
+    "stratum-basale",
+    "keratinocytes"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "melanin-filter",
+   "label": {
+    "en": "Melanin — the built-in SPF"
+   },
+   "narration": {
+    "en": "Melanin is a broadband UV filter sitting above the factory. Type I skin runs an effective SPF near 1–2; type VI runs 8–15 — meaning the same UVB dose that makes 5000 IU in a Scot makes a few hundred in deep-pigmented skin at the same latitude. Evolution fitted the equator with sunscreen and the north with transparency: near the poles, lightly pigmented skin harvests scarce photons; near the equator, melanin protects folate but slows D synthesis — and both trade-offs are photometer-calibrated."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "melanocytes",
+    "stratum-basale"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "thermal-isomerization",
+   "label": {
+    "en": "Heat finishes the job"
+   },
+   "narration": {
+    "en": "Previtamin D3 is not vitamin D yet: over the next hours — temperature-dependent, faster in warm skin — it thermally rearranges its triene to cholecalciferol (vitamin D3). The photochemistry is slow enough that the conversion continues in skin you have already left the beach with. From there the liver adds the 25-hydroxyl group (the storage form, 25-OH-D, what your lab reports) and the kidney 1α-hydroxylates on demand to the hormone 1,25(OH)₂D."
+   },
+   "duration": 5,
+   "highlight": [
+    "epidermis",
+    "skin"
+   ],
+   "diagram": [
+    "dermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "photoregulation",
+   "label": {
+    "en": "Why there is no vitamin D overdose from the sun"
+   },
+   "narration": {
+    "en": "Irradiate previtamin D3 further and it photoisomerizes to the inactive tachysterol and lumisterol; irradiate cholecalciferol itself and it degrades to suprasterols. Sunlight is simultaneously the factory and the recall system — prolonged exposure plateaus the yield at photoequilibrium. This is why no documented case of sun-induced vitamin D toxicity exists, and equally why 'I'll just sunbathe more' fails so badly at high latitude and high age: the plateau there is far below need."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "stratum-corneum",
+    "epidermis"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "age-and-deficiency",
+   "label": {
+    "en": "Age, latitude and the deficiency trap"
+   },
+   "narration": {
+    "en": "Epidermal 7-DHC concentration falls with age — a 70-year-old's skin holds roughly a quarter of a young adult's precursor, and the calculator reflects it. Combine an aged factory, indoor life, high-latitude winter and melanin SPF 8, and cutaneous output collapses to double digits — the modern deficiency epidemic. Serum 25-OH-D below 20 ng/mL follows; rickets in children, osteomalacia and falls in elders. The fix is cheap: 600–800 IU/day, more in the elderly."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "skin",
+    "stratum-basale"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "vitamin-d-yield",
+   "expr": {
+    "en": "D_{3} \\approx 1000 \\times \\frac{UVI}{6} \\times \\frac{t}{15} \\times \\frac{1}{SPF} \\times A_{age}"
+   },
+   "note": {
+    "en": "Cutaneous yield in IU for hands-and-face exposure (~10% body surface). 15 minutes at UVI 6 with light skin makes ~1000 IU; melanin SPF 3 divides it by three and a 75-year-old's skin by another three."
+   },
+   "vars": [
+    {
+     "k": "D3",
+     "v": {
+      "en": "cholecalciferol synthesized (IU)"
+     }
+    },
+    {
+     "k": "UVI",
+     "v": {
+      "en": "UV index (erythemally weighted)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "exposure time (min)"
+     }
+    },
+    {
+     "k": "SPF",
+     "v": {
+      "en": "melanin attenuation (1–15)"
+     }
+    },
+    {
+     "k": "A_age",
+     "v": {
+      "en": "age factor of 7-DHC stores (1.0 young → 0.25 old)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "D3",
+    "inputs": {
+     "UVI": "@uv-index",
+     "MIN": "@exposure-min",
+     "SPF": "@melanin-spf",
+     "AGE": "@age-years",
+     "AGER": "min(1, max(0.25, 1.2 - 0.013 * AGE))"
+    },
+    "expr": "1000 * (UVI / 6) * (MIN / 15) / SPF * AGER",
+    "unit": "IU",
+    "normal": [
+     600,
+     4000
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "med-time",
+   "expr": {
+    "en": "t_{MED} \\approx \\frac{200 \\times SPF}{UVI} \\, min"
+   },
+   "note": {
+    "en": "Time to minimal erythema (one MED) for fair skin: ~25 min at UVI 6, SPF 1. Sunburn is the competing reaction — the UVB that makes vitamin D is the same UVB that burns and mutates."
+   },
+   "vars": [
+    {
+     "k": "t_MED",
+     "v": {
+      "en": "time to minimal sunburn dose (min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tMED",
+    "inputs": {
+     "UVI": "@uv-index",
+     "SPF": "@melanin-spf"
+    },
+    "expr": "200 * SPF / max(0.5, UVI)",
+    "unit": "min",
+    "normal": [
+     15,
+     120
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "photoequilibrium",
+   "expr": {
+    "en": "preD_3 \\xrightarrow{h\\nu} D_3 \\; ; \\; D_3 \\xrightarrow{h\\nu} tachysterol + lumisterol"
+   },
+   "note": {
+    "en": "The sun's own feedback: continued irradiation diverts previtamin D3 and D3 into inactive photoisomers, capping yield at photoequilibrium — no toxicity from sun exposure, at the price of diminishing returns."
+   },
+   "vars": [
+    {
+     "k": "hν",
+     "v": {
+      "en": "UVB photon energy (the photochemical steps)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "activation-cascade",
+   "expr": {
+    "en": "D_3 \\rightarrow 25\\text{-}OH\\,D \\, (liver) \\rightarrow 1,25\\,(OH)_2 D \\, (kidney)"
+   },
+   "note": {
+    "en": "Skin makes the pro-hormone; the liver adds the storage handle (25-OH-D — the measured analyte), and the kidney 1α-hydroxylase, stimulated by PTH and suppressed by FGF23/F, delivers the active hormone to the vitamin D receptor."
+   },
+   "vars": [
+    {
+     "k": "25-OH-D",
+     "v": {
+      "en": "calcidiol — the serum storage form"
+     }
+    },
+    {
+     "k": "1,25(OH)₂D",
+     "v": {
+      "en": "calcitriol — the active hormone"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "elderly-indoor",
+   "label": {
+    "en": "Housebound elder, northern winter"
+   },
+   "values": {
+    "uv-index": 1.5,
+    "exposure-min": 15,
+    "melanin-spf": 4,
+    "age-years": 78
+   },
+   "question": {
+    "en": "A 78-year-old with type III skin gets 15 minutes of weak winter sun on hands and face. What is her cutaneous vitamin D output?"
+   },
+   "options": {
+    "en": [
+     "Roughly 50 IU — negligible; she needs oral supplementation",
+     "Around 1000 IU — the sun still works at any age",
+     "Zero — UVB cannot penetrate aged epidermis at all",
+     "Over 4000 IU — elderly skin overproduces"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Three multipliers gang up: UVI 1.5 (a quarter of the reference 6), age factor ~0.25 (7-DHC stores), and melanin SPF 4. The calculator lands near 50 IU — against a need of 600–800 IU/day. This is the archetypal deficiency patient: institutionalized elders north of 37° latitude are why guidelines recommend 800 IU/day after 70."
+   },
+   "structure": "skin"
+  },
+  {
+   "id": "equatorial-noon",
+   "label": {
+    "en": "Fair tourist at equatorial noon"
+   },
+   "values": {
+    "uv-index": 11,
+    "exposure-min": 30,
+    "melanin-spf": 1.5,
+    "age-years": 25
+   },
+   "question": {
+    "en": "A 25-year-old type-I tourist lies 30 minutes at UVI 11. Vitamin D output will be high — but what else is true?"
+   },
+   "options": {
+    "en": [
+     "The MED is reached in under 15 minutes — burning and mutation before any vitamin D surplus",
+     "Photoequilibrium makes the output exactly zero",
+     "Melanin SPF 1.5 blocks all photochemistry",
+     "The vitamin D yield is dangerous — risk of toxicity"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The yield is large (~3000 IU) but the burn clock runs faster: t_MED ≈ 200 × 1.5 / 11 ≈ 27 min, and erythemal weighting concentrates damage in the same band that makes vitamin D. Sunburn is DNA damage — photokeratitis of the keratinocyte genome — and repeated burns are the melanoma risk factor. Dermatology's position: make D safely, brief exposure, never through burns."
+   },
+   "structure": "melanocytes"
+  },
+  {
+   "id": "deep-pigmented-north",
+   "label": {
+    "en": "Type VI skin in a northern city"
+   },
+   "values": {
+    "uv-index": 3,
+    "exposure-min": 20,
+    "melanin-spf": 10,
+    "age-years": 30
+   },
+   "question": {
+    "en": "A dark-skinned (type VI, SPF ~10) resident of a northern latitude spends 20 minutes outdoors at UVI 3. What follows?"
+   },
+   "options": {
+    "en": [
+     "Output ~60 IU — chronic deficiency risk; needs supplementation like the elder",
+     "Output ~1000 IU — melanin only filters UVA",
+     "Output is unlimited — dark skin makes more vitamin D per photon",
+     "No vitamin D can ever be made in cold climates"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The same arithmetic that protected equatorial ancestors now starves their descendants at high latitude: melanin SPF 10 plus UVI 3 crushes the yield to tens of IU. Populations of African descent living above ~40°N carry the highest deficiency rates in their cities — a migration mismatch, treated with the same 600–800 IU/day as everyone else at that latitude."
+   },
+   "structure": "melanocytes"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-d1",
+   "question": {
+    "en": "Why can't sunbathing cause vitamin D toxicity?"
+   },
+   "options": {
+    "en": [
+     "Photoisomerization to tachysterol/lumisterol caps the yield at photoequilibrium",
+     "The liver stops hydroxylating when full",
+     "Vitamin D made in skin is chemically different from dietary D",
+     "The kidneys excrete excess vitamin D instantly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Sunlight runs the destruction pathway in the same UVB band: continued irradiation converts previtamin D3 and D3 to inactive photoisomers, so cutaneous synthesis plateaus. Toxicity is real only for oral megadoses, which bypass the sun's feedback."
+   }
+  },
+  {
+   "id": "sc-d2",
+   "question": {
+    "en": "The immediate photoproduct made when UVB hits 7-dehydrocholesterol is:"
+   },
+   "options": {
+    "en": [
+     "Previtamin D3 — thermally isomerized to cholecalciferol over hours",
+     "Cholecalciferol directly and instantly",
+     "1,25-dihydroxyvitamin D",
+     "25-hydroxyvitamin D, the serum analyte"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The photon opens the B-ring to previtamin D3; body heat then rearranges the triene to cholecalciferol over hours. Liver (25-OH) and kidney (1-OH) chemistry comes after — 25-OH-D is what the lab measures, not what the skin makes."
+   }
+  },
+  {
+   "id": "sc-d3",
+   "question": {
+    "en": "Below about 37° latitude in winter, cutaneous vitamin D synthesis is essentially zero because:"
+   },
+   "options": {
+    "en": [
+     "Low solar elevation lets the ozone layer filter out the UVB band",
+     "The skin thickens in the cold",
+     "7-DHC is degraded by cold temperatures",
+     "Snow reflects away the relevant photons"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "When the sun sits below ~45° of elevation, UVB photons travel a longer path through stratospheric ozone and are absorbed — the photons arriving are UVA-dominated. Without UVB there is no photochemistry, whatever your skin type or exposure time."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "UVB (290–315 nm) — the vitamin D band — is the same band that burns and mutates; the factory runs on the hazard.",
+   "Yield = UV dose ÷ melanin SPF × age factor: the same sun makes 1000 IU in one person and 60 in another.",
+   "Sun self-limits via photoisomerization — no solar vitamin D toxicity, but also no bailout for the aged, indoor or pigmented."
+  ]
+ }
+}

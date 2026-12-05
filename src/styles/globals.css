@@ -1,0 +1,4279 @@
+/*
+ * Cascade-layer contract (why Bootstrap must live in a layer):
+ * Tailwind v4 emits preflight into `@layer base` and utilities into
+ * `@layer utilities`. Bootstrap 5.3 is plain UNLAYERED css — and unlayered
+ * styles always beat layered ones, so Bootstrap's reboot (`a { color: blue;
+ * text-decoration: underline }`, `ol, ul { padding-left: 2rem }`) and its
+ * component defaults silently overrode every colliding Tailwind utility
+ * (pl-*, text-*, display, padding…), which is what made the themed design
+ * break down into default Bootstrap looks. Declaring the order below and
+ * importing Bootstrap into `layer(bootstrap)` restores the intended
+ * priority: tailwind preflight < bootstrap < tailwind utilities, with the
+ * unlayered rules in this file still winning over everything.
+ */
+@layer theme, base, bs-fix, bootstrap, components, utilities;
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
+
+/* Bootstrap ships .text-primary / .bg-primary / .border-* utilities with
+   !important and an RGB-triplet variable the theme bridge cannot express
+   per theme — so every app usage of these Tailwind names rendered as the
+   static bootstrap teal in ALL themes. For !important declarations the
+   cascade REVERSES layer order, so re-declaring the same selectors in this
+   EARLIER layer (still mapped to the live theme variables) beats
+   Bootstrap's !important while Tailwind's normal utilities are unaffected
+   (identical values). */
+@layer bs-fix {
+  .text-primary {
+    color: var(--primary) !important;
+  }
+  .text-danger {
+    color: var(--danger) !important;
+  }
+  .bg-primary {
+    background-color: var(--primary) !important;
+  }
+  .border-primary {
+    border-color: var(--primary) !important;
+  }
+  .border-danger {
+    border-color: var(--danger) !important;
+  }
+  .text-bg-primary {
+    color: var(--primary-ink) !important;
+    background-color: var(--primary) !important;
+  }
+
+  /* Hover-contrast companions (button revision): the color locks above must
+     carry !important to beat Bootstrap's own !important utilities — and an
+     !important in this EARLIEST layer also beats every Tailwind hover
+     utility, so `text-primary hover:bg-primary` and
+     `text-primary hover:text-accent` stranded their text color on hover (the
+     teal label sat on the teal hover background). These companions re-open
+     the hover door with the same weight: whenever one of those exact
+     utilities paints the hover state, the accessible ink / accent color is
+     applied with equal importance. The :hover halves sit inside the same
+     (hover: hover) guard Tailwind uses for its hover: utilities — on a
+     touch device (hover: none) a tap must not strand white ink on the
+     unrepainted rest background. Keyboard focus stays unguarded. */
+  .text-primary.hover\:bg-primary:focus-visible {
+    color: var(--primary-ink) !important;
+  }
+  .text-accent.hover\:bg-accent:focus-visible {
+    color: var(--accent-ink) !important;
+  }
+  @media (hover: hover) {
+    .text-primary.hover\:bg-primary:hover {
+      color: var(--primary-ink) !important;
+    }
+    .text-accent.hover\:bg-accent:hover {
+      color: var(--accent-ink) !important;
+    }
+    .text-primary.hover\:text-primary-ink:hover {
+      color: var(--primary-ink) !important;
+    }
+    .text-primary.hover\:text-accent:hover {
+      color: var(--accent) !important;
+    }
+  }
+
+  /* Group-hover companion (system-card icons): the same stranding as the
+     hover companions above, through Tailwind's group-hover: variant — the
+     home page's system-card icons carry the locked .text-primary AND
+     .group-hover:text-primary-ink, so the lock stranded the icon BLUE on
+     the blue chip the group hover had already flipped (the icon vanished
+     on hover, "hovering does not show the icons"). Whenever an ancestor
+     .group is hovered, the accessible ink applies with equal importance.
+     The :hover half rides the same (hover: hover) guard so a touch tap
+     never repaints an icon without its chip. */
+  @media (hover: hover) {
+    :where(.group):hover .text-primary.group-hover\:text-primary-ink {
+      color: var(--primary-ink) !important;
+    }
+  }
+
+  /* Solid primary/accent buttons assembled from the raw utilities
+     (bg-primary text-primary-ink hover:brightness-110) brighten the whole
+     element on hover, which lifts the background under the ink below the
+     4.5:1 AA bar. That exact class combo now gets a real darker hover shade
+     instead — mirroring .btn-primary — with the filter neutralized (an
+     !important here beats the utilities' normal filter). Dark themes mix
+     toward their light ink, so the shade flips correctly there too. The
+     accent mix carries more ink (78/22) than the primary one (85/15): the
+     coral accent is lighter to begin with, so white ink needs the deeper
+     shade to clear 4.5:1 in every palette (worst case 4.71, paperwhite).
+     The :hover half again rides the (hover: hover) guard so a touch tap
+     cannot repaint the label without its background. */
+  .bg-primary.text-primary-ink:focus-visible {
+    background-color: color-mix(in srgb, var(--primary) 85%, var(--ink)) !important;
+    filter: none !important;
+  }
+  .bg-accent.text-accent-ink:focus-visible {
+    background-color: color-mix(in srgb, var(--accent) 78%, var(--ink)) !important;
+    filter: none !important;
+  }
+  @media (hover: hover) {
+    .bg-primary.text-primary-ink:hover {
+      background-color: color-mix(in srgb, var(--primary) 85%, var(--ink)) !important;
+      filter: none !important;
+    }
+    .bg-accent.text-accent-ink:hover {
+      background-color: color-mix(in srgb, var(--accent) 78%, var(--ink)) !important;
+      filter: none !important;
+    }
+  }
+
+  /* Selected-state ink (button revision): the .text-primary lock above
+     strands teal on teal wherever an element is both text-primary AND
+     bg-primary-soft (the active navbar pill, the picker's selected cards
+     and rows) — 3.33:1 on paperwhite. The same-weight companion mixes 58%
+     primary into the ink, holding >= 4.88:1 on primary-soft in every
+     palette (dark themes lighten toward their light ink instead). */
+  .text-primary.bg-primary-soft {
+    color: color-mix(in srgb, var(--primary) 58%, var(--ink)) !important;
+  }
+
+  /* Spacing utilities re-declared at the Tailwind scale. Bootstrap 5.3 ships
+     .p-* / .m-* / .gap-* (suffixes 3–5) with !important inside
+     layer(bootstrap) — and for !important declarations the cascade reverses
+     layer order, so Bootstrap's 1rem / 1.5rem / 3rem values silently beat
+     Tailwind's 0.75rem / 1rem / 1.25rem in the utilities layer. Every "p-4"
+     in the app therefore rendered 24px instead of 16px, every "p-5" 48px
+     instead of 20px, every "gap-4" 24px instead of 16px — the inflated rhythm
+     behind the oversized settings items, the modal dead bands and the puffy
+     quiz cards. Re-declaring the colliding suffixes here (an EARLIER layer,
+     same !important) restores the intended Tailwind rhythm app-wide. */
+  .p-3 { padding: 0.75rem !important; }
+  .p-4 { padding: 1rem !important; }
+  .p-5 { padding: 1.25rem !important; }
+  .pt-3 { padding-top: 0.75rem !important; }
+  .pt-4 { padding-top: 1rem !important; }
+  .pt-5 { padding-top: 1.25rem !important; }
+  .pb-3 { padding-bottom: 0.75rem !important; }
+  .pb-4 { padding-bottom: 1rem !important; }
+  .pb-5 { padding-bottom: 1.25rem !important; }
+  .pl-3 { padding-left: 0.75rem !important; }
+  .pl-4 { padding-left: 1rem !important; }
+  .pl-5 { padding-left: 1.25rem !important; }
+  .pr-3 { padding-right: 0.75rem !important; }
+  .pr-4 { padding-right: 1rem !important; }
+  .pr-5 { padding-right: 1.25rem !important; }
+  .px-3 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  .px-4 { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .px-5 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  .py-3 { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
+  .py-4 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+  .py-5 { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+  .m-3 { margin: 0.75rem !important; }
+  .m-4 { margin: 1rem !important; }
+  .m-5 { margin: 1.25rem !important; }
+  .mt-3 { margin-top: 0.75rem !important; }
+  .mt-4 { margin-top: 1rem !important; }
+  .mt-5 { margin-top: 1.25rem !important; }
+  .mb-3 { margin-bottom: 0.75rem !important; }
+  .mb-4 { margin-bottom: 1rem !important; }
+  .mb-5 { margin-bottom: 1.25rem !important; }
+  .ml-3 { margin-left: 0.75rem !important; }
+  .ml-4 { margin-left: 1rem !important; }
+  .ml-5 { margin-left: 1.25rem !important; }
+  .mr-3 { margin-right: 0.75rem !important; }
+  .mr-4 { margin-right: 1rem !important; }
+  .mr-5 { margin-right: 1.25rem !important; }
+  .mx-3 { margin-left: 0.75rem !important; margin-right: 0.75rem !important; }
+  .mx-4 { margin-left: 1rem !important; margin-right: 1rem !important; }
+  .mx-5 { margin-left: 1.25rem !important; margin-right: 1.25rem !important; }
+  .my-3 { margin-top: 0.75rem !important; margin-bottom: 0.75rem !important; }
+  .my-4 { margin-top: 1rem !important; margin-bottom: 1rem !important; }
+  .my-5 { margin-top: 1.25rem !important; margin-bottom: 1.25rem !important; }
+  .gap-3 { gap: 0.75rem !important; }
+  .gap-4 { gap: 1rem !important; }
+  .gap-5 { gap: 1.25rem !important; }
+
+  /* Longhand re-declarations, AFTER the shorthands above (SPC-FIX). The
+     shorthand p-* / m-* locks carry !important, and within one cascade
+     layer source order decides — so a later longhand of the SAME importance
+     beats an earlier shorthand. Without these, every "p-5 pt-0" (the card
+     content contract), "p-4 pb-2" or "p-3 py-1" kept the shorthand's full
+     padding on the longhand edge: the ~20px dead band between a card's
+     header ("Printed exams") and its first inner item app-wide. The
+     Tailwind v4 scale (1 unit = 0.25rem) is restated for every longhand
+     suffix the app uses, 0 through 14. */
+  .pt-0 { padding-top: 0 !important; }
+  .pt-0\.5 { padding-top: 0.125rem !important; }
+  .pt-1 { padding-top: 0.25rem !important; }
+  .pt-1\.5 { padding-top: 0.375rem !important; }
+  .pt-2 { padding-top: 0.5rem !important; }
+  .pt-2\.5 { padding-top: 0.625rem !important; }
+  .pt-3 { padding-top: 0.75rem !important; }
+  .pt-4 { padding-top: 1rem !important; }
+  .pt-5 { padding-top: 1.25rem !important; }
+  .pt-6 { padding-top: 1.5rem !important; }
+  .pt-8 { padding-top: 2rem !important; }
+  .pb-0 { padding-bottom: 0 !important; }
+  .pb-0\.5 { padding-bottom: 0.125rem !important; }
+  .pb-1 { padding-bottom: 0.25rem !important; }
+  .pb-1\.5 { padding-bottom: 0.375rem !important; }
+  .pb-2 { padding-bottom: 0.5rem !important; }
+  .pb-2\.5 { padding-bottom: 0.625rem !important; }
+  .pb-3 { padding-bottom: 0.75rem !important; }
+  .pb-4 { padding-bottom: 1rem !important; }
+  .pb-5 { padding-bottom: 1.25rem !important; }
+  .pb-6 { padding-bottom: 1.5rem !important; }
+  .pb-8 { padding-bottom: 2rem !important; }
+  .pl-0 { padding-left: 0 !important; }
+  .pl-1 { padding-left: 0.25rem !important; }
+  .pl-1\.5 { padding-left: 0.375rem !important; }
+  .pl-2 { padding-left: 0.5rem !important; }
+  .pl-2\.5 { padding-left: 0.625rem !important; }
+  .pl-3 { padding-left: 0.75rem !important; }
+  .pl-4 { padding-left: 1rem !important; }
+  .pl-5 { padding-left: 1.25rem !important; }
+  .pl-6 { padding-left: 1.5rem !important; }
+  .pl-8 { padding-left: 2rem !important; }
+  .pl-9 { padding-left: 2.25rem !important; }
+  .pr-0 { padding-right: 0 !important; }
+  .pr-1 { padding-right: 0.25rem !important; }
+  .pr-1\.5 { padding-right: 0.375rem !important; }
+  .pr-2 { padding-right: 0.5rem !important; }
+  .pr-2\.5 { padding-right: 0.625rem !important; }
+  .pr-3 { padding-right: 0.75rem !important; }
+  .pr-4 { padding-right: 1rem !important; }
+  .pr-5 { padding-right: 1.25rem !important; }
+  .pr-6 { padding-right: 1.5rem !important; }
+  .pr-8 { padding-right: 2rem !important; }
+  .px-0 { padding-left: 0 !important; padding-right: 0 !important; }
+  .px-0\.5 { padding-left: 0.125rem !important; padding-right: 0.125rem !important; }
+  .px-1 { padding-left: 0.25rem !important; padding-right: 0.25rem !important; }
+  .px-1\.5 { padding-left: 0.375rem !important; padding-right: 0.375rem !important; }
+  .px-2 { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+  .px-2\.5 { padding-left: 0.625rem !important; padding-right: 0.625rem !important; }
+  .px-3 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  .px-4 { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .px-5 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  .px-6 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+  .px-8 { padding-left: 2rem !important; padding-right: 2rem !important; }
+  .py-0 { padding-top: 0 !important; padding-bottom: 0 !important; }
+  .py-0\.5 { padding-top: 0.125rem !important; padding-bottom: 0.125rem !important; }
+  .py-1 { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+  .py-1\.5 { padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; }
+  .py-2 { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+  .py-2\.5 { padding-top: 0.625rem !important; padding-bottom: 0.625rem !important; }
+  .py-3 { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
+  .py-4 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+  .py-5 { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+  .py-6 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+  .py-8 { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+  .py-14 { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+  .mt-0 { margin-top: 0 !important; }
+  .mt-0\.5 { margin-top: 0.125rem !important; }
+  .mt-1 { margin-top: 0.25rem !important; }
+  .mt-1\.5 { margin-top: 0.375rem !important; }
+  .mt-2 { margin-top: 0.5rem !important; }
+  .mt-2\.5 { margin-top: 0.625rem !important; }
+  .mt-3 { margin-top: 0.75rem !important; }
+  .mt-4 { margin-top: 1rem !important; }
+  .mt-5 { margin-top: 1.25rem !important; }
+  .mt-6 { margin-top: 1.5rem !important; }
+  .mt-8 { margin-top: 2rem !important; }
+  .mt-24 { margin-top: 6rem !important; }
+  .mb-0 { margin-bottom: 0 !important; }
+  .mb-0\.5 { margin-bottom: 0.125rem !important; }
+  .mb-1 { margin-bottom: 0.25rem !important; }
+  .mb-1\.5 { margin-bottom: 0.375rem !important; }
+  .mb-2 { margin-bottom: 0.5rem !important; }
+  .mb-2\.5 { margin-bottom: 0.625rem !important; }
+  .mb-3 { margin-bottom: 0.75rem !important; }
+  .mb-4 { margin-bottom: 1rem !important; }
+  .mb-5 { margin-bottom: 1.25rem !important; }
+  .mb-6 { margin-bottom: 1.5rem !important; }
+  .mb-8 { margin-bottom: 2rem !important; }
+  .ml-0 { margin-left: 0 !important; }
+  .ml-1 { margin-left: 0.25rem !important; }
+  .ml-1\.5 { margin-left: 0.375rem !important; }
+  .ml-2 { margin-left: 0.5rem !important; }
+  .ml-3 { margin-left: 0.75rem !important; }
+  .ml-4 { margin-left: 1rem !important; }
+  .ml-5 { margin-left: 1.25rem !important; }
+  .ml-6 { margin-left: 1.5rem !important; }
+  .ml-auto { margin-left: auto !important; }
+  .mr-0 { margin-right: 0 !important; }
+  .mr-1 { margin-right: 0.25rem !important; }
+  .mr-1\.5 { margin-right: 0.375rem !important; }
+  .mr-2 { margin-right: 0.5rem !important; }
+  .mr-3 { margin-right: 0.75rem !important; }
+  .mr-4 { margin-right: 1rem !important; }
+  .mr-5 { margin-right: 1.25rem !important; }
+  .mr-6 { margin-right: 1.5rem !important; }
+  .mr-auto { margin-right: auto !important; }
+  .mx-0 { margin-left: 0 !important; margin-right: 0 !important; }
+  .mx-1 { margin-left: 0.25rem !important; margin-right: 0.25rem !important; }
+  .mx-2 { margin-left: 0.5rem !important; margin-right: 0.5rem !important; }
+  .mx-3 { margin-left: 0.75rem !important; margin-right: 0.75rem !important; }
+  .mx-4 { margin-left: 1rem !important; margin-right: 1rem !important; }
+  .mx-5 { margin-left: 1.25rem !important; margin-right: 1.25rem !important; }
+  .mx-auto { margin-left: auto !important; margin-right: auto !important; }
+  .my-0 { margin-top: 0 !important; margin-bottom: 0 !important; }
+  .my-1 { margin-top: 0.25rem !important; margin-bottom: 0.25rem !important; }
+  .my-2 { margin-top: 0.5rem !important; margin-bottom: 0.5rem !important; }
+  .my-3 { margin-top: 0.75rem !important; margin-bottom: 0.75rem !important; }
+  .my-4 { margin-top: 1rem !important; margin-bottom: 1rem !important; }
+  .my-5 { margin-top: 1.25rem !important; margin-bottom: 1.25rem !important; }
+  .my-6 { margin-top: 1.5rem !important; margin-bottom: 1.5rem !important; }
+  .my-8 { margin-top: 2rem !important; margin-bottom: 2rem !important; }
+  .gap-0 { gap: 0 !important; }
+  .gap-0\.5 { gap: 0.125rem !important; }
+  .gap-1 { gap: 0.25rem !important; }
+  .gap-1\.5 { gap: 0.375rem !important; }
+  .gap-2 { gap: 0.5rem !important; }
+  .gap-2\.5 { gap: 0.625rem !important; }
+  .gap-6 { gap: 1.5rem !important; }
+  .gap-8 { gap: 2rem !important; }
+
+  /* Responsive variants of the same colliding suffixes, re-declared with
+     !important and AFTER the base rules above (same layer + specificity, so
+     source order gives the breakpoint bump precedence over the base class).
+     Without these, the base !important would smother Tailwind's non-important
+     media-query variants (p-3 sm:p-4, p-4 sm:p-5, gap-2 sm:gap-3). */
+  @media (min-width: 640px) {
+    .sm\:p-4 { padding: 1rem !important; }
+    .sm\:p-5 { padding: 1.25rem !important; }
+    .sm\:p-6 { padding: 1.5rem !important; }
+    .sm\:gap-3 { gap: 0.75rem !important; }
+    .sm\:gap-1\.5 { gap: 0.375rem !important; }
+    .sm\:px-6 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+    .sm\:mx-0 { margin-left: 0 !important; margin-right: 0 !important; }
+  }
+  @media (min-width: 1280px) {
+    .xl\:px-1 { padding-left: 0.25rem !important; padding-right: 0.25rem !important; }
+  }
+  @media (min-width: 1024px) {
+    .lg\:py-14 { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+    .lg\:pr-8 { padding-right: 2rem !important; }
+    .lg\:gap-14 { gap: 3.5rem !important; }
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * AnatoLab palettes — a curated, education-first catalog.
+ *   light: paperwhite · sepia · arctic · mono · coffee · news · contrast
+ *   dark : night · forest · sunset · ocean
+ *   custom: neutral light/dark bases + the user's accent (inline variables)
+ * The active theme is set as <html data-theme="…"> by the prefs store;
+ * the `.dark` class stays in sync for Tailwind's dark: variant.
+ */
+/* ————— elevation system —————
+   One shadow scale for the whole app: a tight contact shadow, a soft
+   ambient layer, and an optional lift used by hover states. All themes
+   inherit it; dark themes deepen the alpha via their own --shadow. */
+:root {
+  --shadow-sm: 0 1px 2px rgb(32 38 31 / 0.05), 0 2px 6px -2px rgb(32 38 31 / 0.06);
+  --shadow: 0 1px 2px rgb(32 38 31 / 0.04), 0 6px 16px -6px rgb(32 38 31 / 0.1), 0 16px 40px -24px rgb(32 38 31 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(32 38 31 / 0.05), 0 12px 28px -8px rgb(32 38 31 / 0.14), 0 28px 64px -32px rgb(32 38 31 / 0.16);
+}
+
+/* Paperwhite (the default) — --ink-faint darkened for WCAG AA on the
+   smallest 9-11px hint text (A11Y-01): the old #75827a reached only 3.46:1
+   to 4.01:1 on this theme's surfaces (worst on --bg-soft #f1eee6, best on
+   --surface #ffffff). #5c665f — the same accessible muted ink as
+   --al-diag-muted below — now holds 5.14:1 to 5.96:1 on --bg-soft, --bg,
+   --surface-2 and --surface, while --ink-soft #56615a still passes at
+   5.57:1 or better everywhere. */
+:root,
+[data-theme='paperwhite'] {
+  --bg: #f8f6f1;
+  --bg-soft: #f1eee6;
+  --surface: #ffffff;
+  --surface-2: #fbfaf7;
+  --ink: #20261f;
+  --ink-soft: #56615a;
+  --ink-faint: #5c665f;
+  --line: #e3ded2;
+  --line-strong: #cfc9ba;
+  --primary: #0e8f86;
+  --primary-ink: #ffffff;
+  --primary-soft: #d9f0ed;
+  --accent: #e8604c;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdeae7;
+  --amber: #b97f14;
+  --amber-soft: #fbf1dc;
+  --danger: #c23a3a;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #0e8f8680;
+  --shadow: 0 1px 2px #20261f0d, 0 8px 24px -12px #20261f26;
+  --glow: 0 0 0 0 transparent;
+}
+
+/* Clinical — the crisp medical-software look: cool blue-white surfaces,
+   a clinical blue primary and slate ink — built for wards, projectors and
+   print-adjacent reading. --ink-faint #4d6375 holds WCAG AA on every light
+   surface (≥ 5.0:1 on --bg-soft #e9eff5). */
+[data-theme='clinical'] {
+  --bg: #f2f6fa;
+  --bg-soft: #e9eff5;
+  --surface: #ffffff;
+  --surface-2: #f7fafc;
+  --ink: #16222e;
+  --ink-soft: #3f5468;
+  --ink-faint: #4d6375;
+  --line: #d9e2ea;
+  --line-strong: #c0cedb;
+  --primary: #0f6cbd;
+  --primary-ink: #ffffff;
+  --primary-soft: #dcebf9;
+  --accent: #cd4b3d;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe6e2;
+  --amber: #a06a10;
+  --amber-soft: #f9efd9;
+  --danger: #b3261e;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #0f6cbd80;
+  --shadow: 0 1px 2px #16222e0d, 0 8px 24px -12px #16222e26;
+  --glow: 0 0 0 0 transparent;
+}
+
+/* Minimal — --ink-faint darkened for WCAG AA (A11Y-01): the old #71717a
+   reached only 4.40:1 on --bg-soft #f4f4f5. #66666e now holds 5.18:1 to
+   5.69:1 on --bg-soft, --bg, --surface-2 and --surface. */
+[data-theme='minimal'] {
+  --bg: #fafafa;
+  --bg-soft: #f4f4f5;
+  --surface: #ffffff;
+  --surface-2: #fafafa;
+  --ink: #18181b;
+  --ink-soft: #52525b;
+  --ink-faint: #66666e;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --primary: #0f766e;
+  --primary-ink: #ffffff;
+  --primary-soft: #ccfbf1;
+  --accent: #dc2626;
+  --accent-ink: #ffffff;
+  --accent-soft: #fee2e2;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --danger: #b91c1c;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #0f766e80;
+  --shadow: 0 1px 2px #18181b08, 0 6px 20px -12px #18181b1f;
+  --glow: 0 0 0 0 transparent;
+}
+
+[data-theme='night'] {
+  --bg: #0c1210;
+  --bg-soft: #0a0f0d;
+  --surface: #121917;
+  --surface-2: #17201d;
+  --ink: #e9efe9;
+  --ink-soft: #a4b3aa;
+  --ink-faint: #80908a;
+  --line: #24302b;
+  --line-strong: #37463f;
+  --primary: #3fd0be;
+  --primary-ink: #06231f;
+  --primary-soft: #11332e;
+  --accent: #ff8a77;
+  --accent-ink: #2a0d08;
+  --accent-soft: #39201b;
+  --amber: #ffca7a;
+  --amber-soft: #33291a;
+  --danger: #ff8080;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #3fd0be80;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 22px -6px #3fd0be4d;
+}
+
+[data-theme='forest'] {
+  --bg: #0d1410;
+  --bg-soft: #0a100c;
+  --surface: #131c15;
+  --surface-2: #182319;
+  --ink: #e6efe7;
+  --ink-soft: #a7bba9;
+  --ink-faint: #7e9481;
+  --line: #243426;
+  --line-strong: #384c3a;
+  --primary: #7fd98a;
+  --primary-ink: #0b2010;
+  --primary-soft: #16311d;
+  --accent: #f0b26b;
+  --accent-ink: #2a1a06;
+  --accent-soft: #3a2a15;
+  --amber: #ffd58f;
+  --amber-soft: #33290f;
+  --danger: #ff8d80;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #7fd98a80;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 22px -6px #7fd98a4d;
+}
+
+[data-theme='sunset'] {
+  --bg: #171014;
+  --bg-soft: #120c0f;
+  --surface: #1e151a;
+  --surface-2: #251a20;
+  --ink: #f4e9ea;
+  --ink-soft: #c1a8ad;
+  --ink-faint: #97828a;
+  --line: #33222b;
+  --line-strong: #4b3340;
+  --primary: #ff9e7a;
+  --primary-ink: #2a0f06;
+  --primary-soft: #3d2015;
+  --accent: #c99bff;
+  --accent-ink: #1d0b33;
+  --accent-soft: #2f1b42;
+  --amber: #ffc46b;
+  --amber-soft: #33240f;
+  --danger: #ff7e8d;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #ff9e7a80;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 22px -6px #ff9e7a4d;
+}
+
+/* Ocean — --ink-faint lightened for WCAG AA (A11Y-01): the old #6b8697
+   dropped to 4.16:1 on --surface-2 #112430 and 4.29:1 on the surface-2/70
+   chip wash. #7995a4 now holds 5.04:1 to 6.20:1 on every ocean surface. */
+[data-theme='ocean'] {
+  --bg: #061218;
+  --bg-soft: #040d12;
+  --surface: #0c1c26;
+  --surface-2: #112430;
+  --ink: #e3f2f8;
+  --ink-soft: #a3bcc9;
+  --ink-faint: #7995a4;
+  --line: #1d3644;
+  --line-strong: #2c4d61;
+  --primary: #35c4ec;
+  --primary-ink: #04202b;
+  --primary-soft: #0d3546;
+  --accent: #ff7e67;
+  --accent-ink: #2b0c06;
+  --accent-soft: #3d1f1a;
+  --amber: #ffd166;
+  --amber-soft: #3a2d10;
+  --danger: #ff7e7e;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #35c4ec80;
+  --shadow: 0 1px 2px #000000aa, 0 10px 30px -12px #35c4ec26;
+  --glow: 0 0 22px -6px #35c4ec4d;
+}
+
+/* Sepia — --ink-faint darkened for WCAG AA (A11Y-01): the old #857457
+   reached only 3.52:1 on --bg-soft #ece2cc. #6d5c42 now holds 5.01:1 to
+   5.87:1 on --bg-soft, --bg, --surface-2 and --surface. */
+[data-theme='sepia'] {
+  --bg: #f3ecdc;
+  --bg-soft: #ece2cc;
+  --surface: #faf4e4;
+  --surface-2: #f5edd9;
+  --ink: #4a3b28;
+  --ink-soft: #71624a;
+  --ink-faint: #6d5c42;
+  --line: #e2d5b6;
+  --line-strong: #cbb98f;
+  --primary: #946200;
+  --primary-ink: #fffdf5;
+  --primary-soft: #f2e4c2;
+  --accent: #a63d2f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6ded7;
+  --amber: #8a6d1a;
+  --amber-soft: #f4ead0;
+  --danger: #a63d2f;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #94620080;
+  --shadow: 0 1px 2px #4a3b280d, 0 8px 24px -12px #4a3b2826;
+  --glow: 0 0 0 0 transparent;
+}
+
+[data-theme='contrast'] {
+  --bg: #ffffff;
+  --bg-soft: #f2f2f2;
+  --surface: #ffffff;
+  --surface-2: #fafafa;
+  --ink: #000000;
+  --ink-soft: #1f1f1f;
+  --ink-faint: #595959;
+  --line: #8a8a8a;
+  --line-strong: #595959;
+  --primary: #004ea8;
+  --primary-ink: #ffffff;
+  --primary-soft: #dce9f7;
+  --accent: #a8000a;
+  --accent-ink: #ffffff;
+  --accent-soft: #f7dfe0;
+  --amber: #7a5800;
+  --amber-soft: #f7efd6;
+  --danger: #a8000a;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #004ea8;
+  --shadow: 0 0 0 1px #0000001a;
+  --glow: 0 0 0 0 transparent;
+}
+
+/* Arctic — --ink-faint darkened for WCAG AA (A11Y-01): the old #68808f
+   reached only 3.62:1 on --bg-soft #e9f1f6. #536878 now holds 5.08:1 to
+   5.80:1 on --bg-soft, --bg, --surface-2 and --surface. */
+[data-theme='arctic'] {
+  --bg: #f2f7fa;
+  --bg-soft: #e9f1f6;
+  --surface: #ffffff;
+  --surface-2: #f7fbfd;
+  --ink: #16242e;
+  --ink-soft: #4c6170;
+  --ink-faint: #536878;
+  --line: #d7e4ec;
+  --line-strong: #b9cdd9;
+  --primary: #1d6f9e;
+  --primary-ink: #ffffff;
+  --primary-soft: #d9ecf7;
+  --accent: #d76a4a;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe5de;
+  --amber: #a06a12;
+  --amber-soft: #f8efd9;
+  --danger: #bf3d3d;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #1d6f9e80;
+  --shadow: 0 1px 2px #16242e0d, 0 8px 24px -12px #16242e26;
+  --glow: 0 0 0 0 transparent;
+}
+
+/* Mono — --ink-faint darkened for WCAG AA (A11Y-01): the old #6c6c6a
+   reached only 4.49:1 on --bg-soft #ededea. #636361 now holds 5.13:1 to
+   6.02:1 on --bg-soft, --bg, --surface-2 and --surface. */
+[data-theme='mono'] {
+  --bg: #f5f5f3;
+  --bg-soft: #ededea;
+  --surface: #ffffff;
+  --surface-2: #fafaf8;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a48;
+  --ink-faint: #636361;
+  --line: #d9d9d6;
+  --line-strong: #b5b5b1;
+  --primary: #262626;
+  --primary-ink: #ffffff;
+  --primary-soft: #e4e4e1;
+  --accent: #b04a2f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f3e2dc;
+  --amber: #7a5a10;
+  --amber-soft: #f2ecdc;
+  --danger: #a83a2a;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #26262680;
+  --shadow: 0 1px 2px #1a1a1a0d, 0 8px 24px -12px #1a1a1a26;
+  --glow: 0 0 0 0 transparent;
+}
+
+/* Coffee — --ink-faint darkened for WCAG AA (A11Y-01): the old #7f6a54
+   reached only 4.12:1 on --bg-soft #efe5d7. #705c47 now holds 5.09:1 to
+   6.04:1 on --bg-soft, --bg, --surface-2 and --surface. */
+[data-theme='coffee'] {
+  --bg: #f6efe6;
+  --bg-soft: #efe5d7;
+  --surface: #fdf9f2;
+  --surface-2: #f8f1e7;
+  --ink: #33261b;
+  --ink-soft: #66523f;
+  --ink-faint: #705c47;
+  --line: #e5d8c4;
+  --line-strong: #cdbb9f;
+  --primary: #7a4a21;
+  --primary-ink: #fffaf3;
+  --primary-soft: #efe0cf;
+  --accent: #2e6e62;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcefe8;
+  --amber: #94701a;
+  --amber-soft: #f5ecd8;
+  --danger: #b13f2f;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #7a4a2180;
+  --shadow: 0 1px 2px #33261b0d, 0 8px 24px -12px #33261b26;
+  --glow: 0 0 0 0 transparent;
+}
+
+[data-theme='news'] {
+  --bg: #fafaf8;
+  --bg-soft: #f1f1ee;
+  --surface: #ffffff;
+  --surface-2: #f6f6f4;
+  --ink: #191919;
+  --ink-soft: #454545;
+  --ink-faint: #666666;
+  --line: #dcdcd8;
+  --line-strong: #b8b8b2;
+  --primary: #1f3a5f;
+  --primary-ink: #ffffff;
+  --primary-soft: #dee7f2;
+  --accent: #a03028;
+  --accent-ink: #ffffff;
+  --accent-soft: #f7e1df;
+  --amber: #7c5c10;
+  --amber-soft: #f4eedb;
+  --danger: #a03028;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #1f3a5f80;
+  --shadow: 0 1px 2px #1919190d, 0 8px 24px -12px #19191926;
+  --glow: 0 0 0 0 transparent;
+}
+
+/* ————— advanced codeware palettes —————
+   Terminal and editor classics requested for the advanced theme catalog:
+   Solarized light/dark, GitHub Dark, Monokai, Matrix, Cyberpunk and the
+   retro amber-phosphor arcade CRT. Every palette keeps the app's ink
+   contrast floors (WCAG AA on the smallest hint text). */
+
+[data-theme='solarized-light'] {
+  --bg: #fdf6e3;
+  --bg-soft: #f5eedb;
+  --surface: #fffbf0;
+  --surface-2: #f3ecd6;
+  --ink: #3b4b4f;
+  --ink-soft: #53605c;
+  --ink-faint: #5f6b66;
+  --line: #e0dac2;
+  --line-strong: #c4bca1;
+  --primary: #1e8577;
+  --primary-ink: #fdf6e3;
+  --primary-soft: #d3ece5;
+  --accent: #c25c1c;
+  --accent-ink: #fdf6e3;
+  --accent-soft: #f4e0cf;
+  --amber: #96650a;
+  --amber-soft: #f3ead1;
+  --danger: #bc3d33;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #1e857780;
+  --shadow: 0 1px 2px #3b4b4f0d, 0 8px 24px -12px #3b4b4f26;
+  --glow: 0 0 0 0 transparent;
+}
+
+[data-theme='solarized-dark'] {
+  --bg: #002b36;
+  --bg-soft: #00222b;
+  --surface: #073642;
+  --surface-2: #0a4150;
+  --ink: #e8eef0;
+  --ink-soft: #a7bdbd;
+  --ink-faint: #8aa8a8;
+  --line: #124553;
+  --line-strong: #1b5a6b;
+  --primary: #2aa198;
+  --primary-ink: #002b36;
+  --primary-soft: #0a4a47;
+  --accent: #ef9750;
+  --accent-ink: #2a1400;
+  --accent-soft: #4a2c12;
+  --amber: #e5c07b;
+  --amber-soft: #3d3117;
+  --danger: #ff8080;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #2aa19880;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 22px -6px #2aa1984d;
+}
+
+[data-theme='github-dark'] {
+  --bg: #0d1117;
+  --bg-soft: #010409;
+  --surface: #161b22;
+  --surface-2: #1c2430;
+  --ink: #e6edf3;
+  --ink-soft: #9ea9b4;
+  --ink-faint: #82909b;
+  --line: #262d36;
+  --line-strong: #3a444e;
+  --primary: #4ca6ff;
+  --primary-ink: #06111c;
+  --primary-soft: #12283d;
+  --accent: #f78166;
+  --accent-ink: #2a0d06;
+  --accent-soft: #3a1f16;
+  --amber: #d29922;
+  --amber-soft: #2f2610;
+  --danger: #f85149;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #4ca6ff80;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 22px -6px #4ca6ff4d;
+}
+
+[data-theme='monokai'] {
+  --bg: #23231e;
+  --bg-soft: #1c1c18;
+  --surface: #2a2a24;
+  --surface-2: #333329;
+  --ink: #f1efe6;
+  --ink-soft: #b6b3a1;
+  --ink-faint: #9a9786;
+  --line: #3a3a30;
+  --line-strong: #50503f;
+  --primary: #a3d937;
+  --primary-ink: #1a1f08;
+  --primary-soft: #2e3512;
+  --accent: #f75f75;
+  --accent-ink: #2a0a10;
+  --accent-soft: #3d1720;
+  --amber: #ffbd44;
+  --amber-soft: #33291a;
+  --danger: #ff6c6c;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #a3d93780;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 22px -6px #a3d9374d;
+}
+
+[data-theme='matrix'] {
+  --bg: #030904;
+  --bg-soft: #010602;
+  --surface: #06140a;
+  --surface-2: #0a1c0f;
+  --ink: #c9f2cf;
+  --ink-soft: #8fbf98;
+  --ink-faint: #6fa377;
+  --line: #0f2415;
+  --line-strong: #1a3a22;
+  --primary: #2bd66f;
+  --primary-ink: #01130a;
+  --primary-soft: #0a2a17;
+  --accent: #e3c34d;
+  --accent-ink: #1c1804;
+  --accent-soft: #2b2410;
+  --amber: #d4c35a;
+  --amber-soft: #252411;
+  --danger: #ff6c6c;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #2bd66f80;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 26px -6px #2bd66f59;
+}
+
+[data-theme='cyberpunk'] {
+  --bg: #08060f;
+  --bg-soft: #050310;
+  --surface: #101024;
+  --surface-2: #161632;
+  --ink: #f2e9ff;
+  --ink-soft: #b3a8d9;
+  --ink-faint: #9186c2;
+  --line: #201a44;
+  --line-strong: #342a68;
+  --primary: #ff2fb3;
+  --primary-ink: #20001a;
+  --primary-soft: #2c0d34;
+  --accent: #22d3ee;
+  --accent-ink: #00202a;
+  --accent-soft: #073040;
+  --amber: #fbbf24;
+  --amber-soft: #33270d;
+  --danger: #ff5d5d;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #ff2fb380;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 26px -6px #ff2fb359;
+}
+
+[data-theme='retro-arcade'] {
+  --bg: #101418;
+  --bg-soft: #0b0e11;
+  --surface: #181d22;
+  --surface-2: #1f262c;
+  --ink: #ffe9b8;
+  --ink-soft: #c3ab7d;
+  --ink-faint: #a18f68;
+  --line: #2a2c26;
+  --line-strong: #414336;
+  --primary: #ffb000;
+  --primary-ink: #231a02;
+  --primary-soft: #2f2410;
+  --accent: #4fbf9f;
+  --accent-ink: #062420;
+  --accent-soft: #0d2a26;
+  --amber: #e8a33d;
+  --amber-soft: #2f2612;
+  --danger: #ff6c6c;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #ffb00080;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 26px -6px #ffb00059;
+}
+
+/* Aurora — deep-space navy with a teal-to-violet aurora accent. */
+[data-theme='aurora'] {
+  --bg: #0b1020;
+  --bg-soft: #080c19;
+  --surface: #111830;
+  --surface-2: #17203c;
+  --ink: #e8ecfa;
+  --ink-soft: #a6b0d4;
+  --ink-faint: #7c87ae;
+  --line: #232e52;
+  --line-strong: #38466f;
+  --primary: #6ee7d8;
+  --primary-ink: #04211d;
+  --primary-soft: #123a37;
+  --accent: #a78bfa;
+  --accent-ink: #1a1040;
+  --accent-soft: #2a2352;
+  --amber: #ffd08a;
+  --amber-soft: #3a2d16;
+  --danger: #ff8080;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #6ee7d880;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 24px -6px #6ee7d84d;
+}
+
+/* Dracula — the classic purple-on-dark editor palette. */
+[data-theme='dracula'] {
+  --bg: #191a21;
+  --bg-soft: #15161d;
+  --surface: #21222c;
+  --surface-2: #282a36;
+  --ink: #f2f3f7;
+  --ink-soft: #b6b9c8;
+  --ink-faint: #9096a8;
+  --line: #2f3141;
+  --line-strong: #44475a;
+  --primary: #bd93f9;
+  --primary-ink: #1c1030;
+  --primary-soft: #33294e;
+  --accent: #ff79c6;
+  --accent-ink: #330a21;
+  --accent-soft: #3e1c33;
+  --amber: #ffb86c;
+  --amber-soft: #3c2a15;
+  --danger: #ff5555;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #bd93f980;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 24px -6px #bd93f94d;
+}
+
+/* Nord — the calm arctic blue-gray palette from nordtheme. */
+[data-theme='nord'] {
+  --bg: #242933;
+  --bg-soft: #1f232c;
+  --surface: #2e3440;
+  --surface-2: #353c4a;
+  --ink: #eceff4;
+  --ink-soft: #b8c0d0;
+  --ink-faint: #97a0b3;
+  --line: #3b4252;
+  --line-strong: #4c566a;
+  --primary: #88c0d0;
+  --primary-ink: #122530;
+  --primary-soft: #2b3f4a;
+  --accent: #81a1c1;
+  --accent-ink: #16202c;
+  --accent-soft: #2b3745;
+  --amber: #ebcb8b;
+  --amber-soft: #403723;
+  --danger: #bf616a;
+
+  --correct: #34d399;
+  --correct-soft: #12291f;
+  --wrong: #fb7185;
+  --wrong-soft: #2a151b;
+  --ring: #88c0d080;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 24px -6px #88c0d04d;
+}
+
+/* Sakura — soft blossom-pink light study theme. */
+[data-theme='sakura'] {
+  --bg: #fdf6f7;
+  --bg-soft: #faf0f2;
+  --surface: #ffffff;
+  --surface-2: #f7e8ec;
+  --ink: #33262b;
+  --ink-soft: #6d5a61;
+  --ink-faint: #99838c;
+  --line: #eddbe1;
+  --line-strong: #dcbec8;
+  --primary: #c2447c;
+  --primary-ink: #ffffff;
+  --primary-soft: #f8dce9;
+  --accent: #7c5cc2;
+  --accent-ink: #ffffff;
+  --accent-soft: #ece5f9;
+  --amber: #b06b2a;
+  --amber-soft: #f6e3d1;
+  --danger: #c03434;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #c2447c80;
+  --shadow: 0 1px 2px #0000000d, 0 10px 28px -12px #c2447c26;
+  --glow: 0 0 24px -6px #c2447c40;
+}
+
+/* Dune — warm sand-and-clay light theme for long reading sessions. */
+[data-theme='dune'] {
+  --bg: #f8f2e7;
+  --bg-soft: #f2ead9;
+  --surface: #fdfaf2;
+  --surface-2: #ede3cd;
+  --ink: #33291a;
+  --ink-soft: #6e5d42;
+  --ink-faint: #9a8666;
+  --line: #e2d5ba;
+  --line-strong: #cdbb95;
+  --primary: #a1662b;
+  --primary-ink: #ffffff;
+  --primary-soft: #f3e3c9;
+  --accent: #3f7d5f;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcebe1;
+  --amber: #9a6a1f;
+  --amber-soft: #f0e2c6;
+  --danger: #b3392e;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #a1662b80;
+  --shadow: 0 1px 2px #0000000d, 0 10px 28px -12px #a1662b26;
+  --glow: 0 0 24px -6px #a1662b40;
+}
+
+/* Custom theme — neutral bases; primary/accent/soft/ring arrive as inline
+   CSS variables derived from the user's chosen accent (see stores/theme).
+   --ink-faint darkened for WCAG AA (A11Y-01): the old #747474 reached only
+   4.06:1 on --bg-soft #efefec. #666666 now holds 4.98:1 to 5.74:1 on
+   --bg-soft, --bg, --surface-2 and --surface. */
+[data-theme='custom'] {
+  --bg: #f6f6f4;
+  --bg-soft: #efefec;
+  --surface: #ffffff;
+  --surface-2: #fbfbf9;
+  --ink: #212121;
+  --ink-soft: #565656;
+  --ink-faint: #666666;
+  --line: #e2e2de;
+  --line-strong: #c9c9c4;
+  --primary: #6366f1;
+  --primary-ink: #ffffff;
+  --primary-soft: #e4e4fb;
+  --accent: #ec4899;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe4ef;
+  --amber: #a4760f;
+  --amber-soft: #f6eed9;
+  --danger: #c23a3a;
+
+  --correct: #059669;
+  --correct-soft: #d1fae5;
+  --wrong: #e11d48;
+  --wrong-soft: #ffe4e6;
+  --ring: #6366f180;
+  --shadow: 0 1px 2px #2121210d, 0 8px 24px -12px #21212126;
+  --glow: 0 0 0 0 transparent;
+}
+
+/* Custom dark base — --ink-faint lightened for WCAG AA (A11Y-01): the old
+   #7f8784 reached only 4.44:1 on --surface-2 #1d2023. #868e8b now holds
+   4.88:1 or better on every custom dark surface. */
+.dark[data-theme='custom'],
+html.dark [data-theme='custom'] {
+  --bg: #101213;
+  --bg-soft: #0d0e10;
+  --surface: #17191b;
+  --surface-2: #1d2023;
+  --ink: #e9ebe9;
+  --ink-soft: #a6adaa;
+  --ink-faint: #868e8b;
+  --line: #262a2d;
+  --line-strong: #3a4045;
+  --primary-soft: #1c2540;
+  --accent-soft: #2c1d33;
+  --amber: #ffca7a;
+  --amber-soft: #33291a;
+  --danger: #ff8080;
+  --shadow: 0 1px 2px #00000066, 0 10px 28px -12px #000000cc;
+  --glow: 0 0 22px -6px #ffffff14;
+}
+
+/* Real (non-Tailwind) custom properties. Defined outside `@theme` so
+   `var(--font-sans)` always resolves at document level — this is what
+   lets `html.font-readable` (dyslexia font) swap it for the whole app
+   and lets SVG captions pick it up too. */
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-eq: Georgia, "Times New Roman", "Noto Serif", serif;
+}
+
+/* ————— font pairing (set by the prefs store as data-font) —————
+   Three system-stack personalities, no font downloads (offline-first).
+   The dyslexia-friendly toggle below wins over any pairing. */
+html[data-font='modern'] {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html[data-font='elegant'] {
+  --font-sans: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", "Noto Serif", serif;
+}
+html[data-font='mono'] {
+  --font-sans: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Consolas, Menlo, monospace;
+}
+
+@theme inline {
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.375rem;
+  --radius-3xl: 1.625rem;
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-danger: var(--danger);
+  --color-correct: var(--correct);
+  --color-correct-soft: var(--correct-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
+  --color-ring: var(--ring);
+  --shadow-card: var(--shadow);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--ink);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+/* SCROLL-SOFT-GLOBAL: the app-wide thumb is INSET 2px from both track ends
+   (a transparent border with background-clip: content-box) and fully
+   rounded — a square-edged thumb crashing a rounded-2xl card's corners is
+   the "scrollbar shows in a bad way" defect on every soft surface (the
+   lessons rail got the treatment first; now every scroll lane reads the
+   same). Firefox gets thin+colored scrollbars natively. */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  background-clip: content-box;
+  /* CORNER-CLEAR: 6px vertical transparent inset keeps the thumb clear of
+     the lane ends — square thumb ends crashing a rounded card's corners
+     were the reported "scrollbar shows in a bad way" defect; the sides keep
+     a 2px inset so the thumb stays a readable rounded pill. */
+  border-width: 6px 2px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 99px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-lg, 0.875rem);
+}
+
+/* ————— SCROLL-SOFT (LESSON-SCROLL): the rounded-rectangle scroll surfaces —————
+   Scroll containers that live inside rounded-2xl cards (the lessons rail,
+   the docs rail, the anatomy lists) showed their scrollbar thumb crashing
+   straight into the card's rounded corners — the thumb's square top/bottom
+   edges overlapped the border radius and read as broken. The treatment
+   (v2, SCROLL-CORNER): the lane widens to 8px so the thumb is actually
+   VISIBLE (the old 6px lane with a 2px inset read as a broken hairline),
+   the transparent inset stays 1px on the SIDES so the thumb fills the lane,
+   and — the real corner fix — the thumb carries a bigger transparent inset
+   on its TOP and BOTTOM edges (8px), so the painted thumb can never reach
+   the lane's ends and collide with the card's rounded corner arcs.
+   scrollbar-gutter reserves the lane so content never shifts when the bar
+   appears; overscroll containment keeps the page from chaining. */
+.al-scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.al-scroll-soft::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.al-scroll-soft::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  background-clip: content-box;
+  /* 8px vertical inset (corner clearance) · 1px horizontal inset (lane fill) */
+  border-width: 8px 1px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 99px;
+}
+.al-scroll-soft::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+  background-clip: content-box;
+}
+.al-scroll-soft::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* SCROLL-X (the horizontal twin): on a horizontal lane the thumb must
+   clear the lane's LEFT and RIGHT ends (where it would crash a rounded
+   card's corner arcs) and fill the lane's height — the vertical insets
+   swap roles. WebKit's :horizontal pseudo-class targets only the
+   horizontal thumb; Firefox gets the same geometry from
+   scrollbar-width: thin above. */
+.al-scroll-soft::-webkit-scrollbar-thumb:horizontal {
+  border-width: 1px 8px;
+}
+.al-scroll-soft::-webkit-scrollbar-thumb:vertical {
+  border-width: 8px 1px;
+}
+
+/* ————— SCROLL-SOFT-ALL (SCROLL-SWEEP): every bounded scroll lane in the
+   app rides the soft thumb — the treatment is no longer per-surface
+   opt-in. The inset thumb can never crash a rounded container's corner
+   arc, so adding the class to ANY lane (dialog bodies, popover catalogs,
+   pickers, fallback panes, code blocks) is safe by construction. ————— */
+
+/* ————— SCROLL-FRAME: the rounded-rectangle scrollbar contract —————
+   A scroll lane painted ON a rounded element crashes the corner arcs —
+   the thumb track runs the element's full height, straight through the
+   border radius, and reads as broken (the reported "scrollbar shows in
+   a bad way" defect on the lessons rail and every other rounded scroll
+   surface). The CONTRACT: the rounded SURFACE (the frame) owns the
+   radius, border, background and padding — and the DIRECT CHILD owns
+   the scroll. The scrollbar lane then lives entirely inside the frame's
+   padding box and can never touch a corner arc:
+
+     <div class="al-scroll-frame rounded-2xl border … p-2">
+       <div class="al-scroll-soft max-h-… overflow-y-auto">…</div>
+     </div>
+
+   The frame never scrolls (overflow stays visible) so it never paints
+   its own lane; the lane's inset thumb rides .al-scroll-soft. */
+.al-scroll-frame {
+  min-width: 0;
+  /* the frame itself never becomes the scroller: the scroll lives on the
+     direct .al-scroll-soft child, so no lane is ever painted on the
+     rounded element (flex clipping frames may still keep their own
+     overflow-hidden — that clips, it never scrolls) */
+}
+
+/* ————— motion & feel —————
+   Consistent micro-transitions on interactive elements, plus a softer
+   default easing that the whole app inherits. */
+button,
+a,
+input,
+select,
+[role='button'] {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* the instant-pick contract (the explorer's part rows): the pick's
+   background change must land on the very frame of the click — the
+   app-wide micro-transition is opt-out here, so neither the rect row nor
+   anything inside it (the icon chip, the labels) animates its background
+   when a part is picked to focus. */
+.al-instant-pick,
+.al-instant-pick * {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a,
+  input,
+  select,
+  [role='button'] {
+    transition-duration: 0.01ms;
+  }
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* ————— accessibility modifiers (set by the prefs store) ————— */
+
+/* larger, stronger focus indicators */
+html.al-focus-lg :focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* dyslexia-friendlier system font stack (no font downloads) */
+html.font-readable {
+  --font-sans: Verdana, Tahoma, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 0.015em;
+  word-spacing: 0.06em;
+}
+/* the dyslexia-friendly stack wins over any font pairing */
+html.font-readable[data-font] {
+  --font-sans: Verdana, Tahoma, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* manual reduce-motion override (in addition to the OS media query) */
+html.al-reduce-motion *,
+html.al-reduce-motion *::before,
+html.al-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* interface-transitions off (SET-07): the Settings → Animations toggle now
+   reaches every page, not just the atlas surfaces that gate on the hooks in
+   Transitions.tsx. App.tsx mirrors the preference onto <html>; this mirrors
+   the blanket reset the manual reduce-motion block above uses (durations
+   collapse to 0.01ms rather than none so transitionend/animationend still
+   fire and JS state machines never stall). */
+html.al-no-transitions *,
+html.al-no-transitions *::before,
+html.al-no-transitions *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html.al-no-transitions .al-atlas-tabpane {
+  animation: none;
+}
+
+/* deuteranopia-safe tissue colors for the inlined diagram SVGs
+   (arteries red→orange, muscles red→tan, veins pushed to strong azure —
+   bone, nerve and brain are desaturated so the legend matches the art) */
+html.al-cb-deutan {
+  --al-diag-art: #f5c26b;
+  --al-diag-art-line: #b35c00;
+  --al-diag-mus: #bfa385;
+  --al-diag-mus-line: #7d5f33;
+  --al-diag-ven: #9fc3f5;
+  --al-diag-ven-line: #1d5fc4;
+  --al-diag-org: #d9b8d0;
+  --al-diag-org-line: #8f5c86;
+  --al-diag-lung: #e0c7de;
+  --al-diag-lung-line: #9c709a;
+  --al-diag-liv: #a68bb5;
+  --al-diag-liv-line: #64497a;
+  --al-diag-bone: #d8d2c4;
+  --al-diag-bone-line: #6f6859;
+  --al-diag-ner: #f2e3b8;
+  --al-diag-ner-line: #8a742c;
+  --al-diag-bra: #d9dde6;
+  --al-diag-bra-line: #56617a;
+}
+
+/* ————— equations (KaTeX) —————
+   The Equation component typesets real LaTeX through KaTeX; its stylesheet
+   ships from node_modules. These rules theme the output to the app's type
+   scale and ensure the math inherits the ink color on every theme. */
+.al-eq {
+  /* the raised equation scale: formulas everywhere (lab bench cards,
+      where-tables, flashcards, calculators, diagrams) ride ~1.18em of their
+      context — the old 1.08em face typeset the math too small to read
+      comfortably at the lab's body sizes */
+  font-size: 1.18em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+/* LAB-AR-01: under the Arabic UI the typeset math stays LTR — the equations
+   and their Latin variables must never mirror with the document */
+[dir='rtl'] .al-eq {
+  direction: ltr;
+}
+/* the math rides the text color, whatever the theme */
+.al-eq .katex {
+  color: inherit;
+  font-size: 1em;
+}
+/* the hidden MathML duplicate must never paint */
+.al-eq .katex-mathml {
+  position: absolute;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 0;
+  border: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+/* the substitution strip under a measurement readout — slightly quieter,
+   still full-size so the substituted numbers stay readable at a glance */
+.al-eq-subst {
+  font-size: 1em;
+  color: var(--ink-soft);
+}
+/* the fitted equation block — the FitEquation component's surface: NEVER a
+   scroll container (the old overflow-x: auto promoted the untouched y axis
+   to auto as well, which is where the stray horizontal AND vertical formula
+   scrollbars came from); long math scales down instead, centered */
+.al-eq-fit {
+  overflow: hidden;
+  max-width: 100%;
+}
+.al-eq-fit .al-eq {
+  max-width: none;
+}
+/* the parse-failure fallback: the raw source in math styling */
+.al-eq .al-eq-raw {
+  font-family: var(--font-eq, ui-monospace, monospace);
+  font-size: 0.95em;
+}
+
+/* ————— diagram text contrast (inline SVG diagrams read these) —————
+   The generated SVGs bake in light-paper fallbacks; per-theme overrides
+   raise small-caption contrast on light themes (WCAG ~5.4:1 instead of 2.9:1)
+   and keep the high-contrast theme truly black-on-white. Dark themes keep
+   the baked fallbacks, which read well against the light diagram plates. */
+[data-theme='paperwhite'],
+[data-theme='clinical'],
+[data-theme='minimal'],
+[data-theme='sepia'],
+[data-theme='arctic'],
+[data-theme='coffee'],
+[data-theme='mono'],
+[data-theme='news'],
+[data-theme='solarized-light'],
+[data-theme='sakura'],
+[data-theme='dune'],
+[data-theme='custom']:not(.dark) {
+  --al-diag-muted: #5c665f;
+}
+[data-theme='contrast'] {
+  --al-diag-muted: #454545;
+  --al-diag-ink: #000000;
+}
+
+/* ————— motion system ————— */
+
+/* ——— the brand mark's heartbeat micro-interaction ———
+   A hover/focus on the brand link gives the specimen heart a gentle
+   two-beat pulse around its own center; the ring carries a soft glow
+   lift. Runs ONLY on interaction (never on load — nothing pulses while
+   the page reads) and yields to every reduce-motion kill-switch below. */
+@keyframes al-brand-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.16);
+  }
+  36% {
+    transform: scale(0.98);
+  }
+  54% {
+    transform: scale(1.1);
+  }
+}
+.al-brand-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+a:hover .al-brand-heart,
+a:focus-visible .al-brand-heart {
+  animation: al-brand-beat 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+a:hover .al-brand-ring {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 55%, transparent));
+}
+
+@keyframes al-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes al-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes al-glow-pulse {
+  0%,
+  100% {
+    box-shadow: var(--glow);
+  }
+  50% {
+    box-shadow: 0 0 34px -6px color-mix(in srgb, var(--primary) 70%, transparent);
+  }
+}
+
+.al-in {
+  animation: al-fade-up 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.al-pop {
+  animation: al-pop 0.3s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.al-glow-hover {
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.al-glow-hover:hover {
+  box-shadow: var(--glow);
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+}
+
+/* dark-theme ambient washes (subtle, above the flat bg color) */
+[data-theme='night'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #3fd0be12, transparent 60%);
+}
+[data-theme='forest'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #7fd98a10, transparent 60%);
+}
+[data-theme='sunset'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #ff9e7a12, transparent 60%);
+}
+[data-theme='ocean'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #35c4ec12, transparent 60%);
+}
+[data-theme='solarized-dark'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #2aa19812, transparent 60%);
+}
+[data-theme='github-dark'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #4ca6ff10, transparent 60%);
+}
+[data-theme='monokai'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #a3d93710, transparent 60%);
+}
+[data-theme='matrix'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #2bd66f16, transparent 60%);
+}
+[data-theme='aurora'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #6ee7d812, transparent 60%), radial-gradient(800px 360px at 85% 0%, #a78bfa10, transparent 55%);
+}
+[data-theme='dracula'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #bd93f912, transparent 60%);
+}
+[data-theme='nord'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #88c0d010, transparent 60%);
+}
+[data-theme='cyberpunk'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #ff2fb314, transparent 60%);
+}
+[data-theme='retro-arcade'] body {
+  background-image: radial-gradient(1000px 420px at 50% -10%, #ffb00014, transparent 60%);
+}
+
+.canvas-host {
+  position: relative;
+  touch-action: none;
+}
+.canvas-host canvas {
+  display: block;
+  outline: none;
+}
+
+/* ——— 3D viewer toolbar cells (atlas 3D pane + physiology labs) ———
+   Unified spacing system: every control sits in ONE equal-height chip
+   (44px) — icon + fixed-width caption + control on a single line — and
+   the toolbar carries a single 8px rhythm, so the wrapped rows stay
+   aligned instead of mixing two-line slider stacks with 32px icon rows
+   at uneven 16/12/8/6px gaps. */
+.al-ctl {
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.al-ctl-caption {
+  width: 5.75rem;
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+/* the auto-width caption variant — cells whose label must NEVER truncate
+   ("Reproductive anatomy" on the body-model switch): the fixed 5.75rem
+   column clipped it to "Reproduct…" behind the segmented buttons. The
+   caption sizes to its content and the chip grows with it; the wrapped
+   toolbar rows keep their shared rhythm through the outer gap. */
+.al-ctl-caption.al-ctl-caption-auto {
+  width: auto;
+  max-width: 11rem;
+  overflow: visible;
+  text-overflow: clip;
+}
+/* the camera pad + action clusters keep the chip frame with tighter
+   horizontal padding (icon buttons carry their own inner padding) */
+.al-ctl-tight {
+  padding-inline: 0.5rem;
+  gap: 0.25rem;
+}
+
+/* the cross-section annotation pins (SEC-ANN-01) — a note/caliper pinned
+   on the live CT-style plane: high-contrast slate plate with the accent
+   spine, kept small so it reads as an annotation, not a label. */
+.al-sec-pin {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--ink) 18%, transparent);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.al-sec-pin.al-sec-caliper {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+
+.al-label {
+  position: absolute;
+  transform: translate(-50%, -140%);
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(4px);
+}
+.al-label.is-active {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+
+.al-diagram [data-struct] {
+  transition:
+    fill 160ms ease,
+    stroke 160ms ease,
+    opacity 160ms ease;
+}
+.al-diagram [data-struct].is-dim {
+  opacity: 0.25;
+}
+.al-diagram [data-struct].is-hot {
+  filter: drop-shadow(0 0 6px var(--primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ——— 3D canvas keyboard focus ——— */
+.al-canvas-keys:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Bootstrap 5.3 theme bridge — the app palette drives Bootstrap's
+   component variables so nav-tabs, pills, buttons, cards, modals and
+   form controls all follow the active AnatoLab theme automatically.
+   ═══════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme] {
+  --bs-primary: var(--primary);
+  --bs-primary-rgb: 14, 143, 134;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--bg);
+  --bs-border-color: var(--line);
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-sm: 0.55rem;
+  --bs-border-radius-lg: 1rem;
+  --bs-link-color: var(--primary);
+  --bs-link-hover-color: color-mix(in srgb, var(--primary) 80%, var(--ink));
+  --bs-focus-ring-color: var(--ring);
+  --bs-font-sans-serif: inherit;
+}
+
+/* Link + list reset, appended INSIDE the bootstrap layer so it lands after
+   Bootstrap's own reboot but still below Tailwind utilities — anchors follow
+   the app palette instead of Bootstrap blue, with NO underline at rest OR
+   on hover (the hover affordance is the colour shift — underlined app-chrome
+   links read as raw browser defaults, not as this app's UX); explicit
+   `underline`/`text-*` utilities keep working on top.
+   (The reboot reads --bs-link-color-rgb, which a per-theme bridge cannot
+   express, so the color is restated here directly.) Classed lists lose the
+   2rem prose indent — in this app every ol/ul with a class is a layout
+   widget carrying its own utilities (pl-*, grid, gap). */
+@layer bootstrap {
+  a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  a:hover {
+    color: color-mix(in srgb, var(--primary) 80%, var(--ink));
+    text-decoration: none;
+  }
+  ul[class],
+  ol[class] {
+    padding-left: 0;
+  }
+  ul[class] {
+    list-style: none;
+  }
+}
+
+/* Bootstrap buttons follow the app palette. */
+.btn {
+  --bs-btn-font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+  transition: all 0.18s ease;
+}
+.btn-primary {
+  --bs-btn-bg: var(--primary);
+  --bs-btn-color: var(--primary-ink);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--primary) 85%, var(--ink));
+  --bs-btn-hover-color: var(--primary-ink);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--primary) 85%, var(--ink));
+  --bs-btn-active-bg: color-mix(in srgb, var(--primary) 78%, var(--ink));
+  --bs-btn-active-color: var(--primary-ink);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--primary) 78%, var(--ink));
+  --bs-btn-disabled-bg: color-mix(in srgb, var(--primary) 55%, var(--line));
+  --bs-btn-disabled-color: var(--primary-ink);
+  --bs-btn-disabled-border-color: transparent;
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--ink-soft);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-bg: var(--surface-2);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-bg: var(--primary-soft);
+  --bs-btn-active-color: var(--primary);
+  --bs-btn-active-border-color: var(--primary);
+}
+.btn-soft,
+.btn-soft-primary {
+  --bs-btn-color: var(--primary);
+  --bs-btn-bg: var(--primary-soft);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: color-mix(in srgb, var(--primary) 50%, var(--ink));
+  --bs-btn-hover-bg: color-mix(in srgb, var(--primary-soft) 92%, var(--primary) 8%);
+  --bs-btn-active-bg: color-mix(in srgb, var(--primary-soft) 60%, var(--primary) 20%);
+  --bs-btn-active-color: color-mix(in srgb, var(--primary) 50%, var(--ink));
+}
+
+/* Explicit hover text colors for every .btn variant (button revision): a
+   hover state that darkens or tints the background must simultaneously
+   carry its accessible ink — never rely on the rest color drifting along.
+   These mirror the --bs-btn-hover-* variables above with plain rules so the
+   pairing is guaranteed even where an engine misses the variable plumbing. */
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  color: var(--primary-ink);
+}
+.btn-outline-secondary:hover {
+  color: var(--ink);
+}
+.btn-soft:hover,
+.btn-soft-primary:hover {
+  color: color-mix(in srgb, var(--primary) 50%, var(--ink));
+}
+.btn-sm {
+  --bs-btn-font-size: 0.75rem;
+}
+
+/* Bootstrap cards, navs, tabs and breadcrumbs on theme surfaces. */
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--line);
+  --bs-card-color: var(--ink);
+  --bs-card-cap-bg: var(--surface-2);
+  --bs-card-cap-color: var(--ink-soft);
+  box-shadow: var(--shadow-sm);
+}
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--line);
+  --bs-nav-tabs-link-active-color: var(--primary);
+  --bs-nav-tabs-link-active-border-color: var(--line) var(--line) var(--surface);
+  --bs-nav-link-color: var(--ink-soft);
+  --bs-nav-link-hover-color: var(--ink);
+  --bs-nav-link-disabled-color: var(--ink-faint);
+}
+.nav-tabs .nav-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: 0.5rem;
+}
+.nav-pills {
+  --bs-nav-pills-border-radius: 999px;
+  --bs-nav-pills-link-active-bg: var(--primary);
+  --bs-nav-pills-link-active-color: var(--primary-ink);
+  /* the real Bootstrap 5.3 variable names — the previous pills-prefixed
+     ones were never read, so pills rested teal and hovered the link mix;
+     ink-soft at rest (6.5:1 on the card surface) and ink on hover (16:1)
+     keep the atlas system pills comfortably past AA in every palette */
+  --bs-nav-link-color: var(--ink-soft);
+  --bs-nav-link-hover-color: var(--ink);
+}
+.nav-pills .nav-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.breadcrumb {
+  --bs-breadcrumb-divider-color: var(--ink-faint);
+  --bs-breadcrumb-item-active-color: var(--ink);
+  --bs-breadcrumb-divider: '›';
+}
+.breadcrumb a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 600;
+}
+.breadcrumb a:hover {
+  color: var(--primary);
+}
+.form-control,
+.form-select {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  font-family: inherit;
+}
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--surface);
+  border-color: var(--primary);
+  color: var(--ink);
+  box-shadow: 0 0 0 0.2rem var(--ring);
+}
+.form-control::placeholder {
+  color: var(--ink-faint);
+}
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2375827a' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+.badge {
+  font-family: inherit;
+}
+.text-bg-primary {
+  background-color: var(--primary) !important;
+  color: var(--primary-ink) !important;
+}
+.modal-content {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+}
+.modal-header,
+.modal-footer {
+  border-color: var(--line);
+}
+.accordion {
+  --bs-accordion-bg: var(--surface);
+  --bs-accordion-border-color: var(--line);
+  --bs-accordion-color: var(--ink);
+  --bs-accordion-active-color: var(--primary);
+  --bs-accordion-active-bg: var(--primary-soft);
+  --bs-accordion-btn-focus-border-color: var(--primary);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem var(--ring);
+  --bs-accordion-btn-color: var(--ink-soft);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Atlas workspace — tab-based layout (Bootstrap tabs + persistent
+   system navigation). Panels: left rail 280px collapsible, main area
+   flexible (min-width 400px), reading panes scroll vertically only.
+   ═══════════════════════════════════════════════════════════════════ */
+.al-atlas-systembar {
+  /* the persistent system selector: one scrollable pill row so all 11
+     systems + Whole Body stay reachable from any system view */
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  overscroll-behavior-x: contain;
+}
+.al-atlas-systembar::-webkit-scrollbar {
+  height: 5px;
+}
+.al-atlas-systembar::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+.al-atlas-systembar .nav-link {
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 0.3rem 0.85rem;
+}
+/* right-edge fade over a horizontally scrolling strip — signals that the
+   row continues instead of reading as a clipped last pill. The gradient
+   reaches the full card surface well before the edge so the last pill
+   dissolves completely rather than being cut mid-word. */
+.al-scrollfade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2.5rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--surface) 55%, transparent) 42%,
+    var(--surface) 88%
+  );
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* main view tabs — icon + label; a single scrollable strip under 520px
+   (wrapping made rows of uneven widths that read as misalignment) */
+.al-atlas-viewtabs .nav-link {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .al-atlas-viewtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .al-atlas-viewtabs::-webkit-scrollbar {
+    display: none;
+  }
+  .al-atlas-viewtabs .nav-link {
+    flex: 0 0 auto;
+  }
+}
+.al-atlas-tabpane {
+  /* Task 1: reading panes flow to their natural height — the PAGE owns the
+     vertical scrollbar. No inner overflow-y, no min-height traps. Only the
+     3D model pane (which owns a definite canvas height) clips its content. */
+  overflow: visible;
+  /* slim, themed scrollbar for the panes that opt into intentional internal
+     scrolling (the 3D pane and its fallback) — Firefox via scrollbar-color,
+     the rest via the ::-webkit rules below */
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) var(--surface-2);
+}
+/* the 3D model pane is the ONE pane with a definite height — it clips its
+   canvas edges and may scroll its fallback content internally */
+.al-atlas-tabpane-3d {
+  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Tab-fix: the 3D pane carries Tailwind's unlayered `flex` utility, which
+   outranks Bootstrap's LAYERED `.tab-content > .tab-pane { display:none }`
+   (layer(bootstrap) loses to any unlayered rule) — so the model pane stayed
+   on top of every reading tab and the 2D Diagram / Real Figures / Details /
+   Clinical panes never became visible. This unlayered, higher-specificity
+   rule restores the Bootstrap tab contract for the 3D pane specifically:
+   no `.active` → hidden, exactly like every other pane. */
+.tab-content > .al-atlas-tabpane-3d.tab-pane:not(.active) {
+  display: none;
+}
+.al-atlas-tabpane::-webkit-scrollbar {
+  width: 6px;
+}
+.al-atlas-tabpane::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+.al-atlas-tabpane::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
+}
+.al-atlas-tabpane::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+/* a keyboard-focused pane keeps its own card radius — the global
+   :focus-visible rule would otherwise flatten it to the smaller app-wide
+   radius while the focus ring hugs the pane. */
+.al-atlas-tabpane:focus-visible {
+  border-radius: 1rem;
+}
+.al-atlas-tabpane > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* tab transition — spec choreography: 200 ms fade + subtle scale pop */
+@keyframes al-tabpane-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.al-atlas-tabpane {
+  animation: al-tabpane-in 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.al-reduce-motion .al-atlas-tabpane {
+  animation: none;
+}
+/* long anatomy terms must wrap, never push a horizontal scrollbar */
+.al-atlas-reading {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+.al-atlas-reading img,
+.al-atlas-reading svg,
+.al-atlas-reading video,
+.al-atlas-reading table {
+  max-width: 100%;
+}
+.al-atlas-reading pre,
+.al-atlas-reading code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.al-atlas-reading table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Real-figure / real-diagram viewer — pan & zoom stage. The stage
+   clips (overflow hidden), the artwork transforms inside it.
+   ═══════════════════════════════════════════════════════════════════ */
+.al-figstage {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background:
+    repeating-conic-gradient(color-mix(in srgb, var(--surface-2) 72%, transparent) 0% 25%, transparent 0% 50%) 0 / 22px 22px,
+    var(--surface-2);
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+}
+.al-figstage canvas,
+.al-figstage img {
+  max-width: none;
+  -webkit-user-drag: none;
+}
+.al-figstage.is-grabbing {
+  cursor: grabbing !important;
+}
+.al-figstage.is-grabbing * {
+  cursor: grabbing !important;
+}
+
+/* zoom badge overlaying the stage */
+.al-figzoom {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 3;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+/* ——— the virtual-microscopy stage (HST-01) —————————————————
+   The HistologyViewer's plate reads like a real microscope: a dark field
+   stage behind the artwork, so the thin histologic section sits against
+   the lighting of a real slide deck — and the promoted fullscreen pane
+   shares the figure console's behavior. */
+.al-histopane:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  padding: 1rem 1.25rem 1.5rem;
+  overflow: hidden;
+}
+.al-histo-stage {
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 60%),
+    #0c1210;
+}
+.al-histo-stage img {
+  border-radius: 2px;
+}
+
+/* ——— TRUE OS-fullscreen for the 2D study stages ————————————————
+   The Fullscreen API promotes the pane wrapper (.al-figpane — the shared
+   toolbar + stage + credit chrome of RealDiagramPane / FigureViewer /
+   the legacy SVG viewer) or the graph card (.al-graph-card) onto the whole
+   screen. The promoted element paints the app surface behind its content,
+   and the pan/zoom stage abandons its inline dynamic height for the full
+   viewport (the stage's ResizeObserver re-fits the artwork live) — one
+   mounted stage, zoom and pan preserved, no 1140px modal ceiling.
+   The bottom padding carries the control rows' breathing room: the
+   zoom/export consoles never touch the bottom edge of the screen. */
+.al-figpane:fullscreen,
+.al-graph-card:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  padding: 1rem 1.25rem 1.5rem;
+  overflow: hidden;
+}
+
+/* the shared control console under a fullscreen stage — the zoom/export
+   toolbar every figure, diagram and graph carries. The generous bottom
+   padding keeps the buttons clear of the screen's bottom edge in
+   fullscreen (and reads as balanced breathing room inline). */
+.al-stage-console {
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem auto 0.75rem;
+  max-width: max-content;
+  border-radius: 999px;
+}
+.al-figpane:fullscreen .al-stage-console,
+.al-graph-card:fullscreen .al-stage-console {
+  padding-bottom: 0.5rem;
+  margin-bottom: 0;
+}
+.al-figpane:fullscreen .al-figstage,
+.al-graph-card:fullscreen .al-lab-graphbody {
+  flex: 1 1 auto;
+  height: auto;
+  max-height: none;
+}
+.al-figpane:fullscreen .al-figstage {
+  min-height: 0;
+}
+.al-graph-card:fullscreen {
+  border-radius: 0;
+  border: none;
+}
+.al-figpane:fullscreen .al-svg-frame {
+  height: auto;
+  flex: 1 1 auto;
+  max-height: none;
+}
+/* the legacy SVG viewer parks its frame inside a .p-3 body wrapper — that
+   wrapper must carry the growth too, or the frame never sees the space */
+.al-figpane:fullscreen > .p-3 {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+.al-figpane:fullscreen > .p-3 > .al-svg-frame {
+  flex: 1 1 auto;
+}
+.al-figpane:fullscreen .d-flex,
+.al-figpane:fullscreen .flex {
+  flex-shrink: 0;
+}
+
+/* hotspot pins on real diagrams — clickable labeled regions */
+.al-hotspot {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 26%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: grid;
+  place-items: center;
+}
+.al-hotspot::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.al-hotspot:hover,
+.al-hotspot:focus-visible,
+.al-hotspot.is-active {
+  transform: translate(-50%, -50%) scale(1.28);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 30%, transparent);
+  outline: none;
+}
+.al-hotspot .al-hotspot-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.al-hotspot:hover .al-hotspot-tip,
+.al-hotspot:focus-visible .al-hotspot-tip,
+.al-hotspot.is-active .al-hotspot-tip {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Skeleton loading system (Task 11) — shimmer atoms, gate layers,
+   cross-fades, error skeletons. Every skeleton is visually distinct
+   from real content: flat gray tones, shimmer sweep, no readable text.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* the shimmer atom every skeleton is built from */
+.al-skel {
+  position: relative;
+  display: block;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--ink) 9%, var(--surface-2));
+  overflow: hidden;
+  animation: al-skel-shimmer 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.al-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--surface) 72%, transparent),
+    transparent
+  );
+  animation: al-skel-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes al-skel-shimmer {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+@keyframes al-skel-sweep {
+  to { transform: translateX(100%); }
+}
+
+/* line-shaped atoms */
+.al-skel-line {
+  height: 0.875rem;
+  border-radius: 999px;
+}
+
+/* image placeholder — reserves the aspect-ratio footprint */
+.al-skel-img {
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface-2);
+}
+
+/* canvas placeholder — the 3D/2D viewer field */
+.al-skel-canvas {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  background: var(--surface-2);
+}
+/* ——— Tailwind's layered position utilities must beat the skeleton chrome ———
+   The unlayered al-skel / al-skel-canvas primitives set position: relative,
+   which outranks Tailwind's LAYERED utilities (the same cascade trap the
+   sticky fix below documents). The compact overlay variant passes
+   `absolute inset-0` (the atlas 3D pane's loading word + container) but kept
+   rendering as an in-flow auto-height box pinned to the pane's TOP — the
+   label and its container were never centered. Every absolute utility
+   riding the skeleton chrome wins here, so the overlay truly covers the
+   pane and its `grid place-items-center` centers the word both ways. */
+.al-skel:is(.absolute, [class*=":absolute"]),
+.al-skel-canvas:is(.absolute, [class*=":absolute"]) {
+  position: absolute;
+}
+
+/* determinate progress track inside skeletons */
+.al-skel-progress {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+/* the gate board — skeleton / error / content stack in ONE grid cell so
+   the cross-fade never reflows the layout; the skeleton sits ABOVE the
+   content until its fade-out completes */
+.al-skelgate {
+  display: grid;
+}
+.al-skel-layer,
+.al-skel-error {
+  grid-area: 1 / 1;
+  z-index: 2;
+}
+.al-content-reveal {
+  grid-area: 1 / 1;
+  z-index: 1;
+  animation: al-content-pop 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* the skeleton's exit — fades (and hides) over 300 ms */
+.al-skel-fade-out {
+  animation: al-skel-out 300ms ease forwards;
+}
+@keyframes al-skel-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* the content entrance — fade plus a subtle pop */
+.al-content-in {
+  opacity: 0;
+}
+.al-content-in.al-content-play {
+  animation: al-content-pop 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  will-change: transform, opacity;
+}
+@keyframes al-content-pop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the error skeleton — a red-tinted placeholder with a retry affordance */
+.al-skel-error {
+  background: color-mix(in srgb, var(--bs-danger, #dc3545) 7%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--bs-danger, #dc3545) 26%, var(--line));
+}
+
+/* the tab-activation gate overlay — appears over the pane, fades out */
+.al-tabgate {
+  animation: al-fade-up 0.18s ease both;
+}
+
+/* the stage decode-skeleton overlay (shared by PanZoomStage + DynamicImage) */
+.al-stage-skel {
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  backdrop-filter: blur(1px);
+}
+
+/* dynamic-height stages reserve smooth height transitions */
+.al-stage-dynamic {
+  /* will-change is intentionally NOT set permanently — the browser
+     promotes the layer during the height transition on its own */
+}
+
+/* DynamicImage wrapper — letterbox band, keyboard focus ring */
+.al-dynimg {
+  touch-action: pan-y;
+}
+.al-dynimg:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+.al-dynimg-img {
+  background: var(--surface-2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Transition polish (Task 13) — sliding tab indicator + tree collapse
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* the active tab button hosts the shared-layout underline */
+.al-atlas-viewtabs .nav-link {
+  position: relative;
+}
+.al-tabindicator {
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  bottom: -1px;
+  height: 2.5px;
+  border-radius: 999px 999px 0 0;
+  background: var(--primary);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* tree group collapse — smooth height via grid-template-rows */
+.al-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.al-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.al-collapse > .al-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ——— the selection-flash pulse on tree/explorer rows ———————————————
+   the pick flash (EXP-16): a BACKGROUND-ONLY pulse — the old inset
+   box-shadow ring read as an outline around the row, the very treatment
+   the selected state just dropped; the flash now breathes the same
+   primary tint the selected row carries, fading to transparent, so
+   every pixel stays INSIDE the row's own rounded box. */
+@keyframes al-row-flash-kf {
+  0% {
+    background-color: color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+  60% {
+    background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.al-row-flash {
+  animation: al-row-flash-kf 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  border-radius: 0.75rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Reduced motion — the manual toggle AND the OS media query both kill
+   every animation introduced above.
+   ═══════════════════════════════════════════════════════════════════ */
+html.al-reduce-motion .al-skel,
+html.al-reduce-motion .al-skel::after,
+html.al-reduce-motion .al-content-in,
+html.al-reduce-motion .al-content-reveal,
+html.al-reduce-motion .al-skel-fade-out,
+html.al-reduce-motion .al-tabgate,
+html.al-reduce-motion .al-collapse,
+html.al-reduce-motion .al-row-flash,
+html.al-reduce-motion .al-atlas-tabpane {
+  animation: none !important;
+  transition: none !important;
+}
+html.al-reduce-motion .al-skel-progress span {
+  transition: none !important;
+}
+html.al-reduce-motion .al-content-in,
+html.al-reduce-motion .al-content-reveal {
+  opacity: 1;
+}
+html.al-reduce-motion .al-skel-fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-skel,
+  .al-skel::after,
+  .al-content-in,
+  .al-content-reveal,
+  .al-skel-fade-out,
+  .al-tabgate,
+  .al-collapse,
+  .al-row-flash,
+  .al-atlas-tabpane {
+    animation: none !important;
+    transition: none !important;
+  }
+  .al-skel-progress span {
+    transition: none !important;
+  }
+  .al-content-in,
+  .al-content-reveal {
+    opacity: 1;
+  }
+  .al-skel-fade-out {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Persistent structure pins (Bug 5 fix) — small always-on labels for the
+   visible scene while the Labels toggle is ON; the toolbar count/selection
+   chips mirror the live pin pool.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* the persistent pin — smaller and quieter than the hover/selection label */
+.al-label-pin {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  color: var(--ink-soft);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 55%, transparent);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 14%, transparent);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: al-label-pin-in 180ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+/* the 6px leader dot that anchors the pin to its structure */
+.al-label-pin::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  vertical-align: middle;
+  transform: translateY(-0.5px);
+}
+
+/* hover affordance — the pin brightens toward the hover label's look */
+.al-label-pin:hover {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+/* the subtle scale-in entrance — the standalone `scale` property composes
+   with the CSS2DRenderer's inline `transform`, so the pin never jumps away
+   from its projected anchor mid-animation */
+@keyframes al-label-pin-in {
+  from { opacity: 0; scale: 0.86; }
+  to { opacity: 1; scale: 1; }
+}
+
+/* the manual reduced-motion toggle settles the pin instantly */
+html.al-reduce-motion .al-label-pin {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* the OS reduced-motion preference settles the pin instantly too */
+@media (prefers-reduced-motion: reduce) {
+  .al-label-pin {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ————— interactive flow diagrams (React Flow process graphs) —————
+   The physiology process charts (clotting cascade, reflex arcs, …) render
+   as real interactive node graphs. Every colour rides the theme tokens so
+   all 20 themes, light and dark, stay legible without per-theme rules. */
+.al-flow {
+  --al-flow-node-bg: var(--surface);
+  --al-flow-edge: var(--line-strong);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  border-radius: 0.75rem;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+/* the engine surface: react-flow's defaults are hard-coded white — retint */
+.al-flow .react-flow {
+  background: transparent;
+  font-family: inherit;
+}
+.al-flow .react-flow__pane {
+  cursor: grab;
+}
+.al-flow .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+/* the node card — a compact themed chip with a kind-tinted left rail */
+.al-flow-node-wrap {
+  transition: opacity 200ms ease;
+}
+.al-flow-node-wrap.is-dim .al-flow-node {
+  opacity: 0.32;
+}
+.al-flow-node-wrap.is-hot .al-flow-node {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent),
+    var(--al-glow, 0 6px 18px -8px color-mix(in srgb, var(--primary) 55%, transparent));
+}
+.al-flow-node {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem 0.65rem 0.5rem 0.8rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--line-strong);
+  background: var(--al-flow-node-bg);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+  text-align: left;
+  position: relative;
+}
+/* the kind rail — a coloured strip on the card's leading edge */
+.al-flow-node::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.3rem;
+  border-radius: 0.7rem 0 0 0.7rem;
+  background: var(--al-flow-kind, var(--primary));
+  opacity: 0.9;
+}
+.al-flow-node-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.al-flow-node-sub {
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-faint);
+}
+.al-flow-node-clickable {
+  cursor: pointer;
+}
+.al-flow-node-clickable:hover {
+  border-color: var(--primary);
+}
+.al-flow-node-selected {
+  border-color: var(--primary);
+}
+/* kind palettes — each tints only the rail + a faint wash, keeping text ink */
+.al-flow-node-kind-event { --al-flow-kind: var(--amber); background: color-mix(in srgb, var(--amber-soft) 45%, var(--surface)); }
+.al-flow-node-kind-process { --al-flow-kind: var(--primary); background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface)); }
+.al-flow-node-kind-factor { --al-flow-kind: #8f5c86; background: color-mix(in srgb, #d9b8d0 30%, var(--surface)); }
+.al-flow-node-kind-signal { --al-flow-kind: var(--amber); background: color-mix(in srgb, #f2e3b8 25%, var(--surface)); }
+.al-flow-node-kind-structure { --al-flow-kind: var(--primary); background: color-mix(in srgb, var(--primary-soft) 25%, var(--surface)); }
+.al-flow-node-kind-outcome { --al-flow-kind: var(--accent); background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+.al-flow-node-kind-state { --al-flow-kind: var(--ink-faint); background: var(--surface-2); }
+.al-flow-node-kind-control { --al-flow-kind: #56617a; background: color-mix(in srgb, #d9dde6 30%, var(--surface)); }
+/* edges — the flow animations run unless motion is reduced */
+.al-flow .react-flow__edge.al-flow-edge-flow path {
+  stroke: var(--primary);
+  stroke-width: 1.8;
+}
+.al-flow .react-flow__edge.al-flow-edge-stimulate path {
+  stroke: var(--primary);
+  stroke-width: 2.4;
+}
+.al-flow .react-flow__edge.al-flow-edge-inhibit path {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 0;
+}
+.al-flow .react-flow__edge.al-flow-edge-leak path {
+  stroke: var(--amber);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 5;
+}
+.al-flow .react-flow__edge.al-flow-edge-sense path {
+  stroke: var(--ink-faint);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 4;
+}
+.al-flow-edge-label {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+  background: color-mix(in srgb, var(--bg-soft) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 0.35rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+/* the engine controls + minimap, retinted to the app chrome */
+.al-flow .react-flow__controls {
+  border-radius: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+/* the focus-selection glyph — a crosshair dot drawn purely in CSS so the
+   graph console needs no extra icon import */
+.al-flow-focus-glyph {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.6px solid currentColor;
+  border-radius: 999px;
+  position: relative;
+}
+.al-flow-focus-glyph::before,
+.al-flow-focus-glyph::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.al-flow-focus-glyph::before {
+  left: 50%;
+  top: -0.28rem;
+  width: 1.6px;
+  height: 0.24rem;
+  transform: translateX(-50%);
+}
+.al-flow-focus-glyph::after {
+  left: 50%;
+  bottom: -0.28rem;
+  width: 1.6px;
+  height: 0.24rem;
+  transform: translateX(-50%);
+}
+.al-flow .react-flow__controls-button {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  width: 1.55rem;
+  height: 1.55rem;
+}
+.al-flow .react-flow__controls-button svg {
+  fill: currentColor;
+}
+.al-flow .react-flow__controls-button:hover {
+  background: var(--surface-2);
+}
+.al-flow .react-flow__minimap {
+  border-radius: 0.6rem;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--surface) !important;
+}
+.al-flow .react-flow__minimap svg {
+  color: var(--ink-faint);
+}
+.al-flow .react-flow__minimap-mask {
+  fill: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+.al-flow .react-flow__minimap .al-flow-mm {
+  fill: var(--primary);
+  opacity: 0.75;
+  stroke: none;
+}
+.al-flow .react-flow__minimap .al-flow-mm-event { fill: var(--amber); }
+.al-flow .react-flow__minimap .al-flow-mm-factor { fill: #8f5c86; }
+.al-flow .react-flow__minimap .al-flow-mm-signal { fill: var(--amber); }
+.al-flow .react-flow__minimap .al-flow-mm-structure { fill: var(--primary); }
+.al-flow .react-flow__minimap .al-flow-mm-outcome { fill: var(--accent); }
+.al-flow .react-flow__minimap .al-flow-mm-state { fill: var(--ink-faint); }
+.al-flow .react-flow__minimap .al-flow-mm-control { fill: #56617a; }
+/* motion discipline: the dash-flow animation and fit transitions stop */
+.al-flow-reduced .react-flow__edge path {
+  animation: none !important;
+  stroke-dasharray: none !important;
+  transition: none !important;
+}
+.al-flow-reduced .react-flow__edge.al-flow-edge-leak path,
+.al-flow-reduced .react-flow__edge.al-flow-edge-sense path {
+  stroke-dasharray: 6 5 !important;
+}
+html.al-reduce-motion .al-flow .react-flow__edge path {
+  animation: none !important;
+}
+/* the attribution badge keeps the theme readable */
+.al-flow .react-flow__attribution {
+  background: var(--surface);
+  color: var(--ink-faint);
+  border-radius: 0.5rem 0 0 0;
+}
+/* the legend swatches mirror the minimap kind fills */
+.al-flow-swatch {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  background: var(--primary);
+}
+.al-flow-swatch-event { background: var(--amber); }
+.al-flow-swatch-factor { background: #8f5c86; }
+.al-flow-swatch-signal { background: var(--amber); }
+.al-flow-swatch-structure { background: var(--primary); }
+.al-flow-swatch-outcome { background: var(--accent); }
+.al-flow-swatch-state { background: var(--ink-faint); }
+.al-flow-swatch-control { background: #56617a; }
+/* the edge anchors on custom nodes — invisible, never interactive */
+.al-flow-handle {
+  width: 0.25rem;
+  height: 0.25rem;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Physiology lab — the advanced instrument theme (Watch + Lab studio)
+   ═══════════════════════════════════════════════════════════════════
+   One visual language for the whole physiology lab built from the theme
+   variables, so all 13 palettes (plus custom) render it correctly:
+   a blueprint-grid workbench behind the page, engraved hairline ridges on
+   every panel, an instrument bezel with corner reticles around the live
+   3D stage, a glass transport deck for the Watch walkthrough, compact
+   rail/chip/readout primitives for the Lab studio, and live-state glows
+   that stay subtle on light themes and luminescent on dark ones. Every
+   primitive owns its own compact box metrics (the .al-ctl contract), so
+   the lab reads as one precision instrument instead of stacked cards —
+   and none of it relies on extra paddings or margins: the scale here is
+   deliberately tighter (4/10/14px rhythm) than the app default.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ——— the workbench shell — the lab page's blueprint backdrop ———
+   A fine engineering grid under the whole lab surface (visible in the
+   gaps between panels), a micro-dot calibration layer for depth, plus a
+   faint primary ambience at the top edge and a quiet vignette that focuses
+   the instrument column. All layers derive from --line / --primary, so
+   dark themes get their own quiet grid and the high-contrast theme stays
+   paper-clean. */
+.al-lab-shell {
+  background-image:
+    radial-gradient(1100px 300px at 50% -8%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 72%),
+    radial-gradient(1400px 900px at 50% 120%, color-mix(in srgb, var(--ink) 3%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--primary) 22%, transparent) 1px, transparent 1.2px),
+    linear-gradient(color-mix(in srgb, var(--line) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 42%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, 130px 130px, 26px 26px, 26px 26px;
+  background-position: 0 0, 0 0, -1px -1px, 0 -1px, -1px 0;
+}
+/* the high-contrast palette keeps a clean sheet — its grid would read as noise. */
+[data-theme="contrast"] .al-lab-shell {
+  background-image: none;
+}
+
+/* ——— engraved hairline ridges — the panels' signature top edge ———
+   A gradient rule that fades in from the left and out to the right,
+   replacing the flat 1px strips with an instrument-grade edge. */
+.al-lab-ridge {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 72%, transparent) 34%,
+    color-mix(in srgb, var(--accent) 55%, transparent) 78%,
+    transparent
+  );
+}
+
+/* ——— lab panels — engraved chrome with a hover lift ———
+   The lab's card contract: surface + hairline border + the engraved top
+   hairline, a theme-true hover (border mixes toward primary, a soft inner
+   sheen, dark themes add their glow) and a 1px lift that reduce-motion
+   collapses away. */
+.al-lab-card {
+  position: relative;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--primary) 2.5%, transparent), transparent 3.5rem),
+    var(--surface);
+  box-shadow:
+    0 1px 2px rgb(16 24 16 / 0.05),
+    0 2px 8px -4px rgb(16 24 16 / 0.06),
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 80%, white 4%);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.al-lab-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 62%, transparent) 26%,
+    color-mix(in srgb, var(--accent) 42%, transparent) 62%,
+    transparent 94%
+  );
+  pointer-events: none;
+}
+.al-lab-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
+  box-shadow: var(--shadow-lift), var(--glow);
+  transform: translateY(-1px);
+}
+html.al-reduce-motion .al-lab-card,
+html.al-no-transitions .al-lab-card {
+  transition: none;
+  transform: none;
+}
+/* ——— sticky utilities must beat the card chrome ———
+   The al-lab-card chrome sets position: relative (its ::before ridge
+   anchors to it). Unlayered custom CSS outranks Tailwind's LAYERED
+   utilities, so an xl:sticky card (the bench sliders, the scenario case
+   ledger) silently kept position: relative — the sticky never engaged
+   and the top offset pushed the card down instead. Any sticky utility
+   riding one of the positioned chrome classes wins here. */
+.al-lab-card:is(.sticky, [class*=":sticky"]),
+.al-lab-rail:is(.sticky, [class*=":sticky"]),
+.al-case-row:is(.sticky, [class*=":sticky"]),
+.al-lab-head:is(.sticky, [class*=":sticky"]) {
+  position: sticky;
+}
+
+/* ——— the transport deck — the Watch view's glass console ———
+   The MiniPlayer rides on a translucent, saturating glass panel with a
+   gradient edge, the app's lift shadow; the class owns the console optics
+   only (the markup keeps its layout utilities). */
+.al-lab-deck {
+  box-shadow:
+    var(--shadow-lift),
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 70%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 6%, transparent);
+  backdrop-filter: blur(16px) saturate(1.18);
+  -webkit-backdrop-filter: blur(16px) saturate(1.18);
+}
+/* the deck's live sweep — a soft light bar travelling the ridge while a
+   run is playing; it stops (opacity 0) when the run pauses/ends. */
+.al-lab-deck.is-playing .al-lab-ridge {
+  position: relative;
+  overflow: hidden;
+}
+.al-lab-deck.is-playing .al-lab-ridge::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 18%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 90%, white 10%), transparent);
+  filter: blur(1px);
+  animation: al-lab-sweep 3.4s linear infinite;
+}
+
+/* ——— the instrument stage — the live 3D viewport's bezel ———
+   An inset frame plus corner reticles over the canvas (never blocking
+   pointer events), so the model reads as watched through a scope. */
+.al-lab-stage {
+  position: relative;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-strong) 65%, transparent);
+}
+.al-lab-stage::before,
+.al-lab-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  width: 14px;
+  height: 14px;
+  border: 0 solid color-mix(in srgb, var(--primary) 70%, transparent);
+  pointer-events: none;
+}
+.al-lab-stage::before {
+  top: 10px;
+  left: 10px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 4px;
+}
+.al-lab-stage::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-bottom-right-radius: 4px;
+}
+
+/* ——— the studio section header banner — an instrument faceplate ———
+   The running banner of each Lab studio section: the engraved hairline,
+   a ruler-tick edge under the icon chip, and compact 10/14px metrics —
+   the padding carries real breathing room above the title block and a
+   3.5rem minimum height, with the title block centered vertically on
+   every studio tab (flex + align-items center), so the header reads as a
+   balanced faceplate instead of a hairline-thin bar whose text hugs the
+   top edge. */
+.al-lab-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--primary) 3%, transparent), transparent 2.5rem),
+    var(--surface);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 0.875rem 0.875rem;
+  min-height: 3.5rem;
+  align-content: center;
+}
+.al-lab-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 55%, transparent) 30%,
+    transparent 90%
+  );
+  pointer-events: none;
+}
+/* the ruler ticks — a fine measurement edge riding under the banner. */
+.al-lab-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--line-strong) 80%, transparent) 1px, transparent 1px);
+  background-size: 9px 100%;
+  opacity: 0.55;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* ——— the rail — the studio's vertical navigation ———
+   The sticky sidebar of the Lab studio (and the Watch view's step
+   timeline): a compact surface with an engraved hairline; the entries
+   below carry their own active instrumentation. */
+.al-lab-rail {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 0.375rem;
+}
+.al-lab-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 50%, transparent) 30%,
+    transparent 90%
+  );
+  pointer-events: none;
+}
+/* a rail entry — compact metrics, the accent side-bar on the running
+   section, and a soft live-dot for its instrument glow. */
+.al-lab-railbtn {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 0.625rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: left;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.al-lab-railbtn:hover {
+  background: color-mix(in srgb, var(--bg-soft) 72%, transparent);
+  color: var(--ink);
+}
+.al-lab-railbtn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.al-lab-railbtn.is-active {
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
+  color: color-mix(in srgb, var(--primary) 58%, var(--ink));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+/* the accent side-bar of the running entry — the vertical-tab language
+   the settings dialog already speaks, drawn by CSS instead of markup. */
+.al-lab-railbtn::before {
+  content: "";
+  position: absolute;
+  left: -0.375rem;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.al-lab-railbtn.is-active::before {
+  opacity: 1;
+}
+/* the live dot — a quiet pulse marking the running instrument. */
+.al-lab-railbtn.is-active::after {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+  animation: al-lab-pulse 2.2s ease-in-out infinite;
+}
+/* entries carrying a count chip suppress the dot — the active-styled
+   chip already marks the running instrument, and a dot would overlap it. */
+.al-lab-railbtn.has-count.is-active::after {
+  display: none;
+}
+
+/* ——— the segmented view switch — Watch / Lab studio ———
+   The lab's two views as one compact instrument switch: a sunken etched bed
+   that hugs its self-sized pills (real margins between the items and the
+   bed's edges — the items never stretch to fill the bar), and a CRISP
+   active state on the live view — primary-tinted fill, an inset ring and
+   the accent underline — so the running view is unmistakable at a glance. */
+.al-lab-switch {
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--bg-soft) 88%, transparent);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.05),
+    inset 0 0 0 1px color-mix(in srgb, var(--surface) 60%, transparent);
+}
+.al-lab-switch [data-slot="tabs-trigger"] {
+  position: relative;
+}
+/* the running view — the page renders its own content (no TabsContent), so
+   Radix never flips data-state to active on these triggers; the running
+   pill carries the EXPLICIT .al-lab-switch-on class instead. */
+.al-lab-switch [data-slot="tabs-trigger"].al-lab-switch-on,
+.al-lab-switch [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--primary-soft);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 38%, transparent),
+    0 1px 2px rgb(16 24 16 / 0.08);
+}
+.al-lab-switch [data-slot="tabs-trigger"].al-lab-switch-on::after,
+.al-lab-switch [data-slot="tabs-trigger"][data-state="active"]::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0.1875rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+/* ——— lab chips — the compact pill primitive ———
+   One compact chip for chapters, scenarios and stations: 4/10px metrics,
+   hairline border, and hover that draws toward the primary. */
+.al-lab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.al-lab-chip:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+  color: var(--primary);
+}
+.al-lab-chip.is-active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 78%, var(--accent)));
+  color: var(--primary-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.al-lab-chip.is-done {
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  background: color-mix(in srgb, var(--primary-soft) 60%, transparent);
+  color: var(--primary);
+}
+
+/* ——— measurement readouts — the instrument cells ———
+   Each computed readout is an al-lab-card with the readout MODIFIER: a
+   quiet top accent band, tabular numerals and an inset gauge tint. The
+   modifier owns NO padding / border / background of its own — the card
+   chrome and the Tailwind metrics provide them, so the cells compose
+   cleanly inside any surface. */
+.al-lab-readout {
+  position: relative;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 55%, transparent), transparent 2.75rem),
+    var(--surface);
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.03);
+}
+.al-lab-readout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  width: 2.25rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  opacity: 0.75;
+}
+
+/* ——— the lab bench — the parameter workbench face ———
+   A faint ruler backdrop under the slider rows, reading as a calibration
+   strip behind the controls. */
+.al-lab-bench {
+  position: relative;
+}
+.al-lab-bench::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--primary) 45%, transparent) 1px, transparent 1px);
+  background-size: 11px 100%;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  pointer-events: none;
+}
+
+/* ——— inset panels — nested instrument faces ——— */
+.al-lab-inset {
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.03);
+}
+
+/* ——— Bootstrap control clusters on the lab theme ———
+   Real Bootstrap components (btn-groups riding .btn-soft) with the
+   bridge's palette and lab-tight metrics: the transport, the frame
+   stepper and the speed ladder all become compact Bootstrap controls. */
+.al-lab-ctl .btn-group > .btn {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.al-lab-ctl .btn-group > .btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.al-lab-ctl .btn-soft {
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-padding-y: 0.3125rem;
+  --bs-btn-border-radius: 0.55rem;
+}
+.al-lab-ctl .btn-soft.active {
+  --bs-btn-bg: var(--primary);
+  --bs-btn-color: var(--primary-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+/* ——— the live-state keyframes ——— */
+/* the ridge sweep: a light bar crossing the deck's top edge. */
+@keyframes al-lab-sweep {
+  from {
+    left: -14%;
+  }
+  to {
+    left: 112%;
+  }
+}
+/* the live dot: a quiet two-phase pulse. */
+@keyframes al-lab-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 14%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+}
+/* motion discipline: the lab's decorative animations stop under the
+   accessibility toggles (and the OS-level preference). */
+html.al-reduce-motion .al-lab-deck.is-playing .al-lab-ridge::after,
+html.al-no-transitions .al-lab-deck.is-playing .al-lab-ridge::after,
+html.al-reduce-motion .al-lab-railbtn.is-active::after,
+html.al-no-transitions .al-lab-railbtn.is-active::after {
+  animation: none;
+}
+/* the brand mark's heartbeat yields to the same motion discipline */
+html.al-reduce-motion .al-brand-heart,
+html.al-no-transitions .al-brand-heart {
+  animation: none !important;
+}
+
+/* ════════ the dynamic card shelf (Muuri) ════════ */
+/* The Formulas / Calculators shelves reflow through Muuri: items keep
+   their OWN size when one card expands, and the closed neighbours glide
+   around it into the freed space. Widths ride the density classes; the
+   8px item margins become the gutters (Muuri accounts for margins when
+   packing, and sets the container height itself). */
+.al-muuri {
+  position: relative;
+  /* the bed the absolutely-positioned items are packed into */
+  min-height: 4rem;
+}
+.al-muuri > .muuri-item {
+  position: absolute;
+  display: block;
+  margin: 0.5rem;
+  z-index: 1;
+  /* the card inside fills its slot; the wrapper only positions */
+  width: calc(100% - 1rem);
+}
+.al-muuri-d2 > .muuri-item {
+  width: calc(50% - 1rem);
+}
+.al-muuri-d3 > .muuri-item {
+  width: calc(33.3333% - 1rem);
+}
+@media (max-width: 47.99rem) {
+  .al-muuri-d2 > .muuri-item,
+  .al-muuri-d3 > .muuri-item {
+    width: calc(100% - 1rem);
+  }
+}
+@media (min-width: 48rem) and (max-width: 89.99rem) {
+  .al-muuri-d3 > .muuri-item {
+    width: calc(50% - 1rem);
+  }
+}
+/* the hidden state must keep the item out of interaction */
+.al-muuri > .muuri-item.muuri-hidden {
+  display: none;
+}
+
+/* ════════ scenario case rows (the case ledger) ════════ */
+/* One authored scenario = one case row on the ledger: hairline frame, the
+   accent side-bar + soft fill on the armed case, answered cases tinted by
+   their verdict. The row owns NO padding of its own beyond what the
+   markup's compact metrics give it, so the ledger reads as one instrument
+   list instead of a grid of loose cards. */
+.al-case-row {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--primary) 2%, transparent), transparent 2rem),
+    var(--surface);
+  box-shadow: 0 1px 2px rgb(16 24 16 / 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.al-case-row:hover {
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--line));
+  box-shadow: var(--shadow-lift);
+}
+.al-case-row:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+/* the armed case — the accent side-bar (the rail's vertical-tab language)
+   plus the outlined glow, so the running case reads instantly */
+.al-case-row.is-armed {
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--primary) 6%, transparent), transparent 2.5rem),
+    var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent), var(--shadow-lift);
+}
+.al-case-row.is-armed::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.al-case-row.is-right {
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  background: color-mix(in srgb, var(--primary-soft) 45%, transparent);
+}
+.al-case-row.is-wrong {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 35%, transparent);
+}
+html.al-reduce-motion .al-case-row,
+html.al-no-transitions .al-case-row {
+  transition: none;
+}
+
+/* ════════ the themed SweetAlert2 channel ════════ */
+/* Every lab dialog (scenario verdicts, self-check scores, the reset
+   confirmation) renders through swal.ts's mixin with these classes — the
+   popup derives its whole look from the app's theme variables, so light,
+   dark and contrast all restyle it for free. */
+.al-swal-popup {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--primary) 4%, transparent), transparent 3rem),
+    var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lift), var(--glow);
+  font-family: inherit;
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+.al-swal-title {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  padding: 0;
+}
+.al-swal-html {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  padding: 0.5rem 0 0;
+}
+.al-swal-html .al-swal-explain {
+  margin: 0;
+}
+.al-swal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.875rem 0.375rem 0;
+  padding: 0.4375rem 1.125rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: filter 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.al-swal-btn-primary {
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.al-swal-btn-primary:hover,
+.al-swal-btn-primary:focus-visible {
+  filter: brightness(1.08);
+}
+.al-swal-btn-ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+}
+.al-swal-btn-ghost:hover,
+.al-swal-btn-ghost:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.al-swal-in {
+  animation: al-swal-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.al-swal-out {
+  animation: al-swal-out 160ms ease-in;
+}
+@keyframes al-swal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes al-swal-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+html.al-reduce-motion .al-swal-in,
+html.al-no-transitions .al-swal-in,
+html.al-reduce-motion .al-swal-out,
+html.al-no-transitions .al-swal-out {
+  animation: none;
+}
+/* the swal backdrop — a quiet theme-true dim, never pure black */
+.swal2-backdrop-show {
+  background: color-mix(in srgb, var(--ink) 32%, transparent) !important;
+}
+
+/* ══════════ collapsible equation & section cards ══════════ */
+/* the open/close height animation rides Radix's own CSS custom property,
+   timed with the Muuri reflow (170ms — MUURI_FLOW_MS) so the expanding
+   card and the gliding neighbours read as ONE continuous motion; the
+   animating item also rides ABOVE its neighbours so the opening content
+   never reads as opening ON TOP of them while they glide away */
+@keyframes al-collapse-in {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-collapsible-content-height); opacity: 1; }
+}
+@keyframes al-collapse-out {
+  from { height: var(--radix-collapsible-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+.al-collapse-in { animation: al-collapse-in 170ms cubic-bezier(0.22, 1, 0.36, 1); overflow: hidden; will-change: height, opacity; }
+.al-collapse-out { animation: al-collapse-out 150ms ease-in; overflow: hidden; will-change: height, opacity; }
+/* while Muuri animates an item's position/size it tags .muuri-item-animated:
+   the moving item rides above the resting ones, so an expanding card (with
+   its neighbours already gliding away in the same frame) never disappears
+   behind a later sibling */
+/* the item that owns an OPEN collapsible rides above its neighbours for as
+   long as it stays open: while the neighbours glide away the expanding body
+   may momentarily cross their slots, and the open card must stay the topmost
+   citizen (the closing animation drops the lift again) */
+.al-muuri > .muuri-item:has(> .al-lab-card [data-state="open"]) {
+  z-index: 5;
+}
+.al-muuri > .muuri-item.muuri-item-positioning,
+.al-muuri > .muuri-item.muuri-item-releasing,
+.al-muuri > .muuri-item.muuri-item-dragging {
+  z-index: 6;
+}
+.al-muuri > .muuri-item.muuri-item-positioning > .al-lab-card {
+  box-shadow: var(--shadow-lift);
+}
+/* the rotating chevron of a collapsed card header */
+.al-collapse-chev { transition: transform 200ms ease; }
+[data-slot="collapsible-trigger"][data-state="open"] .al-collapse-chev { transform: rotate(180deg); }
+
+/* ════════ the granular animation toggles (Settings → Animations) ════════ */
+/* Each decorative animation family owns its own <html> class so the
+   Animations tab can switch it off independently of the global
+   reduce-motion / page-transitions masters:
+   - .al-no-skel-anim   — the skeleton shimmer / sweep atoms
+   - .al-no-ambient     — the lab deck sweep, rail live-dots and glow pulses
+   - .al-no-micro       — the brand heartbeat and other micro flourishes */
+html.al-no-skel-anim .al-skel,
+html.al-no-skel-anim .al-skel::after {
+  animation: none;
+}
+html.al-no-ambient .al-lab-deck.is-playing .al-lab-ridge::after,
+html.al-no-ambient .al-lab-railbtn.is-active::after,
+html.al-no-ambient .al-glow-pulse {
+  animation: none;
+}
+html.al-no-micro .al-brand-heart,
+html.al-no-micro .al-brand-beat {
+  animation: none !important;
+}
+
+/* ════════ the age gate — the entry interview ════════ */
+/* A full-viewport overlay shown before the app's first paint of content:
+   age-sensitive organ systems stay behind it until an age is confirmed.
+   The card rides the app's theme variables so light / dark / high-contrast
+   all restyle it for free. */
+.al-agegate {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 60%),
+    var(--bg);
+}
+.al-agegate-card {
+  width: min(26rem, 100%);
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.5rem 1.375rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--primary) 4%, transparent), transparent 3rem),
+    var(--surface);
+  box-shadow: var(--shadow-lift), var(--glow);
+}
+.al-agegate-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+  color: var(--primary);
+}
+.al-agegate-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+.al-agegate-input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+.al-agegate-note {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--line));
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  padding: 0.625rem 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+html.al-reduce-motion .al-agegate-card {
+  animation: none;
+}
+/* the age-restricted content notice chip (shown in place of a gated system
+   row while the confirmed age is under the threshold) */
+.al-agechip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--ink-soft);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* ——— RTL (العربية) support ———————————————————————————————————————————
+ * Arabic flips <html dir="rtl"> and the flex/inline layout mirrors with it
+ * for free. Two deliberate exceptions: the 3D canvas, its toolbar and the
+ * viewport controls stay LTR (the anatomy itself never flips — the same
+ * orientation every anatomy course uses), and Latin terms embedded in
+ * Arabic text isolate in <bdi> so the bidi algorithm renders them whole. */
+[dir='rtl'] .canvas-host,
+[dir='rtl'] .al-ctl,
+[dir='rtl'] .al-canvas,
+[dir='rtl'] .al-canvas-keys,
+[dir='rtl'] .al-ltr-guard { direction: ltr; }
+bdi { unicode-bidi: isolate; }
+
+/* ————— PRINT-V2 — the advanced print treatment ————————————————————————
+   The old print layer hid the app chrome and hoped for the best: scroll
+   rails clipped mid-list, rounded cards broke across page edges, the 3D
+   viewport printed as a blank box, and the lessons page printed the whole
+   hub instead of the open lesson. The pipeline is now two-tier:
+
+   1. BASE tier (every page, scoped or not): clipped scroll areas open up
+      (a rail that scrolls on screen must show ALL of itself on paper),
+      cards never split mid-box, canvases that are pure chrome disappear,
+      and the palette flattens toward ink-on-paper.
+   2. PORTAL tier (`html.al-printing`): a page with a registered print
+      scope (the ONE open lesson, the lab's own document, the docs
+      article) clones that scope into #al-print-root; the entire app is
+      hidden and ONLY the paper document prints — a single readable
+      column, its own letterhead, block-level grids, real page breaks. */
+@media print {
+  /* the paper page itself: A4 with a calm margin, no header/footer soup */
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  /* the app chrome never prints */
+  header,
+  footer,
+  .al-toast-stack,
+  .al-scrolltop,
+  .al-figzoom,
+  [data-noprint],
+  [data-print-hide],
+  [data-sonner-toaster],
+  .fixed.bottom-\[1\.25rem\] {
+    display: none !important;
+  }
+
+  /* BASE: open every clipped scroll container — the number-one "content
+     gets out of the window" defect. A rail that scrolls on screen holds
+     ALL of its rows; on paper it must grow to show them. */
+  [class*="max-h"],
+  .overflow-y-auto,
+  .overflow-x-auto,
+  .overflow-auto,
+  .overflow-y-scroll,
+  .overflow-x-scroll {
+    max-height: none !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  /* BASE: sticky/fixed furniture becomes plain document flow */
+  [class*="sticky"],
+  [class*="fixed"] {
+    position: static !important;
+  }
+
+  /* BASE: rounded cards, rows and formula boxes never split mid-box */
+  .rounded-xl,
+  .rounded-2xl,
+  .card,
+  [data-print-keep] {
+    break-inside: avoid;
+  }
+
+  /* BASE: flatten the palette toward paper — shadows off, hairline
+     borders, transparent tinted backgrounds (browsers skip backgrounds
+     by default; this also kills the dark-theme inversion) */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  [class*="shadow"] {
+    box-shadow: none !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  /* buttons that ARE content (click-to-reveal questions) print as plain
+     text — their border/fill/background is screen furniture */
+  button,
+  a[role="button"] {
+    color: inherit !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font: inherit !important;
+    text-align: inherit !important;
+  }
+
+  /* BASE: KaTeX must keep its exact fonts and colors — its glyph stacks
+     are positioned art, not text (and long derivations wrap, not clip) */
+  .katex,
+  .katex * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .katex-display {
+    overflow: visible !important;
+  }
+
+  /* BASE: the plate pack's own typography contract stays as authored */
+  .al-platepack {
+    color: #000;
+    background: #fff;
+  }
+  .al-platepack-cover,
+  .al-platepack h3 {
+    color: #000;
+    border-color: #000;
+  }
+  .al-plate figcaption {
+    color: #333;
+  }
+  /* one plate per page, zero screen padding */
+  .al-platepack .al-plate {
+    break-after: page;
+    page-break-inside: avoid;
+  }
+  .al-platepack .al-plate:last-child {
+    break-after: auto;
+  }
+  /* the section dividers each start a fresh page */
+  .al-platepack h3 {
+    break-after: page;
+    page-break-after: always;
+  }
+  /* keep image URLs and credits from being clipped at the page edge */
+  .al-platepack * {
+    overflow-wrap: break-word;
+  }
+
+  /* PORTAL: a scoped print replaces the whole app with the paper copy */
+  html.al-printing #root {
+    display: none !important;
+  }
+  html.al-printing #al-print-root {
+    display: block !important;
+  }
+}
+
+/* the portal is invisible on screen — it exists only inside @media print
+   (kept outside the query so the element never flashes on paint) */
+#al-print-root {
+  display: none;
+}
+
+/* the paper document's own typography — one calm, readable column */
+#al-print-root {
+  color: #111;
+  font-size: 10.5pt;
+  line-height: 1.55;
+}
+/* PDF-ADV: the branded letterhead band — the mark square, the wordmark
+   column, the document title + meta chips, and the two-tone rule (the
+   brand navy band over the teal accent line) matching the jsPDF
+   artifacts' executive band. */
+#al-print-root .al-print-head {
+  border-bottom: 2.2pt solid #1c2b3a;
+  padding-bottom: 7pt;
+  margin-bottom: 12pt;
+  break-after: avoid;
+  position: relative;
+}
+/* the teal accent segment riding the rule — a two-tone brand edge */
+#al-print-root .al-print-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2.2pt;
+  width: 34%;
+  height: 2.2pt;
+  background: #0e8f86;
+}
+#al-print-root .al-print-brand {
+  display: flex;
+  align-items: center;
+  gap: 9pt;
+  margin-bottom: 6pt;
+}
+#al-print-root .al-print-mark {
+  flex: none;
+  width: 11mm;
+  height: 11mm;
+  line-height: 11mm;
+  border-radius: 3pt;
+  background: #0e8f86;
+  color: #ffffff;
+  font-size: 16pt;
+  font-weight: 800;
+  text-align: center;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+#al-print-root .al-print-brand-text {
+  min-width: 0;
+}
+#al-print-root .al-print-brand-name {
+  font-size: 12.5pt;
+  font-weight: 800;
+  color: #1c2b3a;
+  margin: 0;
+  line-height: 1.15;
+}
+#al-print-root .al-print-brand-tag {
+  font-size: 8pt;
+  color: #56615a;
+  margin: 1pt 0 0;
+}
+#al-print-root .al-print-head h1 {
+  font-size: 15pt;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 4pt 0 0;
+}
+#al-print-root .al-print-meta {
+  font-size: 8.5pt;
+  color: #444;
+  margin: 3pt 0 0;
+}
+/* every screen grid collapses to the single paper column (two-column
+   formula grids and option grids read stacked on A4) */
+#al-print-root .grid,
+#al-print-root [class*="grid-cols"] {
+  display: block !important;
+}
+#al-print-root .grid > * {
+  margin: 0 0 6pt;
+}
+#al-print-root [class*="max-h"],
+#al-print-root [class*="overflow"],
+#al-print-root .overflow-y-auto,
+#al-print-root .overflow-auto {
+  max-height: none !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+#al-print-root [class*="sticky"],
+#al-print-root [class*="fixed"] {
+  position: static !important;
+}
+/* content-carrying buttons (click-to-reveal questions) print as text */
+#al-print-root button,
+#al-print-root a[role="button"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font: inherit !important;
+  text-align: inherit !important;
+}
+/* the paper copy's blocks: hairline borders, no tinted fills, and each
+   box stays on one page (a formula card split across pages is noise) */
+#al-print-root .rounded-xl,
+#al-print-root .rounded-2xl {
+  border: 0.75pt solid #bbb !important;
+  background: transparent !important;
+  break-inside: avoid;
+  padding: 8pt 10pt !important;
+  margin: 0 0 8pt;
+  border-radius: 6pt;
+}
+/* headings never orphan at a page bottom */
+#al-print-root h2,
+#al-print-root h3 {
+  break-after: avoid;
+  font-size: 12pt;
+  letter-spacing: 0.02em;
+}
+#al-print-root h2 {
+  font-size: 13pt;
+}
+/* long words and URLs wrap instead of running off the sheet */
+#al-print-root * {
+  overflow-wrap: break-word;
+}
+
+/* ————— QUIZ-PAPER: the quiz modes' paper worksheets —————
+   The interactive quiz pages print as purpose-built WORKSHEETS (built by
+   src/lib/printQuiz.ts), not clones of their live instruments: numbered
+   stems, bounded plates, lettered options in the circle-the-letter paper
+   idiom, and a fresh-page answer key. */
+#al-print-root .al-paper-instructions {
+  border: 0.75pt solid #bbb;
+  border-radius: 4pt;
+  padding: 6pt 8pt;
+  font-style: italic;
+  font-size: 9pt;
+  color: #444;
+  margin: 0 0 10pt;
+}
+#al-print-root .al-paper-items {
+  margin: 0;
+  padding-left: 16pt;
+  list-style: decimal;
+}
+#al-print-root .al-paper-item {
+  break-inside: avoid;
+  margin: 0 0 10pt;
+}
+#al-print-root .al-paper-stem {
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 0 0 5pt;
+  line-height: 1.4;
+}
+#al-print-root .al-paper-meta {
+  font-size: 8.5pt;
+  font-weight: 400;
+  font-style: italic;
+  color: #555;
+  margin-left: 6pt;
+}
+#al-print-root .al-paper-plate {
+  margin: 0 0 6pt;
+  break-inside: avoid;
+  text-align: center;
+}
+#al-print-root .al-paper-plate img {
+  max-width: 62%;
+  max-height: 58mm;
+  border: 0.75pt solid #bbb;
+  border-radius: 4pt;
+  object-fit: contain;
+}
+#al-print-root .al-paper-plate figcaption {
+  font-size: 7.5pt;
+  color: #666;
+  margin-top: 2pt;
+}
+#al-print-root .al-paper-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#al-print-root .al-paper-options li {
+  display: flex;
+  align-items: baseline;
+  gap: 6pt;
+  border: 0.75pt solid #ccc;
+  border-radius: 4pt;
+  padding: 4.5pt 7pt;
+  margin: 0 0 3.5pt;
+  break-inside: avoid;
+}
+#al-print-root .al-paper-letter {
+  flex: none;
+  display: inline-block;
+  width: 5.5mm;
+  height: 5.5mm;
+  line-height: 5.5mm;
+  border: 0.9pt solid #0e8f86;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #0e8f86;
+  text-align: center;
+}
+#al-print-root .al-paper-option-text {
+  font-size: 10pt;
+}
+#al-print-root .al-paper-blank {
+  font-size: 10pt;
+  letter-spacing: 1.5pt;
+  color: #777;
+  margin: 10pt 0 2pt;
+}
+#al-print-root .al-paper-key {
+  break-before: page;
+  page-break-before: always;
+}
+#al-print-root .al-paper-key h2 {
+  font-size: 12pt;
+  margin: 0 0 6pt;
+}
+#al-print-root .al-paper-key-list {
+  margin: 0;
+  padding-left: 16pt;
+  list-style: decimal;
+}
+#al-print-root .al-paper-key-list li {
+  font-size: 10pt;
+  margin-bottom: 3pt;
+}
+/* badges stay honest in monochrome: hairline pills, no fills */
+#al-print-root [class*="rounded-full"] {
+  border: 0.75pt solid #999 !important;
+  background: transparent !important;
+  color: #111 !important;
+}
+/* images (plates, histology, figures) size to the column and never clip */
+#al-print-root img {
+  max-width: 100% !important;
+  height: auto !important;
+  break-inside: avoid;
+}
+/* canvases (uPlot graphs) print their current frame — keep them but cap
+   width; the 3D viewport is stripped by the page's data-print-hide */
+#al-print-root canvas {
+  max-width: 100% !important;
+  height: auto !important;
+  break-inside: avoid;
+}
+/* KaTeX inside the portal keeps its art (see BASE tier) and centers */
+#al-print-root .katex-display {
+  margin: 8pt 0 !important;
+}
+/* the paper copy's lists keep their rhythm (Bootstrap resets lists) */
+#al-print-root ol,
+#al-print-root ul {
+  padding-left: 16pt;
+  margin: 4pt 0 8pt;
+}
+#al-print-root li {
+  margin-bottom: 2pt;
+}
+
+/* ——— CUT-CARD SHEETS (FC-CUTOUT-01): printable double-sided flashcard
+   cut-outs. The hidden container registers through PRINT-V2's imperative
+   scope; on paper the portal keeps the sheet's OWN two-column grid (the
+   generic grid collapse must not flatten it) so every backs page lands
+   exactly behind its fronts page under a long-edge duplex flip. */
+#al-print-root .al-cutsheet {
+  display: block;
+}
+#al-print-root .al-cutrows {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5mm 6mm;
+  padding: 1mm 0;
+}
+/* the cut lines: dashed boxes at a fixed 55 mm card height for scissors */
+#al-print-root .al-cutcard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 55mm;
+  padding: 4mm 5mm;
+  border: 0.5pt dashed #333;
+  border-radius: 2.5mm;
+  text-align: center;
+  font-size: 10.5pt;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  break-inside: avoid;
+}
+#al-print-root .al-cutpage-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #444;
+  margin: 0 0 4mm;
+}
+/* each chunk's backs page starts on the paper behind its fronts page */
+#al-print-root .al-cutpage-break {
+  break-before: page;
+}

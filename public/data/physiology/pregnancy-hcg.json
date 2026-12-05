@@ -1,0 +1,516 @@
+{
+ "topic": "pregnancy-hcg",
+ "title": {
+  "en": "Pregnancy Endocrinology — hCG to Placental Takeover"
+ },
+ "system": "reproductive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "ovarian-cycle",
+ "summary": {
+  "en": "From implantation to delivery, the pregnancy is an endocrine event: hCG rescues the corpus luteum, the placenta becomes a temporary endocrine organ out-hormoning the mother's own glands, and delivery is, in essence, the switching off of progesterone. This lab follows the hormone curves week by week and decodes every lab value of normal and ectopic pregnancy."
+ },
+ "objectives": {
+  "en": [
+   "Explain hCG's origin, doubling kinetics and its rescue of the corpus luteum.",
+   "Chart the luteo-placental shift and the oestrogen/progesterone handover.",
+   "Use hCG kinetics to distinguish early pregnancy, miscarriage and ectopic implantation."
+  ]
+ },
+ "params": [
+  {
+   "id": "hcg",
+   "label": {
+    "en": "hCG"
+   },
+   "unit": "IU/L",
+   "min": 0,
+   "max": 300000,
+   "step": 500,
+   "default": 5,
+   "normal": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "weeks",
+   "label": {
+    "en": "Gestational age"
+   },
+   "unit": "wk",
+   "min": 0,
+   "max": 40,
+   "step": 0.5,
+   "default": 4,
+   "normal": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "progesterone",
+   "label": {
+    "en": "Progesterone support"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.3
+   ]
+  },
+  {
+   "id": "estrogen",
+   "label": {
+    "en": "Oestrogen (placental)"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.3
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "implant",
+   "label": {
+    "en": "The hCG signal"
+   },
+   "narration": {
+    "en": "Six to ten days after fertilisation the blastocyst implants; its syncytiotrophoblast begins pouring out human chorionic gonadotropin — structurally an LH mimic with a longer half-life. Its single job at first: bind the corpus luteum's LH receptors and keep progesterone coming. The luteal phase would die at fourteen days without it; hCG is the embryo saying 'I'm here — don't menstruate'."
+   },
+   "duration": 7,
+   "highlight": [
+    "corpus-luteum",
+    "endometrium",
+    "uterus"
+   ],
+   "diagram": [
+    "ovarian-cycle"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "doubling",
+   "label": {
+    "en": "The doubling clock"
+   },
+   "narration": {
+    "en": "In a healthy intrauterine pregnancy, hCG doubles every 48-72 hours in early weeks: 5 IU/L at implantation, 100 at the missed period, 25,000 by six weeks, peaking near 100,000 at eight-to-ten. Slower doubling (less than 53% in 48 h) predicts non-viable pregnancy; a plateau suggests ectopic. The home pregnancy kit turns positive at ~25 IU/L — the entire first-trimester surveillance system is built on this exponential."
+   },
+   "duration": 7,
+   "highlight": [
+    "corpus-luteum",
+    "endometrium"
+   ],
+   "diagram": [
+    "ovarian-cycle"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "takeover",
+   "label": {
+    "en": "The luteo-placental shift"
+   },
+   "narration": {
+    "en": "By eight-to-ten weeks the placenta's own progesterone output suffices — the luteo-placental shift — and the corpus luteum's contribution becomes dispensable (though it persists hormonally). Oestrogen climbs steeply (mainly estriol, from fetal adrenal DHEA sulphate — the fetus is a co-signatory of its own pregnancy). Removing the corpus luteum before the shift ends the pregnancy; after it, nothing happens."
+   },
+   "duration": 7,
+   "highlight": [
+    "corpus-luteum",
+    "endometrium",
+    "myometrium"
+   ],
+   "diagram": [
+    "ovarian-cycle"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "actions",
+   "label": {
+    "en": "The pregnant endocrine state"
+   },
+   "narration": {
+    "en": "Progesterone holds the myometrium quiet (muscle relaxant), thickens endometrium and later drives breast alveolar development; oestrogen drives duct growth, water retention and the binding-protein surge that raises total thyroid hormone. Relaxin loosens the pelvic ligaments; the placenta's somatomammotropin antagonises insulin — gestational diabetes is placenta-induced insulin resistance by design, redirecting glucose to the fetus."
+   },
+   "duration": 7,
+   "highlight": [
+    "endometrium",
+    "myometrium",
+    "mammary-glands"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "ectopic",
+   "label": {
+    "en": "The ectopic arithmetic"
+   },
+   "narration": {
+    "en": "An ectopic implantation produces hCG too — but from a smaller trophoblast bed in a tube with less blood supply: slower rise, lower plateau, absent intrauterine sac when hCG passes the discriminatory zone (~3,500 IU/L). Pain with a positive test and no sac on ultrasound is ectopic until proven otherwise; methotrexate or surgery before rupture is the whole game."
+   },
+   "duration": 7,
+   "highlight": [
+    "fallopian-tubes",
+    "corpus-luteum"
+   ],
+   "diagram": [
+    "ovarian-cycle"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "labour",
+   "label": {
+    "en": "Parturition: the switch-off"
+   },
+   "narration": {
+    "en": "At term the balance flips: fetal cortisol up-regulates placental CRH (a rare positive-feedback endocrine loop), the fetal membranes make prostaglandins, oestrogen/progesterone receptor expression shifts, and the myometrium transforms from quiet to excitable with gap junctions (connexin-43). Oxytocin amplifies once labour starts, but the deep cause is the maturing fetal hypothalamic-pituitary-adrenal axis — the fetus starts its own delivery."
+   },
+   "duration": 7,
+   "highlight": [
+    "myometrium",
+    "cervix-structure",
+    "endometrium"
+   ],
+   "diagram": [
+    "ovarian-cycle"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "hcg-doubling",
+   "expr": {
+    "en": "t_{2\\times} \\approx 48\\text{--}72"
+   },
+   "note": {
+    "en": "The kinetic signature of early pregnancy health — or its absence Units: hCG doubles every 48–72 h in the first 6 weeks; the minimum viable rise is about 53% per 48 h."
+   },
+   "vars": [
+    {
+     "k": "Doubling time",
+     "v": {
+      "en": "hours between doublings"
+     }
+    },
+    {
+     "k": "Discriminatory zone",
+     "v": {
+      "en": "~3,500 IU/L — a sac must be visible by TV ultrasound"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hcg48",
+    "inputs": {
+     "hcg": "@hcg"
+    },
+    "expr": "hcg * 2",
+    "unit": "IU/L",
+    "digits": 0
+   }
+  },
+  {
+   "id": "luteo-placental",
+   "expr": {
+    "en": "t_{\\text{takeover}} \\approx 8\\text{--}10"
+   },
+   "note": {
+    "en": "Why salpingectomy for ectopic before 7 weeks threatens the corpus luteum of the SAME pregnancy in rare twin ectopics Units: weeks — the corpus luteum hands progesterone to the placenta at 8–10 weeks."
+   },
+   "vars": [
+    {
+     "k": "Shift",
+     "v": {
+      "en": "the endocrine handover window)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hcgPeak",
+    "inputs": {
+     "weeks": "@weeks"
+    },
+    "expr": "min(100000, 2500 * weeks)",
+    "unit": "IU/L",
+    "digits": 0
+   }
+  },
+  {
+   "id": "estriol-trio",
+   "expr": {
+    "en": "E_3 = DHEA\\text{-}S_{\\text{fetal}} + \\text{aromatase}_{\\text{placental}} + \\text{liver}_{\\text{maternal}}"
+   },
+   "note": {
+    "en": "Estriol is a fetoplacental joint product — a hormone with three authors, unique in endocrinology."
+   },
+   "vars": [
+    {
+     "k": "DHEA-S",
+     "v": {
+      "en": "fetal adrenal androgen substrate"
+     }
+    },
+    {
+     "k": "Aromatase",
+     "v": {
+      "en": "placental conversion enzyme"
+     }
+    }
+   ]
+  },
+  {
+   "id": "progesterone-block",
+   "expr": {
+    "en": "\\text{labour} = \\text{progesterone withdrawal}"
+   },
+   "note": {
+    "en": "Functional withdrawal at term (receptor isoform switch) unlocks uterine excitability."
+   },
+   "vars": [
+    {
+     "k": "Quiet muscle",
+     "v": {
+      "en": "high K+ conductance, low gap junctions under progesterone)"
+     }
+    },
+    {
+     "k": "Connexin-43",
+     "v": {
+      "en": "the gap-junction protein of labour"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gtt-threshold",
+   "expr": {
+    "en": "G_{\\text{fasting}} \\geq 5.1\\ \\lor\\ G_{1h} \\geq 10\\ \\lor\\ G_{2h} \\geq 8.5 \\Rightarrow GDM"
+   },
+   "note": {
+    "en": "Placental somatomammotropin antagonises insulin; one raised value makes the diagnosis Units: 24–28 week OGTT thresholds in mmol/L."
+   },
+   "vars": [
+    {
+     "k": "Somatomammotropin",
+     "v": {
+      "en": "the placenta's anti-insulin"
+     }
+    },
+    {
+     "k": "24-28 wk",
+     "v": {
+      "en": "peak placental hormone output)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oxytocin-loop",
+   "expr": {
+    "en": "\\text{cervical stretch} \\Rightarrow \\text{oxytocin} \\Rightarrow \\text{contraction} \\Rightarrow \\uparrow \\text{stretch}"
+   },
+   "note": {
+    "en": "The positive-feedback motor of established labour — a rare positive loop in human physiology."
+   },
+   "vars": [
+    {
+     "k": "Ferguson reflex",
+     "v": {
+      "en": "the neuroendocrine loop of delivery)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "ectopic-q",
+   "label": {
+    "en": "hCG 4,200 IU/L with no intrauterine sac on ultrasound and do"
+   },
+   "values": {
+    "hcg": 4200,
+    "weeks": 6,
+    "progesterone": 0.9,
+    "estrogen": 1
+   },
+   "question": {
+    "en": "hCG 4,200 IU/L with no intrauterine sac on ultrasound and doubling time 96 h. Interpretation?"
+   },
+   "options": {
+    "en": [
+     "Ectopic or non-viable pregnancy — above the discriminatory zone a healthy intrauterine sac should be visible",
+     "Normal early pregnancy",
+     "Complete miscarriage already",
+     "Twin pregnancy"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At hCG above ~3,500 IU/L a transvaginal scan must show an intrauterine sac in a viable pregnancy. Its absence with a slow-rising hCG is the ectopic signature until proven otherwise: methotrexate if unruptured and stable, surgery if not."
+   },
+   "structure": "fallopian-tubes"
+  },
+  {
+   "id": "takeover-q",
+   "label": {
+    "en": "Why does corpus luteum removal before 8 weeks end a pregnanc"
+   },
+   "values": {
+    "hcg": 45000,
+    "weeks": 7,
+    "progesterone": 1,
+    "estrogen": 1.2
+   },
+   "question": {
+    "en": "Why does corpus luteum removal before 8 weeks end a pregnancy, but not after 10?"
+   },
+   "options": {
+    "en": [
+     "Before the luteo-placental shift, the corpus luteum is the only progesterone source",
+     "The placenta makes hCG after 10 weeks",
+     "The myometrium takes over",
+     "Progesterone becomes unnecessary"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Progesterone is the pregnancy's life support until the placenta's own output suffices at 8-10 weeks. Salpingectomy for a tubal ectopic that (rarely) coexists with an intrauterine twin can sacrifice the corpus luteum of the wanted pregnancy — 17-hydroxyprogesterone support bridges the gap."
+   },
+   "structure": "corpus-luteum"
+  },
+  {
+   "id": "gdm-q",
+   "label": {
+    "en": "At 26 weeks a patient's fasting glucose is 5.4 mmol/L on the"
+   },
+   "values": {
+    "hcg": 50000,
+    "weeks": 26,
+    "progesterone": 1.4,
+    "estrogen": 1.6
+   },
+   "question": {
+    "en": "At 26 weeks a patient's fasting glucose is 5.4 mmol/L on the OGTT. Why does the placenta cause this?"
+   },
+   "options": {
+    "en": [
+     "Placental somatomammotropin antagonises insulin, shunting maternal glucose to the fetus",
+     "The fetus consumes maternal insulin",
+     "Progesterone destroys insulin",
+     "The mother's pancreas fails permanently"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The placenta runs the pregnancy economy: growth hormone-like hormones raise maternal insulin resistance so glucose preferentially crosses to the fetus. When the mother's beta cells cannot meet the added demand, gestational diabetes appears — and usually resolves at delivery when the placenta (and its hormones) leave."
+   },
+   "structure": "endometrium"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "ph-1",
+   "question": {
+    "en": "Which hormone do ALL home pregnancy tests detect?"
+   },
+   "options": {
+    "en": [
+     "hCG — the trophoblast's LH-mimic",
+     "Progesterone",
+     "Oestrogen",
+     "LH"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "hCG appears in blood at implantation (6-10 days post-fertilisation) and in urine shortly after — the test's antibody detects its unique beta subunit, which shares amino acid sequences with LH but not its identity. Everything about early pregnancy surveillance starts from this molecule."
+   }
+  },
+  {
+   "id": "ph-2",
+   "question": {
+    "en": "What is the progesterone 'block' in pregnancy?"
+   },
+   "options": {
+    "en": [
+     "Progesterone keeps the myometrium electrically quiet and unresponsive — the pregnancy is held by chemical calm",
+     "It blocks the cervix physically",
+     "It blocks fetal movement",
+     "It blocks placental blood flow"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "High progesterone maintains low myometrial excitability: hyperpolarised muscle, no gap junctions, minimal oxytocin receptors. Labour begins when functional progesterone withdrawal (receptor isoform switching, inflammation) releases this block — and induction pharmacology either adds prostaglandins or blocks progesterone (mifepristone)."
+   }
+  },
+  {
+   "id": "ph-3",
+   "question": {
+    "en": "Estriol (E3) is special because…"
+   },
+   "options": {
+    "en": [
+     "It requires the fetal adrenal, placenta and mother together — a fetoplacental product",
+     "It is made only by the ovaries",
+     "It is the strongest oestrogen",
+     "It blocks labour"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The fetal adrenal supplies DHEA-sulphate, the placenta aromatises it, the maternal liver conjugates it: three organs, one hormone. Fetal well-being was historically read from maternal estriol — you are sampling the fetus's endocrine contribution."
+   }
+  },
+  {
+   "id": "ph-4",
+   "question": {
+    "en": "The Ferguson reflex is an example of…"
+   },
+   "options": {
+    "en": [
+     "Positive feedback — cervical stretch driving oxytocin and further stretch",
+     "Negative feedback",
+     "Hormonal redundancy",
+     "Autonomic failure"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "A rare positive loop in physiology: contractions push the presenting part against the cervix, stretch fires the reflex, oxytocin strengthens contractions, and the cycle escalates to delivery. Breaking the loop (epidural, oxytocin antagonist) slows established labour."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "hCG is the embryo's first endocrine act: an LH mimic that rescues the corpus luteum and buys the placenta time.",
+   "The luteo-placental shift at 8-10 weeks is the pregnancy's internal handover of power.",
+   "Read early pregnancy by kinetics: doubling hCG = viable; slow or plateaued = ectopic or loss."
+  ]
+ }
+}

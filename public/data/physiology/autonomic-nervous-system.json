@@ -1,0 +1,560 @@
+{
+ "topic": "autonomic-nervous-system",
+ "title": {
+  "en": "Autonomic Balance — The Body's Two Throttles"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "nervous-system-map",
+ "summary": {
+  "en": "Nearly every organ answers to two masters: a sympathetic throttle tuned for emergencies and a parasympathetic one tuned for repair. Set the two tones and the heart and pupil follow, while the baroreflex stands ready to correct the pressure within seconds. Dial through fight-or-flight, rest-and-digest, exercise and standing up, and read the autonomic arithmetic off three live calculators."
+ },
+ "objectives": {
+  "en": [
+   "Contrast sympathetic thoracolumbar outflow through the chain with parasympathetic craniosacral outflow.",
+   "Predict end-organ responses from α1, β1, β2 and muscarinic receptor locations.",
+   "Trace the baroreflex arc from carotid sinus to effector and time its action in seconds."
+  ]
+ },
+ "params": [
+  {
+   "id": "symp-tone",
+   "label": {
+    "en": "Sympathetic tone"
+   },
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 30
+  },
+  {
+   "id": "para-tone",
+   "label": {
+    "en": "Parasympathetic tone"
+   },
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 40
+  },
+  {
+   "id": "reflex-gain",
+   "label": {
+    "en": "Baroreflex gain"
+   },
+   "unit": "×",
+   "min": 1,
+   "max": 10,
+   "step": 0.5,
+   "default": 4
+  }
+ ],
+ "steps": [
+  {
+   "id": "two-masters",
+   "label": {
+    "en": "Two masters, one organ"
+   },
+   "narration": {
+    "en": "Almost every visceral organ is wired twice. Sympathetic fibres accelerate, dilate and mobilize; parasympathetic fibres slow, constrict and conserve. The heart, the gut, the airways and the pupil sit between the two like a seesaw, and what you feel as a resting pulse is really the balance point of two continuous tonic signals — with the vagus usually holding the advantage at the heart."
+   },
+   "duration": 6,
+   "highlight": [
+    "sympathetic-chain",
+    "vagus-nerve"
+   ],
+   "diagram": [
+    "sympathetic-chain",
+    "vagus-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "sympathetic-chain-anatomy",
+   "label": {
+    "en": "The sympathetic chain"
+   },
+   "narration": {
+    "en": "Sympathetic outflow leaves the spinal cord from thoracic and upper lumbar segments, T1 to L2, and synapses almost immediately in the ganglia of the sympathetic chain — a string of relay stations along the vertebral column. The preganglionic fibres are short, the postganglionic ones long, and one preganglionic cell can drive dozens of ganglionic neurons. A circuit built for divergence: one alarm, whole body, at once."
+   },
+   "duration": 7,
+   "highlight": [
+    "sympathetic-chain",
+    "spinal-cord"
+   ],
+   "diagram": [
+    "sympathetic-chain",
+    "spinal-cord"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "craniosacral-outflow",
+   "label": {
+    "en": "Craniosacral outflow"
+   },
+   "narration": {
+    "en": "The parasympathetic division takes the opposite geography: cranial and sacral. Fibres ride cranial nerves III, VII, IX and X, plus sacral segments S2 to S4, with long preganglionic axons ending in ganglia right on or inside the target organ. The vagus nerve alone carries roughly three quarters of all parasympathetic traffic — the heart, airways and gut down to the transverse colon all follow its orders."
+   },
+   "duration": 7,
+   "highlight": [
+    "vagus-nerve"
+   ],
+   "diagram": [
+    "vagus-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "receptor-pharmacology",
+   "label": {
+    "en": "Receptor pharmacology"
+   },
+   "narration": {
+    "en": "The signal means nothing until a receptor translates it. Every preganglionic terminal, sympathetic and parasympathetic alike, releases acetylcholine onto nicotinic receptors in the ganglia. Postganglionic parasympathetic fibres release acetylcholine onto muscarinic M1 to M3 receptors, while postganglionic sympathetic fibres release norepinephrine onto α1 receptors in vessels and the pupil's dilator, β1 in the heart, and β2 in the airways. Learn the receptor map and every autonomic drug becomes predictable."
+   },
+   "duration": 8,
+   "highlight": [
+    "sympathetic-chain",
+    "vagus-nerve"
+   ],
+   "diagram": [
+    "spinal-cord"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "baroreflex-arc",
+   "label": {
+    "en": "The baroreflex arc"
+   },
+   "narration": {
+    "en": "Baroreceptors — stretch sensors in the carotid sinus and the aortic arch — fire faster as pressure rises. Their axons ride the glossopharyngeal and vagus nerves into the nucleus of the solitary tract in the medulla, which retunes both throttles within seconds: pressure falls, and sympathetic outflow surges while the vagal brake lifts. It is the fastest, hardest-working reflex in the body, and it never clocks out."
+   },
+   "duration": 8,
+   "highlight": [
+    "medulla-oblongata",
+    "vagus-nerve"
+   ],
+   "diagram": [
+    "spinal-cord",
+    "vagus-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "fight-or-flight",
+   "label": {
+    "en": "Fight or flight"
+   },
+   "narration": {
+    "en": "Push sympathetic tone toward ninety and the divergence pays off at once. Heart rate and contractility climb through β1, bronchi widen through β2, pupils dilate through α1, sweat glands pour, and the gut is told to wait. The adrenal medulla fires epinephrine into the bloodstream as an endocrine echo of the neural alarm. Push the sliders and watch the heart-rate and pupil calculators answer."
+   },
+   "duration": 7,
+   "highlight": [
+    "sympathetic-chain",
+    "iris"
+   ],
+   "diagram": [
+    "sympathetic-chain",
+    "iris"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "rest-and-digest",
+   "label": {
+    "en": "Rest and digest"
+   },
+   "narration": {
+    "en": "Now let the vagus dominate. Heart rate drifts toward the fifties, the pupil settles small, airways narrow, and salivary, gastric and intestinal activity surge to harvest the meal. This is not the absence of sympathetic tone — it is the parasympathetic division actively winning the seesaw. Between meals and threats, this is where the body does its maintenance and repair."
+   },
+   "duration": 6,
+   "highlight": [
+    "vagus-nerve",
+    "iris"
+   ],
+   "diagram": [
+    "vagus-nerve",
+    "eye"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "living-baseline",
+   "label": {
+    "en": "The living baseline"
+   },
+   "narration": {
+    "en": "At rest, both divisions are tonically active — the default sliders you see now, sympathetic near thirty, parasympathetic near forty. The model's heart rate is the net of a roughly 100 beats-per-minute intrinsic pacemaker, braked by vagal acetylcholine and accelerated by sympathetic norepinephrine. Neither throttle ever fully switches off; life is a continuous negotiation, not an on-off switch."
+   },
+   "duration": 6,
+   "highlight": [
+    "spinal-cord"
+   ],
+   "diagram": [
+    "spinal-cord",
+    "sympathetic-chain"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  }
+ ],
+ "formulas": [
+  {
+   "id": "sa-node-rate",
+   "expr": {
+    "en": "HR = 100 + 0.55 × sympathetic − 0.62 × parasympathetic"
+   },
+   "note": {
+    "en": "The SA node fires intrinsically at about 100 beats per minute; vagal acetylcholine brakes it and sympathetic norepinephrine accelerates it. The model prices one point of parasympathetic tone slightly above one point of sympathetic — at rest the heart is a vagally dominated organ, and trained athletes idle far below 60."
+   },
+   "vars": [
+    {
+     "k": "HR",
+     "v": {
+      "en": "heart rate, bpm (normal 60–100)"
+     }
+    },
+    {
+     "k": "100",
+     "v": {
+      "en": "intrinsic SA node rate without autonomic input, bpm"
+     }
+    },
+    {
+     "k": "sympathetic",
+     "v": {
+      "en": "sympathetic tone slider, %"
+     }
+    },
+    {
+     "k": "parasympathetic",
+     "v": {
+      "en": "parasympathetic tone slider, %"
+     }
+    }
+   ],
+   "calc": {
+    "result": "HR",
+    "inputs": {
+     "sympTone": "@symp-tone",
+     "paraTone": "@para-tone"
+    },
+    "expr": "100 + 0.55 * sympTone - 0.62 * paraTone",
+    "unit": "bpm",
+    "normal": [
+     60,
+     100
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "pupil-diameter",
+   "expr": {
+    "en": "Pupil Ø = 2 + 6 × (sympathetic ÷ 100)"
+   },
+   "note": {
+    "en": "The iris dilator muscle is pure α1 territory: radial fibres contract under sympathetic drive and widen the pupil from about 2 mm in deepest calm to 8 mm in full alarm. The parasympathetic sphincter provides the opposing constrictor tone — the balance ophthalmologists tip every time they dilate a fundus exam."
+   },
+   "vars": [
+    {
+     "k": "Pupil Ø",
+     "v": {
+      "en": "pupil diameter, mm — physiological range 2–8"
+     }
+    },
+    {
+     "k": "sympathetic",
+     "v": {
+      "en": "sympathetic tone slider, % — drives the α1 dilator"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Ø",
+    "inputs": {
+     "sympTone": "@symp-tone"
+    },
+    "expr": "2 + 6 * (sympTone / 100)",
+    "unit": "mm",
+    "normal": [
+     2,
+     8
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "baroreflex-map",
+   "expr": {
+    "en": "MAP ≈ 90 + gain × (sympathetic − parasympathetic) ÷ 10"
+   },
+   "note": {
+    "en": "A compact model of baroreflex-corrected pressure: the medulla reads the tone mismatch and adjusts vascular resistance and cardiac output in proportion to the reflex's gain. A gain above about five is a brisk, youthful reflex; a low gain is what makes elderly patients wobble when they stand. Normal mean arterial pressure is 70–105 mmHg."
+   },
+   "vars": [
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure, mmHg (normal 70–105)"
+     }
+    },
+    {
+     "k": "gain",
+     "v": {
+      "en": "baroreflex gain slider — sensitivity of the correction"
+     }
+    },
+    {
+     "k": "tone balance",
+     "v": {
+      "en": "net autonomic tone mismatch, %"
+     }
+    }
+   ],
+   "calc": {
+    "result": "MAP",
+    "inputs": {
+     "sympTone": "@symp-tone",
+     "paraTone": "@para-tone",
+     "reflexGain": "@reflex-gain"
+    },
+    "expr": "90 + reflexGain * (sympTone - paraTone) / 10",
+    "unit": "mmHg",
+    "normal": [
+     70,
+     105
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "baroreflex-loop",
+   "expr": {
+    "en": "MAP \\downarrow \\Rightarrow \\text{carotid stretch} \\downarrow \\Rightarrow CN\\,IX \\Rightarrow NTS \\Rightarrow SNS \\uparrow \\Rightarrow MAP \\uparrow"
+   },
+   "note": {
+    "en": "The negative-feedback loop in one line. Standing up unloads the baroreceptors, the nucleus of the solitary tract notices within one or two heartbeats, and the correction — vasoconstriction plus vagal withdrawal — restores pressure before you feel dizzy. When this arc fails, the same stand ends in orthostatic hypotension."
+   },
+   "vars": [
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure — the regulated variable"
+     }
+    },
+    {
+     "k": "CN IX",
+     "v": {
+      "en": "glossopharyngeal nerve — carries carotid sinus afferents"
+     }
+    },
+    {
+     "k": "CN X",
+     "v": {
+      "en": "vagus nerve — carries aortic arch afferents and cardiac efferents"
+     }
+    },
+    {
+     "k": "NTS",
+     "v": {
+      "en": "nucleus of the solitary tract, the medullary integration centre"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "fight-or-flight",
+   "label": {
+    "en": "Fight or flight — the starter's pistol"
+   },
+   "values": {
+    "symp-tone": 90,
+    "para-tone": 10,
+    "reflex-gain": 4
+   },
+   "question": {
+    "en": "A runner hears the starter's pistol. With sympathetic tone at 90 and parasympathetic at 10, the model heart will beat at about…"
+   },
+   "options": {
+    "en": [
+     "≈143 bpm — tachycardia, wide pupils, open airways",
+     "≈56 bpm — a calm, vagal state",
+     "≈100 bpm — unchanged, just the intrinsic rate",
+     "≈75 bpm — the two tones cancel out"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "HR = 100 + 0.55 × 90 − 0.62 × 10 ≈ 143 bpm, the pupil opens to 2 + 6 × 0.9 = 7.4 mm, and pressure climbs near 120 mmHg. One sympathetic surge, translated differently by β1 in the heart, α1 in pupil and vessels, and β2 in the airways — divergence in action."
+   },
+   "structure": "sympathetic-chain"
+  },
+  {
+   "id": "rest-and-digest",
+   "label": {
+    "en": "Rest and digest — after the banquet"
+   },
+   "values": {
+    "symp-tone": 10,
+    "para-tone": 80,
+    "reflex-gain": 4
+   },
+   "question": {
+    "en": "After a large meal in a safe chair, the tones swing to 10 sympathetic / 80 parasympathetic. Predict the pattern."
+   },
+   "options": {
+    "en": [
+     "HR ≈ 56 bpm with small pupils — vagal maintenance mode",
+     "HR ≈ 143 bpm — digestion is demanding work",
+     "HR and pupils both unchanged",
+     "Pupils dilate, because eating raises sympathetic tone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "HR = 100 + 0.55 − 49.6 ≈ 56 bpm and the pupil sits near 2.6 mm — deep parasympathetic dominance. The model's pressure also drifts toward the low end; in a real relaxed body the baroreflex keeps a floor under it, which is why post-prandial fainting is real but rare."
+   },
+   "structure": "vagus-nerve"
+  },
+  {
+   "id": "exercise-response",
+   "label": {
+    "en": "Exercise — graded mobilization"
+   },
+   "values": {
+    "symp-tone": 75,
+    "para-tone": 25,
+    "reflex-gain": 4
+   },
+   "question": {
+    "en": "Moderate exercise holds sympathetic at 75, parasympathetic at 25. What does the bench read?"
+   },
+   "options": {
+    "en": [
+     "HR ≈ 126 bpm and MAP ≈ 110 mmHg — working, perfused, supervised",
+     "HR ≈ 60 bpm — exercise is a parasympathetic state",
+     "HR ≈ 170 bpm with collapsing pressure",
+     "No autonomic change occurs until exhaustion"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "HR = 100 + 41.25 − 15.5 ≈ 126 bpm, pupil about 6.5 mm, MAP ≈ 110 mmHg — sympathetic-dominated but with the baroreflex still supervising every beat. Exercise is graded vagal withdrawal plus sympathetic recruitment, not a panic response: the two throttles move smoothly, not in a leap."
+   },
+   "structure": "iris"
+  },
+  {
+   "id": "orthostatic-challenge",
+   "label": {
+    "en": "Orthostatic challenge — standing up fast"
+   },
+   "values": {
+    "symp-tone": 60,
+    "para-tone": 30,
+    "reflex-gain": 9
+   },
+   "question": {
+    "en": "You stand up quickly. Blood pools in the legs and pressure dips — the baroreflex fires with high gain. Seconds later…"
+   },
+   "options": {
+    "en": [
+     "Sympathetic tone jumps to ≈60 and the vagal brake lifts to ≈30: heart and vessels defend the pressure",
+     "Parasympathetic tone rises, because slowing the heart raises pressure",
+     "Nothing happens for several minutes — autonomic responses are slow",
+     "Conscious effort raises the pressure directly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Carotid and aortic stretch falls, CN IX and X report to the nucleus of the solitary tract, and within one or two beats sympathetic outflow surges while vagal tone drops — HR ≈ 114 bpm here and pressure is restored by reflex vasoconstriction. With a sluggish or failed reflex, the same stand ends in dizziness or syncope: orthostatic hypotension."
+   },
+   "structure": "medulla-oblongata"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Which nerve carries about three quarters of all parasympathetic fibres?"
+   },
+   "options": {
+    "en": [
+     "The vagus nerve (CN X)",
+     "The glossopharyngeal nerve (CN IX)",
+     "The sciatic nerve",
+     "The phrenic nerve"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The vagus runs from the brainstem to the transverse colon — heart, airways and most of the gut answer to it. CN IX carries only a small parasympathetic share, chiefly to the parotid gland; the sciatic and phrenic are somatic."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Pupil dilation (mydriasis) is produced by which receptor on the iris dilator muscle?"
+   },
+   "options": {
+    "en": [
+     "α1-adrenergic receptors",
+     "β2-adrenergic receptors",
+     "Muscarinic M3 receptors",
+     "β1-adrenergic receptors"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The radial dilator of the iris is innervated by postganglionic sympathetic fibres acting through α1 receptors. The constrictor sphincter is parasympathetic and muscarinic — which is why morphine and atropine have opposite effects on the pupil."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Baroreceptor axons from the carotid sinus reach the brainstem by way of…"
+   },
+   "options": {
+    "en": [
+     "The glossopharyngeal nerve (CN IX), ending in the NTS",
+     "The optic nerve",
+     "The vagus nerve only",
+     "The dorsal columns of the spinal cord"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Carotid sinus afferents ride CN IX, aortic arch afferents ride CN X, and both synapse in the nucleus of the solitary tract of the medulla — the integration centre that retunes sympathetic and parasympathetic outflow within seconds."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Most organs take dual innervation — the response is set by the ratio of the two tones, not by an on-off switch.",
+   "Sympathetic: thoracolumbar, chain ganglia, divergence, fight-or-flight. Parasympathetic: craniosacral, vagus-dominated, rest-and-digest.",
+   "The baroreflex — carotid sinus to CN IX to the NTS and back out — corrects blood pressure within seconds, all day long."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "15",
+  "topic": "The Autonomic Nervous System"
+ }
+}

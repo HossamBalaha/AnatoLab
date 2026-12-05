@@ -1,0 +1,837 @@
+{
+ "topic": "sweat-thermolysis",
+ "title": {
+  "en": "Sweating — Evaporative Cooling Done Right"
+ },
+ "system": "integumentary",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "skin-layers",
+ "summary": {
+  "en": "Two to four million eccrine glands turn your skin into a swamp cooler: secrete near-plasma at the coil, reclaim the salt in the duct, then evaporate 580 kcal per litre at the surface — the only heat channel with an unlimited ceiling. Push the sliders on heat, humidity, sweat rate and acclimatization, and watch the arithmetic swing from effortless cooling to heat stroke."
+ },
+ "objectives": {
+  "en": [
+   "Locate the eccrine gland and its duct and explain the two-step secretion.",
+   "Compute evaporative heat loss from sweat rate and humidity.",
+   "Explain acclimatization's changes in volume and salt handling."
+  ]
+ },
+ "params": [
+  {
+   "id": "ambient-temp",
+   "label": {
+    "en": "Ambient temperature"
+   },
+   "unit": "°C",
+   "min": 15,
+   "max": 45,
+   "step": 1,
+   "default": 30,
+   "normal": [
+    18,
+    26
+   ]
+  },
+  {
+   "id": "humidity",
+   "label": {
+    "en": "Relative humidity"
+   },
+   "unit": "%",
+   "min": 10,
+   "max": 100,
+   "step": 5,
+   "default": 50,
+   "normal": [
+    30,
+    60
+   ]
+  },
+  {
+   "id": "sweat-rate",
+   "label": {
+    "en": "Sweat rate"
+   },
+   "unit": "L/h",
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "default": 0.8,
+   "normal": [
+    0.5,
+    1.5
+   ]
+  },
+  {
+   "id": "acclimatization",
+   "label": {
+    "en": "Acclimatization"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.4,
+   "normal": [
+    0.7,
+    1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "gland-anatomy",
+   "label": {
+    "en": "The eccrine gland"
+   },
+   "narration": {
+    "en": "Buried in the dermis, the eccrine gland is a coiled secretory factory — dark cells dumping ions, clear cells following with water — feeding a straight duct that climbs through the epidermis to open directly onto the surface. You own two to four million of them, densest on the soles and palms, then the forehead. Almost the entire skin surface can sweat: only the lip margins, nail beds, eardrums and external genital skin are excused."
+   },
+   "duration": 6,
+   "highlight": [
+    "eccrine-glands",
+    "sweat-glands",
+    "dermis"
+   ],
+   "diagram": [
+    "sweat-glands",
+    "dermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "neural-trigger",
+   "label": {
+    "en": "The command line"
+   },
+   "narration": {
+    "en": "Thermoreceptors in the preoptic area of the hypothalamus read core temperature; cross the sweating threshold (~37 °C) and the command races out through the sympathetic chains. Here is the oddity: these sympathetic fibers are cholinergic — they release acetylcholine onto muscarinic receptors on the gland. A sweat gland obeying sympathetic nerves with parasympathetic chemistry, which is why anticholinergic drugs dry the skin and why emotional sweating on palms runs on a separate adrenergic line."
+   },
+   "duration": 6,
+   "highlight": [
+    "eccrine-glands",
+    "sweat-glands"
+   ],
+   "diagram": [
+    "sweat-glands"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "duct-salt-recovery",
+   "label": {
+    "en": "The duct reclaims the salt"
+   },
+   "narration": {
+    "en": "The secretory coil hands the duct a plasma-like fluid — sodium near 140-150 mEq/L. The duct's job is frugality: ENaC and CFTR channels reabsorb NaCl on the way up, delivering final sweat at 10-60 mEq/L, always hypotonic. Aldosterone tightens the reclamation. In cystic fibrosis the broken CFTR leaves the salt behind — the classic salty kiss and a sweat chloride test above 60 mmol/L that diagnoses the disease."
+   },
+   "duration": 7,
+   "highlight": [
+    "eccrine-glands",
+    "epidermis",
+    "stratum-basale"
+   ],
+   "diagram": [
+    "sweat-glands",
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "evaporation-physics",
+   "label": {
+    "en": "Phase change is the whole trick"
+   },
+   "narration": {
+    "en": "Sweat cools only by leaving: each millilitre that evaporates on the skin carries away 0.58 kcal — 2.43 kilojoules — the latent heat of vaporization of water. Fully evaporated at one litre per hour, that is over 600 watts of cooling, more than heavy exercise produces. But the physics demands the change happen at the surface: sweat that drips off is water wasted, cooling nothing, which is why fans, wicking fabric and humidity decide whether sweat works."
+   },
+   "duration": 7,
+   "highlight": [
+    "skin",
+    "stratum-corneum"
+   ],
+   "diagram": [
+    "skin"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "humidity-ceiling",
+   "label": {
+    "en": "The humidity ceiling"
+   },
+   "narration": {
+    "en": "Evaporation runs on the vapor-pressure gradient between wet skin and the air. At 100% relative humidity the gradient is zero: sweat sheets off as useless liquid and core temperature climbs with every watt produced. Above roughly 35 °C ambient, radiation and convection reverse direction and pour heat IN — evaporation becomes the only exit left. That is why wet-bulb temperature, not the dry thermometer, is the number that kills."
+   },
+   "duration": 7,
+   "highlight": [
+    "skin"
+   ],
+   "diagram": [
+    "skin",
+    "hair"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "acclimatization",
+   "label": {
+    "en": "Ten days to a better radiator"
+   },
+   "narration": {
+    "en": "Give the body 7-14 days of heat and it rebuilds itself: plasma volume expands 10-20%, sweating switches on earlier and harder — up to 1.5-2 L/h — and the duct reclaims sodium so well that sweat salt falls from ~60 to 10-20 mEq/L, saving up to 8 g of salt a day. Aldosterone drives the salt thrift. Heat exhaustion still sweats; heat stroke is the catastrophe where sweating itself fails — core above 40.5 °C, skin dry, an emergency of the first order."
+   },
+   "duration": 7,
+   "highlight": [
+    "eccrine-glands",
+    "sweat-glands",
+    "dermis"
+   ],
+   "diagram": [
+    "sweat-glands"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  }
+ ],
+ "formulas": [
+  {
+   "id": "evaporative-kcal",
+   "expr": {
+    "en": "E \\approx 580 \\times V"
+   },
+   "note": {
+    "en": "The core arithmetic of cooling: every millilitre of evaporated sweat removes 0.58 kcal (580 kcal per litre) from the body. At 0.8 L/h the skin is a ~460 kcal/h refrigerator; at the acclimatized maximum of 2 L/h it exceeds 1100 kcal/h — the only loss channel with headroom beyond hard exercise Units: ≈ 0.58 kcal of heat lost per mL of sweat evaporated."
+   },
+   "vars": [
+    {
+     "k": "E",
+     "v": {
+      "en": "evaporative heat loss (kcal/h)"
+     }
+    },
+    {
+     "k": "V",
+     "v": {
+      "en": "sweat evaporated (L/h)"
+     }
+    },
+    {
+     "k": "580",
+     "v": {
+      "en": "latent heat of vaporization (kcal per litre)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "E",
+    "inputs": {
+     "Rate": "@sweat-rate"
+    },
+    "expr": "Rate * 580",
+    "unit": "kcal/h",
+    "digits": 0
+   }
+  },
+  {
+   "id": "cooling-watts",
+   "expr": {
+    "en": "P = ṁ × 2426 J/g"
+   },
+   "note": {
+    "en": "In SI units: one gram of sweat takes 2426 joules with it when it vaporizes. Converting, a litre per hour equals ~675 W of cooling — a desktop space heater running in reverse, mounted on your skin."
+   },
+   "vars": [
+    {
+     "k": "P",
+     "v": {
+      "en": "cooling power (W)"
+     }
+    },
+    {
+     "k": "ṁ",
+     "v": {
+      "en": "sweat mass rate (g/s)"
+     }
+    },
+    {
+     "k": "2426",
+     "v": {
+      "en": "latent heat of vaporization (J/g)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "P",
+    "inputs": {
+     "Rate": "@sweat-rate"
+    },
+    "expr": "Rate * 1000 * 2426 / 3600",
+    "unit": "W",
+    "digits": 0
+   }
+  },
+  {
+   "id": "humidity-derating",
+   "expr": {
+    "en": "E_{\\text{eff}} = E \\times (1 - RH)"
+   },
+   "note": {
+    "en": "Humidity taxes every drop: the fraction of sweat that actually evaporates scales with the vapor-pressure deficit, crudely 1 minus relative humidity. At 90% RH, nine-tenths of your sweat drips away as ballast — the number that separates a dry 40 °C desert from a lethal 34 °C jungle."
+   },
+   "vars": [
+    {
+     "k": "E_eff",
+     "v": {
+      "en": "effective evaporative cooling (kcal/h)"
+     }
+    },
+    {
+     "k": "E",
+     "v": {
+      "en": "cooling if all sweat evaporated"
+     }
+    },
+    {
+     "k": "RH",
+     "v": {
+      "en": "relative humidity (%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Eeff",
+    "inputs": {
+     "Rate": "@sweat-rate",
+     "RH": "@humidity",
+     "E": "Rate * 580"
+    },
+    "expr": "E * (1 - RH / 100)",
+    "unit": "kcal/h",
+    "digits": 0
+   }
+  },
+  {
+   "id": "sweat-capacity",
+   "expr": {
+    "en": "V_{\\max} \\approx 1 + A_{\\text{acclim}}"
+   },
+   "note": {
+    "en": "Unacclimatized humans sweat at about 1 L/h at the ceiling; ten heat-exposed days roughly double it to 2 L/h — alongside a 10-20% plasma volume expansion that makes the volume affordable. Elite desert workers sustain 1.5-2 L/h for hours, but the water and salt bills must be paid on schedule Units: sweat capacity in litres per hour."
+   },
+   "vars": [
+    {
+     "k": "V_max",
+     "v": {
+      "en": "maximal sweat rate (L/h)"
+     }
+    },
+    {
+     "k": "acclimatization",
+     "v": {
+      "en": "heat adaptation (0-1)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "vmax",
+    "inputs": {
+     "Accl": "@acclimatization"
+    },
+    "expr": "1 + Accl",
+    "unit": "L/h",
+    "normal": [
+     1,
+     2
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "required-sweat",
+   "expr": {
+    "en": "V_{\\text{req}} = \\frac{M - D_{\\text{dry}}}{580 \\times 0.8}"
+   },
+   "note": {
+    "en": "The heat balance inverted: subtract what radiation and convection still shed from metabolic production, then divide by the cooling per litre — discounted for the ~20-30% that drips even in fair conditions. If V_req exceeds V_max, core temperature must rise: there is no fourth channel."
+   },
+   "vars": [
+    {
+     "k": "V_req",
+     "v": {
+      "en": "sweat rate needed for balance (L/h)"
+     }
+    },
+    {
+     "k": "M",
+     "v": {
+      "en": "metabolic heat production (kcal/h)"
+     }
+    },
+    {
+     "k": "dry loss",
+     "v": {
+      "en": "radiation + convection (kcal/h)"
+     }
+    },
+    {
+     "k": "0.8",
+     "v": {
+      "en": "evaporative efficiency at the skin"
+     }
+    }
+   ],
+   "calc": {
+    "result": "vreq",
+    "inputs": {
+     "M": 350,
+     "Tenv": "@ambient-temp",
+     "D": "20 * (36 - Tenv)"
+    },
+    "expr": "max(0, M - D) / (580 * 0.8)",
+    "unit": "L/h",
+    "normal": [
+     0.4,
+     1.2
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "core-drift",
+   "expr": {
+    "en": "dT/dt = S ÷ (0.83 × mass)"
+   },
+   "note": {
+    "en": "When the balance goes positive, storage S heats the body at a rate set by its thermal mass — 0.83 kcal per kg per °C, about 58 kcal/°C for a 70-kg adult. A net +58 kcal/h means +1 °C per hour: the countdown to 40 °C written as an equation. Negative storage is harmless cooling; positive storage past +2 °C/h is heat-stroke arithmetic."
+   },
+   "vars": [
+    {
+     "k": "dT/dt",
+     "v": {
+      "en": "core temperature drift (°C/h)"
+     }
+    },
+    {
+     "k": "S",
+     "v": {
+      "en": "net heat storage (kcal/h)"
+     }
+    },
+    {
+     "k": "0.83 × mass",
+     "v": {
+      "en": "body heat capacity (kcal/°C)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "drift",
+    "inputs": {
+     "Tenv": "@ambient-temp",
+     "RH": "@humidity",
+     "Rate": "@sweat-rate",
+     "S": "350 - 20 * (36 - Tenv) - Rate * 580 * (1 - RH / 100)"
+    },
+    "expr": "S / 58",
+    "unit": "°C/h",
+    "normal": [
+     -0.2,
+     0.2
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "sodium-loss",
+   "expr": {
+    "en": "Na^{+}_{\\text{loss}} = V \\times [Na^{+}]_{\\text{sweat}}"
+   },
+   "note": {
+    "en": "Salt leaves with the water: unacclimatized sweat carries ~60 mEq/L of sodium, acclimatized sweat 10-20. At 1.5 L/h the difference is between ~90 and ~23 mEq of sodium per hour — why heat cramps punish rookies on the first hot day and spare the acclimatized, and why salt tablets belong to history but salted food does not."
+   },
+   "vars": [
+    {
+     "k": "Na⁺ loss",
+     "v": {
+      "en": "sodium excreted in sweat (mEq/h)"
+     }
+    },
+    {
+     "k": "V",
+     "v": {
+      "en": "sweat rate (L/h)"
+     }
+    },
+    {
+     "k": "[Na⁺]",
+     "v": {
+      "en": "sweat sodium (10-60 mEq/L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "naLoss",
+    "inputs": {
+     "Rate": "@sweat-rate",
+     "Accl": "@acclimatization",
+     "Na": "60 - 45 * Accl"
+    },
+    "expr": "Rate * Na",
+    "unit": "mEq/h",
+    "normal": [
+     10,
+     40
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "dehydration-perf",
+   "expr": {
+    "en": "\\% m_{\\text{loss}} = \\frac{V}{m} \\times 100"
+   },
+   "note": {
+    "en": "Water lost as a share of body mass — the sports-medicine convention: every kilogram down is roughly a litre of sweat. Just 2% measurably degrades endurance and cognition; by 6-8% the sweating machinery itself begins to fail, chasing its own tail. Weigh-in before and after practice is this equation done on a bathroom scale."
+   },
+   "vars": [
+    {
+     "k": "% mass loss",
+     "v": {
+      "en": "body mass lost to sweat (%)"
+     }
+    },
+    {
+     "k": "liters",
+     "v": {
+      "en": "cumulative sweat loss (L)"
+     }
+    },
+    {
+     "k": "mass",
+     "v": {
+      "en": "body mass (kg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "dehyd",
+    "inputs": {
+     "Rate": "@sweat-rate",
+     "Lost": "Rate * 1.5",
+     "Mass": 70
+    },
+    "expr": "100 * Lost / Mass",
+    "unit": "%",
+    "normal": [
+     0,
+     2
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "heat-balance-equation",
+   "expr": {
+    "en": "S = M − W ± R ± C ± E"
+   },
+   "note": {
+    "en": "The master heat balance: storage equals metabolic production minus useful work, plus or minus radiation, convection and evaporation. Sweat exists to make E large enough to force S to zero; every scenario in this lab is this equation wearing different weather."
+   },
+   "vars": [
+    {
+     "k": "S",
+     "v": {
+      "en": "body heat storage (kcal/h)"
+     }
+    },
+    {
+     "k": "M",
+     "v": {
+      "en": "metabolic heat production"
+     }
+    },
+    {
+     "k": "W",
+     "v": {
+      "en": "external work performed"
+     }
+    },
+    {
+     "k": "R, C",
+     "v": {
+      "en": "radiation and convection (±)"
+     }
+    },
+    {
+     "k": "E",
+     "v": {
+      "en": "evaporative loss"
+     }
+    }
+   ]
+  },
+  {
+   "id": "wbgt-risk",
+   "expr": {
+    "en": "WBGT = 0.7\\,T_{\\text{wet}} + 0.2\\,T_{\\text{globe}} + 0.1\\,T_{\\text{dry}}"
+   },
+   "note": {
+    "en": "The wet-bulb globe temperature weights three thermometers — natural wet bulb 70%, black globe 20%, dry bulb 10% — into a single heat-stress index. Work-rest cycles are mandated as WBGT passes 28-30 °C; above ~32 with heavy labor, the arithmetic of this lab collapses into heat casualties."
+   },
+   "vars": [
+    {
+     "k": "WBGT",
+     "v": {
+      "en": "wet-bulb globe temperature (°C)"
+     }
+    },
+    {
+     "k": "T_wet",
+     "v": {
+      "en": "natural wet-bulb temperature (humidity-weighted)"
+     }
+    },
+    {
+     "k": "T_globe",
+     "v": {
+      "en": "black-globe temperature (radiation-weighted)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gland-capacity",
+   "expr": {
+    "en": "V_{\\text{total}} = N \\times 10"
+   },
+   "note": {
+    "en": "Each eccrine gland tops out near 10 nanolitres per minute; multiply by ~2.5 million active glands and the ceiling computes to about 1.5 L/h. The body's max sweat rate is not willpower — it is gland count times per-gland plumbing, expandable only partially by acclimatization Units: each gland secretes about 10 nL/min."
+   },
+   "vars": [
+    {
+     "k": "V_total",
+     "v": {
+      "en": "whole-body sweat rate (L/h)"
+     }
+    },
+    {
+     "k": "N",
+     "v": {
+      "en": "glands recruited (millions)"
+     }
+    },
+    {
+     "k": "10 nL/min",
+     "v": {
+      "en": "max output per gland"
+     }
+    }
+   ],
+   "calc": {
+    "result": "vtotal",
+    "inputs": {
+     "N": 2.5
+    },
+    "expr": "2.5 * 10 * 60 / 1000",
+    "unit": "L/h",
+    "normal": [
+     1,
+     2
+    ],
+    "digits": 1
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "dry-desert-run",
+   "label": {
+    "en": "Dry desert — 43 °C, 15% RH"
+   },
+   "values": {
+    "ambient-temp": 43,
+    "humidity": 15,
+    "sweat-rate": 1.5,
+    "acclimatization": 1
+   },
+   "question": {
+    "en": "A desert runner at 43 °C and 15% humidity evaporates nearly all of 1.5 L/h. The trade-off is…"
+   },
+   "options": {
+    "en": [
+     "Excellent cooling — purchased with 1.5 L of water and ~25 g of salt every hour",
+     "No cooling — deserts are too hot for evaporation",
+     "Cooling without any water cost",
+     "Heat gain because the air is dry"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Dry air is a perfect drying chamber: 1.5 L/h evaporated removes ~870 kcal/h, matching a hard run — but the water account drains at 1.5 L/h and, fully acclimatized, only ~10-20 mEq/L of sodium leaves. Miss the drinking schedule and dehydration shuts the glands down, converting a solved problem into heat stroke."
+   },
+   "structure": "eccrine-glands"
+  },
+  {
+   "id": "jungle-humidity",
+   "label": {
+    "en": "Jungle — 34 °C, 95% RH"
+   },
+   "values": {
+    "ambient-temp": 34,
+    "humidity": 95,
+    "sweat-rate": 1.5,
+    "acclimatization": 0.7
+   },
+   "question": {
+    "en": "In saturated jungle air the runner soaks through a shirt in minutes. Effective cooling is…"
+   },
+   "options": {
+    "en": [
+     "A fraction of capacity — most sweat drips, and storage runs positive: dangerous even at 34 °C",
+     "Better than the desert — more sweat means more cooling",
+     "Zero because no sweat is produced",
+     "Achieved by radiation instead"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 95% RH only ~5% of the sweat can evaporate: 1.5 L/h yields under 50 kcal/h of cooling while radiation and convection stall against warm, still air. The core-drift equation runs positive — the classic jungle collapse at temperatures that look survivable. Slow down, ventilate, or leave."
+   },
+   "structure": "sweat-glands"
+  },
+  {
+   "id": "unacclimatized-rookie",
+   "label": {
+    "en": "First hot day on the job"
+   },
+   "values": {
+    "ambient-temp": 36,
+    "humidity": 60,
+    "sweat-rate": 0.6,
+    "acclimatization": 0
+   },
+   "question": {
+    "en": "An unacclimatized worker's first 36 °C shift: sweat 0.6 L/h at full 60 mEq/L sodium. By hour four he has cramps. Why?"
+   },
+   "options": {
+    "en": [
+     "He has lost ~140 mEq of sodium and liters of water with no duct adaptation",
+     "The cramps come from cold exposure",
+     "Sodium loss is irrelevant to cramps",
+     "Acclimatization worsens cramps"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Unacclimatized ducts waste salt: 0.6 L/h × 60 mEq/L ≈ 36 mEq/h — roughly 145 mEq (8+ g of salt) over the shift — while volume is too low to clear the heat load. Heat cramps are the salty signature of the unadapted. Ten days of graded exposure would double his rate and cut his sweat sodium by two-thirds."
+   },
+   "structure": "eccrine-glands"
+  },
+  {
+   "id": "football-pads",
+   "label": {
+    "en": "August football, full pads"
+   },
+   "values": {
+    "ambient-temp": 32,
+    "humidity": 70,
+    "sweat-rate": 2,
+    "acclimatization": 0.6
+   },
+   "question": {
+    "en": "A lineman in full pads sweats 2 L/h in 32 °C, 70% RH air. What does the equipment change?"
+   },
+   "options": {
+    "en": [
+     "It blocks airflow across skin, slashing evaporative efficiency under the pads — water is lost without heat leaving",
+     "Nothing — pads are vapor-permeable",
+     "It improves cooling by insulation",
+     "It prevents sodium loss"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Pads create a private jungle: trapped humid microclimate under the shell drops evaporative efficiency toward zero while metabolic heat from 300-kg-scale collisions pours in. This is the classic August-exertional-heat-stroke setting — the athlete loses liters of water and gains core temperature at the same time. Wet-bulb globe temperature guidelines and weigh-ins exist for exactly this player."
+   },
+   "structure": "skin"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Each litre of sweat fully evaporated removes about…"
+   },
+   "options": {
+    "en": [
+     "58 kcal",
+     "580 kcal",
+     "5800 kcal",
+     "5.8 kcal"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "0.58 kcal per millilitre — 580 kcal per litre, or ~675 W at one litre per hour. It is the only heat-loss channel whose ceiling exceeds heavy exercise production, and it bills roughly one litre of water per hour when used at full tilt."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Eccrine sweat glands are innervated by…"
+   },
+   "options": {
+    "en": [
+     "Sympathetic cholinergic fibers releasing acetylcholine",
+     "Parasympathetic fibers",
+     "Somatic motor neurons",
+     "Purely adrenergic sympathetic fibers"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Thermoregulatory sweat glands are sympathetic in origin but cholinergic in chemistry: postganglionic fibers release acetylcholine onto muscarinic receptors. That hybrid is why anticholinergics cause dry skin and fever in overdose, and why emotional palm sweating (adrenergic) can run on a different transmitter."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Heat acclimatization makes sweat…"
+   },
+   "options": {
+    "en": [
+     "Less voluminous and saltier",
+     "More voluminous and less salty",
+     "Unchanged in composition",
+     "More voluminous and saltier"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Ten days of heat exposure doubles maximal rate (toward 1.5-2 L/h), starts sweating earlier, and — under aldosterone — boosts ductal sodium reclamation so sweat salt falls from ~60 to 10-20 mEq/L. More water spent, less salt wasted: a strictly better radiator."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Sweat cools by evaporation only: 0.58 kcal per mL, and only on the skin.",
+   "Humidity, not heat, kills the gradient — 100% RH means zero evaporative cooling.",
+   "Acclimatization doubles volume and dumps salt: ten days buy a 2 L/h radiator."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "24.6",
+  "topic": "Energy and Heat — Thermoregulation"
+ }
+}

@@ -1,0 +1,502 @@
+{
+ "topic": "spirometry-lung-volumes",
+ "title": {
+  "en": "Lung Volumes & Spirometry — the Volume Ledger"
+ },
+ "system": "respiratory",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "respiratory-mechanics-diagram",
+ "summary": {
+  "en": "Four volumes and four capacities, one spirogram: TV 500, IRV 3000, ERV 1100 and RV 1200 mL stack into VC 4600 and TLC 5800. Drive the expiratory time constant and watch the FEV1/FVC ratio split obstruction from restriction in a single number — and learn why the body plethysmograph, not the spirometer, counts the air you can never exhale."
+ },
+ "objectives": {
+  "en": [
+   "Define the four lung volumes and the four capacities they stack into, with typical adult values.",
+   "Explain why RV, FRC and TLC are invisible to a spirometer and how plethysmography recovers them.",
+   "Separate obstructive from restrictive patterns using the FEV1/FVC ratio."
+  ]
+ },
+ "params": [
+  {
+   "id": "tidal-volume",
+   "label": {
+    "en": "Tidal volume"
+   },
+   "unit": "mL",
+   "min": 300,
+   "max": 800,
+   "step": 10,
+   "default": 500,
+   "normal": [
+    400,
+    600
+   ]
+  },
+  {
+   "id": "respiratory-rate",
+   "label": {
+    "en": "Respiratory rate"
+   },
+   "unit": "/min",
+   "min": 8,
+   "max": 30,
+   "step": 1,
+   "default": 12,
+   "normal": [
+    12,
+    20
+   ]
+  },
+  {
+   "id": "inspiratory-reserve",
+   "label": {
+    "en": "Inspiratory reserve volume"
+   },
+   "unit": "mL",
+   "min": 800,
+   "max": 4500,
+   "step": 50,
+   "default": 3000,
+   "normal": [
+    2000,
+    3500
+   ]
+  },
+  {
+   "id": "expiratory-tau",
+   "label": {
+    "en": "Expiratory time constant"
+   },
+   "unit": "s",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.05,
+   "default": 0.6,
+   "normal": [
+    0.5,
+    0.85
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "tidal-breath",
+   "label": {
+    "en": "The tidal breath"
+   },
+   "narration": {
+    "en": "At rest the spirogram is a lazy sawtooth: ~500 mL in, ~500 mL out, twelve to sixteen times a minute — tidal volume. The dial idles between two equilibrium marks: functional residual capacity below, FRC plus TV above — the zone where lung recoil inward and chest-wall recoil outward cancel. When demand rises, the body recruits tidal volume first, then rate."
+   },
+   "duration": 5,
+   "highlight": [
+    "lungs",
+    "diaphragm",
+    "pleura"
+   ],
+   "diagram": [],
+   "flow": "air",
+   "flowRate": 1.2
+  },
+  {
+   "id": "inspiratory-reserve",
+   "label": {
+    "en": "The reserve above"
+   },
+   "narration": {
+    "en": "Now inhale as hard as you can past the tidal top: another ~3,000 mL rides in — the inspiratory reserve volume — as the diaphragm flattens fully and the external intercostals haul the ribs high. You are now near total lung capacity, ~5,800 mL, where the chest wall's spring stiffens so sharply that no further effort buys meaningful volume. Above TLC the system is not 'full of air' — it is out of stretch."
+   },
+   "duration": 5,
+   "highlight": [
+    "diaphragm",
+    "lungs"
+   ],
+   "diagram": [],
+   "flow": "air",
+   "flowRate": 1.6
+  },
+  {
+   "id": "expiratory-reserve",
+   "label": {
+    "en": "The reserve below"
+   },
+   "narration": {
+    "en": "From the resting level, blow out hard: ~1,100 mL more leaves — the expiratory reserve volume — as abdominal muscles squeeze and the diaphragm domes upward. Below it, small airways in the lung bases are already closing, snapping shut as radial traction fails. You are approaching the floor of the system — the volume no effort reaches."
+   },
+   "duration": 5,
+   "highlight": [
+    "lungs",
+    "diaphragm"
+   ],
+   "diagram": [],
+   "flow": "air",
+   "flowRate": 1.4
+  },
+  {
+   "id": "residual-volume",
+   "label": {
+    "en": "The air you can never exhale"
+   },
+   "narration": {
+    "en": "That floor is residual volume — RV, ~1,200 mL that stays no matter what. Airways collapse before the alveoli behind them empty, trapping gas above closed segments. RV is why lungs float in water (airless drowned lungs sink), why a newborn's first breath is the hardest of its life, and why a spirometer — which counts only what crosses the mouth — can never see it."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "alveoli",
+    "bronchioles"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.2
+  },
+  {
+   "id": "capacities",
+   "label": {
+    "en": "Volumes stack into capacities"
+   },
+   "narration": {
+    "en": "Volumes combine into capacities — always two or more volumes, never overlapping: IRV + TV + ERV = vital capacity, ~4,600 mL, everything you can move on command. VC + RV = total lung capacity, ~5,800 mL. ERV + RV = functional residual capacity, ~2,300 mL — the recoil equilibrium. TV + IRV = inspiratory capacity, ~3,500 mL. Three of the four volumes (TV, IRV, ERV) are spirometer-visible; RV — and therefore FRC and TLC — is not."
+   },
+   "duration": 6.5,
+   "highlight": [
+    "lungs"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "forced-expiration",
+   "label": {
+    "en": "The forced blow — FEV1"
+   },
+   "narration": {
+    "en": "Deep breath, then blast: the FVC maneuver. Healthy lungs empty exponentially, and most of the volume leaves in the first second — FEV1 ≈ 80% of FVC, ratio ≥ 0.70 in health. The time-constant slider is the physics: obstructed airways (asthma, COPD) stretch emptying so FEV1 falls faster than FVC — ratio below 0.70. Stiff, shrunken lungs (fibrosis) cut FVC but empty on schedule — ratio preserved or high. One number, two diseases."
+   },
+   "duration": 7,
+   "highlight": [
+    "trachea",
+    "bronchi",
+    "bronchioles",
+    "lungs"
+   ],
+   "diagram": [],
+   "flow": "air",
+   "flowRate": 2.2
+  },
+  {
+   "id": "plethysmograph",
+   "label": {
+    "en": "The body box"
+   },
+   "narration": {
+    "en": "Since RV, FRC and TLC never cross the mouth, the PFT lab measures them with Boyle's law. Sit in an airtight box and pant against a closed shutter: alveolar pressure rises and falls by a known amount, the gas in the chest compresses and expands with it, and the box pressure answers to every millilitre. All the gas in the chest — including trapped RV — is counted. Plethysmography is how TLC is actually measured; helium dilution is its slower cousin that misses poorly ventilated regions."
+   },
+   "duration": 6.5,
+   "highlight": [
+    "lungs",
+    "alveoli"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "vital-capacity",
+   "expr": {
+    "en": "VC = IRV + V_T + ERV \\approx 3000 + 500 + 1100 = 4600\\ \\text{mL}"
+   },
+   "note": {
+    "en": "Everything you can move on command — the spirometer's headline number. Restrictive disease shrinks it early; obstruction usually spares it until late air trapping inflates RV instead."
+   },
+   "vars": [
+    {
+     "k": "VC",
+     "v": {
+      "en": "vital capacity (~4,600 mL in adult men, ~3,200 mL in women)"
+     }
+    },
+    {
+     "k": "IRV",
+     "v": {
+      "en": "inspiratory reserve volume (~3,000 mL)"
+     }
+    },
+    {
+     "k": "V_T",
+     "v": {
+      "en": "tidal volume (~500 mL at rest)"
+     }
+    },
+    {
+     "k": "ERV",
+     "v": {
+      "en": "expiratory reserve volume (~1,100 mL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VC",
+    "inputs": {
+     "TV": "@tidal-volume",
+     "IRV": "@inspiratory-reserve",
+     "ERV": 1100
+    },
+    "expr": "TV + IRV + ERV",
+    "unit": "mL",
+    "normal": [
+     4000,
+     5200
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "fev1-fvc",
+   "expr": {
+    "en": "\\frac{FEV_1}{FVC} \\times 100"
+   },
+   "note": {
+    "en": "The most diagnostic number in pulmonology. Expiratory emptying is roughly exponential with time constant τ = R × C: healthy lungs (τ ≈ 0.6 s) deliver ~80% in the first second. Below 70% is obstruction — slow emptying, air trapping. In restriction the ratio is preserved or even high while FVC itself falls."
+   },
+   "vars": [
+    {
+     "k": "FEV1",
+     "v": {
+      "en": "volume forced out in the first second (~80% of FVC in health)"
+     }
+    },
+    {
+     "k": "FVC",
+     "v": {
+      "en": "forced vital capacity — the whole forced blow"
+     }
+    },
+    {
+     "k": "τ",
+     "v": {
+      "en": "expiratory time constant = airway resistance × compliance (~0.6 s healthy)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ratio",
+    "inputs": {
+     "TAU": "@expiratory-tau"
+    },
+    "expr": "100 * (1 - exp(-1 / TAU))",
+    "unit": "%",
+    "normal": [
+     70,
+     85
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "alveolar-ventilation",
+   "expr": {
+    "en": "V_A = (V_T - V_D) \\times f"
+   },
+   "note": {
+    "en": "The share that reaches gas-exchange surface — ≈ 4.2 L/min at rest. Rapid shallow breathing (VT 300 mL at 24/min) still moves 7.2 L/min of air but delivers only 3.6 L/min to alveoli: dead space taxes every breath."
+   },
+   "vars": [
+    {
+     "k": "V_A",
+     "v": {
+      "en": "alveolar ventilation (~4-6 L/min at rest)"
+     }
+    },
+    {
+     "k": "V_T",
+     "v": {
+      "en": "tidal volume (mL)"
+     }
+    },
+    {
+     "k": "V_D",
+     "v": {
+      "en": "anatomical dead space (~150 mL — the conducting pipes)"
+     }
+    },
+    {
+     "k": "f",
+     "v": {
+      "en": "respiratory rate (breaths/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VA",
+    "inputs": {
+     "VT": "@tidal-volume",
+     "RR": "@respiratory-rate",
+     "VD": 150
+    },
+    "expr": "(VT - VD) * RR / 1000",
+    "unit": "L/min",
+    "normal": [
+     4,
+     6
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "frc-equilibrium",
+   "expr": {
+    "en": "FRC = ERV + RV \\approx 1100 + 1200 = 2300\\ \\text{mL}"
+   },
+   "note": {
+    "en": "The recoil equilibrium: the lung pulls inward, the chest wall relaxes outward, and the system rests where the two springs cancel. TLC is the same bookkeeping one storey up: VC + RV ≈ 4,600 + 1,200 = 5,800 mL. Lose the pleural seal (pneumothorax) and recoil wins unopposed — the lung collapses down toward RV."
+   },
+   "vars": [
+    {
+     "k": "FRC",
+     "v": {
+      "en": "functional residual capacity (~2,300 mL) — the resting expiratory level"
+     }
+    },
+    {
+     "k": "ERV",
+     "v": {
+      "en": "expiratory reserve volume (~1,100 mL)"
+     }
+    },
+    {
+     "k": "RV",
+     "v": {
+      "en": "residual volume (~1,200 mL) — unreachable by effort"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "asthma-obstruction",
+   "label": {
+    "en": "Asthma — τ 1.8 s"
+   },
+   "values": {
+    "expiratory-tau": 1.8,
+    "tidal-volume": 500,
+    "respiratory-rate": 22,
+    "inspiratory-reserve": 3000
+   },
+   "question": {
+    "en": "Bronchoconstriction stretches the expiratory time constant to 1.8 s. The FEV1/FVC ratio will…"
+   },
+   "options": {
+    "en": [
+      "Fall below 70% — airways empty too slowly for the first-second deadline",
+      "Rise — narrowing speeds flow up, Venturi-style",
+      "Stay near 100% — effort always overcomes resistance",
+      "Become uninterpretable, so the test is abandoned clinically"
+     ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Forced expiration is roughly exponential emptying with time constant τ ≈ R × C. At τ 1.8 s only ~43% of FVC leaves in the first second — an obstructive pattern (ratio < 0.70) with air trapping and hyperinflation. Bronchodilators work exactly here: cutting τ back toward 0.6 s restores the ratio. Note that FVC itself is often near normal early in asthma — the ratio falls first."
+   },
+   "structure": "bronchi"
+  },
+  {
+   "id": "fibrosis-restriction",
+   "label": {
+    "en": "Fibrosis — small stiff lungs"
+   },
+   "values": {
+    "expiratory-tau": 0.5,
+    "inspiratory-reserve": 1300,
+    "tidal-volume": 450,
+    "respiratory-rate": 20
+   },
+   "question": {
+    "en": "Stiff fibrotic lungs: IRV collapses to 1,300 mL and VC to ~2,850 mL, but emptying is brisk (τ 0.5 s). The pattern is…"
+   },
+   "options": {
+    "en": [
+      "Restrictive — FEV1 and FVC fall together, ratio preserved or high",
+      "Obstructive — the ratio will sit below 70%",
+      "Normal — a normal ratio means normal lungs",
+      "Purely neuromuscular weakness"
+     ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Small, stiff lungs move less air but move it on time: FVC falls, FEV1 falls with it, and the ratio stays ≥ 80% (here ~86%). A HIGH ratio with LOW volumes is the restrictive signature — the problem is volume, not flow. Confirm with plethysmographic TLC below the lower limit of normal, which spirometry alone cannot measure."
+   },
+   "structure": "alveoli"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Which volume can a spirometer never measure directly?"
+   },
+   "options": {
+    "en": [
+     "Residual volume — it sits below the closed-airway floor",
+     "Tidal volume",
+     "Inspiratory reserve volume",
+     "Vital capacity"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "RV (~1,200 mL) is unreachable by any expiration — small airways close before the alveoli behind them empty. RV, FRC and TLC therefore need body plethysmography or helium dilution; a spirometer only counts what crosses the mouth."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Functional residual capacity equals…"
+   },
+   "options": {
+    "en": [
+     "ERV + RV ≈ 2,300 mL",
+     "TV + IRV",
+     "IRV + ERV",
+     "TLC − RV"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "FRC is the resting recoil equilibrium: expiratory reserve (~1,100 mL) plus residual volume (~1,200 mL) ≈ 2,300 mL. TV + IRV is inspiratory capacity; TLC − RV is vital capacity; IRV + ERV is not a named capacity."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "FEV1/FVC 55% with TLC above the predicted range indicates…"
+   },
+   "options": {
+    "en": [
+     "Obstruction with air trapping — think COPD or asthma",
+     "Restriction from fibrosis",
+     "Normal lungs",
+     "Only pneumonia"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "A ratio below 0.70 is obstruction by definition, and the raised TLC shows hyperinflation from gas trapped behind narrowed, collapsing airways. Restriction is the opposite picture: low volumes with a preserved or raised ratio."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Four volumes — TV 500, IRV 3000, ERV 1100, RV 1200 mL — stack into VC 4600, TLC 5800, FRC 2300 and IC 3500 without ever overlapping.",
+   "A spirometer sees only what crosses the mouth; RV, FRC and TLC need body plethysmography (Boyle's law) or helium dilution.",
+   "The FEV1/FVC ratio is the flow-volume discriminator: below 0.70 is obstruction; restriction keeps the ratio but shrinks the volumes."
+  ]
+ }
+}

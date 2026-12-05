@@ -1,0 +1,1287 @@
+{
+  "source": "BodyParts3D 4.0 (c) The Database Center for Life Science — CC BY-SA 2.1 JP",
+  "systems": {
+    "skeletal": {
+      "real": [
+        "calcaneus",
+        "capitate",
+        "carpal-bones",
+        "cervical-vertebrae",
+        "clavicle",
+        "costal-cartilages",
+        "cuboid",
+        "distal-phalanx-fifth-toe",
+        "distal-phalanx-fourth-toe",
+        "distal-phalanx-great-toe",
+        "distal-phalanx-index-finger",
+        "distal-phalanx-little-finger",
+        "distal-phalanx-middle-finger",
+        "distal-phalanx-ring-finger",
+        "distal-phalanx-second-toe",
+        "distal-phalanx-third-toe",
+        "distal-phalanx-thumb",
+        "ethmoid",
+        "femur",
+        "fibula",
+        "fifth-metacarpal",
+        "fifth-metatarsal",
+        "first-metacarpal",
+        "first-metatarsal",
+        "fourth-metacarpal",
+        "fourth-metatarsal",
+        "frontal",
+        "hamate",
+        "hip-bone",
+        "humerus",
+        "hyoid",
+        "inferior-nasal-concha",
+        "intermediate-cuneiform",
+        "lacrimal",
+        "lateral-cuneiform",
+        "lumbar-vertebrae",
+        "lunate",
+        "mandible",
+        "manubrium",
+        "maxilla",
+        "medial-cuneiform",
+        "metacarpals",
+        "metatarsals",
+        "middle-phalanx-fifth-toe",
+        "middle-phalanx-fourth-toe",
+        "middle-phalanx-index-finger",
+        "middle-phalanx-little-finger",
+        "middle-phalanx-middle-finger",
+        "middle-phalanx-ring-finger",
+        "middle-phalanx-second-toe",
+        "middle-phalanx-third-toe",
+        "nasal",
+        "navicular",
+        "occipital",
+        "palatine",
+        "parietal",
+        "patella",
+        "phalanges-foot",
+        "phalanges-hand",
+        "pisiform",
+        "proximal-phalanx-fifth-toe",
+        "proximal-phalanx-fourth-toe",
+        "proximal-phalanx-great-toe",
+        "proximal-phalanx-index-finger",
+        "proximal-phalanx-little-finger",
+        "proximal-phalanx-middle-finger",
+        "proximal-phalanx-ring-finger",
+        "proximal-phalanx-second-toe",
+        "proximal-phalanx-third-toe",
+        "proximal-phalanx-thumb",
+        "radius",
+        "ribs",
+        "sacrum",
+        "scaphoid",
+        "scapula",
+        "second-metacarpal",
+        "second-metatarsal",
+        "sphenoid",
+        "sternum",
+        "talus",
+        "tarsal-bones",
+        "temporal",
+        "third-metacarpal",
+        "third-metatarsal",
+        "thoracic-vertebrae",
+        "tibia",
+        "trapezium",
+        "trapezoid",
+        "triquetrum",
+        "ulna",
+        "vomer",
+        "xiphoid-process",
+        "zygomatic"
+      ],
+      "focusProxy": {
+        "atlas": "cervical-vertebrae",
+        "axis": "cervical-vertebrae",
+        "coccyx": "sacrum",
+        "intervertebral-discs": "lumbar-vertebrae"
+      },
+      "meta": {
+        "manubrium": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "xiphoid-process": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "frontal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "parietal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "temporal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "occipital": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "sphenoid": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "ethmoid": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "zygomatic": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "maxilla": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "mandible": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "nasal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "lacrimal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "palatine": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "vomer": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "inferior-nasal-concha": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "hyoid": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "cervical-vertebrae": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "thoracic-vertebrae": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "lumbar-vertebrae": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "sacrum": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "sternum": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "ribs": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "costal-cartilages": {
+          "tissue": "cartilage",
+          "layer": 3
+        },
+        "clavicle": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "scapula": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "humerus": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "radius": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "ulna": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "carpal-bones": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "metacarpals": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "phalanges-hand": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "hip-bone": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "femur": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "patella": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "tibia": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "fibula": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "tarsal-bones": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "metatarsals": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "phalanges-foot": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "scaphoid": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "lunate": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "triquetrum": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "pisiform": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "trapezium": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "trapezoid": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "capitate": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "hamate": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "calcaneus": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "talus": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "navicular": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "medial-cuneiform": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "intermediate-cuneiform": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "lateral-cuneiform": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "cuboid": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "first-metacarpal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "second-metacarpal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "third-metacarpal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "fourth-metacarpal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "fifth-metacarpal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "first-metatarsal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "second-metatarsal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "third-metatarsal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "fourth-metatarsal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "fifth-metatarsal": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-thumb": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-index-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-middle-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-ring-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-little-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "middle-phalanx-index-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "middle-phalanx-middle-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "middle-phalanx-ring-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "middle-phalanx-little-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-thumb": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-index-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-middle-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-ring-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-little-finger": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-great-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-second-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-third-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-fourth-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "proximal-phalanx-fifth-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "middle-phalanx-second-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "middle-phalanx-third-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "middle-phalanx-fourth-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "middle-phalanx-fifth-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-great-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-second-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-third-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-fourth-toe": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "distal-phalanx-fifth-toe": {
+          "tissue": "bone",
+          "layer": 3
+        }
+      }
+    },
+    "muscular": {
+      "real": [
+        "adductor-group",
+        "biceps-brachii",
+        "biceps-femoris",
+        "brachialis",
+        "brachioradialis",
+        "coracobrachialis",
+        "deltoid",
+        "erector-spinae",
+        "extensor-carpi-radialis",
+        "extensor-carpi-ulnaris",
+        "extensor-digitorum",
+        "extensor-digitorum-longus",
+        "external-oblique",
+        "fibularis-longus",
+        "flexor-carpi-radialis",
+        "flexor-carpi-ulnaris",
+        "flexor-digitorum-profundus",
+        "flexor-digitorum-superficialis",
+        "gastrocnemius",
+        "gluteus-maximus",
+        "gluteus-medius",
+        "gluteus-minimus",
+        "hypothenar-group",
+        "iliopsoas",
+        "infraspinatus",
+        "levator-ani",
+        "palmaris-longus",
+        "pectoralis-major",
+        "pectoralis-minor",
+        "platysma",
+        "quadriceps-femoris",
+        "rhomboids",
+        "sartorius",
+        "semimembranosus",
+        "semitendinosus",
+        "serratus-anterior",
+        "soleus",
+        "sternocleidomastoid",
+        "subscapularis",
+        "supraspinatus",
+        "tensor-fasciae-latae",
+        "teres-major",
+        "thenar-group",
+        "tibialis-anterior",
+        "trapezius",
+        "triceps-brachii"
+      ],
+      "focusProxy": {
+        "occipitofrontalis": "frontal",
+        "orbicularis-oculi": "frontal",
+        "orbicularis-oris": "mandible",
+        "buccinator": "mandible",
+        "masseter": "mandible",
+        "temporalis": "temporal",
+        "latissimus-dorsi": "trapezius",
+        "rectus-abdominis": "external-oblique",
+        "internal-oblique": "external-oblique",
+        "transversus-abdominis": "external-oblique"
+      },
+      "meta": {
+        "platysma": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "sternocleidomastoid": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "trapezius": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "rhomboids": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "pectoralis-major": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "pectoralis-minor": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "serratus-anterior": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "external-oblique": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "erector-spinae": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "supraspinatus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "infraspinatus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "subscapularis": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "teres-major": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "deltoid": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "biceps-brachii": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "triceps-brachii": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "brachialis": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "coracobrachialis": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "brachioradialis": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "flexor-carpi-radialis": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "flexor-carpi-ulnaris": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "palmaris-longus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "flexor-digitorum-superficialis": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "flexor-digitorum-profundus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "extensor-carpi-radialis": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "extensor-digitorum": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "extensor-carpi-ulnaris": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "thenar-group": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "hypothenar-group": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "iliopsoas": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "gluteus-maximus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "gluteus-medius": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "gluteus-minimus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "tensor-fasciae-latae": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "adductor-group": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "quadriceps-femoris": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "sartorius": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "biceps-femoris": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "semitendinosus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "semimembranosus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "tibialis-anterior": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "fibularis-longus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "extensor-digitorum-longus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "gastrocnemius": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "soleus": {
+          "tissue": "muscle",
+          "layer": 2
+        },
+        "levator-ani": {
+          "tissue": "muscle",
+          "layer": 2
+        }
+      }
+    },
+    "cardiovascular": {
+      "real": [
+        "aorta",
+        "aortic-valve",
+        "brachial-artery",
+        "celiac-trunk",
+        "common-carotid-artery",
+        "coronary-arteries",
+        "femoral-artery",
+        "femoral-vein",
+        "great-saphenous-vein",
+        "hepatic-portal-vein",
+        "inferior-mesenteric-artery",
+        "inferior-vena-cava",
+        "internal-jugular-vein",
+        "left-atrium",
+        "left-ventricle",
+        "mitral-valve",
+        "pulmonary-trunk",
+        "pulmonary-valve",
+        "radial-artery",
+        "renal-artery",
+        "renal-vein",
+        "right-atrium",
+        "right-ventricle",
+        "subclavian-artery",
+        "subclavian-vein",
+        "superficial-arm-veins",
+        "superior-mesenteric-artery",
+        "superior-vena-cava",
+        "tibial-artery",
+        "tricuspid-valve",
+        "ulnar-artery"
+      ],
+      "focusProxy": {
+        "interventricular-septum": "left-ventricle",
+        "pericardium": "right-ventricle",
+        "sa-node": "right-atrium",
+        "av-node": "right-atrium"
+      },
+      "meta": {
+        "celiac-trunk": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "superior-mesenteric-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "inferior-mesenteric-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "right-atrium": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "left-atrium": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "right-ventricle": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "left-ventricle": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "tricuspid-valve": {
+          "tissue": "soft",
+          "layer": 4
+        },
+        "mitral-valve": {
+          "tissue": "soft",
+          "layer": 4
+        },
+        "aortic-valve": {
+          "tissue": "soft",
+          "layer": 4
+        },
+        "pulmonary-valve": {
+          "tissue": "soft",
+          "layer": 4
+        },
+        "coronary-arteries": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "aorta": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "pulmonary-trunk": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "superior-vena-cava": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "inferior-vena-cava": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "common-carotid-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "subclavian-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "brachial-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "radial-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "ulnar-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "femoral-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "tibial-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "internal-jugular-vein": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "subclavian-vein": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "superficial-arm-veins": {
+          "tissue": "vein",
+          "layer": 1
+        },
+        "great-saphenous-vein": {
+          "tissue": "vein",
+          "layer": 1
+        },
+        "femoral-vein": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "hepatic-portal-vein": {
+          "tissue": "vein",
+          "layer": 3
+        },
+        "renal-artery": {
+          "tissue": "artery",
+          "layer": 3
+        },
+        "renal-vein": {
+          "tissue": "vein",
+          "layer": 3
+        }
+      }
+    },
+    "respiratory": {
+      "real": [
+        "bronchi",
+        "cricoid-cartilage",
+        "diaphragm",
+        "epiglottis",
+        "larynx",
+        "lungs",
+        "nasal-cavity",
+        "thyroid-cartilage",
+        "trachea"
+      ],
+      "focusProxy": {
+        "pleura": "lungs",
+        "alveoli": "lungs",
+        "pharynx": "larynx"
+      },
+      "meta": {
+        "epiglottis": {
+          "tissue": "cartilage",
+          "layer": 3
+        },
+        "thyroid-cartilage": {
+          "tissue": "cartilage",
+          "layer": 3
+        },
+        "cricoid-cartilage": {
+          "tissue": "cartilage",
+          "layer": 3
+        },
+        "nasal-cavity": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "larynx": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "trachea": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "bronchi": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "lungs": {
+          "tissue": "lung",
+          "layer": 4
+        },
+        "diaphragm": {
+          "tissue": "muscle",
+          "layer": 2
+        }
+      }
+    },
+    "digestive": {
+      "real": [
+        "appendix",
+        "ascending-colon",
+        "bile-duct",
+        "descending-colon",
+        "duodenum",
+        "esophagus",
+        "gallbladder",
+        "large-intestine",
+        "liver",
+        "pancreas",
+        "rectum",
+        "salivary-glands",
+        "small-intestine",
+        "stomach",
+        "teeth",
+        "tongue",
+        "transverse-colon"
+      ],
+      "focusProxy": {},
+      "meta": {
+        "duodenum": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "bile-duct": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "ascending-colon": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "transverse-colon": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "descending-colon": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "tongue": {
+          "tissue": "muscle",
+          "layer": 4
+        },
+        "teeth": {
+          "tissue": "bone",
+          "layer": 3
+        },
+        "salivary-glands": {
+          "tissue": "gland",
+          "layer": 4
+        },
+        "esophagus": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "stomach": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "small-intestine": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "large-intestine": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "appendix": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "rectum": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "liver": {
+          "tissue": "liver",
+          "layer": 4
+        },
+        "gallbladder": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "pancreas": {
+          "tissue": "gland",
+          "layer": 4
+        }
+      }
+    },
+    "urinary": {
+      "real": [
+        "kidney",
+        "ureter",
+        "urethra",
+        "urinary-bladder"
+      ],
+      "focusProxy": {
+        "nephron": "kidney"
+      },
+      "meta": {
+        "kidney": {
+          "tissue": "kidney",
+          "layer": 4
+        },
+        "ureter": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "urinary-bladder": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "urethra": {
+          "tissue": "organ",
+          "layer": 4
+        }
+      }
+    },
+    "nervous": {
+      "real": [
+        "brainstem",
+        "cerebellum",
+        "cerebrum",
+        "cornea",
+        "corpus-callosum",
+        "eye",
+        "hippocampus",
+        "hypothalamus",
+        "iris",
+        "lens",
+        "medulla-oblongata",
+        "midbrain",
+        "optic-chiasm",
+        "optic-nerve",
+        "pons",
+        "spinal-cord",
+        "thalamus"
+      ],
+      "focusProxy": {
+        "vagus-nerve": "brainstem",
+        "phrenic-nerve": "spinal-cord",
+        "brachial-plexus": "spinal-cord",
+        "median-nerve": "brachial-artery",
+        "ulnar-nerve": "brachial-artery",
+        "radial-nerve": "brachial-artery",
+        "intercostal-nerves": "spinal-cord",
+        "sciatic-nerve": "femoral-artery",
+        "femoral-nerve": "femoral-artery",
+        "inner-ear": "temporal"
+      },
+      "meta": {
+        "optic-nerve": {
+          "tissue": "nerve",
+          "layer": 3
+        },
+        "optic-chiasm": {
+          "tissue": "nerve",
+          "layer": 3
+        },
+        "midbrain": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "pons": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "medulla-oblongata": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "hippocampus": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "corpus-callosum": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "cornea": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "lens": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "iris": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "cerebrum": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "cerebellum": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "brainstem": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "thalamus": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "hypothalamus": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "spinal-cord": {
+          "tissue": "brain",
+          "layer": 4
+        },
+        "eye": {
+          "tissue": "organ",
+          "layer": 4
+        }
+      }
+    },
+    "endocrine": {
+      "real": [
+        "adrenal-glands",
+        "pineal-gland",
+        "pituitary"
+      ],
+      "focusProxy": {
+        "thyroid": "larynx",
+        "parathyroid-glands": "thyroid",
+        "pancreatic-islets": "pancreas"
+      },
+      "meta": {
+        "pituitary": {
+          "tissue": "gland",
+          "layer": 4
+        },
+        "pineal-gland": {
+          "tissue": "gland",
+          "layer": 4
+        },
+        "adrenal-glands": {
+          "tissue": "gland",
+          "layer": 4
+        }
+      }
+    },
+    "lymphatic": {
+      "real": [
+        "spleen",
+        "thymus"
+      ],
+      "focusProxy": {
+        "tonsils": "pharynx",
+        "thoracic-duct": "spinal-cord",
+        "lymphatic-vessels": "spleen"
+      },
+      "meta": {
+        "spleen": {
+          "tissue": "lymph",
+          "layer": 4
+        },
+        "thymus": {
+          "tissue": "lymph",
+          "layer": 4
+        }
+      }
+    },
+    "integumentary": {
+      "real": [
+        "hair",
+        "skin"
+      ],
+      "focusProxy": {
+        "nails": "phalanges-hand",
+        "sweat-glands": "skin",
+        "sebaceous-glands": "skin"
+      },
+      "meta": {
+        "skin": {
+          "tissue": "skin",
+          "layer": 0
+        },
+        "hair": {
+          "tissue": "hair",
+          "layer": 0
+        }
+      }
+    },
+    "reproductive": {
+      "real": [
+        "epididymis",
+        "penis",
+        "prostate",
+        "seminal-vesicles",
+        "testes",
+        "vas-deferens"
+      ],
+      "focusProxy": {
+        "ovaries": "uterus",
+        "fallopian-tubes": "uterus",
+        "uterus": "urinary-bladder",
+        "vagina": "urinary-bladder"
+      },
+      "meta": {
+        "seminal-vesicles": {
+          "tissue": "gland",
+          "layer": 4
+        },
+        "testes": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "epididymis": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "prostate": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "penis": {
+          "tissue": "organ",
+          "layer": 4
+        },
+        "vas-deferens": {
+          "tissue": "soft",
+          "layer": 4
+        }
+      }
+    }
+  }
+}

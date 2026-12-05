@@ -1,0 +1,321 @@
+{
+  "topic": "chemoreception",
+  "title": {
+    "en": "Smell & Taste — the Chemical Senses"
+  },
+  "system": "nervous",
+  "modes": [
+    "narrated",
+    "lab",
+    "diagram"
+  ],
+  "diagram": "chemoreception-map",
+  "summary": {
+    "en": "The two senses that sample chemistry directly: odorants dissolve onto receptor cilia high in the nose, tastants drip through pores onto microvilli on the tongue. Walk both transduction paths, meet the five primary tastes, and watch how fast each sense stops noticing a constant stimulus."
+  },
+  "objectives": {
+    "en": [
+      "Contrast the receptor types and pathways of smell and taste.",
+      "Explain sensory adaptation with receptor time constants.",
+      "Name the five basic tastes and their chemistry."
+    ]
+  },
+  "params": [
+    {
+      "id": "stimulus-min",
+      "label": {
+        "en": "Time since stimulus onset"
+      },
+      "unit": "min",
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "default": 0.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "olfactory-epithelium",
+      "label": {
+        "en": "Olfactory epithelium"
+      },
+      "narration": {
+        "en": "Smell starts on a patch of tissue the size of a postage stamp, tucked above the usual airflow path at the roof of the nasal cavity. There, bipolar receptor cells send cilia into a mucus layer; airborne molecules must DISSOLVE in that mucus to reach receptor proteins on the cilia. These are true neurons — the only receptors that regenerate, replaced roughly every two months — and each expresses one of about 400 odorant receptor genes."
+      },
+      "duration": 8,
+      "highlight": [
+        "cerebrum"
+      ],
+      "diagram": [
+        "olfactory-epithelium"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "cribriform",
+      "label": {
+        "en": "Through the cribriform plate"
+      },
+      "narration": {
+        "en": "The receptor axons bundle up and pass through tiny holes in the ethmoid's cribriform plate into the skull. The route is fragile: a head impact can shear these fine fibres, and total smell loss (anosmia) after concussion is common — sometimes permanent. COVID-19 taught everyone the same lesson from the receptor side of the wire."
+      },
+      "duration": 6,
+      "highlight": [],
+      "diagram": [
+        "cribriform"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "olfactory-path",
+      "label": {
+        "en": "The emotional shortcut"
+      },
+      "narration": {
+        "en": "Axons synapse in the olfactory bulbs, then signals fan out to the amygdala, hippocampus and hypothalamus. Smell is the one sense that reaches the cortex WITHOUT passing through the thalamus first — direct wiring into memory and emotion circuitry. That shortcut is why a stranger's perfume can teleport you to a childhood kitchen faster than any photograph."
+      },
+      "duration": 7,
+      "highlight": [
+        "cerebrum",
+        "thalamus",
+        "hypothalamus"
+      ],
+      "diagram": [
+        "olfactory-bulb",
+        "olfactory-path"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "taste-buds",
+      "label": {
+        "en": "Taste buds & papillae"
+      },
+      "narration": {
+        "en": "Taste lives in about ten thousand buds scattered over the tongue's papillae, plus patches on the palate, cheeks and throat. Each bud is a barrel of 50–100 cells whose microvilli — the taste hairs — poke through a pore into the saliva. Dissolved molecules and ions bind those hairs; the cells fire and hand the signal to nerve fibres at the bud's base."
+      },
+      "duration": 7,
+      "highlight": [],
+      "diagram": [
+        "papillae",
+        "taste-bud"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "five-tastes",
+      "label": {
+        "en": "The five tastes"
+      },
+      "narration": {
+        "en": "Sweet registers sugars, sour tracks acids, salty follows sodium, bitter flags alkaloid toxins, and umami — the savory fifth — detects glutamate. Each runs its own transduction hardware: sodium simply flows through channels, protons and bitter compounds lock onto G-protein-coupled receptors. Flavor is NOT taste alone: it is taste + smell + texture + temperature fused by the cortex."
+      },
+      "duration": 8,
+      "highlight": [],
+      "diagram": [
+        "five-tastes"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "taste-path",
+      "label": {
+        "en": "Taste pathway"
+      },
+      "narration": {
+        "en": "Three cranial nerves carry taste: the facial nerve from the front of the tongue, the glossopharyngeal from the back, and the vagus from the throat. All relay in the brainstem, then the thalamus, then the gustatory cortex — the classical route smell skips. Like smell, taste adapts fast: a steady flavor fades within minutes as receptor firing decays. Sweep the bench dial to see both adaptation curves race downhill."
+      },
+      "duration": 7,
+      "highlight": [
+        "thalamus",
+        "cerebrum"
+      ],
+      "diagram": [
+        "taste-path"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    }
+  ],
+  "formulas": [
+    {
+      "id": "adaptation",
+      "expr": {
+        "en": "R(t) = R_0\\,e^{-k\\,t}"
+      },
+      "note": {
+        "en": "Sensory adaptation: with a constant stimulus, receptor firing decays exponentially. Smell is the champion — response halves within about a second of a steady odor (k ≈ 0.7/s); taste follows over minutes. Perception is tuned to CHANGE, not presence."
+      },
+      "vars": [
+        {
+          "k": "R(t)",
+          "v": {
+            "en": "receptor firing rate at time t"
+          }
+        },
+        {
+          "k": "R_0",
+          "v": {
+            "en": "initial firing rate at stimulus onset"
+          }
+        },
+        {
+          "k": "k",
+          "v": {
+            "en": "adaptation rate constant (1/s) — larger = faster fade"
+          }
+        }
+      ],
+      "calc": {
+        "result": "R_smell",
+        "inputs": {
+          "t": "@stimulus-min"
+        },
+        "expr": "100 * exp(-42 * t)",
+        "unit": "% of onset",
+        "digits": 1
+      }
+    },
+    {
+      "id": "binding",
+      "expr": {
+        "en": "L + R \\rightleftharpoons LR \\Rightarrow \\text{receptor potential}"
+      },
+      "note": {
+        "en": "The core of both senses is reversible ligand-receptor binding: an odorant or tastant (L) docks a membrane receptor (R); the complex opens ion channels or fires G-protein cascades. Bitter and sweet use GPCRs; salty sodium just pours through its channel."
+      },
+      "vars": [
+        {
+          "k": "L",
+          "v": {
+            "en": "ligand — the dissolved odorant or tastant molecule"
+          }
+        },
+        {
+          "k": "R",
+          "v": {
+            "en": "membrane receptor protein"
+          }
+        },
+        {
+          "k": "LR",
+          "v": {
+            "en": "ligand-receptor complex — the signalling state"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dose-response",
+      "expr": {
+        "en": "R = \\frac{[L]^n}{K_d^n + [L]^n}"
+      },
+      "note": {
+        "en": "Occupancy follows a Hill curve: half-maximal response at the dissociation constant Kd. The nose works at astonishing dilutions — some odorants are detected near a few parts per trillion, reflecting nanomolar-range Kd values."
+      },
+      "vars": [
+        {
+          "k": "R",
+          "v": {
+            "en": "fractional receptor response (0–1)"
+          }
+        },
+        {
+          "k": "[L]",
+          "v": {
+            "en": "ligand concentration"
+          }
+        },
+        {
+          "k": "K_d",
+          "v": {
+            "en": "dissociation constant — concentration at half-response"
+          }
+        },
+        {
+          "k": "n",
+          "v": {
+            "en": "Hill coefficient (cooperativity)"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "perfume",
+      "label": {
+        "en": "Perfume — 2 minutes in"
+      },
+      "values": {
+        "stimulus-min": 2
+      },
+      "question": {
+        "en": "Two minutes after entering a perfumed room, your smell perception has…"
+      },
+      "options": {
+        "en": [
+          "Faded towards zero — olfactory receptors adapt within seconds",
+          "Stayed at full strength",
+          "Grown stronger",
+          "Transferred to taste buds"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Olfactory receptors halve their firing within about a second of constant odour; taste fades over minutes. You stop smelling your own room for exactly this reason."
+      },
+      "structure": "cerebrum"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "Which sense bypasses the thalamus on its way to cortex?"
+      },
+      "options": {
+        "en": [
+          "Vision",
+          "Smell",
+          "Hearing",
+          "Taste"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Olfaction is the only modality with a direct cortical line — old evolutionarily, emotionally vivid, and the reason smells ambush memory."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "The fifth basic taste (beyond sweet, sour, salty, bitter) is…"
+      },
+      "options": {
+        "en": [
+          "Metallic",
+          "Umami — savoury amino acids",
+          "Spicy",
+          "Fatty acids only"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Umami signals glutamate and other amino acids — protein's flavour flag. Spice is actually pain (TRPV1), not a taste."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "Adaptation is a feature: perception reports change, not constancy.",
+      "Smell adapts in seconds, taste in minutes — different jobs, different clocks.",
+      "Receptor → afferent pathway → cortex: know the route for each sense."
+    ]
+  }
+}

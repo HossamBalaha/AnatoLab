@@ -1,0 +1,569 @@
+{
+ "topic": "synaptic-transmission",
+ "title": {
+  "en": "Synaptic Transmission — From Vesicle to Voltage"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "nervous-system-map",
+ "summary": {
+  "en": "Every thought, movement and heartbeat rides across a gap a few dozen nanometres wide. An action potential reaches the terminal, calcium pours in, and vesicles of transmitter dock, fuse and diffuse — all within about a millisecond. Turn the four knobs of the prototype neuromuscular junction and watch quantal release, end-plate amplitude and clearance time respond; then break each one to meet myasthenia gravis, botulinum toxin and nerve agents."
+ },
+ "objectives": {
+  "en": [
+   "Sequence the events between action-potential arrival and postsynaptic response.",
+   "Explain the fourth-power dependence of transmitter release on calcium influx.",
+   "Predict how myasthenia, botulinum toxin and anticholinesterases change the end-plate potential."
+  ]
+ },
+ "params": [
+  {
+   "id": "ca-influx",
+   "label": {
+    "en": "Presynaptic Ca2+ influx"
+   },
+   "unit": "%",
+   "min": 10,
+   "max": 100,
+   "step": 5,
+   "default": 90
+  },
+  {
+   "id": "vesicle-pool",
+   "label": {
+    "en": "Readily releasable vesicle pool"
+   },
+   "unit": "count",
+   "min": 20,
+   "max": 200,
+   "step": 10,
+   "default": 180
+  },
+  {
+   "id": "receptor-density",
+   "label": {
+    "en": "Postsynaptic receptor density"
+   },
+   "unit": "%",
+   "min": 20,
+   "max": 100,
+   "step": 5,
+   "default": 100
+  },
+  {
+   "id": "ach-e",
+   "label": {
+    "en": "Acetylcholinesterase activity"
+   },
+   "unit": "%",
+   "min": 20,
+   "max": 200,
+   "step": 10,
+   "default": 100
+  }
+ ],
+ "steps": [
+  {
+   "id": "signal-arrives",
+   "label": {
+    "en": "The signal arrives"
+   },
+   "narration": {
+    "en": "An action potential sweeps down the motor axon — spinal cord, peripheral nerve, and finally the branching terminal that sits in the junctional folds of a muscle fibre. Every depolarization that arrives is all-or-none: the terminal does not know how strongly the muscle was asked to pull, only that it was asked. What happens next converts electricity into chemistry."
+   },
+   "duration": 6,
+   "highlight": [
+    "spinal-cord",
+    "sciatic-nerve"
+   ],
+   "diagram": [
+    "spinal-cord",
+    "sciatic-nerve"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.7
+  },
+  {
+   "id": "calcium-pours-in",
+   "label": {
+    "en": "Calcium pours in"
+   },
+   "narration": {
+    "en": "Depolarization opens voltage-gated calcium channels in the terminal membrane, and calcium floods down its enormous gradient — millimolar outside, a hundred nanomolar inside. This is the trigger, and it is steeply nonlinear: doubling the influx does not double release, it multiplies it roughly sixteen-fold, because about four calcium ions must cooperate to unleash one vesicle. Small changes at the channel become huge changes at the output."
+   },
+   "duration": 7,
+   "highlight": [
+    "sciatic-nerve"
+   ],
+   "diagram": [
+    "sciatic-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "dock-prime-fuse",
+   "label": {
+    "en": "Dock, prime, fuse"
+   },
+   "narration": {
+    "en": "The vesicles wait docked at the active zone, primed by SNARE proteins that are half-zipped like loaded springs. Calcium binds the sensor synaptotagmin, the SNAREs snap shut, and vesicle membrane fuses with the terminal membrane — transmitter erupts into the cleft by exocytosis. This is the exact machinery that botulinum toxin quietly cuts."
+   },
+   "duration": 7,
+   "highlight": [
+    "sciatic-nerve",
+    "femoral-nerve"
+   ],
+   "diagram": [
+    "sciatic-nerve",
+    "femoral-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "across-the-cleft",
+   "label": {
+    "en": "Across the cleft"
+   },
+   "narration": {
+    "en": "The synaptic cleft is only about 20 to 40 nanometres wide, so acetylcholine crosses it by diffusion in microseconds — too fast for any stopwatch, yet a real delay all the same. Diffusion is passive and promiscuous: every molecule leaving the terminal spreads across the gap and can touch any receptor it meets on the far side."
+   },
+   "duration": 5,
+   "highlight": [
+    "femoral-nerve"
+   ],
+   "diagram": [
+    "femoral-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "receptors-answer",
+   "label": {
+    "en": "Receptors answer"
+   },
+   "narration": {
+    "en": "On the postsynaptic membrane, acetylcholine finds nicotinic receptors — ligand-gated cation channels that swing open for sodium the moment two ACh molecules bind. At the muscle this produces the end-plate potential; on a neuron it is an EPSP, a graded depolarization whose size depends on how much transmitter was released and how many receptors are there to catch it."
+   },
+   "duration": 7,
+   "highlight": [
+    "femoral-nerve",
+    "spinal-cord"
+   ],
+   "diagram": [
+    "femoral-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "clearing-the-gap",
+   "label": {
+    "en": "Clearing the gap"
+   },
+   "narration": {
+    "en": "A signal that cannot be switched off is not a signal. Acetylcholinesterase, anchored in the cleft, slices ACh into choline and acetate within milliseconds (a half-time of about 12 ms in this model); other synapses use reuptake transporters to reclaim their transmitter instead. The clearing time sets the maximum firing rate and keeps the postsynaptic membrane ready for the next impulse."
+   },
+   "duration": 6,
+   "highlight": [
+    "sciatic-nerve"
+   ],
+   "diagram": [
+    "sciatic-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 0
+  },
+  {
+   "id": "summation-decides",
+   "label": {
+    "en": "Summation decides"
+   },
+   "narration": {
+    "en": "On a neuron, one EPSP is far too small to matter — tens of microvolts against a threshold of some 15 millivolts. The axon hillock sums many inputs, overlapping in time and converging in space, excitatory and inhibitory alike, and only the integrated total decides whether an action potential fires. The neuromuscular junction skips the vote: its EPP is normally so large that every single impulse contracts the fibre."
+   },
+   "duration": 7,
+   "highlight": [
+    "spinal-cord"
+   ],
+   "diagram": [
+    "spinal-cord",
+    "median-nerve"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.5
+  },
+  {
+   "id": "prototype-and-diseases",
+   "label": {
+    "en": "The prototype and its diseases"
+   },
+   "narration": {
+    "en": "The neuromuscular junction is the biggest, loudest synapse in the body — and the easiest to poison. In myasthenia gravis, antibodies destroy nicotinic receptors and the EPP shrinks until some fibres fail to fire: weakness that worsens with use. Botulinum toxin cleaves the SNAREs so no transmitter is released at all — flaccid paralysis. And anticholinesterases, which keep ACh in the cleft longer, rescue myasthenia in small doses and cause depolarizing blockade in large ones."
+   },
+   "duration": 8,
+   "highlight": [
+    "sciatic-nerve",
+    "femoral-nerve"
+   ],
+   "diagram": [
+    "sciatic-nerve",
+    "femoral-nerve"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.8
+  }
+ ],
+ "formulas": [
+  {
+   "id": "quantal-release",
+   "expr": {
+    "en": "N = pool × (Ca2+ influx ÷ 100)^4"
+   },
+   "note": {
+    "en": "Release is not linear in calcium — roughly four calcium ions must bind to trigger the fusion of one vesicle, so doubling the influx multiplies release about sixteen-fold. This fourth-power law is the presynaptic gain control: the terminal turns small calcium changes into enormous changes in transmitter output, and it is why a botulinum-weakened terminal goes almost silent."
+   },
+   "vars": [
+    {
+     "k": "N",
+     "v": {
+      "en": "vesicles released per impulse (quantal content)"
+     }
+    },
+    {
+     "k": "pool",
+     "v": {
+      "en": "readily releasable vesicle pool slider — docked, primed vesicles at the active zone"
+     }
+    },
+    {
+     "k": "Ca2+ influx",
+     "v": {
+      "en": "presynaptic calcium influx slider, %"
+     }
+    },
+    {
+     "k": "^4",
+     "v": {
+      "en": "approximately four Ca2+ ions required per fusion event"
+     }
+    }
+   ],
+   "calc": {
+    "result": "N",
+    "inputs": {
+     "vesiclePool": "@vesicle-pool",
+     "caInflux": "@ca-influx"
+    },
+    "expr": "vesiclePool * pow(caInflux / 100, 4)",
+    "unit": "vesicles",
+    "digits": 1
+   }
+  },
+  {
+   "id": "epp-amplitude",
+   "expr": {
+    "en": "EPP \\approx 0.4 \\times N \\times f_{\\rho}"
+   },
+   "note": {
+    "en": "Each vesicle — one quantum — adds about 0.4 mV of depolarization when every postsynaptic receptor is present and listening. Cut the receptor density to a quarter and the same release produces a quarter of the response: that is myasthenia gravis written in one line Units: the endplate potential in mV; f_ρ is the receptor-density fraction."
+   },
+   "vars": [
+    {
+     "k": "EPP",
+     "v": {
+      "en": "end-plate potential, mV — graded, not all-or-none"
+     }
+    },
+    {
+     "k": "0.4 mV",
+     "v": {
+      "en": "amplitude contributed by one quantum at full receptor density"
+     }
+    },
+    {
+     "k": "N",
+     "v": {
+      "en": "vesicles released — from the quantal release calculator"
+     }
+    },
+    {
+     "k": "receptor density",
+     "v": {
+      "en": "postsynaptic receptor density slider, % — 100 is healthy"
+     }
+    }
+   ],
+   "calc": {
+    "result": "EPP",
+    "inputs": {
+     "vesiclePool": "@vesicle-pool",
+     "caInflux": "@ca-influx",
+     "receptorDensity": "@receptor-density"
+    },
+    "expr": "0.4 * vesiclePool * pow(caInflux / 100, 4) * (receptorDensity / 100)",
+    "unit": "mV",
+    "digits": 1
+   }
+  },
+  {
+   "id": "clearance-time",
+   "expr": {
+    "en": "t½ = 1200 ÷ AChE activity"
+   },
+   "note": {
+    "en": "Acetylcholinesterase holds transmitter residence time in the cleft to a few milliseconds. Inhibit the enzyme to 20% and the half-time stretches five-fold — acetylcholine accumulates, receptors desensitize, and the muscle first fasciculates, then goes silent in depolarizing block. This is the arithmetic of nerve agents and of myasthenia treatment alike."
+   },
+   "vars": [
+    {
+     "k": "t½",
+     "v": {
+      "en": "clearance half-time of ACh in the cleft, ms"
+     }
+    },
+    {
+     "k": "AChE activity",
+     "v": {
+      "en": "acetylcholinesterase activity slider, % — 100 is normal"
+     }
+    },
+    {
+     "k": "1200",
+     "v": {
+      "en": "scaling constant chosen so normal activity gives a ~12 ms half-time"
+     }
+    }
+   ],
+   "calc": {
+    "result": "t½",
+    "inputs": {
+     "achE": "@ach-e"
+    },
+    "expr": "1200 / achE",
+    "unit": "ms",
+    "normal": [
+     2,
+     20
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "safety-factor",
+   "expr": {
+    "en": "SF = EPP ÷ threshold ≈ 2–4 at a healthy NMJ"
+   },
+   "note": {
+    "en": "A normal end-plate potential overshoots the roughly 15 mV needed to fire the muscle fibre by two- to four-fold — the safety factor. Every impulse contracts the fibre, every time, without a vote. Myasthenia erodes the safety factor from the receptor side, botulinum from the release side, and symptoms appear only after it is spent."
+   },
+   "vars": [
+    {
+     "k": "SF",
+     "v": {
+      "en": "safety factor — EPP divided by the firing threshold"
+     }
+    },
+    {
+     "k": "EPP",
+     "v": {
+      "en": "end-plate potential amplitude"
+     }
+    },
+    {
+     "k": "threshold",
+     "v": {
+      "en": "depolarization needed to trigger the muscle action potential, ≈15 mV"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "normal-nmj",
+   "label": {
+    "en": "A healthy junction"
+   },
+   "values": {
+    "ca-influx": 90,
+    "vesicle-pool": 180,
+    "receptor-density": 100,
+    "ach-e": 100
+   },
+   "question": {
+    "en": "A healthy junction: 90% calcium influx, 180 vesicles primed, every receptor present. The EPP computes to about…"
+   },
+   "options": {
+    "en": [
+     "≈47 mV — far above threshold; every impulse contracts the fibre",
+     "≈5 mV — subthreshold, so the muscle skips beats",
+     "≈0 mV — no transmitter is released at rest",
+     "≈120 mV — the membrane is destroyed"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "N = 180 × 0.9^4 ≈ 118 vesicles, each worth about 0.4 mV — an EPP near 47 mV against a threshold of roughly 15 mV. That two- to three-fold margin is the safety factor: the neuromuscular junction never misses, which is exactly why we notice immediately when disease takes it away."
+   },
+   "structure": "sciatic-nerve"
+  },
+  {
+   "id": "myasthenia-gravis",
+   "label": {
+    "en": "Myasthenia gravis — receptors under attack"
+   },
+   "values": {
+    "ca-influx": 90,
+    "vesicle-pool": 180,
+    "receptor-density": 25,
+    "ach-e": 100
+   },
+   "question": {
+    "en": "Autoantibodies have destroyed three quarters of the nicotinic receptors (density 25%). The EPP is now…"
+   },
+   "options": {
+    "en": [
+     "≈12 mV — hovering at threshold; some fibres fire, some don't, worse with use",
+     "Unchanged — receptor numbers don't matter, only release does",
+     "≈47 mV — the safety factor absorbs any loss",
+     "≈60 mV — larger, because ACh accumulates"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The same release lands on a quarter of the receptors: EPP ≈ 12 mV, right at the firing threshold. As vesicle pools thin out through the day's activity, junctions begin to fail one by one — the drooping eyelids and slurred speech of myasthenia that worsen toward evening. Anticholinesterases buy back a few millivolts by stretching each quantum's lifetime."
+   },
+   "structure": "femoral-nerve"
+  },
+  {
+   "id": "botulinum-toxemia",
+   "label": {
+    "en": "Botulinum toxin — release silenced"
+   },
+   "values": {
+    "ca-influx": 15,
+    "vesicle-pool": 180,
+    "receptor-density": 100,
+    "ach-e": 100
+   },
+   "question": {
+    "en": "Botulinum toxin has cleaved the SNARE machinery, so effective calcium coupling collapses to 15%. What happens?"
+   },
+   "options": {
+    "en": [
+     "Release crashes to a fraction of one vesicle — near-zero EPP and flaccid paralysis",
+     "Release doubles, because calcium is scarce and the cell compensates",
+     "Nothing changes as long as the receptors are intact",
+     "Only the clearance time changes"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "N = 180 × 0.15^4 ≈ 0.09 vesicles per impulse — the same fourth-power law that normally amplifies calcium now works against the poisoned terminal. No transmitter, no EPP, no contraction: the descending flaccid paralysis of botulism. The postsynaptic apparatus is untouched; the silent terminal is the whole problem."
+   },
+   "structure": "sciatic-nerve"
+  },
+  {
+   "id": "ache-inhibition",
+   "label": {
+    "en": "AChE inhibition — signal that won't die"
+   },
+   "values": {
+    "ca-influx": 90,
+    "vesicle-pool": 180,
+    "receptor-density": 100,
+    "ach-e": 20
+   },
+   "question": {
+    "en": "A nerve agent drops acetylcholinesterase to 20% of normal. Release itself is unchanged. The danger is…"
+   },
+   "options": {
+    "en": [
+     "ACh lingers ~5× longer — overstimulation, then depolarizing block",
+     "ACh vanishes from the cleft entirely",
+     "Vesicles stop docking at the active zone",
+     "Presynaptic calcium channels close"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The clearance half-time stretches from 12 ms to 60 ms. Each impulse's transmitter outlives the next, receptors desensitize, and muscles fasciculate then freeze in depolarizing block — cholinergic crisis, with secretions, bronchospasm and bradycardia in the muscarinic bargain. Atropine blocks the muscarinic flood; pralidoxime reactivates the enzyme before the bond ages."
+   },
+   "structure": "spinal-cord"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "The ion that directly triggers neurotransmitter release is…"
+   },
+   "options": {
+    "en": [
+     "Ca2+, entering through voltage-gated channels",
+     "Na+, riding the action potential",
+     "K+, leaving during repolarization",
+     "Cl-, entering at inhibitory synapses"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The action potential only opens the calcium channels; the calcium that enters binds synaptotagmin and drives SNARE-mediated fusion. Sodium carries the message down the axon — calcium delivers it across the synapse."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Botulinum toxin causes paralysis by…"
+   },
+   "options": {
+    "en": [
+     "Cleaving SNARE proteins so vesicles cannot fuse with the terminal membrane",
+     "Blocking nicotinic receptors on the sarcolemma",
+     "Inhibiting acetylcholinesterase so ACh accumulates",
+     "Closing presynaptic potassium channels"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Botulinum proteases cut the SNARE complex, so docked vesicles never fuse and no acetylcholine is released — a presynaptic failure. Receptor blockade (curare, and functionally myasthenia) fails post-synaptically instead; the side of the cleft matters."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "In myasthenia gravis, why does the weakness worsen as the day goes on?"
+   },
+   "options": {
+    "en": [
+     "Each impulse nibbles at the vesicle pool, and with receptors already scarce there is no margin left",
+     "Acetylcholinesterase activity rises steadily during waking hours",
+     "Antibodies multiply every hour the patient stays awake",
+     "Presynaptic calcium channels fatigue irreversibly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "With receptor density slashed, the EPP barely clears threshold even fresh. Sustained activity partially depletes the readily releasable pool, the safety factor evaporates, and by evening whole junctions fail. Rest restores it — that fluctuation is the clinical signature of myasthenia."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Calcium is the gain knob: release scales with roughly the fourth power of presynaptic influx.",
+   "The cleft is cleared in milliseconds — enzymatic degradation and reuptake are what make a synapse reusable at high frequency.",
+   "The NMJ's safety factor is the story of its diseases: botulinum destroys release, myasthenia destroys reception, anticholinesterases over-preserve the signal."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "12.5",
+  "topic": "Communication Between Neurons"
+ }
+}

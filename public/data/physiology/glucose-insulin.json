@@ -1,0 +1,534 @@
+{
+ "topic": "glucose-insulin",
+ "title": {
+  "en": "Glucose & Insulin Dynamics — The Pancreatic Thermostat"
+ },
+ "system": "endocrine",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "endocrine-axis-diagram",
+ "summary": {
+  "en": "Plasma glucose is defended between 4 and 8 mmol/L by the only hormone that can lower it and four that can raise it. This lab traces a gram of carbohydrate from portal vein to hepatocyte, watches beta-cell calcium oscillations fire insulin in two phases, and shows what insulin resistance, a mixed meal and a marathon do to the curve — the physiology behind every oral glucose tolerance test."
+ },
+ "objectives": {
+  "en": [
+   "Trace glucose from absorption to storage under insulin command.",
+   "Distinguish the first and second phases of insulin secretion and what each failure means.",
+   "Interpret a glucose tolerance curve in normal, insulin-resistant and type 1 patterns."
+  ]
+ },
+ "params": [
+  {
+   "id": "glucose",
+   "label": {
+    "en": "Plasma glucose"
+   },
+   "unit": "mmol/L",
+   "min": 2,
+   "max": 25,
+   "step": 0.1,
+   "default": 5.5,
+   "normal": [
+    4,
+    7.8
+   ]
+  },
+  {
+   "id": "insulin-sens",
+   "label": {
+    "en": "Insulin sensitivity"
+   },
+   "unit": "x",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.4
+   ]
+  },
+  {
+   "id": "beta-mass",
+   "label": {
+    "en": "Beta-cell function"
+   },
+   "unit": "%",
+   "min": 5,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "glucagon",
+   "label": {
+    "en": "Glucagon tone"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 2.5,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.4
+   ]
+  },
+  {
+   "id": "exercise",
+   "label": {
+    "en": "Muscle glucose uptake (exercise)"
+   },
+   "unit": "x",
+   "min": 1,
+   "max": 8,
+   "step": 0.5,
+   "default": 1,
+   "normal": [
+    1,
+    5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "absorb",
+   "label": {
+    "en": "The portal flood"
+   },
+   "narration": {
+    "en": "A mixed meal floods the portal vein with glucose; the liver takes first pass — under insulin it locks the gate with glucokinase, stores what it can as glycogen, and releases the rest into systemic circulation at a rate the periphery can handle. This hepatic first pass is why portal (not peripheral) insulin is the physiological signal — and why the liver sees higher glucose concentrations than any other organ, by design."
+   },
+   "duration": 6,
+   "highlight": [
+    "liver",
+    "hepatic-portal-vein",
+    "small-intestine"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.7
+  },
+  {
+   "id": "beta-cell",
+   "label": {
+    "en": "The beta cell's trigger"
+   },
+   "narration": {
+    "en": "Glucose enters the beta cell through GLUT2, metabolism raises ATP, the KATP channel shuts, the membrane depolarises, calcium enters — and insulin granules fuse. Sulphonylureas hijack exactly this channel. The first phase is a ready-release burst of pre-docked granules within minutes; the second phase is sustained synthesis and release. Type 2 diabetes announces itself by losing the FIRST phase years before fasting glucose moves."
+   },
+   "duration": 7,
+   "highlight": [
+    "pancreatic-beta-cells",
+    "pancreatic-islets"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.5
+  },
+  {
+   "id": "insulin-action",
+   "label": {
+    "en": "What insulin commands"
+   },
+   "narration": {
+    "en": "Insulin is the storage signal: GLUT4 transporters insert into muscle and fat membranes, glycogen synthase opens in liver and muscle, lipoprotein lipase lights up in fat, and protein synthesis accelerates. Between meals insulin falls and the commands reverse — glycogenolysis, lipolysis, gluconeogenesis. The brain watches it all from outside the wall: neurons burn glucose whatever the insulin level, which is why hypoglycaemia becomes neuroglycopenia so fast."
+   },
+   "duration": 7,
+   "highlight": [
+    "pancreatic-beta-cells",
+    "liver",
+    "adipose-tissue"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "glucagon",
+   "label": {
+    "en": "The counter-regulatory mirror"
+   },
+   "narration": {
+    "en": "A fall of glucose below ~4 mmol/L releases glucagon: hepatic glycogenolysis within minutes, gluconeogenesis from lactate, glycerol and amino acids over hours. Adrenaline, cortisol and growth hormone back it up — the body has four hormones to raise glucose and one to lower it, a design that makes evolutionary sense for fasting ancestors and lethal overdoses easy for insulin alone."
+   },
+   "duration": 6,
+   "highlight": [
+    "pancreatic-alpha-cells",
+    "liver"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "resistance",
+   "label": {
+    "en": "The resistance spiral"
+   },
+   "narration": {
+    "en": "Excess lipid delivery and chronic hyperinsulinaemia make muscle and liver deaf to insulin: the pancreas answers with higher secretion, and the curve of beta-cell compensation climbs for years. When beta-cell function falls below half, post-meal glucose escapes — prediabetes. Below a fifth, fasting glucose rises and the diagnosis is type 2 diabetes. The trouble began decades before the label."
+   },
+   "duration": 7,
+   "highlight": [
+    "pancreatic-beta-cells",
+    "adipose-tissue",
+    "quadriceps-femoris"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "exercise-door",
+   "label": {
+    "en": "The exercise bypass"
+   },
+   "narration": {
+    "en": "Contracting muscle takes up glucose through a separate door: AMP-activated kinase translocates GLUT4 to the membrane without a word from insulin. This is why a single bout of exercise lowers glucose in the insulin-resistant — the lock is broken but the window still opens. It is also why the type 1 athlete on fixed insulin doses can crash: the bypass works whether the dose anticipated it or not."
+   },
+   "duration": 6,
+   "highlight": [
+    "sarcolemma",
+    "myofibrils"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "hba1c",
+   "expr": {
+    "en": "HbA1c \\approx 6.9 \\times \\bar{G} - 5.7"
+   },
+   "note": {
+    "en": "Glycated haemoglobin reflects the 8-12 week glucose average (Nathan's equation: eAG = 1.59 × A1c% − 2.59 mmol/L); 48 mmol/mol (6.5%)+ = diabetes."
+   },
+   "vars": [
+    {
+     "k": "HbA1c",
+     "v": {
+      "en": "glycated haemoglobin (mmol/mol)"
+     }
+    },
+    {
+     "k": "Mean glucose",
+     "v": {
+      "en": "average plasma glucose (mmol/L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hba1c",
+    "inputs": {
+     "glucose": "@glucose"
+    },
+    "expr": "6.9 * glucose - 5.7",
+    "unit": "mmol/mol",
+    "digits": 0,
+    "normal": [
+     20,
+     42
+    ]
+   }
+  },
+  {
+   "id": "ogtt-2h",
+   "expr": {
+    "en": "2-h OGTT: normal < 7.8 · prediabetes 7.8-11.0 · diabetes ≥ 11.1"
+   },
+   "note": {
+    "en": "75 g oral load; the 2-hour value classifies the curve. Gestational thresholds are stricter."
+   },
+   "vars": [
+    {
+     "k": "2-h value",
+     "v": {
+      "en": "plasma glucose 2 hours after 75 g load (mmol/L)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "homa-ir",
+   "expr": {
+    "en": "HOMA\\text{-}IR = \\frac{I_{\\text{fasting}} \\times G_{\\text{fasting}}}{22.5}"
+   },
+   "note": {
+    "en": "The insulin-resistance index; >2.5 marks resistance in most populations."
+   },
+   "vars": [
+    {
+     "k": "HOMA-IR",
+     "v": {
+      "en": "homeostasis model assessment"
+     }
+    },
+    {
+     "k": "22.5",
+     "v": {
+      "en": "normalising constant"
+     }
+    }
+   ],
+   "calc": {
+    "result": "homa",
+    "inputs": {
+     "insulin": 12,
+     "glucose": "@glucose"
+    },
+    "expr": "insulin * glucose / 22.5",
+    "unit": "index",
+    "digits": 1
+   }
+  },
+  {
+   "id": "insulin-clearance",
+   "expr": {
+    "en": "Insulin t½ ≈ 5-8 min (C-peptide 30+)"
+   },
+   "note": {
+    "en": "C-peptide is co-secreted 1:1 and cleared slowly — the forensic marker of endogenous secretion."
+   },
+   "vars": [
+    {
+     "k": "t½",
+     "v": {
+      "en": "half-life"
+     }
+    },
+    {
+     "k": "C-peptide",
+     "v": {
+      "en": "the fingerprint of beta-cell output"
+     }
+    }
+   ]
+  },
+  {
+   "id": "glucose-production",
+   "expr": {
+    "en": "HGP = F_{\\text{GNG}} + F_{\\text{glycogenolysis}} \\approx 2"
+   },
+   "note": {
+    "en": "Hepatic glucose production keeps the brain fed between meals; it is what metformin restrains Units: hepatic glucose production ≈ 2 mg/kg/min fasting."
+   },
+   "vars": [
+    {
+     "k": "HGP",
+     "v": {
+      "en": "hepatic glucose production (mg/kg/min)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "renal-threshold",
+   "expr": {
+    "en": "G_{\\text{renal threshold}} \\approx 10\\text{--}11"
+   },
+   "note": {
+    "en": "The SGLT2 transporter saturates — pregnancy lowers the threshold, SGLT2 inhibitors exploit it Units: glycosuria appears when plasma glucose reaches 10–11 mmol/L."
+   },
+   "vars": [
+    {
+     "k": "Threshold",
+     "v": {
+      "en": "renal threshold for glucose (mmol/L)"
+     }
+    },
+    {
+     "k": "SGLT2",
+     "v": {
+      "en": "the low-affinity, high-capacity cotransporter"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "t1-run",
+   "label": {
+    "en": "Beta-cell function drops to 10% with normal sensitivity. Wha"
+   },
+   "values": {
+    "beta-mass": 10,
+    "insulin-sens": 1,
+    "glucose": 14,
+    "glucagon": 1.8,
+    "exercise": 1
+   },
+   "question": {
+    "en": "Beta-cell function drops to 10% with normal sensitivity. What does the glucose curve look like?"
+   },
+   "options": {
+    "en": [
+     "Fasting hyperglycaemia with no first-phase insulin — the type 1 pattern",
+     "Normal fasting with post-meal spikes only",
+     "Hypoglycaemia between meals",
+     "Flat and normal — the liver compensates"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "With the beta cell at 10%, both insulin phases collapse: glucose rises unopposed, hepatic output continues unchecked, and DKA looms once lipolysis floods the liver with fatty acids. Absolute insulin deficiency, not resistance — type 1 diabetes in one slider."
+   },
+   "structure": "pancreatic-beta-cells"
+  },
+  {
+   "id": "t2-run",
+   "label": {
+    "en": "Sensitivity 0.35 with beta function 55%. What is the stage?"
+   },
+   "values": {
+    "beta-mass": 55,
+    "insulin-sens": 0.35,
+    "glucose": 6.4,
+    "glucagon": 1.3,
+    "exercise": 1
+   },
+   "question": {
+    "en": "Sensitivity 0.35 with beta function 55%. What is the stage?"
+   },
+   "options": {
+    "en": [
+     "Prediabetes — compensated resistance with fading first-phase secretion",
+     "Type 1 diabetes",
+     "Normal physiology",
+     "Insulinoma"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Muscle and liver resist; the beta cell still mounts a delayed, exaggerated second phase. Fasting glucose drifts up as hepatic output escapes control — the years-long window where lifestyle change can still hold the line. This is the physiology of the 79 million people between normal and diabetes."
+   },
+   "structure": "pancreatic-alpha-cells"
+  },
+  {
+   "id": "exercise-q",
+   "label": {
+    "en": "Why can exercise lower glucose independently of insulin?"
+   },
+   "values": {
+    "exercise": 5,
+    "insulin-sens": 0.4,
+    "beta-mass": 70,
+    "glucose": 8.5,
+    "glucagon": 1
+   },
+   "question": {
+    "en": "Why can exercise lower glucose independently of insulin?"
+   },
+   "options": {
+    "en": [
+     "Contraction translocates GLUT4 through AMPK without insulin signalling",
+     "Exercise destroys glucose",
+     "The liver stops producing glucose entirely",
+     "Muscle becomes insulin-independent permanently"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Contraction activates AMP-activated kinase, which moves GLUT4 vesicles to the sarcolemma — a parallel pathway that needs no receptor. One workout opens the door for hours; training builds the machinery for days. The broken lock of insulin resistance is bypassed, not repaired."
+   },
+   "structure": "sarcolemma"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "gi-1",
+   "question": {
+    "en": "Why does losing first-phase insulin secretion precede type 2 diabetes by years?"
+   },
+   "options": {
+    "en": [
+     "The pre-docked granule pool is depleted early; hepatic glucose output is unchecked after meals",
+     "Insulin is destroyed faster",
+     "The liver becomes hypersensitive",
+     "GLUT2 closes permanently"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "First-phase insulin is the liver's brake on post-meal glucose production; when it fades, hepatic output continues alongside absorption and the 1-hour glucose climbs. Fasting glucose, defended by second-phase insulin, moves only much later — the OGTT sees type 2 diabetes years before the fasting sample does."
+   }
+  },
+  {
+   "id": "gi-2",
+   "question": {
+    "en": "Which organ does NOT require insulin for glucose uptake?"
+   },
+   "options": {
+    "en": [
+     "Brain",
+     "Skeletal muscle",
+     "Adipose tissue",
+     "Liver (for uptake)"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Neurons and red cells take glucose through insulin-independent transporters (GLUT1, GLUT3) — survival wiring that guarantees the brain fuel whatever the hormonal weather. This is also why hypoglycaemia fells the thinker first."
+   }
+  },
+  {
+   "id": "gi-3",
+   "question": {
+    "en": "Why does insulin deficiency cause ketoacidosis but insulin resistance usually does not?"
+   },
+   "options": {
+    "en": [
+     "Lipolysis must be completely unopposed for ketogenesis to runaway; resistance leaves residual insulin to suppress it",
+     "Resistance burns ketones faster",
+     "Ketones need glucose",
+     "Type 2 muscle eats ketones"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Adipose HSL is exquisitely insulin-sensitive: even small residual insulin levels in type 2 diabetes suppress lipolysis enough to cap ketogenesis. In absolute deficiency, free fatty acids flood the liver and conversion to ketone bodies runs unbraked."
+   }
+  },
+  {
+   "id": "gi-4",
+   "question": {
+    "en": "What does C-peptide measure that insulin levels cannot?"
+   },
+   "options": {
+    "en": [
+     "Endogenous beta-cell secretion over a longer window (co-secreted, slowly cleared)",
+     "Insulin resistance directly",
+     "Hepatic glucose output",
+     "Renal clearance"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Insulin is cleared in minutes and is indistinguishable from injected insulin; C-peptide rides along 1:1 and survives 30+ minutes. The injected-insulin user with measurable C-peptide still makes some of their own — a remnant worth protecting."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Insulin is the only glucose-lowering hormone; its absence or its message being ignored defines the two diabetes types.",
+   "First-phase insulin loss is the earliest type 2 fingerprint — the OGTT sees what fasting glucose misses.",
+   "Exercise opens a GLUT4 door that needs no insulin: the physiological cheat code for resistance."
+  ]
+ }
+}

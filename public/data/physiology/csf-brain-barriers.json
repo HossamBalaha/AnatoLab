@@ -1,0 +1,871 @@
+{
+ "topic": "csf-brain-barriers",
+ "title": {
+  "en": "CSF & the Blood-Brain Barrier"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "brain-sagittal",
+ "summary": {
+  "en": "The brain floats in 150 mL of fluid it replaces three times a day, sealed behind capillaries welded shut with tight junctions. Produce at the choroid plexus, circulate through the ventricles, absorb at the arachnoid granulations — and keep the pressure inside a skull that cannot stretch. Break any leg of the triangle and you get hydrocephalus, herniation, or a brain poisoned by its own ammonia."
+ },
+ "objectives": {
+  "en": [
+   "Trace CSF from choroid plexus to arachnoid granulations.",
+   "Apply the Monro-Kellie doctrine to intracranial pressure.",
+   "Explain what the blood-brain barrier lets through — and how."
+  ]
+ },
+ "params": [
+  {
+   "id": "csf-production",
+   "label": {
+    "en": "CSF production"
+   },
+   "unit": "mL/day",
+   "min": 200,
+   "max": 800,
+   "step": 25,
+   "default": 500,
+   "normal": [
+    400,
+    600
+   ]
+  },
+  {
+   "id": "csf-absorption",
+   "label": {
+    "en": "CSF absorption"
+   },
+   "unit": "×",
+   "min": 0.3,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "barrier-permeability",
+   "label": {
+    "en": "Barrier permeability"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "csf-pressure",
+   "label": {
+    "en": "CSF pressure"
+   },
+   "unit": "mmHg",
+   "min": 3,
+   "max": 30,
+   "step": 1,
+   "default": 10,
+   "normal": [
+    5,
+    15
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "choroid-factory",
+   "label": {
+    "en": "The choroid plexus factory"
+   },
+   "narration": {
+    "en": "In the roof of each ventricle, ependymal cells fold into a frilly vascular fringe — the choroid plexus — that manufactures about 80% of your CSF: 500 mL/day, 0.35 mL every minute, from a total pool of only 150 mL. Na⁺/K⁺-ATPase on the apical face pumps sodium into the ventricle and water follows osmotically; carbonic anhydrase supplies the bicarbonate. The product is not plasma: 99% water, glucose two-thirds of plasma, protein only 15-45 mg/dL — one two-hundredth of blood."
+   },
+   "duration": 7,
+   "highlight": [
+    "choroid-plexus",
+    "cerebrospinal-fluid"
+   ],
+   "diagram": [
+    "brain-ventricles"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.8
+  },
+  {
+   "id": "ventricular-tour",
+   "label": {
+    "en": "The ventricular plumbing"
+   },
+   "narration": {
+    "en": "Follow the current: both lateral ventricles drain through the interventricular foramina into the third ventricle, then through the cerebral aqueduct — a narrow straw where a single cyst can back up both hemispheres — into the fourth. From there, foramina of Luschka and Magendie release CSF into the subarachnoid space, where it laps over the convexities and bathes the entire CNS. Ventricles hold only 25-30 mL of the 150; the rest is subarachnoid and spinal."
+   },
+   "duration": 7,
+   "highlight": [
+    "cerebrospinal-fluid",
+    "cerebrum"
+   ],
+   "diagram": [
+    "brain-ventricles",
+    "cerebrum"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.8
+  },
+  {
+   "id": "descent-and-tap",
+   "label": {
+    "en": "Down to the lumbar cistern"
+   },
+   "narration": {
+    "en": "CSF descends around the cauda equina — the horse-tail of lumbar and sacral nerve roots — into the lumbar cistern, a fluid pocket from roughly L2 to S2. The spinal cord itself ends at L1-L2, which is why the lumbar puncture needle enters at L3-L4 or L4-L5: below the conus, where nothing but freely floating roots and fluid can be encountered. The opening pressure read on the manometer — 7-18 cmH₂O in a relaxed adult — is this lab's pressure slider in different units."
+   },
+   "duration": 7,
+   "highlight": [
+    "spinal-cord"
+   ],
+   "diagram": [
+    "cauda-equina",
+    "spinal-nerve",
+    "dorsal-root"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.6
+  },
+  {
+   "id": "monro-kellie",
+   "label": {
+    "en": "Monro-Kellie — the fixed vault"
+   },
+   "narration": {
+    "en": "The skull is a closed box of roughly 1500 mL: brain ~80%, blood ~10%, CSF ~10%. The Monro-Kellie doctrine states the obvious and the brutal — the sum is constant, so any volume added must displace an equal volume out. Early mass lesions are silent because CSF shifts and venous blood exits to compensate; then the compliance curve reaches its knee and every further milliliter costs steep pressure. That nonlinearity is why head-injury patients crash without warning."
+   },
+   "duration": 7,
+   "highlight": [
+    "cerebrum",
+    "meninges"
+   ],
+   "diagram": [
+    "cerebrum",
+    "brain-ventricles"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "bbb-architecture",
+   "label": {
+    "en": "The blood-brain barrier proper"
+   },
+   "narration": {
+    "en": "Brain capillaries are the tightest in the body: continuous endothelium with zona occludens junctions, induced and maintained by astrocyte end-feet, patrolled by pericytes. Lipid-soluble molecules under ~400-500 daltons — oxygen, CO₂, ethanol, nicotine, most anesthetics — diffuse straight across. Everything else needs a ticket: glucose via GLUT1 carriers (insulin-independent — the brain does not wait for insulin), amino acids via selective transporters, and P-glycoprotein pumps ejecting drugs that already got in. Why heroin works and Parkinson's dopamine, injected IV, does not."
+   },
+   "duration": 7,
+   "highlight": [
+    "cerebrum",
+    "pia-mater"
+   ],
+   "diagram": [
+    "white-matter",
+    "gray-matter"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "absorption-valve",
+   "label": {
+    "en": "Arachnoid granulations — the drain"
+   },
+   "narration": {
+    "en": "Where the arachnoid pokes through the dura into the venous sinuses, microscopic one-way valves — arachnoid granulations — return CSF to blood. They open at a pressure gradient of a few mmHg and their absorption rises steeply with pressure, which is the system's self-regulating drain: production is roughly constant, absorption follows pressure, and the equilibrium point sets resting intracranial pressure. Scar the granulations with meningitis or subarachnoid hemorrhage and the drain plugs: communicating hydrocephalus."
+   },
+   "duration": 7,
+   "highlight": [
+    "arachnoid-mater",
+    "meninges",
+    "cerebrospinal-fluid"
+   ],
+   "diagram": [
+    "brain-ventricles"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 0.7
+  },
+  {
+   "id": "pressure-clinics",
+   "label": {
+    "en": "Pressure — the clinical cliff"
+   },
+   "narration": {
+    "en": "Normal intracranial pressure is 5-15 mmHg; above 20 the cerebral perfusion gradient begins to starve — CPP = MAP − ICP must stay above 60 mmHg. The ischemic brain responds with the Cushing reflex: hypertension, bradycardia, irregular breathing — the brainstem's last complaint before tonsillar herniation squeezes the medulla into the foramen magnum. And never lumbar-puncture a mass lesion: withdrawing spinal CSF turns the vault into a syringe, pressing brain downward — the feared cone."
+   },
+   "duration": 7,
+   "highlight": [
+    "brainstem",
+    "medulla-oblongata",
+    "dura-mater"
+   ],
+   "diagram": [
+    "brainstem",
+    "medulla-oblongata"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  }
+ ],
+ "formulas": [
+  {
+   "id": "csf-turnover",
+   "expr": {
+    "en": "N_{\\text{turns}} = \\frac{\\text{production}}{150}"
+   },
+   "note": {
+    "en": "CSF is a flowing pool, not a lake: producing 500 mL into a 150 mL pool turns the entire volume over about three times a day. That turnover is why drugs injected intrathecally wash out on a schedule, and why the CSF composition reflects a time-averaged snapshot of brain chemistry Units: the CSF space holds about 150 mL."
+   },
+   "vars": [
+    {
+     "k": "turns",
+     "v": {
+      "en": "daily CSF volume turnovers"
+     }
+    },
+    {
+     "k": "production",
+     "v": {
+      "en": "CSF made per day (mL)"
+     }
+    },
+    {
+     "k": "150 mL",
+     "v": {
+      "en": "total CSF volume in adult"
+     }
+    }
+   ],
+   "calc": {
+    "result": "turns",
+    "inputs": {
+     "Prod": "@csf-production"
+    },
+    "expr": "Prod / 150",
+    "unit": "×/day",
+    "normal": [
+     2.7,
+     4
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "refresh-time",
+   "expr": {
+    "en": "t_{\\text{refresh}} = \\frac{150}{\\text{production}}"
+   },
+   "note": {
+    "en": "How long a full pool exchange takes: at 500 mL/day, roughly 7 hours replaces the whole volume. Post-LP headache lore follows from the same plumbing — remove 20-30 mL and the pool needs hours to refill, leaving the brain unsupported until it does Units: with production ≈ 500 mL/day, the 150 mL space turns over roughly three times a day."
+   },
+   "vars": [
+    {
+     "k": "t_refresh",
+     "v": {
+      "en": "time to exchange the pool (h)"
+     }
+    },
+    {
+     "k": "production",
+     "v": {
+      "en": "CSF production rate (mL/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tref",
+    "inputs": {
+     "Prod": "@csf-production"
+    },
+    "expr": "150 / (Prod / 24)",
+    "unit": "h",
+    "normal": [
+     4.5,
+     9
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "monro-kellie-sum",
+   "expr": {
+    "en": "V_{IC} = V_{\\text{brain}} + V_{\\text{blood}} + V_{\\text{CSF}} = \\text{constant}"
+   },
+   "note": {
+    "en": "The Monro-Kellie doctrine as arithmetic: inside the unyielding skull the three volumes sum to a fixed ~1400-1700 mL. A tumor, hematoma or edema fluid must eject venous blood and CSF to fit — compensation that hides lesions until the curve's knee, then fails catastrophically. Every milliliter gained is a milliliter owed."
+   },
+   "vars": [
+    {
+     "k": "V_IC",
+     "v": {
+      "en": "intracranial volume (~1500 mL)"
+     }
+    },
+    {
+     "k": "V_brain",
+     "v": {
+      "en": "brain tissue (~80% of volume)"
+     }
+    },
+    {
+     "k": "V_blood",
+     "v": {
+      "en": "intracranial blood (~10%)"
+     }
+    },
+    {
+     "k": "V_CSF",
+     "v": {
+      "en": "cerebrospinal fluid (~10%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "vic",
+    "inputs": {
+     "Vbrain": 1250,
+     "Vblood": 100,
+     "Vcsf": 150
+    },
+    "expr": "Vbrain + Vblood + Vcsf",
+    "unit": "mL",
+    "normal": [
+     1400,
+     1700
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "production-rate",
+   "expr": {
+    "en": "Q_{\\text{CSF}} \\approx 0.35 \\approx 500"
+   },
+   "note": {
+    "en": "The choroid plexus secretes roughly a third of a millilitre every minute — about 0.5% of the pool per minute. A lumbar drain pulling 10 mL/h is competing with a factory filling 12 times faster, which is why drains rarely cure overproduction but easily expose absorption failure Units: 0.35 mL/min ≈ 500 mL/day."
+   },
+   "vars": [
+    {
+     "k": "0.35 mL/min",
+     "v": {
+      "en": "typical CSF secretion rate"
+     }
+    }
+   ],
+   "calc": {
+    "result": "rate",
+    "inputs": {
+     "Prod": "@csf-production"
+    },
+    "expr": "Prod / 1440",
+    "unit": "mL/min",
+    "normal": [
+     0.28,
+     0.42
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "compliance-curve",
+   "expr": {
+    "en": "C = ΔV ÷ ΔP (elastance = 1 ÷ C)"
+   },
+   "note": {
+    "en": "Intracranial compliance is the volume change per unit pressure change. It is generous early — shifting 50 mL of CSF barely moves the pressure — and collapses at the knee, where the same millilitre now costs 10 mmHg. Head-injury monitoring hunts for this inflection before the patient finds it."
+   },
+   "vars": [
+    {
+     "k": "C",
+     "v": {
+      "en": "intracranial compliance (mL/mmHg)"
+     }
+    },
+    {
+     "k": "ΔV",
+     "v": {
+      "en": "volume added to the vault"
+     }
+    },
+    {
+     "k": "ΔP",
+     "v": {
+      "en": "resulting pressure rise"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cerebral-perfusion-pressure",
+   "expr": {
+    "en": "CPP = MAP − ICP"
+   },
+   "note": {
+    "en": "Cerebral perfusion pressure is the downhill gradient from mean arterial pressure to intracranial pressure — the brain's effective blood supply. Keep it above 60 mmHg: below that, autoregulation fails, ischemia compounds edema, and the vicious circle of intracranial pressure begins. The most-watched subtraction in every neuro-ICU."
+   },
+   "vars": [
+    {
+     "k": "CPP",
+     "v": {
+      "en": "cerebral perfusion pressure (mmHg)"
+     }
+    },
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure (mmHg)"
+     }
+    },
+    {
+     "k": "ICP",
+     "v": {
+      "en": "intracranial pressure (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "cpp",
+    "inputs": {
+     "Map": 90,
+     "Icp": "@csf-pressure"
+    },
+    "expr": "Map - Icp",
+    "unit": "mmHg",
+    "normal": [
+     60,
+     80
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "lp-opening-pressure",
+   "expr": {
+    "en": "P_{\\text{CSF}} = 1.36 \\times P_{\\text{blood}}"
+   },
+   "note": {
+    "en": "The lumbar puncture manometer reads in centimetres of water; the ICU monitor reads millimetres of mercury. One mmHg equals 1.36 cmH₂O, so the normal 5-15 mmHg maps to the familiar 7-18 cmH₂O recumbent opening pressure — above 25 cmH₂O, think idiopathic intracranial hypertension or a blocked drain Units: CSF pressure in cmH₂O equals 1.36 × the blood pressure in mmHg."
+   },
+   "vars": [
+    {
+     "k": "P(cmH₂O)",
+     "v": {
+      "en": "opening pressure on the manometer"
+     }
+    },
+    {
+     "k": "mmHg",
+     "v": {
+      "en": "intracranial pressure"
+     }
+    },
+    {
+     "k": "1.36",
+     "v": {
+      "en": "cmH₂O per mmHg"
+     }
+    }
+   ],
+   "calc": {
+    "result": "lp",
+    "inputs": {
+     "Icp": "@csf-pressure"
+    },
+    "expr": "Icp * 1.36",
+    "unit": "cmH₂O",
+    "normal": [
+     7,
+     18
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "fick-bbb",
+   "expr": {
+    "en": "J = P × A × ΔC"
+   },
+   "note": {
+    "en": "Fick's law across the barrier: flux equals permeability times area times concentration gradient. The BBB's trick is driving P toward zero for hydrophilic solutes with tight junctions while leaving P high for lipophilic ones — a filter built from geometry, not energy. Inflammation (meningitis) loosens the junctions and P, and the barrier leaks."
+   },
+   "vars": [
+    {
+     "k": "J",
+     "v": {
+      "en": "solute flux across the barrier"
+     }
+    },
+    {
+     "k": "P",
+     "v": {
+      "en": "permeability (near zero for polar solutes)"
+     }
+    },
+    {
+     "k": "A",
+     "v": {
+      "en": "capillary surface area (~20 m² in brain)"
+     }
+    },
+    {
+     "k": "ΔC",
+     "v": {
+      "en": "concentration gradient"
+     }
+    }
+   ]
+  },
+  {
+   "id": "glut1-uptake",
+   "expr": {
+    "en": "J = \\frac{V_{\\max} \\times C}{K_m + C}"
+   },
+   "note": {
+    "en": "Glucose crosses by facilitated diffusion on GLUT1 — saturable, insulin-independent, with a Km near 2 mmol/L sitting just below plasma glucose, so uptake tracks supply automatically. At 5 mmol/L the carriers run at ~70% of capacity: a safety margin that hypoglycemia quietly erases."
+   },
+   "vars": [
+    {
+     "k": "J",
+     "v": {
+      "en": "glucose influx (µmol/min/100 g)"
+     }
+    },
+    {
+     "k": "V_max",
+     "v": {
+      "en": "maximal transporter capacity"
+     }
+    },
+    {
+     "k": "C",
+     "v": {
+      "en": "plasma glucose concentration"
+     }
+    },
+    {
+     "k": "K_m",
+     "v": {
+      "en": "half-maximal concentration (~2 mmol/L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "j",
+    "inputs": {
+     "Vmax": 60,
+     "C": 5,
+     "Km": 2
+    },
+    "expr": "Vmax * C / (Km + C)",
+    "unit": "µmol/100g/min",
+    "normal": [
+     30,
+     50
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "brain-flow-share",
+   "expr": {
+    "en": "F_{\\text{brain}} \\approx 0.15 \\times CO"
+   },
+   "note": {
+    "en": "The brain is 2% of body mass but takes 15% of cardiac output — 750 mL/min — and 20% of resting oxygen use: the most expensive real estate per gram. This is why cardiac arrest brain-injures first and why the circle of Willis exists as built-in redundancy for a organ with zero fuel storage."
+   },
+   "vars": [
+    {
+     "k": "CBF",
+     "v": {
+      "en": "cerebral blood flow (mL/min)"
+     }
+    },
+    {
+     "k": "15%",
+     "v": {
+      "en": "share of cardiac output at rest"
+     }
+    }
+   ],
+   "calc": {
+    "result": "cbf",
+    "inputs": {
+     "Co": 5000
+    },
+    "expr": "Co * 0.15",
+    "unit": "mL/min",
+    "normal": [
+     700,
+     800
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "net-csf-balance",
+   "expr": {
+    "en": "ΔV/day = production − absorption(P)"
+   },
+   "note": {
+    "en": "The hydrocephalus equation: production is steady, but absorption rises with pressure through the arachnoid valves. When absorption efficiency falls — scarring after hemorrhage or meningitis — the equilibrium pressure climbs until the diminished drain can finally match the factory. Ventriculomegaly is the brain's way of buying compliance it should never need."
+   },
+   "vars": [
+    {
+     "k": "ΔV/day",
+     "v": {
+      "en": "net CSF accumulation (mL/day)"
+     }
+    },
+    {
+     "k": "production",
+     "v": {
+      "en": "choroid output (mL/day)"
+     }
+    },
+    {
+     "k": "absorption(P)",
+     "v": {
+      "en": "pressure-dependent venous return"
+     }
+    }
+   ],
+   "calc": {
+    "result": "dV",
+    "inputs": {
+     "Prod": "@csf-production",
+     "Abs": "@csf-absorption",
+     "Icp": "@csf-pressure"
+    },
+    "expr": "Prod - 500 * Abs * Icp / 10",
+    "unit": "mL/day",
+    "normal": [
+     -25,
+     25
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "csf-protein-fingerprint",
+   "expr": {
+    "en": "\\text{CSF protein} = 15\\text{--}45 \\ll 7000\\ (\\text{plasma})"
+   },
+   "note": {
+    "en": "The barrier's signature is the protein gap: CSF carries one two-hundredth of plasma protein. A traumatic tap contaminates the sample with blood, but true barrier breakdown — meningitis, Guillain-Barré — raises CSF protein genuinely, and the albuminocytologic ratio tells inflammation from a bloody tap Units: CSF protein 15–45 mg/dL versus plasma about 7000 mg/dL."
+   },
+   "vars": [
+    {
+     "k": "15-45 mg/dL",
+     "v": {
+      "en": "normal CSF protein"
+     }
+    },
+    {
+     "k": "~7000 mg/dL",
+     "v": {
+      "en": "plasma protein concentration"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "communicating-hydrocephalus",
+   "label": {
+    "en": "Scanned-out granulations"
+   },
+   "values": {
+    "csf-absorption": 0.3,
+    "csf-pressure": 22,
+    "csf-production": 500,
+    "barrier-permeability": 1
+   },
+   "question": {
+    "en": "Meningitis scarring plugs the arachnoid granulations. With absorption at 30% efficiency, the ventricles…"
+   },
+   "options": {
+    "en": [
+     "Enlarge — production outpaces absorption at every pressure, and the balance drifts upward",
+     "Shrink to nothing",
+     "Hold steady because the choroid plexus throttles back",
+     "Are unaffected — only production matters"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Production is relentless at ~500 mL/day; a 30%-efficient drain must reach a far higher pressure before outflow matches inflow. Ventricles expand against the brain — normal-pressure or high-pressure hydrocephalus depending on where the new equilibrium lands. The classic triad of NPH — wet (incontinence), wobbly (gait apraxia), wacky (dementia) — is the brain paying interest on that volume."
+   },
+   "structure": "arachnoid-mater"
+  },
+  {
+   "id": "bacterial-meningitis",
+   "label": {
+    "en": "Bacterial meningitis"
+   },
+   "values": {
+    "barrier-permeability": 2,
+    "csf-pressure": 20,
+    "csf-production": 650,
+    "csf-absorption": 0.7
+   },
+   "question": {
+    "en": "The CSF of bacterial meningitis classically shows…"
+   },
+   "options": {
+    "en": [
+     "High opening pressure, neutrophils, protein up, glucose below half of plasma",
+     "Normal pressure, lymphocytes, protein low, glucose high",
+     "Protein low with red cells only",
+     "Nothing abnormal — the barrier is intact"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Inflamed meninges loosen the barrier (protein leaks in), neutrophils pour in by the thousands, and bacteria consume the glucose that GLUT carriers delivered — CSF sugar falls below half plasma. Opening pressure climbs with the inflamed volume. The stiff neck is meningeal irritation; the emergency is the cortical vein thrombosis and herniation risk."
+   },
+   "structure": "meninges"
+  },
+  {
+   "id": "edema-after-trauma",
+   "label": {
+    "en": "Post-trauma edema — ICP 28"
+   },
+   "values": {
+    "csf-pressure": 28,
+    "csf-absorption": 1,
+    "csf-production": 500,
+    "barrier-permeability": 1.5
+   },
+   "question": {
+    "en": "A head-injury patient's ICP climbs to 28 mmHg with MAP 90. What does the arithmetic demand?"
+   },
+   "options": {
+    "en": [
+     "CPP = 62 — perilously near the 60 floor: lower the pressure or raise the MAP before the Cushing reflex arrives",
+     "CPP = 118 — perfusion is excellent, relax",
+     "The pressure is within normal range",
+     "Only hyperventilation to PaCO₂ 20 can save the brain"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "CPP = 90 − 28 = 62 mmHg, grazing the ischemic threshold. Monro-Kellie is being violated by edema volume; the drum-tight vault has already expelled its CSF and venous slack. Osmotherapy, head-up positioning, sedation and CSF drainage all attack the same sum — and the Cushing triad (hypertension, bradycardia, irregular breathing) warns that the medulla is feeling the squeeze."
+   },
+   "structure": "medulla-oblongata"
+  },
+  {
+   "id": "pseudo-tumor",
+   "label": {
+    "en": "Idiopathic intracranial hypertension"
+   },
+   "values": {
+    "csf-pressure": 24,
+    "csf-production": 550,
+    "csf-absorption": 0.8,
+    "barrier-permeability": 1
+   },
+   "question": {
+    "en": "A young woman with obesity, daily headache and papilledema has normal imaging. The diagnosis and the tap reading are…"
+   },
+   "options": {
+    "en": [
+     "Idiopathic intracranial hypertension — opening pressure above 25 cmH₂O, normal composition",
+     "Bacterial meningitis — low glucose",
+     "Normal pressure — papilledema is unrelated",
+     "Hydrocephalus with massively dilated ventricles"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "IIH (pseudotumor cerebri) is high pressure without a mass or ventriculomegaly — likely impaired venous outflow plus obesity-related hormonal effects. The LP that diagnoses it (opening pressure > 25 cmH₂O, normal cells and glucose) also treats it transiently; acetazolamide cuts CSF production at the choroid plexus — the production slider turned down by carbonic anhydrase inhibition."
+   },
+   "structure": "cerebrospinal-fluid"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Total CSF volume in a healthy adult is about…"
+   },
+   "options": {
+    "en": [
+     "15 mL",
+     "50 mL",
+     "150 mL",
+     "500 mL"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "About 150 mL total — 25-30 mL in the ventricles, the rest in the subarachnoid cisterns and around the spinal cord. The choroid plexus replaces this entire volume roughly three times daily, producing ~500 mL."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "The Monro-Kellie doctrine states that…"
+   },
+   "options": {
+    "en": [
+     "The skull's fixed volume forces any gain in one compartment to be offset by loss in another",
+     "CSF pressure is always constant",
+     "Only the brain makes CSF",
+     "Cerebral blood flow equals CSF flow"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Brain, blood, and CSF share an inelastic ~1500 mL vault: the sum cannot change. Tumor, hematoma, or edema must displace CSF and venous blood — a buffer that works silently until the compliance curve's knee, then fails all at once."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Glucose crosses the blood-brain barrier by…"
+   },
+   "options": {
+    "en": [
+     "GLUT1 facilitated diffusion, independent of insulin",
+     "Insulin-dependent GLUT4 transport",
+     "Passive filtration through junctions",
+     "It cannot cross; the brain makes its own"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Brain endothelium expresses GLUT1 constitutively — insulin is never needed for cerebral glucose entry, which is why the brain keeps eating through diabetic hyperglycemia. Tight junctions exclude passive paracellular diffusion; only lipid-soluble small molecules cross without carriers."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "150 mL of CSF, replaced ~3× daily: made at the choroid plexus, drained at arachnoid granulations.",
+   "The skull is a fixed box: Monro-Kellie makes every added millilitre a zero-sum trade.",
+   "The BBB is selective chemistry: lipophilic diffuses, the rest needs a carrier — or a disease."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "13.3",
+  "topic": "Circulation and the Central Nervous System"
+ }
+}

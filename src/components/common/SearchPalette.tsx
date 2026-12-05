@@ -1,0 +1,379 @@
+import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
+import { Command } from 'cmdk'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { ArrowRight, Box, FlaskConical, Search, Zap } from 'lucide-react'
+import { toast } from 'sonner'
+import { ensureSearchIndex, loadPhysio } from '@/content/loader'
+import { SkeletonBlock } from '@/components/common/skeleton/SkeletonLoader'
+import { SYSTEM_ICONS } from '@/features/atlas/components/SystemNav'
+import { asset, pascalLabel, SYSTEMS, type SystemId } from '@/lib/utils'
+import { useViewerStore } from '@/stores/viewer'
+import { useThemeStore } from '@/stores/theme'
+import { stopSpeech, speak } from '@/lib/speech'
+import { cn } from '@/lib/utils'
+
+/** Offline fallback when the topic index cannot be fetched — the same
+ *  curated list the physiology hub page keeps for the same reason. */
+const FALLBACK_TOPICS = [
+  'systemic-circulation',
+  'cardiac-cycle',
+  'hemodynamics-lab',
+  'hemostasis',
+  'gfr-control',
+  'nephron-transport',
+  'respiratory-mechanics',
+  'action-potential',
+  'muscle-contraction',
+  'endocrine-feedback',
+  'digestion-transit',
+  'immune-response',
+  'thermoregulation',
+  'calcium-homeostasis',
+  'ovarian-cycle',
+  'chemoreception',
+  'vision-optics',
+  'hearing-cochlea',
+  'acid-base-balance',
+  'autonomic-nervous-system',
+  'synaptic-transmission',
+  'gas-exchange-transport',
+]
+
+/** A searchable lab entry: the topic id plus its shipped title. */
+interface LabEntry {
+  id: string
+  title: string
+}
+
+/** One keyboard chip — the shared kbd language of the palette footer and
+ *  the input's trailing hint. */
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="inline-grid h-5 min-w-5 place-items-center rounded-md border border-line bg-surface px-1 font-mono text-[0.5625rem] font-bold text-ink-soft shadow-sm">
+      {children}
+    </kbd>
+  )
+}
+
+/** One group heading — the tinted icon chip + uppercase label + count pill,
+ *  the same leading-icon language the redesigned palette rows carry. */
+function GroupHeading({ icon: Icon, label, count }: { icon: typeof Zap; label: string; count?: number }) {
+  return (
+    <div className="flex items-center gap-2 px-2 pb-1.5 pt-3 first:pt-1">
+      <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
+        <Icon className="size-3.5" aria-hidden />
+      </span>
+      <span className="text-[0.6875rem] font-black uppercase tracking-[0.08em] text-ink-soft">
+        {label}
+      </span>
+      {count != null && count > 0 && (
+        <span className="ml-auto rounded-full bg-surface-2 px-1.5 py-0.5 font-mono text-[0.5625rem] font-bold text-ink-faint">
+          {count}
+        </span>
+      )}
+    </div>
+  )
+}
+
+/** The shared result-row frame: the leading tinted icon square, the body
+ *  line, and the trailing tag chip — larger, calmer targets than the old
+ *  bare icon rows. */
+const itemCls =
+  'mx-1 flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm data-[selected=true]:bg-primary-soft data-[selected=true]:text-primary'
+
+export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (b: boolean) => void }) {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const [index, setIndex] = useState<Awaited<ReturnType<typeof ensureSearchIndex>> | null>(null)
+  // the lab list starts from the offline fallback and is replaced by the
+  // full data-driven index (all shipped labs + their titles) on first open
+  const [labs, setLabs] = useState<LabEntry[]>(FALLBACK_TOPICS.map((id) => ({ id, title: pascalLabel(id) })))
+  const labsIndexedRef = useRef(false)
+  const v = useViewerStore()
+  const theme = useThemeStore()
+
+  useEffect(() => {
+    if (open && !index) ensureSearchIndex().then(setIndex)
+  }, [open, index])
+
+  // index the labs dynamically from the same topic list the hub page reads
+  // (public/data/physiology/index.json) so every shipped lab is searchable
+  useEffect(() => {
+    if (!open || labsIndexedRef.current) return
+    labsIndexedRef.current = true
+    let alive = true
+    void fetch(asset('data/physiology/index.json'))
+      .then((r) => (r.ok ? r.json() : null))
+      .then(async (m: { topics?: string[] } | null) => {
+        const ids = m?.topics?.length ? m.topics : FALLBACK_TOPICS
+        // placeholder titles show immediately; the real titles fill in as
+        // the topic files arrive (loadPhysio caches them for the hub too)
+        if (!alive) return
+        setLabs(ids.map((id) => ({ id, title: pascalLabel(id) })))
+        const files = await Promise.all(ids.map((tp) => loadPhysio(tp)))
+        if (!alive) return
+        setLabs(ids.map((id, i) => ({ id, title: files[i]?.title.en ?? pascalLabel(id) })))
+      })
+      .catch(() => {
+        /* offline — the fallback list stays in place */
+      })
+    return () => {
+      alive = false
+    }
+  }, [open])
+
+  const go = (to: string) => {
+    onOpenChange(false)
+    navigate(to)
+  }
+
+  /** palette quick actions — not navigation, real toggles and launches
+   *  (Pixel-Arcade pattern) */
+  const runAction = (id: string) => {
+    onOpenChange(false)
+    switch (id) {
+      case 'labels': {
+        const next = !v.showLabels
+        v.setShowLabels(next)
+        // announce the new state so the action reads as honest everywhere,
+        // not only inside the atlas where the labels actually render
+        toast.success(next ? t('palette.labelsOn') : t('palette.labelsOff'))
+        break
+      }
+      case 'theme-flip':
+        theme.toggleScheme()
+        break
+      case 'speak-test':
+        speak('palette-test', 'This is how the reading voice sounds in AnatoLab.')
+        break
+      case 'stop-voice':
+        stopSpeech()
+        break
+      case 'atlas-body':
+        navigate('/atlas/body')
+        break
+      case 'quiz-start':
+        navigate('/quiz/id3d/skeletal')
+        break
+      case 'quiz-cards':
+        navigate('/quiz/flashcards/muscular')
+        break
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        className={cn(
+          'top-[12%] max-w-[40rem] translate-y-0 gap-0 overflow-hidden rounded-3xl p-0',
+          'max-h-[min(34rem,calc(100vh-4rem))]',
+        )}
+      >
+        <DialogTitle className="sr-only">{t('nav.search')}</DialogTitle>
+        <Command label={t('nav.search')} className="rounded-3xl">
+          {/* ——— the command line: icon + input + escape hint ——— */}
+          <div className="flex items-center gap-3 border-b border-line px-4 py-1.5">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+              <Search className="size-4" aria-hidden />
+            </span>
+            <Command.Input
+              autoFocus
+              placeholder={t('palette.searchHint')}
+              className="h-12 w-full bg-transparent text-[0.9375rem] font-semibold outline-none placeholder:font-normal placeholder:text-ink-faint"
+            />
+            <span className="hidden items-center gap-1 text-[0.625rem] font-semibold text-ink-faint sm:flex">
+              <Kbd>esc</Kbd>
+            </span>
+          </div>
+
+          <Command.List className="al-scroll-soft max-h-[calc(min(34rem,calc(100vh-4rem))-11rem)] overflow-y-auto overflow-x-hidden px-1 pb-1 pt-1.5">
+            <Command.Empty className="grid place-items-center gap-2 p-8 text-center">
+              <span className="grid size-10 place-items-center rounded-2xl bg-surface-2 text-ink-faint">
+                <Search className="size-5" aria-hidden />
+              </span>
+              <span className="text-sm font-bold text-ink-soft">{t('atlas.noMatch')}</span>
+              <span className="text-xs text-ink-faint">{t('palette.searchHint')}</span>
+            </Command.Empty>
+
+            {/* quick actions first — the palette is a command surface, not just search */}
+            <Command.Group>
+              <GroupHeading icon={Zap} label={t('palette.actions')} />
+              {(
+                [
+                  ['atlas-body', t('palette.atlasBody'), ' atlas body regions'],
+                  ['quiz-start', t('palette.quizStart'), ' quiz start test identify 3d'],
+                  ['quiz-cards', t('palette.quizCards'), ' flashcards cards review spaced'],
+                  ['labels', t('palette.toggleLabels'), ' labels 3d'],
+                  ['theme-flip', t('palette.themeFlip'), ' theme dark light'],
+                  ['speak-test', t('palette.voiceTest'), ' voice speak tts test'],
+                  ['stop-voice', t('palette.voiceStop'), ' voice stop mute'],
+                ] as [string, string, string][]
+              ).map(([id, label, keywords]) => (
+                <Command.Item
+                  key={id}
+                  value={`action ${id} ${label} ${keywords}`}
+                  onSelect={() => runAction(id)}
+                  className={itemCls}
+                >
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
+                    <Zap className="size-3.5" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate font-semibold">{label}</span>
+                  <span className="shrink-0 rounded-md border border-line bg-surface-2/70 px-1.5 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wider text-ink-faint">
+                    {t('palette.actionTag')}
+                  </span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+
+            {/* the structure index builds on first open — a shimmer group
+                holds its place so the palette never looks broken while the
+                search index streams in (the SKL-20 loading-language fix) */}
+            {!index && (
+              <div className="grid gap-2 p-3" role="status" aria-live="polite" aria-busy="true">
+                <GroupHeading icon={Box} label={t('palette.structures')} />
+                <div className="px-1">
+                  {[0, 1, 2].map((row) => (
+                    <div key={row} className="flex items-center gap-3 px-2 py-2">
+                      <SkeletonBlock className="size-7 rounded-lg" delay={row * 80} />
+                      <div className="grid flex-1 gap-1.5">
+                        <SkeletonBlock className="al-skel-line h-3 w-40 rounded-full" delay={row * 80 + 40} />
+                        <SkeletonBlock className="al-skel-line h-2 w-24 rounded-full" delay={row * 80 + 80} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {index && (
+              <Command.Group>
+                <GroupHeading icon={Box} label={t('palette.structures')} count={index.length} />
+                {index.map((row) => {
+                  const SysIcon = SYSTEM_ICONS[row.system as SystemId]
+                  return (
+                    <Command.Item
+                      key={row.sid}
+                      value={`${row.name} ${row.latin} ${row.sid} ${row.system}`}
+                      onSelect={() => go(`/atlas/${row.system}/${row.sid}`)}
+                      className={itemCls}
+                    >
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-surface-2 text-ink-soft">
+                        {SysIcon ? (
+                          <SysIcon className="size-3.5" aria-hidden />
+                        ) : (
+                          <Box className="size-3.5" aria-hidden />
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold">{row.name}</span>
+                        <span className="block truncate text-xs italic text-ink-faint">{row.latin}</span>
+                      </span>
+                      <span className="shrink-0 rounded-md border border-line bg-surface-2/70 px-1.5 py-0.5 text-[0.5625rem] font-bold capitalize text-ink-faint">
+                        {row.system.replace(/-/g, ' ')}
+                      </span>
+                    </Command.Item>
+                  )
+                })}
+              </Command.Group>
+            )}
+
+            <Command.Group>
+              <GroupHeading label={t('palette.systems')} count={SYSTEMS.length} icon={SYSTEM_ICONS.skeletal} />
+              {SYSTEMS.map((s) => {
+                const SysIcon = SYSTEM_ICONS[s]
+                return (
+                  <Command.Item
+                    key={s}
+                    value={`system ${s}`}
+                    onSelect={() => go(`/atlas/${s}`)}
+                    className={itemCls}
+                  >
+                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-surface-2 text-ink-soft">
+                      <SysIcon className="size-3.5" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate font-semibold capitalize">
+                      {s.replace(/-/g, ' ')}
+                    </span>
+                    <ArrowRight className="size-3.5 shrink-0 text-ink-faint/60" aria-hidden />
+                  </Command.Item>
+                )
+              })}
+            </Command.Group>
+
+            <Command.Group>
+              <GroupHeading icon={FlaskConical} label={t('palette.labs')} count={labs.length} />
+              {labs.map((lab) => (
+                <Command.Item
+                  key={lab.id}
+                  value={`lab ${lab.id} ${lab.title}`}
+                  onSelect={() => go(`/physiology/${lab.id}`)}
+                  className={itemCls}
+                >
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-surface-2 text-ink-soft">
+                    <FlaskConical className="size-3.5" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate font-semibold">{lab.title}</span>
+                  <span className="shrink-0 rounded-md border border-line bg-surface-2/70 px-1.5 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wider text-ink-faint">
+                    {t('palette.labTag')}
+                  </span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+
+            <Command.Group>
+              <GroupHeading icon={ArrowRight} label={t('palette.goTo')} />
+              {(
+                [
+                  [t('nav.overview'), '/overview', ' overview whole body depth layers stats study tools'],
+                  [t('nav.atlas'), '/atlas/body', ' atlas 3d body structures'],
+                  [t('nav.explorer'), '/explorer', ' explorer immersive fullscreen'],
+                  [t('nav.quiz'), '/quiz', ' quiz center mcq flashcards exam'],
+                  [t('nav.physiology'), '/physiology', ' physiology labs simulator'],
+                  [t('nav.clinical'), '/clinical', ' clinical pearls viva cases bedside'],
+                  [t('nav.lessons'), '/lessons', ' lessons lectures theory'],
+                  [t('nav.study'), '/study', ' study plan generator schedule'],
+                  [t('nav.classroom'), '/classroom', ' classroom live room presenter code'],
+                  [t('nav.progress'), '/progress', ' progress mastery streaks exams anki export'],
+                  [t('palette.goCurriculum'), '/curriculum', ' curriculum coverage aamc import gaps'],
+                  [t('palette.goDicom'), '/dicom', ' dicom ct viewer slices cross-section caliper'],
+                  [t('nav.docs'), '/docs', ' docs guide help how to'],
+                  [t('nav.about'), '/about', ' about credits license'],
+                ] as [string, string, string][]
+              ).map(([label, to, keywords]) => (
+                <Command.Item key={to} value={`go ${to} ${label} ${keywords}`} onSelect={() => go(to)} className={itemCls}>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-surface-2 text-ink-soft">
+                    <ArrowRight className="size-3.5" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate font-semibold">{label}</span>
+                  <span className="shrink-0 rounded-md border border-line bg-surface-2/70 px-1.5 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wider text-ink-faint">
+                    {to.replace(/^\//, '').split('/')[0]}
+                  </span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+          </Command.List>
+
+          {/* ——— the keyboard footer — every palette affordance on one line ——— */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-bg-soft/50 px-4 py-2.5">
+            <span className="flex items-center gap-1.5 text-[0.625rem] font-semibold text-ink-faint">
+              <Kbd>↑</Kbd>
+              <Kbd>↓</Kbd>
+              {t('palette.footerHint')}
+            </span>
+            <span className="flex items-center gap-1.5 text-[0.625rem] font-semibold text-ink-faint">
+              <Kbd>↵</Kbd>
+              {t('palette.footerOpen')}
+            </span>
+            <span className="ml-auto hidden items-center gap-1.5 text-[0.625rem] font-semibold text-ink-faint sm:flex">
+              <Kbd>esc</Kbd>
+              {t('palette.footerClose')}
+            </span>
+          </div>
+        </Command>
+      </DialogContent>
+    </Dialog>
+  )
+}

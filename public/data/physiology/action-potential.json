@@ -1,0 +1,428 @@
+{
+  "topic": "action-potential",
+  "title": {
+    "en": "Action Potential — the Signal Wave"
+  },
+  "system": "nervous",
+  "modes": [
+    "narrated",
+    "lab",
+    "diagram"
+  ],
+  "diagram": "action-potential-diagram",
+  "summary": {
+    "en": "From −70 mV to +30 mV and back, in about a millisecond. Step the phases, then use the lab to move stimulus strength and K conductance — frequency codes intensity, and the refractory period is the bandwidth limit of the whole nervous system."
+  },
+  "objectives": {
+    "en": [
+      "Walk the action potential through threshold, depolarization, repolarization and the refractory periods.",
+      "Explain the ionic basis of the resting potential and each phase.",
+      "Distinguish rate coding from amplitude coding in neural signalling."
+    ]
+  },
+  "params": [
+    {
+      "id": "stim",
+      "label": {
+        "en": "Stimulus strength"
+      },
+      "unit": "×",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.4,
+      "normal": [
+        1,
+        1.6
+      ]
+    },
+    {
+      "id": "gk",
+      "label": {
+        "en": "K conductance"
+      },
+      "unit": "×",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "default": 1,
+      "normal": [
+        0.8,
+        1.2
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "resting",
+      "label": {
+        "en": "Resting −70 mV"
+      },
+      "narration": {
+        "en": "The resting potential is a K-leak battery: leak channels let K+ out along its gradient, and the Na/K pump keeps the charge separated at 3 Na out / 2 K in. Rest is not silence — it is stored energy, like a drawn bow. The threshold for release is about −55 mV."
+      },
+      "duration": 5,
+      "highlight": [
+        "spinal-cord"
+      ],
+      "diagram": [
+        "resting"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "depol",
+      "label": {
+        "en": "Upstroke"
+      },
+      "narration": {
+        "en": "Voltage-gated Na channels snap open — positive feedback: depolarization opens channels, which depolarizes further. The trace detonates from −55 to +30 in ~0.3 ms. All-or-none: a spike either happens fully or not at all. Watch the impulse race down the axon in 3D."
+      },
+      "duration": 3,
+      "highlight": [
+        "spinal-cord",
+        "sciatic-nerve"
+      ],
+      "diagram": [
+        "depolarization",
+        "channels"
+      ],
+      "flow": "impulse",
+      "flowRate": 2.2
+    },
+    {
+      "id": "peak",
+      "label": {
+        "en": "Peak +30 mV"
+      },
+      "narration": {
+        "en": "At the peak, Na channels are inactivated — a separate gate has plugged them, and they cannot reopen until the membrane repolarizes. Inactivation, not closure, is what makes the spike one-way. Local anesthetics bind this state preferentially: use-dependent block."
+      },
+      "duration": 2.5,
+      "highlight": [
+        "sciatic-nerve"
+      ],
+      "diagram": [
+        "peak"
+      ],
+      "flow": "impulse",
+      "flowRate": 1.6
+    },
+    {
+      "id": "repol",
+      "label": {
+        "en": "Repolarization"
+      },
+      "narration": {
+        "en": "K channels, slow to open, now dominate: K+ pours out and the trace falls back toward −70, overshooting into the afterhyperpolarization. In the ECG of the heart, this phase on cardiac myocytes is the long plateau that prevents tetany — the same design trick, tuned 200× slower."
+      },
+      "duration": 3.5,
+      "highlight": [
+        "sciatic-nerve"
+      ],
+      "diagram": [
+        "repolarization"
+      ],
+      "flow": "impulse",
+      "flowRate": 1
+    },
+    {
+      "id": "hyperpol",
+      "label": {
+        "en": "Refractory — the bandwidth limit"
+      },
+      "narration": {
+        "en": "While Na channels recover, no new spike can fire: the absolute refractory period. Then a relative period where only a strong stimulus works. Refractoriness is why nerve impulses travel one way, and it caps firing at ~1 kHz. Raise the K dial in the lab and watch the afterhyperpolarization stretch — frequency is SET here, not at the stimulus."
+      },
+      "duration": 5,
+      "highlight": [
+        "spinal-cord"
+      ],
+      "diagram": [
+        "hyperpolarization"
+      ],
+      "flow": "impulse",
+      "flowRate": 0.8
+    }
+  ],
+  "formulas": [
+    {
+      "id": "nernst-full",
+      "expr": {
+        "en": "E_K = \\frac{RT}{zF}\\,ln\\frac{[K]_o}{[K]_i}"
+      },
+      "note": {
+        "en": "The K⁺ gradient sets the resting voltage (≈ −90 mV)."
+      },
+      "vars": [
+        {
+          "k": "E_K",
+          "v": {
+            "en": "potassium equilibrium potential (≈ −90 mV)"
+          }
+        },
+        {
+          "k": "R",
+          "v": {
+            "en": "gas constant"
+          }
+        },
+        {
+          "k": "T",
+          "v": {
+            "en": "temperature (K)"
+          }
+        },
+        {
+          "k": "z",
+          "v": {
+            "en": "ion charge"
+          }
+        },
+        {
+          "k": "F",
+          "v": {
+            "en": "Faraday constant"
+          }
+        },
+        {
+          "k": "[K]_o/[K]_i",
+          "v": {
+            "en": "outside/inside K+ (≈ 5/140 mmol/L)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nernst-37",
+      "expr": {
+        "en": "E_{ion} = \\frac{61}{z}\\,log\\frac{[ion]_o}{[ion]_i}"
+      },
+      "note": {
+        "en": "mV, at 37 °C. E_K ≈ −90 mV, E_Na ≈ +60 mV — the two batteries behind every spike."
+      },
+      "vars": [
+        {
+          "k": "E_ion",
+          "v": {
+            "en": "equilibrium potential for the ion (mV at 37 °C)"
+          }
+        },
+        {
+          "k": "z",
+          "v": {
+            "en": "ion charge (+1 Na/K, +2 Ca, −1 Cl)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rate-coding",
+      "expr": {
+        "en": "f \\propto (I - I_{thr})"
+      },
+      "note": {
+        "en": "Above threshold, intensity codes as firing FREQUENCY, not amplitude — the all-or-none law."
+      },
+      "vars": [
+        {
+          "k": "f",
+          "v": {
+            "en": "firing frequency (Hz)"
+          }
+        },
+        {
+          "k": "I",
+          "v": {
+            "en": "input current"
+          }
+        },
+        {
+          "k": "I_thr",
+          "v": {
+            "en": "threshold current — below it, silence"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghk",
+      "expr": {
+        "en": "V_m = 61\\,log_{10}\\left(\\frac{P_K[K]_o + P_{Na}[Na]_o}{P_K[K]_i + P_{Na}[Na]_i}\\right)"
+      },
+      "note": {
+        "en": "The Goldman equation blends every permeable ion into one resting voltage. At rest P_K dominates (~25× P_Na), so V_m sits near −70 mV, close to E_K. Open sodium channels and the same weighted sum swings toward +60 mV — that IS the upstroke."
+      },
+      "vars": [
+        {
+          "k": "V_m",
+          "v": {
+            "en": "membrane potential (mV)"
+          }
+        },
+        {
+          "k": "P_K, P_Na",
+          "v": {
+            "en": "membrane permeabilities to K+ and Na+"
+          }
+        },
+        {
+          "k": "[ ]_o/[ ]_i",
+          "v": {
+            "en": "outside/inside concentrations (mmol/L)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "max-rate",
+      "expr": {
+        "en": "f_{max} = \\frac{1}{ARP}"
+      },
+      "note": {
+        "en": "A neuron cannot fire again while sodium channels are resetting — the absolute refractory period sets a hard speed limit: ARP ~1 ms → at most ~1000 spikes/s. Refractoriness also keeps the signal one-way."
+      },
+      "vars": [
+        {
+          "k": "f_max",
+          "v": {
+            "en": "maximum firing frequency (Hz)"
+          }
+        },
+        {
+          "k": "ARP",
+          "v": {
+            "en": "absolute refractory period (ms)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "f_max",
+        "inputs": {
+          "ARP": 1
+        },
+        "expr": "1000 / ARP",
+        "unit": "Hz",
+        "digits": 0
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "subthreshold",
+      "label": {
+        "en": "Sub-threshold — stimulus 0.8×"
+      },
+      "values": {
+        "stim": 0.8,
+        "gk": 1
+      },
+      "question": {
+        "en": "A stimulus below threshold arrives. The neuron…"
+      },
+      "options": {
+        "en": [
+          "Depolarizes a little and relaxes back — no spike, all-or-none",
+          "Fires a small action potential",
+          "Fires a delayed one",
+          "Dies"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The action potential is all-or-none: under threshold the membrane just blips. To signal 'stronger', neurons fire more often — rate coding, not taller spikes."
+      },
+      "structure": "spinal-cord"
+    },
+    {
+      "id": "strong-stim",
+      "label": {
+        "en": "Strong stimulus — 2×"
+      },
+      "values": {
+        "stim": 2,
+        "gk": 1
+      },
+      "question": {
+        "en": "A strong stimulus produces…"
+      },
+      "options": {
+        "en": [
+          "A higher firing frequency, same spike size",
+          "A taller spike",
+          "One spike only",
+          "A hyperpolarizing spike"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Spike amplitude is fixed by ion gradients; intensity is encoded in frequency. Stronger input overcomes the refractory period sooner → more spikes per second."
+      },
+      "structure": "spinal-cord"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "The resting membrane potential of a typical neuron is about…"
+      },
+      "options": {
+        "en": [
+          "−70 mV inside negative",
+          "+30 mV",
+          "0 mV",
+          "−9 mV"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "About −70 mV, inside negative — held by K⁺ leak plus the 3Na⁺-out / 2K⁺-in pump."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "Threshold is roughly…"
+      },
+      "options": {
+        "en": [
+          "−70 mV",
+          "−55 mV",
+          "+30 mV",
+          "−40 µV"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Around −55 mV the voltage-gated Na⁺ channels' opening outruns K⁺ efflux — the regenerative runaway begins."
+      }
+    },
+    {
+      "id": "sc-s3",
+      "question": {
+        "en": "During the absolute refractory period a neuron…"
+      },
+      "options": {
+        "en": [
+          "Cannot fire again — Na⁺ channels are inactivated",
+          "Fires extra spikes",
+          "Fires smaller spikes",
+          "Becomes potassium-free"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Inactivated Na⁺ channels need repolarization to reset. This ceiling sets the maximum firing rate (~500–1000 Hz theoretical) and forces one-way propagation."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "All-or-none: a spike is a spike — intensity rides on frequency.",
+      "Na⁺ in, K⁺ out, pump restores — every spike borrows ions and pays them back.",
+      "Myelin turns a slow leak into saltatory conduction — speed without thickening every axon."
+    ]
+  }
+}

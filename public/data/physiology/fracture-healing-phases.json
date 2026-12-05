@@ -1,0 +1,489 @@
+{
+ "topic": "fracture-healing-phases",
+ "title": {
+  "en": "Fracture Healing — Hematoma to Remodeling"
+ },
+ "system": "skeletal",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "bone-histology",
+ "summary": {
+  "en": "A broken bone rebuilds itself in four acts: inflammatory hematoma, soft callus, hard callus, and years of quiet remodeling. Each act has a timescale set by three clinical dials — stability of the gap, blood supply, and age. Run those dials here, read the union clock and the callus strength curve off them, and see why a child's tibia mends in a month while a smoker's femoral neck may never."
+ },
+ "objectives": {
+  "en": [
+   "Sequence the four phases of secondary fracture healing with their timescales.",
+   "Compute union time and callus strength from stability, blood supply and age.",
+   "Explain nonunion risk: instability, ischemia, and the elderly femoral neck."
+  ]
+ },
+ "params": [
+  {
+   "id": "day-post",
+   "label": {
+    "en": "Days since fracture"
+   },
+   "unit": "day",
+   "min": 0,
+   "max": 180,
+   "step": 1,
+   "default": 14
+  },
+  {
+   "id": "gap-stability",
+   "label": {
+    "en": "Gap stability"
+   },
+   "unit": "fraction",
+   "min": 0.2,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.7,
+   "normal": [
+    0.7,
+    1
+   ]
+  },
+  {
+   "id": "blood-supply",
+   "label": {
+    "en": "Blood supply"
+   },
+   "unit": "fraction",
+   "min": 0.3,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.9,
+   "normal": [
+    0.8,
+    1
+   ]
+  },
+  {
+   "id": "age-years",
+   "label": {
+    "en": "Age"
+   },
+   "unit": "yr",
+   "min": 10,
+   "max": 85,
+   "step": 1,
+   "default": 35,
+   "normal": [
+    20,
+    60
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "hematoma",
+   "label": {
+    "en": "Act I — the fracture hematoma (days 0–5)"
+   },
+   "narration": {
+    "en": "The snap tears periosteal and medullary vessels; blood pours between the ends and clots within hours. The hematoma is not debris — it is the scaffold and the signal: platelets and degraded matrix release PDGF and TGF-β, hypoxia drives VEGF, and within days the clot is invaded by macrophages and fibrovascular granulation tissue. Bone dies back roughly a millimetre from the ends (the necrotic zone), and its revival is the whole point of the play."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "femur",
+    "periosteum",
+    "red-bone-marrow"
+   ],
+   "diagram": [
+    "periosteum",
+    "red-bone-marrow"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "inflammation",
+   "label": {
+    "en": "The inflammatory week"
+   },
+   "narration": {
+    "en": "The first week is cellular recruitment: neutrophils then macrophages clean the necrotic ends, IL-1 and IL-6 keep the recruitment loud, and capillary buds sprout across the gap. Periosteal osteoprogenitors already committed to bone begin their climb; mesenchymal cells arrive and await their fate — cartilage or bone — decided by stability and oxygen. Interrupt this week (infection, smoking, NSAID excess) and every later phase slips."
+   },
+   "duration": 5,
+   "highlight": [
+    "femur",
+    "periosteum",
+    "compact-bone"
+   ],
+   "diagram": [
+    "periosteum",
+    "compact-bone"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "soft-callus",
+   "label": {
+    "en": "Act II — soft callus (weeks 2–3)"
+   },
+   "narration": {
+    "en": "Fibroblasts lay collagen, chondrocytes lay fibrocartilage, and a rubbery collar links the fragments: the soft callus. It flexes, it splints, and it does not yet carry load — its job is to bridge and to hold the two ends still enough for bone to replace it. Perren's strain rule draws the line here: interfragmentary strain under ~2% lets bone form; 2–10% tolerates cartilage only; beyond 10% nothing but fibrous tissue — the mechanistic threshold between union and nonunion."
+   },
+   "duration": 5,
+   "highlight": [
+    "tibia",
+    "periosteum",
+    "compact-bone"
+   ],
+   "diagram": [
+    "compact-bone",
+    "periosteum"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "hard-callus",
+   "label": {
+    "en": "Act III — hard callus (weeks 4–12)"
+   },
+   "narration": {
+    "en": "The fibrocartilage calcifies, chondrocytes hypertrophy and die, osteoblasts lay woven bone on the calcified cartilage cores — endochondral ossification, the same script that built the skeleton. Under the periosteum, intramembranous bone forms directly in parallel. The woven bone is fast and disorganized: osteoid plastered by osteoblasts in a hurry. By the end of this act the fragments are united and weight-bearing — clinically 'healed', but still a scaffold, not a bone."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "osteoblasts",
+    "compact-bone",
+    "femur"
+   ],
+   "diagram": [
+    "osteoblasts",
+    "compact-bone"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "remodeling",
+   "label": {
+    "en": "Act IV — remodeling (months to years)"
+   },
+   "narration": {
+    "en": "Osteoclast cutting cones now bore through the woven scaffold at 50–100 µm a day, trailed by osteoblasts laying lamellar bone in osteonal rings — dead bone replaced, the medullary canal re-opened, cortex and contour restored. Wolff's law tunes the result: the healed section thickens along lines of stress, unused bulk is eaten away. Full remodeling of a fractured femur takes a year or two; the child's skeleton overwrites the scar almost invisibly."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "osteoclasts",
+    "osteocytes",
+    "osteon"
+   ],
+   "diagram": [
+    "osteoclasts",
+    "osteon"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "risk-synthesis",
+   "label": {
+    "en": "Why some fractures refuse"
+   },
+   "narration": {
+    "en": "Union needs stillness, supply and youth. A pathologically mobile gap holds strain above the fibrous threshold — the hypertrophic nonunion with elephant-callus on X-ray. Ischemic bone cannot osteoblast: the displaced femoral neck, whose retinacular supply is torn with the fracture, heads to avascular necrosis and nonunion at high rate; scaphoid and talus follow the same rule. Age slows the cutting cones and blunts the periosteal response; smoking halves the osteoblasts' oxygen and doubles nonunion risk. Stability, supply, age — the three dials of the lab."
+   },
+   "duration": 6,
+   "highlight": [
+    "femur",
+    "hip-bone",
+    "radius"
+   ],
+   "diagram": [
+    "long-bone"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "union-time",
+   "expr": {
+    "en": "T_{union} = 42\\,d \\times [1 + 0.9\\,(1 - S)] \\times [1 + 0.6\\,(1 - B)] \\times [1 + 0.012\\,(A - 20)^{+}]"
+   },
+   "note": {
+    "en": "The union clock: a straightforward tibia in a healthy adult unites in ~6 weeks (42 days). Instability stretches it toward the callus-building route, ischemia toward nonunion, and each decade past 20 adds ~12% — a 75-year-old's same fracture takes roughly twice the young adult's time."
+   },
+   "vars": [
+    {
+     "k": "T_union",
+     "v": {
+      "en": "time to clinical union (days)"
+     }
+    },
+    {
+     "k": "S",
+     "v": {
+      "en": "gap stability (reduction + fixation)"
+     }
+    },
+    {
+     "k": "B",
+     "v": {
+      "en": "blood supply preserved at the site"
+     }
+    },
+    {
+     "k": "A",
+     "v": {
+      "en": "age in years"
+     }
+    }
+   ],
+   "calc": {
+    "result": "T_union",
+    "inputs": {
+     "S": "@gap-stability",
+     "B": "@blood-supply",
+     "AGE": "@age-years"
+    },
+    "expr": "42 * (1 + 0.9 * (1 - S)) * (1 + 0.6 * (1 - B)) * (1 + 0.012 * max(0, AGE - 20))",
+    "unit": "days",
+    "normal": [
+     42,
+     90
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "callus-strength",
+   "expr": {
+    "en": "\\sigma(t) = \\frac{1}{1 + e^{\\,5 - 8\\,t/T_{union}}}"
+   },
+   "note": {
+    "en": "The strength-recovery S-curve: near zero through the soft-callus act, rising steeply through hard callus, ~90% at union time and asymptote toward native strength as remodeling finishes. Weight-bearing decisions ride this curve — 'union' is strength, not radiographic fuzz."
+   },
+   "vars": [
+    {
+     "k": "σ",
+     "v": {
+      "en": "callus strength (fraction of native bone)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "days since fracture"
+     }
+    }
+   ],
+   "calc": {
+    "result": "sigma",
+    "inputs": {
+     "DAY": "@day-post",
+     "S": "@gap-stability",
+     "B": "@blood-supply",
+     "AGE": "@age-years",
+     "TU": "42 * (1 + 0.9 * (1 - S)) * (1 + 0.6 * (1 - B)) * (1 + 0.012 * max(0, AGE - 20))"
+    },
+    "expr": "1 / (1 + exp(5 - 8 * DAY / TU))",
+    "unit": "fraction",
+    "normal": [
+     0.8,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "perren-strain",
+   "expr": {
+    "en": "\\epsilon_{gap} = \\frac{\\delta}{l_{gap}} \\; ; \\; \\epsilon < 2\\% \\to bone,\\; 2\\text{–}10\\% \\to cartilage,\\; > 10\\% \\to fibrous"
+   },
+   "note": {
+    "en": "Perren's strain theory: the tissue the gap can host is set by the interfragmentary strain. Above 10%, only fibrous tissue can survive the motion — the mechanical definition of why an unreduced, unstable shaft fracture goes to nonunion."
+   },
+   "vars": [
+    {
+     "k": "ε_gap",
+     "v": {
+      "en": "interfragmentary strain"
+     }
+    },
+    {
+     "k": "δ",
+     "v": {
+      "en": "daily interfragmentary motion"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cutting-cone",
+   "expr": {
+    "en": "v_{remodel} \\approx 50\\text{–}100\\,\\mu m/day \\;\\Rightarrow\\; osteon \\approx 1\\text{–}3\\,months"
+   },
+   "note": {
+    "en": "The remodeling act's speed limit: an osteoclast cutting cone advances ~50–100 µm/day, boring one osteon through the healed woven bone in 1–3 months. A fractured femur's full lamellar rewrite takes 1–2 years — the patient's follow-up X-rays are this number made visible."
+   },
+   "vars": [
+    {
+     "k": "v_remodel",
+     "v": {
+      "en": "advance speed of the osteonal cutting cone"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "child-tibia",
+   "label": {
+    "en": "Child's greenschick tibia — age 12"
+   },
+   "values": {
+    "day-post": 35,
+    "gap-stability": 0.9,
+    "blood-supply": 1,
+    "age-years": 12
+   },
+   "question": {
+    "en": "A 12-year-old's buckle fracture of the tibia, well reduced (stability 0.9, perfect supply). Where is the healing at day 35?"
+   },
+   "options": {
+    "en": [
+     "Essentially united — ~44-day union time and ~85% strength already",
+     "Only in soft callus — children heal in act II for months",
+     "Nonunion — children's periosteum is too thin to respond",
+     "Still at zero strength — bone cannot form before 3 months at any age"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The union clock reads 42 × 1.09 × 1 × 1 = ~46 days, and the S-curve at 35 days gives 1/(1+e^(5−8×0.77)) ≈ 0.85. Children's thick, cellular periosteum and fast cutting cones compress every phase — a greenstick tibia is clinically solid in 4–6 weeks and remodeled to invisibility within a year."
+   },
+   "structure": "tibia"
+  },
+  {
+   "id": "femoral-neck-elderly",
+   "label": {
+    "en": "Displaced femoral neck — age 72"
+   },
+   "values": {
+    "day-post": 90,
+    "gap-stability": 0.5,
+    "blood-supply": 0.45,
+    "age-years": 72
+   },
+   "question": {
+    "en": "A 72-year-old's displaced femoral neck fracture, fixed late with poor reduction. What is the trajectory?"
+   },
+   "options": {
+    "en": [
+     "Union time > 130 days and ~60% strength at 90 — high risk of nonunion and avascular necrosis",
+     "Union by 6 weeks exactly like a young adult",
+     "Immediate full strength — metal fixation substitutes for biology",
+     "The fracture heals faster because the elderly bone is less dense"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The three dials all read against her: T = 42 × 1.45 × 1.33 × 1.62 ≈ 130+ days, and the retinacular arteries — the femoral head's ONLY supply once the neck is displaced — are torn, so blood supply is the worst dial of all. This is why surgeons replace, rather than pin, displaced femoral necks in the elderly: the biology of union has been destroyed with the fracture."
+   },
+   "structure": "femur"
+  },
+  {
+   "id": "smoker-tibia-delayed",
+   "label": {
+    "en": "Smoker's tibial shaft — delayed union"
+   },
+   "values": {
+    "day-post": 100,
+    "gap-stability": 0.55,
+    "blood-supply": 0.55,
+    "age-years": 58
+   },
+   "question": {
+    "en": "A 58-year-old smoker's comminuted tibial shaft (unstable fragments, vascularity impaired) is 100 days post-injury and still radiographically open. Why?"
+   },
+   "options": {
+    "en": [
+     "Union time ~120 days and strain above the fibrous threshold — a delayed union heading to nonunion",
+     "100 days is normal — every tibia needs a year",
+     "The bone is already fully healed radiographically",
+     "Nicotine speeds osteoblasts, so it cannot be the smoking"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Instability (0.55) keeps interfragmentary strain high — fibrous tissue crowds out bone at the gap — while smoking's carbon monoxide and nicotine cut osteoblast oxygen delivery and proliferation. The clock reads 42 × 1.4 × 1.27 × 1.46 ≈ 120 days and drifting. Interventions attack the dials directly: re-frame or dynamize for stability, bone graft or BMP biology, and the cheapest one — stop smoking, which roughly halves nonunion risk."
+   },
+   "structure": "tibia"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-f1",
+   "question": {
+    "en": "The soft callus phase mainly produces:"
+   },
+   "options": {
+    "en": [
+     "Fibrocartilage bridging the fragments — flexible, load-sharing, not yet rigid",
+     "Woven bone directly",
+     "Lamellar bone with osteons",
+     "Dense fibrous scar identical to skin healing"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Weeks 2–3 lay fibrous tissue and fibrocartilage: a compliant collar that stabilizes the fragments mechanically while hosting the endochondral replacement that follows. Woven bone belongs to the next act; lamellar bone to the last."
+   }
+  },
+  {
+   "id": "sc-f2",
+   "question": {
+    "en": "Which fracture site carries the highest avascular-necrosis risk, and why?"
+   },
+   "options": {
+    "en": [
+     "Displaced femoral neck — the retinacular vessels supplying the head are torn with it",
+     "Rib — periosteum is absent in ribs",
+     "Clavicle — it has no medullary cavity",
+     "Radius shaft — surrounded by too much muscle to be ischemic"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The femoral head's blood arrives almost entirely by retinacular vessels that run up the neck; a displaced neck fracture shears them, leaving the head ischemic. The scaphoid (proximal pole) and talus share the retrograde-supply anatomy — the classic avascular trio."
+   }
+  },
+  {
+   "id": "sc-f3",
+   "question": {
+    "en": "Perren's strain theory predicts nonunion when interfragmentary strain exceeds:"
+   },
+   "options": {
+    "en": [
+     "About 10% — only fibrous tissue tolerates the motion",
+     "About 0.01% — bone needs absolute stillness",
+     "About 50% — bone tolerates enormous motion",
+     "Strain is irrelevant to tissue differentiation"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Under ~2% strain, direct (intramembranous) bone can form; 2–10% permits cartilage, which ossifies later; beyond ~10% only fibrous tissue survives — the mechanobiological definition of an unstable nonunion, and the rationale for stable fixation."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Four acts, four clocks: hematoma (days), soft callus (weeks), hard callus (6–12 weeks), remodeling (years).",
+   "Union needs stillness, supply and youth — stability, blood supply and age are the three clinical dials.",
+   "A displaced femoral neck shears the head's retinacular supply — the anatomy of avascular necrosis."
+  ]
+ }
+}

@@ -1,0 +1,799 @@
+{
+ "topic": "pancreatic-enzymes",
+ "title": {
+  "en": "Pancreatic Juice — Zymogens and the Safety Catch"
+ },
+ "system": "digestive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "digestion-path-diagram",
+ "summary": {
+  "en": "The pancreas is a chemical plant that ships its proteases as harmless zymogens and trusts one duodenal enzyme, enteropeptidase, to turn the key far from home. Tour the acinar granules and the bicarbonate ducts, break the safety catch to cause pancreatitis, starve it through cystic fibrosis or chronic destruction, and compute the fecal fat and elastase that reveal exocrine failure — the only organ whose backup reserve is 90%. "
+ },
+ "objectives": {
+  "en": [
+   "List the acinar zymogens and explain why proteases ship inactive.",
+   "Link secretin and CCK to ductal bicarbonate and acinar enzyme secretion.",
+   "Quantify exocrine failure with fecal fat, fecal elastase and serum lipase."
+  ]
+ },
+ "params": [
+  {
+   "id": "enzyme-output",
+   "label": {
+    "en": "Enzyme output"
+   },
+   "unit": "×",
+   "min": 0.05,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "bicarbonate-secretion",
+   "label": {
+    "en": "Ductal bicarbonate"
+   },
+   "unit": "×",
+   "min": 0.05,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "duodenal-ph",
+   "label": {
+    "en": "Duodenal pH"
+   },
+   "unit": "pH",
+   "min": 3,
+   "max": 8,
+   "step": 0.1,
+   "default": 6.5,
+   "normal": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "cck-drive",
+   "label": {
+    "en": "CCK drive"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2.5,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "dietary-fat",
+   "label": {
+    "en": "Dietary fat"
+   },
+   "unit": "g/day",
+   "min": 20,
+   "max": 200,
+   "step": 10,
+   "default": 80,
+   "normal": [
+    30,
+    100
+   ]
+  },
+  {
+   "id": "premature-activation",
+   "label": {
+    "en": "In-gland trypsin"
+   },
+   "unit": "×",
+   "min": 1,
+   "max": 8,
+   "step": 0.5,
+   "default": 1,
+   "normal": [
+    1,
+    1.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "acinar-team",
+   "label": {
+    "en": "The acinar arsenal"
+   },
+   "narration": {
+    "en": "Acinar cells pack their apical poles with zymogen granules waiting for a CCK signal. The roster: trypsinogen, chymotrypsinogen and procarboxypeptidases — proteases that would digest the pancreas itself and therefore ship locked; amylase, which secretes already active because starch is no threat to the gland; lipase with its co-anchor colipase; and nucleases for DNA and RNA. It is the body's most complete digestive arsenal — a pharmaceutical factory that never stores the finished poison inside its own walls."
+   },
+   "duration": 7,
+   "highlight": [
+    "pancreatic-acini",
+    "pancreas"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "safety-catch",
+   "label": {
+    "en": "Trypsin: the master key, kept elsewhere"
+   },
+   "narration": {
+    "en": "The ignition switch is not in the pancreas. Enterocytes of the duodenal brush border display enteropeptidase, which clips trypsinogen into trypsin; each trypsin then activates more trypsinogen and every other zymogen — chymotrypsinogen, procarboxypeptidase, proelastase, procolipase. The amplification is explosive, which is exactly why it is confined to the duodenum. Inside the gland three safeties hold: pancreatic secretory trypsin inhibitor (SPINK1) binds stray trypsin one-to-one; trypsin carries a self-destruction sequence that degrades over-activated molecules; and the alkaline pH the enzyme needs simply does not exist in the duct. Hereditary pancreatitis (PRSS1 gain-of-function, SPINK1 loss) is the safety catch born broken."
+   },
+   "duration": 9,
+   "highlight": [
+    "pancreatic-acini",
+    "duodenum",
+    "enterocytes"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.7
+  },
+  {
+   "id": "duct-bicarbonate",
+   "label": {
+    "en": "The bicarbonate firehose"
+   },
+   "narration": {
+    "en": "Ductal cells make water flow alkaline: CFTR pumps chloride into the lumen, and a Cl/HCO3 exchanger swaps it for bicarbonate, driving secretion up to 140 mmol/L — the highest in the body. The signal is secretin, released from duodenal S cells when gastric acid arrives below pH 4.5. A litre or more of juice per day titrates two litres of gastric acid toward neutrality, because pancreatic enzymes work in a narrow window near pH 7-8; lipase is irreversibly destroyed below 4. Neutralization is not a courtesy — it is the operating condition."
+   },
+   "duration": 7,
+   "highlight": [
+    "pancreatic-duct",
+    "duodenum",
+    "stomach"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.8
+  },
+  {
+   "id": "cck-orchestra",
+   "label": {
+    "en": "CCK conducts the meal"
+   },
+   "narration": {
+    "en": "Amino acids and fatty acids in the duodenum make I cells secrete CCK, and CCK writes the digestive score: acinar enzyme secretion (seconds — granules are pre-docked), gallbladder contraction, sphincter of Oddi relaxation, and a firm hand on the pylorus so the stomach cannot outrun the duodenum's neutralizing capacity. Vagal acetylcholine amplifies every line. The result is coordinated dosing: enzymes arrive exactly when bile and substrate do, in a pH the enzymes can survive."
+   },
+   "duration": 7,
+   "highlight": [
+    "pancreas",
+    "gallbladder",
+    "duodenum",
+    "stomach"
+   ],
+   "diagram": [
+    "stomach",
+    "duodenum"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.7
+  },
+  {
+   "id": "brush-border-finish",
+   "label": {
+    "en": "Membrane-bound finish work"
+   },
+   "narration": {
+    "en": "Final digestion is nailed to the wall. The microvilli carry enteropeptidase (the ignition switch), aminopeptidases that nip amino acids off oligopeptides, and the disaccharidases — maltase, sucrase, lactase. Pancreatic enzymes reduce starch and protein to near-final fragments in the lumen; the brush border completes them millimetres from the transporters that absorb them: Na-coupled glucose and amino acid carriers, and micelle-delivered lipids rebuilt into chylomicrons inside the enterocyte. Luminal stage, membrane stage, cellular stage — three production lines, one absorbing surface."
+   },
+   "duration": 7,
+   "highlight": [
+    "intestinal-villi",
+    "enterocytes",
+    "duodenum",
+    "jejunum"
+   ],
+   "diagram": [
+    "absorb",
+    "jejunum"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.6
+  },
+  {
+   "id": "failure-modes",
+   "label": {
+    "en": "When the plant fails"
+   },
+   "narration": {
+    "en": "Cystic fibrosis breaks the duct first: a broken CFTR makes juice thick with protein, plugs the small ducts, and injures the gland twice — autodigestion from trapped trypsin early, and burnout of the acini into exocrine pancreatic insufficiency (most CF patients by adulthood). Chronic pancreatitis does the same by decades of injury. The reserve is enormous: fat digestion stays normal until 90% of secretory capacity is gone, then steatorrhea erupts — bulky, pale, foul stools that float, fat-soluble vitamin loss, even oxalate kidney stones. Diagnosis is indirect: fecal elastase-1 under 100 µg/g (it is human-specific, so enzyme pills do not mask it), fecal fat above 7 g/day. In acute pancreatitis the gland leaks its own amylase and lipase — lipase the more specific, three times the upper limit seals it."
+   },
+   "duration": 9,
+   "highlight": [
+    "pancreas",
+    "pancreatic-duct",
+    "small-intestine"
+   ],
+   "diagram": [
+    "duodenum",
+    "absorb"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  }
+ ],
+ "formulas": [
+  {
+   "id": "juice-volume",
+   "expr": {
+    "en": "V_{\\text{juice}} \\approx 1300 \\times f_{\\text{ductal}}"
+   },
+   "note": {
+    "en": "The pancreas secretes about a litre to a litre and a half of juice a day — a volume the CFTR-driven duct must sustain. Secretin sets the watery, bicarbonate-rich half; CCK and vagal tone set the enzyme-rich half Units: ≈ 1300 mL/day of pancreatic juice at the baseline drive."
+   },
+   "vars": [
+    {
+     "k": "juice",
+     "v": {
+      "en": "daily pancreatic secretion (mL)"
+     }
+    },
+    {
+     "k": "ductal drive",
+     "v": {
+      "en": "secretin-stimulated bicarbonate flow (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "juice",
+    "inputs": {
+     "B": "@bicarbonate-secretion"
+    },
+    "expr": "1300 * B",
+    "unit": "mL/day",
+    "normal": [
+     1000,
+     1500
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "hco3-delivery",
+   "expr": {
+    "en": "HCO_3^{-}\\ _{\\text{delivered}} = V_{\\text{juice}} \\times [HCO_3^{-}]"
+   },
+   "note": {
+    "en": "Mixing roughly 1.3 L of juice at an average 80 mmol/L bicarbonate delivers about 100 mmol/day of base to the duodenum — matching, gram for gram, the daily gastric acid load. The gut is a matched acid-base conveyor."
+   },
+   "vars": [
+    {
+     "k": "HCO3 delivered",
+     "v": {
+      "en": "bicarbonate load entering the duodenum (mmol/day)"
+     }
+    },
+    {
+     "k": "[HCO3]",
+     "v": {
+      "en": "mean juice bicarbonate concentration"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hco3",
+    "inputs": {
+     "V": "1.3 * B",
+     "B": "@bicarbonate-secretion",
+     "C": 80
+    },
+    "expr": "V * C",
+    "unit": "mmol/day",
+    "normal": [
+     60,
+     140
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "ph-lipase-window",
+   "expr": {
+    "en": "A_{\\text{lipase}} \\approx \\frac{1}{1 + 10^{\\,5 - pH}}"
+   },
+   "note": {
+    "en": "Bench model of the pH window: pancreatic lipase peaks near pH 7-8 and is irreversibly inactivated below about 4. Let duodenal pH slide to 5 and activity halves; to 4 and it is nearly gone — the reason acid suppression sometimes masks and sometimes unmasks pancreatic failure."
+   },
+   "vars": [
+    {
+     "k": "pH",
+     "v": {
+      "en": "duodenal luminal pH"
+     }
+    },
+    {
+     "k": "activity",
+     "v": {
+      "en": "fraction of maximal lipase activity"
+     }
+    }
+   ],
+   "calc": {
+    "result": "activity",
+    "inputs": {
+     "pH": "@duodenal-ph"
+    },
+    "expr": "1 / (1 + pow(10, 5 - pH))",
+    "unit": "fraction",
+    "normal": [
+     0.8,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "activation-amplification",
+   "expr": {
+    "en": "\\text{enteropeptidase} \\Rightarrow \\text{trypsin} \\Rightarrow \\text{all zymogens}"
+   },
+   "note": {
+    "en": "Each trypsin molecule activates many trypsinogen molecules and each product activates the rest of the arsenal: an enzymatic chain reaction. It is the power switch of digestion — and the reason the switch lives on the duodenal brush border, not inside the gland that stores the ammunition."
+   },
+   "vars": [
+    {
+     "k": "enteropeptidase",
+     "v": {
+      "en": "brush-border enzyme that unlocks trypsinogen"
+     }
+    },
+    {
+     "k": "cascade",
+     "v": {
+      "en": "amplification of activation through trypsin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "amylase-active",
+   "expr": {
+    "en": "\\text{amylase, lipase: active};\\quad \\text{proteases: zymogens}"
+   },
+   "note": {
+    "en": "The factory's rule: a hydrolase is stored inactive only if its substrate exists inside the gland's own walls. Starch does not; protein and (with lipase's co-lipase partner) fat chemistry demand caution. Amylase in serum also comes from salivary glands — one reason serum amylase is less specific than lipase in pancreatitis."
+   },
+   "vars": [
+    {
+     "k": "zymogen",
+     "v": {
+      "en": "an inactive enzyme precursor"
+     }
+    },
+    {
+     "k": "colipase",
+     "v": {
+      "en": "lipase's anchor, secreted as procolipase, trypsin-activated"
+     }
+    }
+   ]
+  },
+  {
+   "id": "colipase-anchor",
+   "expr": {
+    "en": "\\text{bile salts displace lipase} \\Rightarrow \\text{colipase anchors it}"
+   },
+   "note": {
+    "en": "Bile salts crowd the oil-water interface and bounce lipase off the droplet. Colipase — clipped active by trypsin in the duodenum — wedges into the bile-salt layer and provides lipase a landing pad. Fat digestion is a three-partner handshake: detergent, anchor, enzyme."
+   },
+   "vars": [
+    {
+     "k": "interface",
+     "v": {
+      "en": "the oil-water boundary of emulsion droplets"
+     }
+    },
+    {
+     "k": "landing pad",
+     "v": {
+      "en": "colipase holding lipase at the interface"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fecal-fat-model",
+   "expr": {
+    "en": "F_{\\text{fecal}} = E_{\\text{intake}} \\times (1 - D);\\quad D = 0.97\\,(E/0.1)^{1.5}"
+   },
+   "note": {
+    "en": "The 90% reserve cliff: pancreatic output can fall to a tenth before fat absorption falters, then collapses fast — drop the enzyme slider from 0.1 to 0.05 and watch stool fat explode. Normal fecal fat is under 5-7 g/day; steatorrhea begins above 7 g/day on a 100 g fat diet."
+   },
+   "vars": [
+    {
+     "k": "digestion",
+     "v": {
+      "en": "fraction of dietary fat absorbed"
+     }
+    },
+    {
+     "k": "E",
+     "v": {
+      "en": "enzyme secretory capacity (× normal)"
+     }
+    },
+    {
+     "k": "fecal fat",
+     "v": {
+      "en": "fat escaping in stool (g/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "fecalFat",
+    "inputs": {
+     "F": "@dietary-fat",
+     "E": "@enzyme-output"
+    },
+    "expr": "F * (1 - min(0.97, 0.97 * pow(E / 0.1, 1.5)))",
+    "unit": "g/day",
+    "normal": [
+     0,
+     6
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "elastase-threshold",
+   "expr": {
+    "en": "E_{\\text{fecal-1}} > 200\\ (\\text{normal});\\quad E_{\\text{fecal-1}} < 100 \\Rightarrow \\text{insufficiency}"
+   },
+   "note": {
+    "en": "Elastase-1 rides through the gut intact and is human-specific — enzyme replacement tablets do not dilute the test. It has become the workhorse of exocrine pancreatic insufficiency screening in CF and chronic pancreatitis alike Units: fecal elastase-1 in micrograms per gram."
+   },
+   "vars": [
+    {
+     "k": "elastase-1",
+     "v": {
+      "en": "pancreatic enzyme in stool (µg/g)"
+     }
+    },
+    {
+     "k": "EPI",
+     "v": {
+      "en": "exocrine pancreatic insufficiency"
+     }
+    }
+   ],
+   "calc": {
+    "result": "elastase",
+    "inputs": {
+     "E": "@enzyme-output"
+    },
+    "expr": "500 * E",
+    "unit": "µg/g",
+    "normal": [
+     200,
+     1000
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "pancreatitis-markers",
+   "expr": {
+    "en": "\\text{lipase or amylase} \\geq 3 \\times ULN \\Rightarrow \\text{pancreatitis}"
+   },
+   "note": {
+    "en": "Lipase is the preferred marker: it is nearly pancreas-specific (amylase also comes from salivary glands) and stays elevated longer, rising within 4-8 hours and lasting 8-14 days. Gallstones and alcohol top the cause list — a stone at the ampulla ignites the zymogen cascade a few centimetres too early."
+   },
+   "vars": [
+    {
+     "k": "ULN",
+     "v": {
+      "en": "upper limit of normal for the assay"
+     }
+    },
+    {
+     "k": "lipase",
+     "v": {
+      "en": "serum pancreatic lipase activity"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spink-firewall",
+   "expr": {
+    "en": "SPINK1 + \\text{trypsin} = 1\\colon 1;\\quad \\text{over-active trypsin} \\Rightarrow \\text{self-destruct}"
+   },
+   "note": {
+    "en": "The pancreas ships its proteases with a chemical firewall: a stoichiometric inhibitor for stray trypsin and a self-degradation sequence on the enzyme itself. Inherit a PRSS1 mutation that resists breakdown, or half the SPINK1 dose, and the firewall thins — hereditary pancreatitis, recurrent from childhood."
+   },
+   "vars": [
+    {
+     "k": "SPINK1",
+     "v": {
+      "en": "pancreatic secretory trypsin inhibitor"
+     }
+    },
+    {
+     "k": "PRSS1",
+     "v": {
+      "en": "cationic trypsinogen gene, gain-of-function in hereditary pancreatitis"
+     }
+    }
+   ]
+  },
+  {
+   "id": "secretin-threshold",
+   "expr": {
+    "en": "pH_{\\text{duodenum}} < 4.5 \\Rightarrow \\text{secretin} \\Rightarrow HCO_3^{-}"
+   },
+   "note": {
+    "en": "S cells sample the arriving chyme: below about pH 4.5 they release secretin, and bicarbonate flow rises within minutes. It is a classic negative-feedback servo — acid calls the base that quenches it."
+   },
+   "vars": [
+    {
+     "k": "S cells",
+     "v": {
+      "en": "duodenal enteroendocrine source of secretin"
+     }
+    },
+    {
+     "k": "servo",
+     "v": {
+      "en": "acid-triggered alkaline response"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cck-trigger-menu",
+   "expr": {
+    "en": "\\text{fatty acids} + \\text{amino acids} \\Rightarrow CCK \\Rightarrow \\{\\text{enzymes, bile, slow stomach}\\}"
+   },
+   "note": {
+    "en": "I cells taste the meal's building blocks, not the bulk: fatty acids and amino acids — not starch — drive CCK. The hormone then coordinates a whole digestive pose: enzymes out, bile in, stomach braked. A fat-free meal barely rings the bell."
+   },
+   "vars": [
+    {
+     "k": "I cells",
+     "v": {
+      "en": "duodenal enteroendocrine source of CCK"
+     }
+    },
+    {
+     "k": "pyloric brake",
+     "v": {
+      "en": "CCK tightening the pylorus to slow emptying"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cf-sweat-test",
+   "expr": {
+    "en": "[Cl^-]_{\\text{sweat}} > 60 \\Rightarrow CF"
+   },
+   "note": {
+    "en": "The same CFTR chloride channel drives sweat glands and pancreatic ducts: in CF the duct's juice is protein-thick and plugs its own plumbing — autodigestion first, acinar burnout later. A pilocarpine sweat chloride above 60 mmol/L, done twice, is diagnostic at any age Units: sweat chloride in mmol/L confirms cystic fibrosis."
+   },
+   "vars": [
+    {
+     "k": "CFTR",
+     "v": {
+      "en": "cystic fibrosis transmembrane conductance regulator"
+     }
+    },
+    {
+     "k": "sweat chloride",
+     "v": {
+      "en": "pilocarpine iontophoresis sweat test (mmol/L)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "steatorrhea-cascade",
+   "expr": {
+    "en": "\\text{unabsorbed fat} \\Rightarrow \\downarrow ADEK + \\text{oxalate stones} + \\text{bulky stools}"
+   },
+   "note": {
+    "en": "Maldigested fat ripples downstream: fat-soluble vitamins A, D, E and K ride micelles and are lost with them (night blindness, osteomalacia, coagulopathy); free fatty acids bind calcium, leaving oxalate unbound and absorbed — enteric kidney stones; and the stool itself floats, sticks and smells of rancid fat."
+   },
+   "vars": [
+    {
+     "k": "ADEK",
+     "v": {
+      "en": "fat-soluble vitamins A, D, E, K"
+     }
+    },
+    {
+     "k": "enteric hyperoxaluria",
+     "v": {
+      "en": "oxalate absorption rising when calcium is sequestered by fat"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "cf-run",
+   "label": {
+    "en": "Cystic fibrosis — duct plugged"
+   },
+   "values": {
+    "bicarbonate-secretion": 0.15,
+    "enzyme-output": 0.3,
+    "duodenal-ph": 5,
+    "cck-drive": 1,
+    "dietary-fat": 80,
+    "premature-activation": 2
+   },
+   "question": {
+    "en": "A child with CF: bicarbonate at 15%, enzymes at 30%, duodenal pH 5. The stool will show…"
+   },
+   "options": {
+    "en": [
+     "Steatorrhea — fecal fat near 30 g/day with elastase under 200 µg/g",
+     "Normal fat absorption thanks to gastric lipase",
+     "Protein malabsorption only; fat is spared",
+     "Constipation with fat-free stools"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Broken CFTR makes juice that plugs its own ducts: bicarbonate falls, pH sags toward 5 where lipase dies, and acinar tissue burns out. Enzymes at 30% are below the reserve cliff's edge — the fecal-fat calculator jumps toward 30 g/day and elastase-1 (human-specific, pill-proof) lands under 200. Replace enzymes with meals and fat-soluble vitamins daily."
+   },
+   "structure": "pancreatic-duct"
+  },
+  {
+   "id": "pancreatitis-run",
+   "label": {
+    "en": "The safety catch fails — in-gland trypsin ×6"
+   },
+   "values": {
+    "premature-activation": 6,
+    "enzyme-output": 1,
+    "bicarbonate-secretion": 1,
+    "duodenal-ph": 6.5,
+    "cck-drive": 1,
+    "dietary-fat": 80
+   },
+   "question": {
+    "en": "A gallstone nicks the ampulla; trypsin activates inside the gland (×6). What unfolds?"
+   },
+   "options": {
+    "en": [
+     "Autodigestion — lipase and amylase leak to serum at 3+ times normal",
+     "Immediate exocrine insufficiency with steatorrhea",
+     "Nothing; SPINK1 fully neutralizes any amount of trypsin",
+     "Isolated diabetes without injury"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Trypsin inside the parenchyma flips every zymogen it touches: the gland digests itself, capillaries leak, and inflammatory mediators pour in. Serum lipase — nearly pancreas-specific — rises within hours and stays up for days; three times the upper limit with epigastric pain that bores through to the back makes the diagnosis. SPINK1 is a firewall, not a flood wall."
+   },
+   "structure": "pancreatic-acini"
+  },
+  {
+   "id": "chronic-pancreatitis-run",
+   "label": {
+    "en": "Decades of alcohol — output at 8%"
+   },
+   "values": {
+    "enzyme-output": 0.08,
+    "bicarbonate-secretion": 0.5,
+    "duodenal-ph": 5.8,
+    "cck-drive": 1.1,
+    "dietary-fat": 100,
+    "premature-activation": 2
+   },
+   "question": {
+    "en": "After 20 years of recurrent pancreatitis the gland delivers 8% of its enzymes. Why did steatorrhea only appear now?"
+   },
+   "options": {
+    "en": [
+     "Fat digestion holds until ~90% of secretory capacity is lost — then it falls off a cliff",
+     "The colon absorbs fat until it decompensates",
+     "Gastric lipase covers the first 90%",
+     "Bile salts take over digestion entirely"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The pancreas ships enormous reserve: output can slide from 100% to 10% with stool fat still under 7 g/day. Cross under a tenth — here 8% — and the curve breaks: 100 g of dietary fat yields tens of grams in stool. Elastase-1 reads around 40 µg/g. Enzyme replacement with every meal, fat-soluble vitamins, and the search for the cause now begin in earnest."
+   },
+   "structure": "pancreas"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "pe-sc1",
+   "question": {
+    "en": "Why are amylase and lipase secreted active, while proteases are not?"
+   },
+   "options": {
+    "en": [
+     "Starch and triglyceride are not substrates found inside the pancreas; protein is",
+     "Amylase cannot be stored inactive chemically",
+     "Proteases are too large to secrete",
+     "Lipase needs the duodenal pH to fold"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "A zymogen exists because activation inside the gland would be suicide — and the gland is made of protein, not starch. Lipase is active on secretion but helpless until colipase anchors it; the protease cascade, the only one that could digest the pancreas itself, is locked until duodenal enteropeptidase turns the key far from home."
+   }
+  },
+  {
+   "id": "pe-sc2",
+   "question": {
+    "en": "Which single enzyme sits at the top of the activation cascade?"
+   },
+   "options": {
+    "en": [
+     "Trypsin — unlocked from trypsinogen by brush-border enteropeptidase",
+     "Chymotrypsin",
+     "Carboxypeptidase",
+     "Amylase"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Enteropeptidase activates only trypsinogen; trypsin then activates everything else, including more trypsinogen. Localizing the master key to the duodenal brush border keeps the geometric cascade where the substrate is — and one genetic break in that geography explains hereditary pancreatitis."
+   }
+  },
+  {
+   "id": "pe-sc3",
+   "question": {
+    "en": "Why is fecal elastase-1 preferred over fecal fat for screening exocrine insufficiency?"
+   },
+   "options": {
+    "en": [
+     "It is human-specific and unaffected by enzyme replacement pills",
+     "It measures digestion directly in real time",
+     "It detects pancreatitis earlier than lipase",
+     "It does not require a stool sample"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Fecal fat needs a 72-hour collection on a controlled diet and is confounded by malabsorption from any cause. Elastase-1 is a pancreas-specific human enzyme that survives the colon unchanged — porcine replacement enzymes do not register in the assay, so therapy never masks the diagnosis."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Proteases ship as zymogens; duodenal enteropeptidase is the only safe place to turn the key.",
+   "Secretin buys bicarbonate, CCK buys enzymes and bile — the pH window is the operating condition.",
+   "Fat digestion holds until 90% of the gland is gone; then steatorrhea, elastase < 100 µg/g, ADEK loss."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "23.6-23.7",
+  "topic": "Accessory Organs in Digestion; Chemical Digestion and Absorption"
+ }
+}

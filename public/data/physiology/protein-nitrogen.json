@@ -1,0 +1,797 @@
+{
+ "topic": "protein-nitrogen",
+ "title": {
+  "en": "Protein Metabolism — The Urea Cycle Bill"
+ },
+ "system": "digestive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "digestion-path-diagram",
+ "summary": {
+  "en": "Every gram of protein you eat ends in a nitrogen ledger. Pepsin and pancreatic zymogens cut it to amino acids, the portal vein delivers them to the liver first, transaminases shuffle the amine groups to glutamate, and the urea cycle bills four ATP per ammonia detoxified. Balance intake against urinary urea nitrogen and you can prove who is growing, who is starving — and whose liver is failing — with one equation."
+ },
+ "objectives": {
+  "en": [
+   "Track protein from pepsin to dipeptides to portal amino acids.",
+   "Run the nitrogen balance: N_in − (UUN + 4).",
+   "Explain why liver failure lowers BUN while ammonia climbs."
+  ]
+ },
+ "params": [
+  {
+   "id": "protein-intake",
+   "label": {
+    "en": "Protein intake"
+   },
+   "unit": "g/day",
+   "min": 20,
+   "max": 250,
+   "step": 5,
+   "default": 80,
+   "normal": [
+    50,
+    125
+   ]
+  },
+  {
+   "id": "liver-function",
+   "label": {
+    "en": "Liver (urea cycle) function"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 1.2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "urea-recycling",
+   "label": {
+    "en": "Colonic urea recycling"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 0.6,
+   "step": 0.05,
+   "default": 0.25
+  },
+  {
+   "id": "n-retention",
+   "label": {
+    "en": "Net N retention"
+   },
+   "unit": "g N/day",
+   "min": -15,
+   "max": 20,
+   "step": 1,
+   "default": 0,
+   "normal": [
+    -2,
+    2
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "acid-denature",
+   "label": {
+    "en": "Stomach — unfold and snip"
+   },
+   "narration": {
+    "en": "Protein digestion is chemistry's hostile takeover. Parietal cells pump HCl until gastric pH hits 1.5-2: the acid unfolds the protein's tertiary structure, exposing peptide bonds, and simultaneously converts pepsinogen to active pepsin. Pepsin — optimally cutting at pH ~2 — cleaves long chains into shorter polypeptides. Chief cells made the zymogen for exactly this reason: an enzyme that could digest its own factory must be assembled only on delivery."
+   },
+   "duration": 6,
+   "highlight": [
+    "stomach",
+    "parietal-cells",
+    "chief-cells"
+   ],
+   "diagram": [
+    "mouth",
+    "stomach"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.7
+  },
+  {
+   "id": "pancreatic-attack",
+   "label": {
+    "en": "Duodenum — the zymogen cascade"
+   },
+   "narration": {
+    "en": "In the duodenum, enteropeptidase on the brush border activates trypsinogen to trypsin, and trypsin then activates everything else — chymotrypsinogen, proelastase, procarboxypeptidases — a cascade as safely staged as blood clotting. These endo- and exopeptidases carve peptides to free amino acids and small di- and tripeptides. Brush-border peptidases deliver the final cuts at the membrane itself: the pancreas never sees its own enzymes at work."
+   },
+   "duration": 6,
+   "highlight": [
+    "pancreas",
+    "duodenum",
+    "pancreatic-acini"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.9
+  },
+  {
+   "id": "cotransport-uptake",
+   "label": {
+    "en": "Jejunum — sodium buys amino acids"
+   },
+   "narration": {
+    "en": "Absorption mirrors glucose: Na⁺-coupled carriers on the apical membrane haul amino acids (and di-tripeptides via PepT1) downhill on the sodium gradient the basolateral pump maintains. Four carrier families divide the work — neutral, acidic, basic and imino — so diseases like Hartnup (neutral carrier) waste only one class. Everything exits to the portal vein: the liver receives every absorbed amino acid before any other tissue, and decides on first pass — build, burn, or deaminate."
+   },
+   "duration": 7,
+   "highlight": [
+    "intestinal-villi",
+    "jejunum",
+    "small-intestine"
+   ],
+   "diagram": [
+    "jejunum",
+    "absorb"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.8
+  },
+  {
+   "id": "transamination",
+   "label": {
+    "en": "Liver — nitrogen never travels free"
+   },
+   "narration": {
+    "en": "The liver sorts the amino acid pool. What is not needed for protein synthesis loses its nitrogen — but never as loose ammonia: aminotransferases (ALT, AST) shuttle amine groups onto α-ketoglutarate, making glutamate, the universal nitrogen taxi. Glutamate either hands its nitrogen onward in the urea cycle or, in extrahepatic tissue, is amidated to glutamine — the form in which muscle and brain safely ship nitrogen to the liver. Free NH₃ is neurotoxic at micromolar concentrations; the body treats it like plutonium."
+   },
+   "duration": 7,
+   "highlight": [
+    "liver",
+    "hepatic-lobules"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.7
+  },
+  {
+   "id": "urea-cycle-bill",
+   "label": {
+    "en": "Urea cycle — the 4-ATP bill"
+   },
+   "narration": {
+    "en": "Inside hepatocyte mitochondria the ornithine cycle begins: carbamoyl phosphate captures the first ammonia, citrulline carries it out to the cytosol, argininosuccinate adds the second nitrogen from aspartate, and arginase cleaves the finished arginine into urea plus regenerated ornithine. Two nitrogens and one carbon dioxide per turn, at a price of four ATP — roughly 1.3 moles of ATP per day for a typical diet. Urea diffuses out, is filtered freely by the kidney, and about 40-50% is passively reabsorbed with water."
+   },
+   "duration": 7,
+   "highlight": [
+    "liver",
+    "hepatic-sinusoids"
+   ],
+   "diagram": [
+    "absorb"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.7
+  },
+  {
+   "id": "colon-recycling",
+   "label": {
+    "en": "Colon — the bacterial nitrogen loop"
+   },
+   "narration": {
+    "en": "About 20-25% of produced urea diffuses from blood into the colon, where bacterial urease splits it back into ammonia and CO₂ — undoing the liver's expensive work on purpose. The ammonia is reabsorbed and re-converted: the nitrogen recycling loop, valuable in low-protein times, dangerous in cirrhosis. A failing liver cannot clear the recycled ammonia, and the colonic load feeds encephalopathy — which is why lactulose (trapping NH₃ in the gut) and rifaximin are the treatments."
+   },
+   "duration": 6,
+   "highlight": [
+    "large-intestine",
+    "ileum",
+    "ileocecal-valve"
+   ],
+   "diagram": [
+    "colon"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "nitrogen-balance",
+   "expr": {
+    "en": "NB = N_{\\text{in}} - (UUN + 4)"
+   },
+   "note": {
+    "en": "The nitrogen ledger: intake (protein ÷ 6.25) minus urinary urea nitrogen plus the classic ~4 g/day covering fecal, skin and miscellaneous urinary nitrogen. Zero means steady state, positive means net tissue building (growth, pregnancy, training), negative means catabolism — the equation every nutrition support team runs daily."
+   },
+   "vars": [
+    {
+     "k": "NB",
+     "v": {
+      "en": "nitrogen balance (g N/day)"
+     }
+    },
+    {
+     "k": "N_in",
+     "v": {
+      "en": "dietary nitrogen intake (g/day)"
+     }
+    },
+    {
+     "k": "UUN",
+     "v": {
+      "en": "urinary urea nitrogen (g/day)"
+     }
+    },
+    {
+     "k": "+4",
+     "v": {
+      "en": "non-urea nitrogen losses (feces, skin)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "NB",
+    "inputs": {
+     "P": "@protein-intake",
+     "LF": "@liver-function",
+     "Ret": "@n-retention"
+    },
+    "expr": "P / 6.25 - 0.7 * LF * P / 6.25 - 4 + Ret",
+    "unit": "g N/day",
+    "normal": [
+     -2,
+     2
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "protein-nitrogen-conversion",
+   "expr": {
+    "en": "N = protein ÷ 6.25"
+   },
+   "note": {
+    "en": "Protein is about 16% nitrogen by mass, so dividing grams of protein by 6.25 yields grams of nitrogen — the exchange rate of the entire nitrogen economy. Eighty grams of protein carries 12.8 g of nitrogen; every clinical nitrogen equation starts with this division."
+   },
+   "vars": [
+    {
+     "k": "N",
+     "v": {
+      "en": "nitrogen mass (g)"
+     }
+    },
+    {
+     "k": "protein",
+     "v": {
+      "en": "protein mass (g)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "N",
+    "inputs": {
+     "P": "@protein-intake"
+    },
+    "expr": "P / 6.25",
+    "unit": "g N",
+    "normal": [
+     8,
+     20
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "urea-atp-cost",
+   "expr": {
+    "en": "ATP = 4 \\times U"
+   },
+   "note": {
+    "en": "Each urea molecule — two nitrogens detoxified — costs four high-energy phosphates: two to make carbamoyl phosphate, two more in the argininosuccinate step. On a mixed 80-gram-protein diet the liver spends roughly 1.3 moles of ATP per day just disposing of nitrogen: protein is never a free fuel Units: four ATP per mole of urea cycle turn."
+   },
+   "vars": [
+    {
+     "k": "ATP",
+     "v": {
+      "en": "ATP spent on urea synthesis (mol/day)"
+     }
+    },
+    {
+     "k": "urea",
+     "v": {
+      "en": "urea produced (mol/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "atp",
+    "inputs": {
+     "U": "0.7 * LF * P / 6.25",
+     "LF": "@liver-function",
+     "P": "@protein-intake"
+    },
+    "expr": "4 * U / 28",
+    "unit": "mol ATP/day",
+    "normal": [
+     0.8,
+     1.6
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "urea-grams",
+   "expr": {
+    "en": "m_{\\text{urea}} = 2.14 \\times N_{\\text{urea}}"
+   },
+   "note": {
+    "en": "Urea (MW 60) carries two nitrogens (MW 28 total), so each gram of nitrogen becomes 2.14 grams of urea. A patient excreting 9 g of urea nitrogen daily is making about 19 g of actual urea — the number the kidney sees."
+   },
+   "vars": [
+    {
+     "k": "urea",
+     "v": {
+      "en": "urea mass (g/day)"
+     }
+    },
+    {
+     "k": "N_urea",
+     "v": {
+      "en": "nitrogen excreted as urea (g/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ureaG",
+    "inputs": {
+     "U": "0.7 * LF * P / 6.25",
+     "LF": "@liver-function",
+     "P": "@protein-intake"
+    },
+    "expr": "2.14 * U",
+    "unit": "g urea/day",
+    "normal": [
+     15,
+     30
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "bun-creatinine-ratio",
+   "expr": {
+    "en": "\\frac{BUN}{Cr} \\approx 10\\text{--}20"
+   },
+   "note": {
+    "en": "BUN over creatinine separates why the urea is high: both up with a fixed ratio means kidney disease; BUN disproportionately up means dehydration, GI bleed or catabolism; BUN low with confusion points at liver failure — the failing urea cycle stops writing checks. Creatinine, a muscle product the liver cannot touch, holds the denominator steady Units: BUN and creatinine in mg/dL."
+   },
+   "vars": [
+    {
+     "k": "BUN",
+     "v": {
+      "en": "blood urea nitrogen (mg/dL)"
+     }
+    },
+    {
+     "k": "Cr",
+     "v": {
+      "en": "serum creatinine (mg/dL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ratio",
+    "inputs": {
+     "BUN": "10 + 2.8 * LF + 0.05 * (P - 80)",
+     "Cr": 1,
+     "LF": "@liver-function",
+     "P": "@protein-intake"
+    },
+    "expr": "BUN / Cr",
+    "unit": "ratio",
+    "normal": [
+     10,
+     20
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "minimum-protein",
+   "expr": {
+    "en": "\\text{RDA} \\approx 0.8 \\times m"
+   },
+   "note": {
+    "en": "The adult recommended allowance: 0.8 grams per kilogram per day — 56 g for a 70-kg person — enough to keep a sedentary adult in nitrogen balance. Catabolic illness, burns and dialysis multiply the requirement to 1.2-2.5 g/kg/day; the same number that maintains an office worker starves an ICU patient Units: grams of protein per kilogram of body mass per day."
+   },
+   "vars": [
+    {
+     "k": "RDA",
+     "v": {
+      "en": "protein requirement (g/day)"
+     }
+    },
+    {
+     "k": "kg",
+     "v": {
+      "en": "body mass (kg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "rda",
+    "inputs": {
+     "Mass": 70
+    },
+    "expr": "0.8 * Mass",
+    "unit": "g/day",
+    "normal": [
+     50,
+     70
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "amino-acid-pool",
+   "expr": {
+    "en": "N_{\\text{pool}} \\approx 100;\\quad F \\approx 300\\text{--}400"
+   },
+   "note": {
+    "en": "The free amino acid pool is small — about 100 grams, half in muscle — while daily turnover runs 300-400 grams: the pool turns over three to four times a day. Most flux is endogenous protein breakdown and resynthesis, not diet; intake is just the top-up on a busy round-trip economy Units: pool ≈ 100 g; flux ≈ 300–400 g/day."
+   },
+   "vars": [
+    {
+     "k": "pool",
+     "v": {
+      "en": "free amino acids in body water (~100 g)"
+     }
+    },
+    {
+     "k": "flux",
+     "v": {
+      "en": "daily amino acid traffic (300-400 g/day)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "transamination-alanine",
+   "expr": {
+    "en": "alanine + α-KG ⇌ pyruvate + glutamate (ALT)"
+   },
+   "note": {
+    "en": "The transamination archetype: alanine aminotransferase swaps alanine's amino group onto α-ketoglutarate, producing pyruvate and glutamate. No free ammonia appears — the nitrogen changes seats, never trains. Serum ALT is a liver leak marker precisely because the enzyme lives inside hepatocytes."
+   },
+   "vars": [
+    {
+     "k": "alanine",
+     "v": {
+      "en": "amino acid nitrogen carrier"
+     }
+    },
+    {
+     "k": "α-KG",
+     "v": {
+      "en": "α-ketoglutarate, nitrogen acceptor"
+     }
+    },
+    {
+     "k": "glutamate",
+     "v": {
+      "en": "collecting taxi for amino groups"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lean-mass-arithmetic",
+   "expr": {
+    "en": "Δlean ≈ ΔN × 31 g"
+   },
+   "note": {
+    "en": "Muscle is about 75% water and 20% protein, so each gram of nitrogen exchanged moves roughly 31 grams of lean tissue. A patient in −5 g/day balance is losing about 150 g of muscle daily — the arithmetic behind the ICU motto: feed early, mobilize early. Sustained positive balance above 1-2 g N/day is biologically rare without anabolic drugs."
+   },
+   "vars": [
+    {
+     "k": "Δlean",
+     "v": {
+      "en": "lean tissue change (g/day)"
+     }
+    },
+    {
+     "k": "ΔN",
+     "v": {
+      "en": "nitrogen balance (g N/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "lean",
+    "inputs": {
+     "N": "@n-retention"
+    },
+    "expr": "abs(N) * 31",
+    "unit": "g lean/day",
+    "normal": [
+     0,
+     60
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "essential-amino-acids",
+   "expr": {
+    "en": "f_{\\text{EAA}} \\approx 0.35 \\times \\text{protein need}"
+   },
+   "note": {
+    "en": "Nine of the twenty amino acids are essential — the carbon skeletons cannot be synthesized by human enzymes. Leucine in particular acts as a signal: about 2.5 g in a meal triggers muscle protein synthesis, the threshold concept behind protein distribution across meals."
+   },
+   "vars": [
+    {
+     "k": "EAA",
+     "v": {
+      "en": "essential amino acids (9 of 20)"
+     }
+    },
+    {
+     "k": "leucine",
+     "v": {
+      "en": "trigger amino acid (~2.5 g threshold)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "urea-recycle-share",
+   "expr": {
+    "en": "recycled N = fraction × urea N"
+   },
+   "note": {
+    "en": "Roughly a fifth to a quarter of the liver's urease-free urea is hijacked by colonic bacteria, split back to ammonia, and reabsorbed for re-use or re-excretion. In health this loop is thrift; in cirrhosis it is the ammonia reservoir that lactulose aims to flush."
+   },
+   "vars": [
+    {
+     "k": "recycled N",
+     "v": {
+      "en": "nitrogen salvaged from gut urea (g/day)"
+     }
+    },
+    {
+     "k": "fraction",
+     "v": {
+      "en": "share of urea entering the colon (0.2-0.25)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "recycled",
+    "inputs": {
+     "U": "0.7 * LF * P / 6.25",
+     "Rec": "@urea-recycling",
+     "LF": "@liver-function",
+     "P": "@protein-intake"
+    },
+    "expr": "Rec * U",
+    "unit": "g N/day",
+    "normal": [
+     1.5,
+     3
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "ammonia-toxicity",
+   "expr": {
+    "en": "NH₃ > ~60 µM → encephalopathy"
+   },
+   "note": {
+    "en": "Ammonia that escapes hepatic detoxification crosses into astrocytes, condenses with glutamate into glutamine, and the osmotic swelling that follows produces hepatic encephalopathy — asterixis, confusion, coma. A healthy liver keeps plasma ammonia near 10-40 µM; a failing one is the only organ whose failure presents as a brain disease."
+   },
+   "vars": [
+    {
+     "k": "NH₃",
+     "v": {
+      "en": "plasma ammonia (µM)"
+     }
+    },
+    {
+     "k": "glutamine",
+     "v": {
+      "en": "astrocyte osmolyte causing swelling"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "bodybuilder-bulk",
+   "label": {
+    "en": "Bodybuilder — 220 g protein/day"
+   },
+   "values": {
+    "protein-intake": 220,
+    "n-retention": 8,
+    "liver-function": 1,
+    "urea-recycling": 0.25
+   },
+   "question": {
+    "en": "A lifter eats 220 g of protein daily and claims all of it becomes muscle. The nitrogen ledger says…"
+   },
+   "options": {
+    "en": [
+     "Most is burned or stored — sustained retention above a few grams N/day is biologically capped",
+     "All 35 g of nitrogen becomes lean mass",
+     "Excess nitrogen is exhaled as N₂ gas",
+     "The kidney stores surplus amino acids for months"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "There is no nitrogen warehouse: amino acids in surplus are deaminated, the carbon skeletons burned or stored as fat, and the nitrogen billed through urea — BUN rises. Even with heavy training and maximal anabolic signaling, daily retention of more than about 2-3 g of nitrogen (12-19 g protein) is rare without pharmacologic help. The rest of the 220 g is expensive fuel."
+   },
+   "structure": "liver"
+  },
+  {
+   "id": "cirrhosis-encephalopathy",
+   "label": {
+    "en": "Cirrhosis — failing urea cycle"
+   },
+   "values": {
+    "liver-function": 0.25,
+    "protein-intake": 60,
+    "urea-recycling": 0.5,
+    "n-retention": 0
+   },
+   "question": {
+    "en": "A patient with advanced cirrhosis becomes confused two days after a GI bleed. The expected pattern is…"
+   },
+   "options": {
+    "en": [
+     "Low BUN, rising ammonia — the urea cycle cannot write, the gut absorbs the blood's nitrogen",
+     "High BUN protecting the brain",
+     "Normal ammonia — the kidney covers urea synthesis",
+     "Creatinine rises first, ammonia never changes"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Failing hepatocytes cannot run the ornithine cycle: urea production falls (BUN falls toward the single digits) and ammonia climbs. Digested blood is a huge protein meal delivered straight to the portal vein, and the colonic recycling loop — running hot at high urease activity — adds more. Lactulose acidifies the colon, trapping NH₃ as NH₄⁺ that cannot diffuse back in."
+   },
+   "structure": "liver"
+  },
+  {
+   "id": "burns-catabolism",
+   "label": {
+    "en": "Burns — catabolic crisis"
+   },
+   "values": {
+    "protein-intake": 60,
+    "n-retention": -12,
+    "liver-function": 1.1,
+    "urea-recycling": 0.25
+   },
+   "question": {
+    "en": "A 40% total-body-surface burn pushes nitrogen balance to −12 g/day despite 60 g intake. What is happening?"
+   },
+   "options": {
+    "en": [
+     "Catabolism is devouring ~375 g of lean mass per day — intake must more than triple",
+     "The patient is over-fed; reduce protein",
+     "Burned skin loses no nitrogen",
+     "Negative balance is normal and harmless for weeks"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Burn injury drives cortisol and interleukin-driven proteolysis: 12 g of negative nitrogen balance equals roughly 370 g of lean tissue lost daily. Nutritional target jumps to 2-2.5 g/kg/day of protein plus aggressive wound care; without it, the diaphragm and immune proteins are spent along with the muscles."
+   },
+   "structure": "small-intestine"
+  },
+  {
+   "id": "vegan-rda",
+   "label": {
+    "en": "Vegan diet at the RDA line"
+   },
+   "values": {
+    "protein-intake": 45,
+    "n-retention": 0,
+    "liver-function": 1,
+    "urea-recycling": 0.3
+   },
+   "question": {
+    "en": "A vegan eating 45 g of mixed plant protein (adequate lysine sources) daily will be…"
+   },
+   "options": {
+    "en": [
+     "In neutral balance — 45 g meets needs if the amino acid mix is complementary",
+     "Inevitably in negative balance",
+     "Unable to reach balance without animal protein",
+     "Forced into ketosis by protein deficiency"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Complementary plant proteins — legumes for lysine plus grains for methionine — cover all nine essential amino acids, and 45 g clears the 0.8 g/kg line for a small adult. Nitrogen balance cares about amino acid sufficiency, not the source: balance stays near zero while the urea bill runs correspondingly lower."
+   },
+   "structure": "stomach"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "One gram of dietary nitrogen corresponds to how much protein?"
+   },
+   "options": {
+    "en": [
+     "1 g",
+     "6.25 g",
+     "25 g",
+     "100 g"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Protein is ~16% nitrogen, so the conversion factor is 100÷16 = 6.25. Sixty-two and a half grams of protein carries 10 g of nitrogen — the arithmetic behind every nitrogen balance study."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "In NB = N_in − (UUN + 4), the +4 accounts for…"
+   },
+   "options": {
+    "en": [
+     "Fecal, skin and miscellaneous urinary nitrogen losses",
+     "Water balance",
+     "Carbohydrate sparing",
+     "The four ATP of the urea cycle"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Roughly 4 g of nitrogen daily escapes by routes other than urinary urea: fecal protein and bacteria (~1-2 g), sweat and desquamated skin (~0.5 g), and urinary creatinine, ammonia and uric acid (~1-2 g). Omit the +4 and every patient looks falsely positive."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Each urea molecule synthesized costs the liver…"
+   },
+   "options": {
+    "en": [
+     "1 ATP",
+     "4 ATP",
+     "12 ATP",
+     "No ATP — it is exergonic"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Two ATP fund carbamoyl phosphate formation (via N-acetylglutamate allosteric activation) and two more drive the argininosuccinate synthetase step. Four phosphates per urea: detoxification is billed, not donated — which is why severe liver disease shows both rising ammonia and failing energy economy."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Nitrogen balance is an accounting identity: intake minus urinary urea and the rest.",
+   "Transamination keeps nitrogen taxi'd — glutamate and glutamine, never free ammonia.",
+   "Liver failure lowers BUN while ammonia rises: opposite directions, one cause."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "24.4",
+  "topic": "Protein Metabolism"
+ }
+}

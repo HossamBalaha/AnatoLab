@@ -1,0 +1,795 @@
+{
+ "source": "NIH 3D · Human Reference Atlas (3d.nih.gov/collections/hra) — runtime downloads",
+ "models": [
+  {
+   "id": "3DPX-021022",
+   "nihId": "3DPX-021022",
+   "title": "Body, Male — Human Reference Atlas",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.0/VH_M_United.glb",
+   "bytes": 58731664,
+   "tissue": "organ",
+   "group": "Whole body",
+   "sex": "male",
+   "role": "body",
+   "note": "The HRA Visible Human Male reference body (3d.nih.gov entry 3DPX-021022) — heart with valves, coronary tree and every sampled chamber region, brain with the Allen parcellation, lungs and airways down to the segmental bronchi, colon, spleen, thymus, lymph node, kidneys with collecting systems, skin, bony pelvis, plus the runtime-merged prostate, liver, gallbladder, biliary tree, pancreas, small intestine, bladder, urethra, spinal cord, every vertebra and both eyes. The stomach, esophagus, testes and the rest of the male reproductive tract are not yet published in the HRA library. Large download (~56 MB + the completion sets) cached after the first visit.",
+   "attach": [
+    {
+     "sid": "prostate",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.1.1/VH_M_Prostate.glb",
+     "bytes": 4085988,
+     "tissue": "gland"
+    },
+    {
+     "sid": "liver",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Liver.glb",
+     "bytes": 1135892,
+     "tissue": "liver",
+     "mapNodes": true
+    },
+    {
+     "sid": "gallbladder",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Gallbladder.glb",
+     "bytes": 64152,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "bile-duct",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Biliary_Tree.glb",
+     "bytes": 575152,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "pancreas",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.1.1/VH_M_Pancreas.glb",
+     "bytes": 265276,
+     "tissue": "gland",
+     "mapNodes": true
+    },
+    {
+     "sid": "small-intestine",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Small_Intestine.glb",
+     "bytes": 618560,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "urinary-bladder",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Urinary_Bladder.glb",
+     "bytes": 198936,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "urethra",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Urethra.glb",
+     "bytes": 176688,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "spinal-cord",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Spinal_Cord.glb",
+     "bytes": 489992,
+     "tissue": "nerve",
+     "mapNodes": true
+    },
+    {
+     "sid": "vertebrae",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Vertebrae.glb",
+     "bytes": 12578172,
+     "tissue": "bone",
+     "mapNodes": true
+    },
+    {
+     "sid": "eye",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Eye_L.glb",
+     "bytes": 9610816,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "eye",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Eye_R.glb",
+     "bytes": 9511464,
+     "tissue": "organ",
+     "mapNodes": true
+    }
+   ]
+  },
+  {
+   "id": "3DPX-020992",
+   "nihId": "3DPX-020992",
+   "title": "Body, Female — Human Reference Atlas",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.0/VH_F_United.glb",
+   "bytes": 53997696,
+   "tissue": "organ",
+   "group": "Whole body",
+   "sex": "female",
+   "role": "body",
+   "note": "The HRA Visible Human Female reference body (3d.nih.gov entry 3DPX-020992) — heart with valves, coronary tree and every sampled chamber region, brain with the Allen parcellation, lungs and airways down to the segmental bronchi, colon, spleen, thymus, lymph node, kidneys with collecting systems, skin, bony pelvis, plus the runtime-merged uterus, ovaries, tubes, vagina, uterine ligaments, liver, gallbladder, biliary tree, pancreas, small intestine, bladder, spinal cord, every vertebra and both eyes. The stomach and esophagus are not yet published in the HRA library. Large download (~52 MB + the completion sets) cached after the first visit.",
+   "attach": [
+    {
+     "sid": "uterus",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Uterus.glb",
+     "bytes": 909772,
+     "tissue": "organ"
+    },
+    {
+     "sid": "ovaries",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Ovary_L.glb",
+     "bytes": 8984,
+     "tissue": "gland"
+    },
+    {
+     "sid": "ovaries",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Ovary_R.glb",
+     "bytes": 8744,
+     "tissue": "gland"
+    },
+    {
+     "sid": "fallopian-tubes",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Fallopian_Tube_L.glb",
+     "bytes": 336676,
+     "tissue": "soft"
+    },
+    {
+     "sid": "fallopian-tubes",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Fallopian_Tube_R.glb",
+     "bytes": 327448,
+     "tissue": "soft"
+    },
+    {
+     "sid": "vagina",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Vagina.glb",
+     "bytes": 231392,
+     "tissue": "soft"
+    },
+    {
+     "sid": "liver",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Liver.glb",
+     "bytes": 1738032,
+     "tissue": "liver",
+     "mapNodes": true
+    },
+    {
+     "sid": "gallbladder",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Gallbladder.glb",
+     "bytes": 44596,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "bile-duct",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Biliary_Tree.glb",
+     "bytes": 206340,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "pancreas",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Pancreas.glb",
+     "bytes": 216380,
+     "tissue": "gland",
+     "mapNodes": true
+    },
+    {
+     "sid": "small-intestine",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Small_Intestine.glb",
+     "bytes": 856388,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "urinary-bladder",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Urinary_Bladder.glb",
+     "bytes": 765100,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "spinal-cord",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Spinal_Cord.glb",
+     "bytes": 7656588,
+     "tissue": "nerve",
+     "mapNodes": true
+    },
+    {
+     "sid": "vertebrae",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Vertebrae.glb",
+     "bytes": 7700856,
+     "tissue": "bone",
+     "mapNodes": true
+    },
+    {
+     "sid": "eye",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Eye_L.glb",
+     "bytes": 9610916,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "eye",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Eye_R.glb",
+     "bytes": 9511360,
+     "tissue": "organ",
+     "mapNodes": true
+    },
+    {
+     "sid": "uterus",
+     "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Ligaments_Uterus_Ovaries.glb",
+     "bytes": 1395596,
+     "tissue": "soft",
+     "mapNodes": true
+    }
+   ]
+  },
+  {
+   "id": "hra-m-heart",
+   "title": "Heart, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Heart.glb",
+   "bytes": 4071500,
+   "tissue": "organ",
+   "group": "Cardiovascular",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male reference heart with chambers and great vessels."
+  },
+  {
+   "id": "hra-m-vasculature",
+   "title": "Blood Vasculature, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Blood_Vasculature.glb",
+   "bytes": 7436204,
+   "tissue": "artery",
+   "group": "Cardiovascular",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male arterial and venous tree, head to foot."
+  },
+  {
+   "id": "hra-m-brain",
+   "title": "Brain, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/Allen_M_Brain.glb",
+   "bytes": 11977312,
+   "tissue": "brain",
+   "group": "Nervous",
+   "sex": "male",
+   "role": "organ",
+   "note": "The Allen reference brain — cortex, deep nuclei and brainstem."
+  },
+  {
+   "id": "hra-m-lung",
+   "title": "Lungs, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Lung.glb",
+   "bytes": 6355840,
+   "tissue": "lung",
+   "group": "Respiratory",
+   "sex": "male",
+   "role": "organ",
+   "note": "Both male reference lungs with lobar detail."
+  },
+  {
+   "id": "hra-m-larynx",
+   "title": "Larynx, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.4/3d-vh-m-larynx.glb",
+   "bytes": 335444,
+   "tissue": "cartilage",
+   "group": "Respiratory",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male larynx with its cartilaginous framework."
+  },
+  {
+   "id": "hra-m-trachea",
+   "title": "Trachea, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.4/3d-vh-m-trachea.glb",
+   "bytes": 1184804,
+   "tissue": "organ",
+   "group": "Respiratory",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male trachea down to the carina."
+  },
+  {
+   "id": "hra-m-kidney-l",
+   "title": "Left Kidney, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Kidney_L.glb",
+   "bytes": 1536532,
+   "tissue": "kidney",
+   "group": "Urinary",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male left kidney with its collecting system."
+  },
+  {
+   "id": "hra-m-kidney-r",
+   "title": "Right Kidney, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Kidney_R.glb",
+   "bytes": 1546868,
+   "tissue": "kidney",
+   "group": "Urinary",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male right kidney with its collecting system."
+  },
+  {
+   "id": "hra-m-liver",
+   "title": "Liver, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Liver.glb",
+   "bytes": 1135892,
+   "tissue": "liver",
+   "group": "Digestive",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male reference liver."
+  },
+  {
+   "id": "hra-m-small-intestine",
+   "title": "Small Intestine, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Small_Intestine.glb",
+   "bytes": 618560,
+   "tissue": "organ",
+   "group": "Digestive",
+   "sex": "male",
+   "role": "organ",
+   "note": "The coiled male small intestine."
+  },
+  {
+   "id": "hra-m-large-intestine",
+   "title": "Large Intestine, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/SBU_M_Intestine_Large.glb",
+   "bytes": 686888,
+   "tissue": "organ",
+   "group": "Digestive",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male colon from caecum to rectum."
+  },
+  {
+   "id": "hra-m-spleen",
+   "title": "Spleen, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Spleen.glb",
+   "bytes": 540236,
+   "tissue": "lymph",
+   "group": "Lymphatic",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male reference spleen."
+  },
+  {
+   "id": "hra-m-thymus",
+   "title": "Thymus, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Thymus.glb",
+   "bytes": 74876,
+   "tissue": "lymph",
+   "group": "Lymphatic",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male reference thymus."
+  },
+  {
+   "id": "hra-m-pancreas",
+   "title": "Pancreas, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.1.1/VH_M_Pancreas.glb",
+   "bytes": 265276,
+   "tissue": "gland",
+   "group": "Endocrine",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male pancreas with its duct."
+  },
+  {
+   "id": "hra-m-prostate",
+   "title": "Prostate, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.1.1/VH_M_Prostate.glb",
+   "bytes": 4085988,
+   "tissue": "gland",
+   "group": "Reproductive",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male reference prostate."
+  },
+  {
+   "id": "hra-m-skin",
+   "title": "Skin, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.0/VH_M_Skin_v1.0.glb",
+   "bytes": 6526844,
+   "tissue": "skin",
+   "group": "Integumentary",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male body surface — the integument shell."
+  },
+  {
+   "id": "hra-m-pelvis",
+   "title": "Pelvis, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.0/VH_M_Pelvis_v1.0.glb",
+   "bytes": 1344456,
+   "tissue": "bone",
+   "group": "Skeletal",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male bony pelvis."
+  },
+  {
+   "id": "hra-m-vertebrae",
+   "title": "Vertebral Column, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Vertebrae.glb",
+   "bytes": 12578172,
+   "tissue": "bone",
+   "group": "Skeletal",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male spine — every cervical, thoracic and lumbar vertebra."
+  },
+  {
+   "id": "hra-m-spinal-cord",
+   "title": "Spinal Cord, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Spinal_Cord.glb",
+   "bytes": 489992,
+   "tissue": "nerve",
+   "group": "Nervous",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male spinal cord, segment by segment."
+  },
+  {
+   "id": "hra-m-urinary-bladder",
+   "title": "Urinary Bladder, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Urinary_Bladder.glb",
+   "bytes": 198936,
+   "tissue": "organ",
+   "group": "Urinary",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male bladder with its trigone."
+  },
+  {
+   "id": "hra-m-urethra",
+   "title": "Urethra, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Urethra.glb",
+   "bytes": 176688,
+   "tissue": "organ",
+   "group": "Urinary",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male urethra with its prostatic segment."
+  },
+  {
+   "id": "hra-m-gallbladder",
+   "title": "Gallbladder, Male",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Gallbladder.glb",
+   "bytes": 64152,
+   "tissue": "organ",
+   "group": "Digestive",
+   "sex": "male",
+   "role": "organ",
+   "note": "The male gallbladder."
+  },
+  {
+   "id": "hra-f-heart",
+   "title": "Heart, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Heart.glb",
+   "bytes": 1745284,
+   "tissue": "organ",
+   "group": "Cardiovascular",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female reference heart with chambers and great vessels."
+  },
+  {
+   "id": "hra-f-vasculature",
+   "title": "Blood Vasculature, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Blood_Vasculature.glb",
+   "bytes": 7262232,
+   "tissue": "artery",
+   "group": "Cardiovascular",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female arterial and venous tree, head to foot."
+  },
+  {
+   "id": "hra-f-brain",
+   "title": "Brain, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/Allen_F_Brain.glb",
+   "bytes": 11977884,
+   "tissue": "brain",
+   "group": "Nervous",
+   "sex": "female",
+   "role": "organ",
+   "note": "The Allen reference brain — cortex, deep nuclei and brainstem."
+  },
+  {
+   "id": "hra-f-spinal-cord",
+   "title": "Spinal Cord, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Spinal_Cord.glb",
+   "bytes": 7656588,
+   "tissue": "nerve",
+   "group": "Nervous",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female spinal cord with nerve roots."
+  },
+  {
+   "id": "hra-f-lung",
+   "title": "Lungs, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Lung.glb",
+   "bytes": 11240608,
+   "tissue": "lung",
+   "group": "Respiratory",
+   "sex": "female",
+   "role": "organ",
+   "note": "Both female reference lungs with lobar detail."
+  },
+  {
+   "id": "hra-f-larynx",
+   "title": "Larynx, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.4/3d-vh-f-larynx.glb",
+   "bytes": 463184,
+   "tissue": "cartilage",
+   "group": "Respiratory",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female larynx with its cartilaginous framework."
+  },
+  {
+   "id": "hra-f-trachea",
+   "title": "Trachea, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.4/3d-vh-f-trachea.glb",
+   "bytes": 729608,
+   "tissue": "organ",
+   "group": "Respiratory",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female trachea down to the carina."
+  },
+  {
+   "id": "hra-f-kidney-l",
+   "title": "Left Kidney, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Kidney_L.glb",
+   "bytes": 1330900,
+   "tissue": "kidney",
+   "group": "Urinary",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female left kidney with its collecting system."
+  },
+  {
+   "id": "hra-f-kidney-r",
+   "title": "Right Kidney, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Kidney_R.glb",
+   "bytes": 1356976,
+   "tissue": "kidney",
+   "group": "Urinary",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female right kidney with its collecting system."
+  },
+  {
+   "id": "hra-f-liver",
+   "title": "Liver, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Liver.glb",
+   "bytes": 1738032,
+   "tissue": "liver",
+   "group": "Digestive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female reference liver."
+  },
+  {
+   "id": "hra-f-small-intestine",
+   "title": "Small Intestine, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Small_Intestine.glb",
+   "bytes": 856388,
+   "tissue": "organ",
+   "group": "Digestive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The coiled female small intestine."
+  },
+  {
+   "id": "hra-f-large-intestine",
+   "title": "Large Intestine, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/SBU_F_Intestine_Large.glb",
+   "bytes": 387184,
+   "tissue": "organ",
+   "group": "Digestive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female colon from caecum to rectum."
+  },
+  {
+   "id": "hra-f-spleen",
+   "title": "Spleen, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Spleen.glb",
+   "bytes": 276712,
+   "tissue": "lymph",
+   "group": "Lymphatic",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female reference spleen."
+  },
+  {
+   "id": "hra-f-thymus",
+   "title": "Thymus, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Thymus.glb",
+   "bytes": 71928,
+   "tissue": "lymph",
+   "group": "Lymphatic",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female reference thymus."
+  },
+  {
+   "id": "hra-f-pancreas",
+   "title": "Pancreas, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Pancreas.glb",
+   "bytes": 216380,
+   "tissue": "gland",
+   "group": "Endocrine",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female pancreas with its duct."
+  },
+  {
+   "id": "hra-f-uterus",
+   "title": "Uterus, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Uterus.glb",
+   "bytes": 909772,
+   "tissue": "organ",
+   "group": "Reproductive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female reference uterus with endometrial detail."
+  },
+  {
+   "id": "hra-f-ovaries",
+   "title": "Ovaries, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Ovary_L.glb",
+   "bytes": 8984,
+   "tissue": "gland",
+   "group": "Reproductive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female reference ovary (left; mirror for the right)."
+  },
+  {
+   "id": "hra-f-fallopian-tubes",
+   "title": "Fallopian Tubes, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Fallopian_Tube_L.glb",
+   "bytes": 336676,
+   "tissue": "soft",
+   "group": "Reproductive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female uterine tube with fimbriae (left; mirror for the right)."
+  },
+  {
+   "id": "hra-f-vagina",
+   "title": "Vagina, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Vagina.glb",
+   "bytes": 231392,
+   "tissue": "soft",
+   "group": "Reproductive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female vaginal canal."
+  },
+  {
+   "id": "hra-f-placenta",
+   "title": "Placenta, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Placenta.glb",
+   "bytes": 4917240,
+   "tissue": "organ",
+   "group": "Reproductive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The reference placenta with umbilical vessels."
+  },
+  {
+   "id": "hra-f-skin",
+   "title": "Skin, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Skin.glb",
+   "bytes": 22959832,
+   "tissue": "skin",
+   "group": "Integumentary",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female body surface — the integument shell."
+  },
+  {
+   "id": "hra-f-pelvis",
+   "title": "Pelvis, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Pelvis.glb",
+   "bytes": 1593336,
+   "tissue": "bone",
+   "group": "Skeletal",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female bony pelvis."
+  },
+  {
+   "id": "hra-f-vertebrae",
+   "title": "Vertebral Column, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Vertebrae.glb",
+   "bytes": 7700856,
+   "tissue": "bone",
+   "group": "Skeletal",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female spine — every cervical, thoracic and lumbar vertebra."
+  },
+  {
+   "id": "hra-f-urinary-bladder",
+   "title": "Urinary Bladder, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Urinary_Bladder.glb",
+   "bytes": 765100,
+   "tissue": "organ",
+   "group": "Urinary",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female bladder with its trigone."
+  },
+  {
+   "id": "hra-f-gallbladder",
+   "title": "Gallbladder, Female",
+   "license": "CC-BY 4.0",
+   "url": "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Female/v1.2/VH_F_Gallbladder.glb",
+   "bytes": 44596,
+   "tissue": "organ",
+   "group": "Digestive",
+   "sex": "female",
+   "role": "organ",
+   "note": "The female gallbladder."
+  }
+ ]
+}

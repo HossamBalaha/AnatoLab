@@ -1,0 +1,481 @@
+{
+ "topic": "joint-kinematics-lubrication",
+ "title": {
+  "en": "Synovial Joint Lubrication — the 0.003 Friction Machine"
+ },
+ "system": "skeletal",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "bone-histology",
+ "summary": {
+  "en": "A healthy knee glides with a friction coefficient near 0.003 — ice skates run 0.01–0.1, Teflon ~0.04. The synovial joint achieves it by layering four lubrication modes — hydrodynamic squeeze-film, weeping cartilage, boundary lubricin and phospholipid surf — over a hyaline surface that bears 3–5× body weight at every step. Drive load, sliding speed and synovial viscosity here, then starve them the osteoarthritic way and watch friction climb an order of magnitude."
+ },
+ "objectives": {
+  "en": [
+   "Name the four lubrication modes protecting a synovial joint.",
+   "Compute film thickness, friction coefficient and friction force from load, speed and viscosity.",
+   "Explain why osteoarthritis is a lubrication failure with mechanical consequences."
+  ]
+ },
+ "params": [
+  {
+   "id": "joint-load",
+   "label": {
+    "en": "Joint load"
+   },
+   "unit": "×BW",
+   "min": 1,
+   "max": 6,
+   "step": 0.5,
+   "default": 3,
+   "normal": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "cycle-speed",
+   "label": {
+    "en": "Sliding speed"
+   },
+   "unit": "mm/s",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 40,
+   "normal": [
+    30,
+    60
+   ]
+  },
+  {
+   "id": "synovial-viscosity",
+   "label": {
+    "en": "Synovial viscosity"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "synovial-architecture",
+   "label": {
+    "en": "The bearing assembly"
+   },
+   "narration": {
+    "en": "A synovial joint is a sealed bearing: hyaline cartilage facing hyaline cartilage, a joint capsule tensioned by ligaments, and a synovial membrane — the intima, a one-to-three-cell lining — secreting synovial fluid into the cavity. The fluid is an ultrafiltrate of plasma plus hyaluronan, and the cartilage is a hydrated sponge: no blood vessels, no nerves — nutrition arrives by diffusion and cyclic pumping. Every component of the machine is either the bearing, the lubricant, or the seal."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "synovial-joint",
+    "articular-cartilage",
+    "synovial-membrane",
+    "synovial-fluid"
+   ],
+   "diagram": [
+    "synovial-joint"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "biphasic-cartilage",
+   "label": {
+    "en": "Cartilage — the self-pressurizing surface"
+   },
+   "narration": {
+    "en": "Hyaline cartilage is 70–80% water held in a collagen-proteoglycan solid matrix — a biphasic material. Load it and the interstitial fluid pressurizes to carry most of the load (well above 90% at the peak of gait), while the collagen skeleton carries the rest. Because pressurized fluid resists but flows, cartilage 'weeps' fluid to the surface when squeezed and re-imbibes when unloaded — self-lubrication with no moving parts, and the reason cartilage must cycle between load and rest to feed itself."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "articular-cartilage",
+    "synovial-fluid"
+   ],
+   "diagram": [
+    "articular-cartilage"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "squeeze-film",
+   "label": {
+    "en": "The squeeze-film mode"
+   },
+   "narration": {
+    "en": "Approaching surfaces squeeze the viscous fluid between them and it can only escape sideways — slowly. That hydrodynamic resistance keeps a film (0.5–2 µm) between femur and tibia as load lands, exactly the classical squeeze-film of bearing engineering: film thickness scales with viscosity × speed ÷ load. Fast and slippery is thick and safe; heavy and slow squeezes the film out — which is why the worst condition for cartilage is slow high load, not fast light motion."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "femur",
+    "tibia",
+    "articular-cartilage"
+   ],
+   "diagram": [
+    "articular-cartilage",
+    "synovial-fluid"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "boundary-lubricants",
+   "label": {
+    "en": "The boundary layer"
+   },
+   "narration": {
+    "en": "When the film finally collapses and asperity touches asperity, the joint does not grind — it rides on a monolayer: lubricin (PRG4) adsorbs to cartilage presenting its hydrophilic face, phospholipids stack like biological Teflon, and hyaluronan binds water into the weeping layer. Boundary lubrication is the safety net holding friction near 0.01 even at full contact. Lose lubricin (the rare PRG4 arthropathy, or post-injury synovitis) and friction rises tenfold — the surface abrades."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "synovial-membrane",
+    "synovial-fluid",
+    "joint-capsule"
+   ],
+   "diagram": [
+    "synovial-membrane",
+    "joint-capsule"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "gait-loads",
+   "label": {
+    "en": "Gait arithmetic"
+   },
+   "narration": {
+    "en": "The knee's numbers during walking: adductor mechanics and the patella lever multiply body weight to ~3×BW at heel strike on the tibiofemoral surface, 4–5× descending stairs, up to 7–8 in a deep squat — a 70-kg patient pushes 2 kN through a film thinner than a red cell. Over a day the joint cycles ~10,000 times. Every successful step is a tribute to a 0.003 friction coefficient: the muscular effort of gait would double if joints ran like dry steel-on-steel at 0.3."
+   },
+   "duration": 5,
+   "highlight": [
+    "femur",
+    "tibia",
+    "patella"
+   ],
+   "diagram": [
+    "synovial-joint",
+    "long-bone"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "osteoarthritis-failure",
+   "label": {
+    "en": "OA — the lubrication failure"
+   },
+   "narration": {
+    "en": "Inflamed synovium degrades hyaluronan: viscosity falls from healthy toward water-like values. The squeeze-film thins, boundary contact lengthens, friction climbs from 0.003 toward 0.05–0.1 — and now each step shears the surface instead of floating it. Cartilage fissures, fibrillates, thins; the subchondral bone stiffens and scleroses; osteophytes fence off the loaded edge. Osteoarthritis is self-accelerating tribology: worse lubrication makes more damage makes worse lubrication — the target of every disease-modifying effort is to break that loop, not to 'fix the bone'."
+   },
+   "duration": 6,
+   "highlight": [
+    "synovial-membrane",
+    "synovial-fluid",
+    "articular-cartilage"
+   ],
+   "diagram": [
+    "synovial-membrane"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "film-thickness",
+   "expr": {
+    "en": "h \\approx 0.05 \\times \\frac{\\eta\\,v}{w}"
+   },
+   "note": {
+    "en": "Squeeze-film thickness: viscosity × speed ÷ load. Healthy gait holds ~0.5–2 µm of fluid between the bearing surfaces — thinner than a red cell, thicker than the surface asperities. That margin is the whole machine."
+   },
+   "vars": [
+    {
+     "k": "h",
+     "v": {
+      "en": "fluid film thickness (µm)"
+     }
+    },
+    {
+     "k": "η",
+     "v": {
+      "en": "synovial viscosity (× healthy)"
+     }
+    },
+    {
+     "k": "v",
+     "v": {
+      "en": "sliding speed (mm/s)"
+     }
+    },
+    {
+     "k": "w",
+     "v": {
+      "en": "joint load (× body weight)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "h",
+    "inputs": {
+     "ETA": "@synovial-viscosity",
+     "V": "@cycle-speed",
+     "W": "@joint-load"
+    },
+    "expr": "0.05 * ETA * V / W",
+    "unit": "µm",
+    "normal": [
+     0.1,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "friction-coefficient",
+   "expr": {
+    "en": "\\mu \\approx 0.004 + 0.0015\\,\\frac{w}{\\eta\\,(1 + v)} + \\frac{0.002}{\\eta^2}"
+   },
+   "note": {
+    "en": "Healthy synovium: μ ≈ 0.003–0.01 — better than wet ice and Teflon. The expression adds boundary-contact and viscosity-degradation terms: fast, viscous, lightly loaded joints float (the first term alone); slow, arthritic, loaded joints grind (the later terms dominate)."
+   },
+   "vars": [
+    {
+     "k": "μ",
+     "v": {
+      "en": "friction coefficient (dimensionless)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "mu",
+    "inputs": {
+     "W": "@joint-load",
+     "ETA": "@synovial-viscosity",
+     "V": "@cycle-speed"
+    },
+    "expr": "0.004 + 0.0015 * W / (ETA * (1 + V)) + 0.002 / pow(ETA, 2)",
+    "unit": "ratio",
+    "normal": [
+     0.003,
+     0.02
+    ],
+    "digits": 3
+   }
+  },
+  {
+   "id": "friction-force",
+   "expr": {
+    "en": "F_f = \\mu \\times w \\times W_{BW}"
+   },
+   "note": {
+    "en": "What the low μ buys: a 3× body-weight knee load (≈2 kN for a 70-kg adult) drags only ~6 N of friction — the parasitic force the muscles never feel. Run that load at OA friction 0.05 and the drag grows tenfold, straight into cartilage shear."
+   },
+   "vars": [
+    {
+     "k": "F_f",
+     "v": {
+      "en": "friction force at the bearing (N)"
+     }
+    },
+    {
+     "k": "W_BW",
+     "v": {
+      "en": "one body weight of joint load, ≈ 350 N"
+     }
+    }
+   ],
+   "calc": {
+    "result": "F_f",
+    "inputs": {
+     "W": "@joint-load",
+     "ETA": "@synovial-viscosity",
+     "V": "@cycle-speed",
+     "MU": "0.004 + 0.0015 * W / (ETA * (1 + V)) + 0.002 / pow(ETA, 2)"
+    },
+    "expr": "350 * W * MU",
+    "unit": "N",
+    "normal": [
+     0,
+     15
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "stribeck",
+   "expr": {
+    "en": "\\mu = f\\!\\left(\\frac{\\eta\\,v}{w}\\right) \\;\\text{— boundary} \\to \\text{mixed} \\to \\text{hydrodynamic}"
+   },
+   "note": {
+    "en": "The Stribeck curve: as the combined parameter η·v/w rises, friction falls from boundary-contact values toward hydrodynamic float. The healthy joint lives low-left — heavy load, slow speed — yet still reaches μ 0.003 because its boundary layer (lubricin + phospholipids) is biology's answer to the curve."
+   },
+   "vars": [
+    {
+     "k": "η·v/w",
+     "v": {
+      "en": "the Stribeck (Hersey) number"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "stair-descent",
+   "label": {
+    "en": "Stair descent — 5× body weight"
+   },
+   "values": {
+    "joint-load": 5,
+    "cycle-speed": 20,
+    "synovial-viscosity": 1
+   },
+   "question": {
+    "en": "Descending stairs loads the knee to ~5× body weight at moderate speed. What does the bearing do?"
+   },
+   "options": {
+    "en": [
+     "Film thins to ~0.2 µm but friction stays ~0.006 — squeeze-film and boundary layers absorb the load",
+     "Friction rises above 0.5 — stairs are the failure mode of the knee",
+     "The film thickens because load pushes fluid in",
+     "Cartilage melts under 5× body weight"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "h = 0.05 × 1 × 20 / 5 ≈ 0.2 µm — the film is squeezed to a tenth of its walking value, so the boundary layer carries more of the share. Yet μ only edges toward 0.006 and the friction force on a 2 kN load stays ~12 N. The layered defense is why knees survive decades of stairs — and why patients with lubricin deficiency cannot."
+   },
+   "structure": "patella"
+  },
+  {
+   "id": "osteoarthritic-knee",
+   "label": {
+    "en": "Osteoarthritic knee — thin synovium"
+   },
+   "values": {
+    "joint-load": 4,
+    "cycle-speed": 10,
+    "synovial-viscosity": 0.3
+   },
+   "question": {
+    "en": "An OA knee: viscosity degraded to 0.3× healthy, walking slowly under 4× body weight. What has changed?"
+   },
+   "options": {
+    "en": [
+     "Friction rises ~5-fold toward 0.03 and film thins below 0.1 µm — surfaces begin shearing each other",
+     "Nothing — the boundary layer fully replaces viscosity",
+     "Friction falls because thin fluid flows faster",
+     "Load and friction are unrelated in joints"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "h ≈ 0.05 × 0.3 × 10 / 4 ≈ 0.04 µm — below the film that matters; μ climbs to ~0.03 (the calculator's degradation term, 0.002/η², dominates at low viscosity). Friction force approaches 40 N and the energy heats and shears the surface — the tribological engine of fibrillation, effusion and the morning stiffness that 'gels' when the film settles."
+   },
+   "structure": "articular-cartilage"
+  },
+  {
+   "id": "standing-still",
+   "label": {
+    "en": "Standing still — the worst case"
+   },
+   "values": {
+    "joint-load": 4,
+    "cycle-speed": 0,
+    "synovial-viscosity": 1
+   },
+   "question": {
+    "en": "A person stands motionless (speed 0) under 4× body weight. Why is this the joint's hardest condition?"
+   },
+   "options": {
+    "en": [
+     "The squeeze-film drains away — cartilage presses to boundary contact and slowly creeps fluid out",
+     "Motionless joints carry no load at all",
+     "Zero speed maximizes film thickness",
+     "Standing strengthens cartilage because it is static loading"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Film thickness goes as speed: at v = 0 the fluid has fully escaped and the load rests on the compressed solid matrix plus boundary lubricants — μ rises toward the boundary value and interstitial fluid pressure bleeds off over minutes. Cartilage is a cyclic machine: it feeds and flushes under load-and-release, which is why physiotherapy alternates motion with rest rather than long static standing."
+   },
+   "structure": "articular-cartilage"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-j1",
+   "question": {
+    "en": "The friction coefficient of a healthy synovial joint is closest to:"
+   },
+   "options": {
+    "en": [
+     "0.003–0.01 — lower than Teflon-on-Teflon",
+     "0.1 — comparable to rubber on dry asphalt",
+     "0.5 — like dragging steel",
+     "1.0 — effectively a weld"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Synovial joints run μ ≈ 0.003–0.01, remarkable among bearings: wet ice skates reach ~0.01–0.1, Teflon ~0.04, steel-on-steel ~0.3. The joint achieves it by stacking hydrodynamic film, weeping cartilage, and boundary lubricin/phospholipid layers."
+   }
+  },
+  {
+   "id": "sc-j2",
+   "question": {
+    "en": "Why does cartilage need cyclic loading rather than constant pressure?"
+   },
+   "options": {
+    "en": [
+     "It is fed by fluid flow: load squeezes metabolites out, release re-imbibes them — no vessels run through it",
+     "Constant pressure hardens the collagen",
+     "Cycles are required only to warm the joint",
+     "It has blood vessels but they only perfuse under motion"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Hyaline cartilage is avascular: chondrocytes live by diffusion and the pump of load-and-release. Static compression slowly drains the matrix and starves the cells; motion cycles nutrition in and catabolites out — the biomechanical rationale for early mobilization after injury."
+   }
+  },
+  {
+   "id": "sc-j3",
+   "question": {
+    "en": "In osteoarthritis, the synovial fluid's most important rheological change is:"
+   },
+   "options": {
+    "en": [
+     "Viscosity falls — hyaluronan is degraded by inflammation, thinning the squeeze-film",
+     "Viscosity rises so high the joint cannot move",
+     "The fluid crystallizes into grit",
+     "Volume increases to the point of rupture"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Inflamed synovium loses hyaluronan molecular weight: the fluid turns watery, film thickness (η·v/w) collapses, and boundary contact lengthens — friction climbs toward 0.05+. Effusion volume may also rise (the 'water on the knee'), but the tribological failure is the lost viscosity."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "A synovial joint is a layered bearing: squeeze-film + weeping cartilage + boundary lubricin — each backs up the others.",
+   "μ ≈ 0.003 healthy vs ≈ 0.05 osteoarthritic — an order of magnitude that decides whether gait floats or grinds.",
+   "Cartilage is avascular and cyclic: it is fed by load-and-release pumping, starved by static standing."
+  ]
+ }
+}

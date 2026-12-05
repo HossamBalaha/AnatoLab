@@ -1,0 +1,3458 @@
+{
+  "system": "respiratory",
+  "structures": [
+    {
+      "id": "nasal-cavity",
+      "name": {
+        "en": "Nasal cavity"
+      },
+      "latin": {
+        "en": "Cavitas nasi"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The nose's air-conditioning chamber. Warms, humidifies, and filters inspired air across turbinate surfaces, and houses the sense of smell."
+      },
+      "function": {
+        "en": "The nasal cavity is the front line of the respiratory tract: as air swirls over three scroll-like conchae it is warmed toward body temperature, humidified to near saturation, and sieved of dust by mucus and cilia. Turbulence is the design feature, not a flaw — chaotic flow forces maximal contact between air and the richly vascular mucosal surface. The roof houses the olfactory mucosa, where odorant receptors report directly to the brain. In quiet nose-breathing this cavity contributes roughly half the total resistance to airflow, a load the body sheds by switching to mouth breathing during exercise."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "A vestibule with vibrissae; three conchae with superior, middle, and inferior meatuses beneath them; the cribriform plate forming the roof; olfactory mucosa crowning the upper walls and septum."
+          },
+          {
+            "k": "Structure",
+            "v": "Respiratory mucosa — pseudostratified ciliated columnar epithelium with goblet cells over a venous erectile plexus that swells to warm and humidify; olfactory epithelium with bipolar neurons lines the dome."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The sphenopalatine artery from the maxillary plus anterior and posterior ethmoidal arteries from the ophthalmic; their anastomosis on the anterior septum is Kiesselbach's plexus."
+          },
+          {
+            "k": "Relations",
+            "v": "The paranasal sinuses drain into the meatuses — maxillary and frontal into the middle — while the nasolacrimal duct opens into the inferior meatus; the orbits lie above the lateral walls."
+          },
+          {
+            "k": "Mechanics",
+            "v": "The cavity sets upper-airway resistance: conchae generate turbulent flow that maximizes heat and water exchange, and nasal cycling alternates congestion between the two sides."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "About 90% of nosebleeds start at Kiesselbach's plexus on the anterior septum — pinch the soft part and lean forward; posterior bleeds threaten the airway and need packing.",
+          "Nasotracheal tubes and nasogastric tubes follow the cavity's floor — a straight path along the inferior meatus, with turbinates and adenoids as the obstacles.",
+          "Intranasal drug delivery exploits this vascular mucosa: sprays reach the systemic circulation rapidly, and some molecules ride olfactory pathways toward the CSF space."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "upper-airway",
+        "olfaction",
+        "air-conditioning",
+        "conchae"
+      ],
+      "relatedIds": [
+        "pharynx",
+        "larynx",
+        "trachea",
+        "lungs"
+      ],
+      "diagram": "respiratory-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "pharynx",
+      "name": {
+        "en": "Pharynx"
+      },
+      "latin": {
+        "en": "Pharynx"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The shared muscular corridor for air and food behind the nose and mouth. Naso-, oro-, and laryngopharynx run from skull base to C6."
+      },
+      "function": {
+        "en": "The pharynx is a fibromuscular tube serving two masters: it conducts air to the larynx and food to the esophagus, and the two streams cross in the oropharynx. Three constrictor muscles squeeze swallowed boluses downward in sequence while longitudinal muscles elevate and shorten the tube. During the roughly one-second pharyngeal phase of swallowing the soft palate seals the nasopharynx, the vocal folds close, and breathing pauses — a built-in airway protection reflex. It is also the collapsible segment where obstructive sleep apnea plays out."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "The nasopharynx behind the nose with adenoid tissue and Eustachian tube openings; the oropharynx from soft palate to epiglottis with the palatine tonsils; the laryngopharynx down to C6 with the piriform recesses."
+          },
+          {
+            "k": "Structure",
+            "v": "Striated constrictor muscles — superior, middle, and inferior — stacked like nested cups, plus three longitudinal elevators; the pharyngeal plexus (vagus) supplies all but the stylopharyngeus (glossopharyngeal nerve)."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The ascending pharyngeal artery from the external carotid plus facial and maxillary branches; venous drainage passes through the pharyngeal plexus to the internal jugular vein."
+          },
+          {
+            "k": "Relations",
+            "v": "In front lie the nasal and oral cavities and then the larynx; behind are the cervical vertebrae and prevertebral fascia; the tonsils and the carotid sheath anchor the lateral walls."
+          },
+          {
+            "k": "Mechanics",
+            "v": "This is the airway's collapsible zone: awake, muscle tone holds it open; asleep, negative inspiratory pressure with lost tone can collapse it — the mechanism of snoring and apnea."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Obstructive sleep apnea is pharyngeal mechanics gone wrong: the wall collapses under negative pressure during sleep, and CPAP splints it open like a pneumatic stent.",
+          "Oropharyngeal and nasopharyngeal airways push the tongue base off the pharyngeal wall — basic maneuvers that precede any advanced airway device.",
+          "Epiglottitis and tonsillar abscess threaten this shared corridor: stridor, drooling, and a muffled voice mean secure the airway first and examine later."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "upper-airway",
+        "swallowing",
+        "shared-pathway",
+        "apnea"
+      ],
+      "relatedIds": [
+        "nasal-cavity",
+        "larynx",
+        "trachea",
+        "bronchi"
+      ],
+      "diagram": "respiratory-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "larynx",
+      "name": {
+        "en": "Larynx"
+      },
+      "latin": {
+        "en": "Larynx"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The voice box and airway gatekeeper at C3-C6. Cartilages and vocal folds that protect the lungs during swallowing and create sound."
+      },
+      "function": {
+        "en": "The larynx guards the airway entrance and produces voice. Its intrinsic muscles tune the vocal folds: the cricothyroid stretches them thin for high, intense sound, while the thyroarytenoid slackens them for low tones. Adduction closes the glottis — essential for coughing, straining, and shielding the airway during swallowing. The posterior cricoarytenoid, the single abductor, pulls the folds apart for every breath; when its nerve fails, the airway narrows."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Cartilages — thyroid, cricoid (the only complete ring), epiglottic, and the paired arytenoid, corniculate, and cuneiform; vocal folds and vestibular folds; the glottis is the gap between the vocal folds."
+          },
+          {
+            "k": "Structure",
+            "v": "Mucosa over the folds is stratified squamous, built for vibration, while the rest is respiratory epithelium; the vocal ligament forms the free edge of the conus elasticus."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The superior laryngeal artery, entering with the internal laryngeal nerve through the thyrohyoid membrane, and the inferior laryngeal artery — branches of the thyroid arteries."
+          },
+          {
+            "k": "Relations",
+            "v": "Spans C3-C6 between pharynx above and trachea below; thyroid lobes hug its sides and the carotid sheath lies lateral; the recurrent laryngeal nerves run beside it in the tracheoesophageal grooves."
+          },
+          {
+            "k": "Mechanics",
+            "v": "Voicing is flow-induced oscillation: adducted folds flutter in the airstream, chopping expired flow into sound; pitch follows fold tension and length, volume follows driving pressure."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cricothyroidotomy pierces the membrane between thyroid and cricoid cartilages — the emergency surgical airway when the glottis is invisible or obstructed.",
+          "The recurrent laryngeal nerve is the risk of thyroid surgery: unilateral palsy hoarsens the voice, and bilateral injury obstructs the airway — check the cords before and after.",
+          "Laryngoscopy aligns mouth, pharynx, and larynx into one visual axis — the geometry every device from Macintosh blades to videolaryngoscopes is built around."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "airway",
+        "voice",
+        "protection",
+        "cartilage"
+      ],
+      "relatedIds": [
+        "trachea",
+        "pharynx",
+        "bronchi",
+        "nasal-cavity"
+      ],
+      "diagram": "respiratory-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "trachea",
+      "name": {
+        "en": "Trachea"
+      },
+      "latin": {
+        "en": "Trachea"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The windpipe from larynx to carina: 16-20 C-shaped cartilage rings, an open posterior wall for the esophagus, and a mucociliary escalator."
+      },
+      "function": {
+        "en": "The trachea is a flexible tube about 10-12 cm long that conducts air from the larynx at C6 down to its bifurcation — the carina — at T4-T5. C-shaped cartilage rings hold it open against the negative pressure of inspiration, while a soft posterior muscular wall lets the esophagus bulge forward as food passes. Its lining, ciliated pseudostratified epithelium riding a blanket of mucus, is a conveyor that escalates trapped debris up to the pharynx at about a centimeter a minute. Cough turns the same tube into a pressure cannon: glottic closure builds pressure, then sudden opening drives airflow fast enough to tear mucus loose."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Sixteen to twenty hyaline cartilage rings, each open posteriorly; the trachealis muscle spans the gap; the carina is the keel-shaped ridge at the bifurcation into the two main bronchi."
+          },
+          {
+            "k": "Structure",
+            "v": "Respiratory epithelium — pseudostratified ciliated columnar with goblet cells — over a gland-rich lamina propria; the cartilage skeleton is bridged by fibroelastic tissue; adventitia anchors the esophagus behind."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Upper half from the inferior thyroid arteries, lower half from the bronchial arteries; venous return follows the thyroid venous plexus; supply chains run laterally with the recurrent nerves."
+          },
+          {
+            "k": "Relations",
+            "v": "The esophagus lies directly behind throughout; the thyroid isthmus crosses rings two to four in front; the aortic arch passes over the left main bronchus; the recurrent laryngeal nerves run in the grooves alongside."
+          },
+          {
+            "k": "Mechanics",
+            "v": "Rigid rings keep the lumen patent under negative intrathoracic pressure while the soft posterior wall accommodates swallowing behind — one wall, two jobs."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Endotracheal tube depth is anchored to the carina's fixed T4-T5 position: the tip rides above it on chest x-ray, because a deeper tube slips into the right main bronchus and silences one lung.",
+          "Tracheostomy is placed through rings two and three below the thyroid isthmus — the definitive airway for prolonged ventilation.",
+          "Tracheal deviation reads the chest: pushed away by tension pneumothorax or large effusion, pulled toward by lobar collapse."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "airway",
+        "cartilage",
+        "mucociliary",
+        "conduction"
+      ],
+      "relatedIds": [
+        "larynx",
+        "bronchi",
+        "lungs",
+        "pharynx"
+      ],
+      "diagram": "respiratory-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "bronchi",
+      "name": {
+        "en": "Bronchi (primary + tree)"
+      },
+      "latin": {
+        "en": "Bronchi"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The branching airway tree from the carina to the bronchioles. The right main bronchus is wider, shorter, and more vertical — the foreign-body route."
+      },
+      "function": {
+        "en": "The bronchial tree distributes inspired air from trachea to both lungs. At the carina it splits into main bronchi — the right wider, shorter, and more vertical, so aspirated objects and misplaced tubes prefer it. Each main bronchus divides into lobar bronchi, then segmental bronchi, repeating for roughly 23 generations down to the terminal bronchioles. Cartilage plates replace rings as branches narrow and vanish entirely at the bronchioles, where smooth muscle becomes the dominant wall — the tissue that narrows in asthma."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Right and left main bronchi; three lobar bronchi on the right and two on the left; about ten segmental bronchi per lung; the tree continues through bronchioles to terminal bronchioles — 23 generations in all."
+          },
+          {
+            "k": "Structure",
+            "v": "Cartilage rings fragment into irregular plates and disappear at the bronchioles; smooth muscle proportionally increases distally; the epithelium thins from ciliated columnar to cuboidal, with Clara cells appearing in small airways."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Bronchial arteries from the descending thoracic aorta feed the airway walls themselves and anastomose with the pulmonary circulation — the lung's nutritive supply."
+          },
+          {
+            "k": "Relations",
+            "v": "The right main bronchus passes beneath the azygos arch and the left beneath the aortic arch, where the left recurrent laryngeal nerve loops; the carina sits at T4-T5 behind the sternal angle."
+          },
+          {
+            "k": "Mechanics",
+            "v": "Conducting airways move air by bulk flow only to about generation 16; beyond that, cross-sectional area explodes, flow slows, and diffusion takes over — the convection-to-diffusion handoff."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "An aspirated peanut goes right: the wider, steeper right main bronchus is the catchment — bronchoscopy retrieves it before the lung collapses.",
+          "Asthma lives in the small airways: smooth-muscle constriction raises resistance and wheezes, and bronchodilator response on spirometry is its functional signature.",
+          "One-lung ventilation for thoracic surgery is bronchial anatomy applied: double-lumen tubes isolate a main bronchus so the operative lung stays still."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "airway",
+        "branching",
+        "conduction",
+        "asthma"
+      ],
+      "relatedIds": [
+        "trachea",
+        "lungs",
+        "alveoli",
+        "larynx"
+      ],
+      "diagram": "respiratory-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "lungs",
+      "name": {
+        "en": "Lungs (with lobes)"
+      },
+      "latin": {
+        "en": "Pulmones"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The paired gas-exchange organs. Right lung: three lobes; left: two, plus the cardiac notch and lingula — the heart's stamp on the left side."
+      },
+      "function": {
+        "en": "The lungs are the elastic working surfaces of respiration, each hanging in its own pleural cavity from the hilum. The right lung — shorter and broader beside the liver — divides into superior, middle, and inferior lobes; the left, crowded by the heart, keeps only two lobes plus a tongue-like lingula at the cardiac notch. Within them the airway tree ends in some 300-500 million alveoli, unfolding a gas-exchange surface of roughly 70 square meters. They carry a dual blood supply: pulmonary arteries bring the entire cardiac output for oxygenation while bronchial arteries feed the tissue itself."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Right lung: superior, middle, and inferior lobes divided by horizontal and oblique fissures. Left lung: superior and inferior lobes split by an oblique fissure, with the cardiac notch and lingula on its anterior border."
+          },
+          {
+            "k": "Structure",
+            "v": "Lobes divide into about ten bronchopulmonary segments each — independent units with their own segmental bronchus and vessels, the unit of surgical resection; elastic fibers give the lung its recoil."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Pulmonary arteries carry deoxygenated blood for gas exchange; bronchial arteries from the aorta nourish the parenchyma; oxygenated blood returns through pulmonary veins."
+          },
+          {
+            "k": "Relations",
+            "v": "The apices poke above the clavicles into the root of the neck; the heart and great vessels indent the medial surfaces; the diaphragm bounds them below, with the liver lifting the right dome higher."
+          },
+          {
+            "k": "Mechanics",
+            "v": "Elastic recoil pulls each lung inward while the chest wall springs outward; their equilibrium at rest defines the functional residual capacity, and pleural coupling keeps them moving together."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Segmental anatomy guides surgery: one bronchovascular segment can be removed with its stalk, sparing the rest of the lobe.",
+          "Auscultation and percussion map the lobes — know the oblique fissure's line from posterior shoulder to the 6th rib at the mid-clavicular line to separate upper from lower lobe findings.",
+          "Gravitational West zones rank perfusion and ventilation down the upright lung — the model behind V/Q scans, hypoxemia analysis, and prone positioning in ARDS."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "gas-exchange",
+        "lobes",
+        "elastic",
+        "thorax"
+      ],
+      "relatedIds": [
+        "bronchi",
+        "alveoli",
+        "pleura",
+        "diaphragm",
+        "pulmonary-trunk",
+        "left-atrium"
+      ],
+      "diagram": "respiratory-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "pleura",
+      "name": {
+        "en": "Pleura"
+      },
+      "latin": {
+        "en": "Pleura"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The serous envelope of the lungs. Visceral and parietal layers glide on a film of fluid, and the vacuum between them couples lung to chest wall."
+      },
+      "function": {
+        "en": "The pleura is a thin serous membrane that clothes each lung: the visceral layer covers the lung surface and dips into every fissure, while the parietal layer lines the chest wall, diaphragm, and mediastinum. Between them lies a slit-like cavity holding a few milliliters of lubricating fluid. The pressure in that space runs negative — around minus 5 cm of water at rest — and that suction is the coupling that makes the lung follow the chest wall outward. Breach the seal and the lung retracts to its resting, collapsed state."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Visceral pleura on the lung; parietal pleura named for what it lines — costal, diaphragmatic, mediastinal — plus the cervical cupula above the clavicle; costodiaphragmatic and costomediastinal recesses are the spare spaces."
+          },
+          {
+            "k": "Structure",
+            "v": "A single flat mesothelial layer on connective tissue; visceral pleura is pain-insensitive, while costal parietal pleura hurts sharply via intercostal nerves and the central diaphragm via the phrenic nerve."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Visceral pleura from the bronchial circulation, parietal pleura from intercostal and internal thoracic systemic arteries; parietal lymphatic stomata reabsorb the fluid."
+          },
+          {
+            "k": "Relations",
+            "v": "The cupula rides 2-3 cm above the clavicle — vulnerable to supraclavicular wounds and line misadventure; the recesses extend below the lung edges so liver and spleen underlie empty pleura."
+          },
+          {
+            "k": "Mechanics",
+            "v": "The pleural space is the pressure coupler: capillary adhesion in the fluid film transmits chest wall motion to the lung, and any breach — pneumothorax — uncouples them."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pleuritic pain is sharp, one-sided, and catches on breath — friction of inflamed parietal pleura; shoulder-tip pain points to diaphragmatic irritation by phrenic reference.",
+          "Thoracentesis taps the costodiaphragmatic recess — typically the 7th to 8th intercostal space posteriorly, just above the rib below to spare the neurovascular bundle, with ultrasound marking the fluid first.",
+          "Tension pneumothorax kills by mediastinal shift: needle decompression at the 2nd intercostal space mid-clavicular line or the 4th-5th anterior axillary line vents the space like a relief valve."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "serous",
+        "negative-pressure",
+        "recesses",
+        "pneumothorax"
+      ],
+      "relatedIds": [
+        "lungs",
+        "diaphragm",
+        "alveoli",
+        "bronchi",
+        "trachea"
+      ],
+      "diagram": "respiratory-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "diaphragm",
+      "name": {
+        "en": "Diaphragm"
+      },
+      "latin": {
+        "en": "Diaphragma"
+      },
+      "region": "thorax",
+      "layer": 2,
+      "paired": false,
+      "summary": {
+        "en": "The dome-shaped primary muscle of breathing. Its contraction flattens the dome, drops intrathoracic pressure, and pulls air into the lungs."
+      },
+      "function": {
+        "en": "The diaphragm is the principal engine of inspiration. When its fibers contract the dome flattens and descends — about 1.5 cm in quiet breaths and up to 10 cm in forceful ones — enlarging the thoracic cavity and dropping intrathoracic pressure so air flows in. The same descent compresses the abdominal contents, raising intra-abdominal pressure; that dual pressure role also powers coughing, defecation, and the Valsalva maneuver. It accounts for roughly two-thirds of the tidal volume in quiet breathing, with the external intercostals contributing the rest."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Origin: sternal slips from the xiphoid, costal slips from the inner surfaces of ribs 7-12, and crura from the upper lumbar vertebrae (right L1-L3, left L1-L2) via the arcuate ligaments; Insertion: the cloverleaf central tendon."
+          },
+          {
+            "k": "Structure",
+            "v": "A musculofibrous dome whose fibers converge radially on the central tendon; three openings — the IVC at T8 in the tendon, the esophagus at T10 through the right crus, and the aorta at T12 behind the median arcuate ligament."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Pericardiacophrenic and musculophrenic branches from the internal thoracic above, and the inferior phrenic arteries from the abdominal aorta below — a rich anastomotic field."
+          },
+          {
+            "k": "Relations",
+            "v": "The liver sits under the right dome, stomach and spleen under the left; above, the heart and pericardium rest on the central tendon — every heartbeat rides on its motion."
+          },
+          {
+            "k": "Mechanics",
+            "v": "Innervated by the phrenic nerve (C3-C5): contraction flattens the dome, thoracic volume grows, pleural pressure falls, and air enters; paralysis leaves the dome high and motion paradoxical."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "C3-C5 keeps the diaphragm alive: cord injury above C3 removes the respiratory pump and means ventilator dependence, while mid-cervical injuries spare the phrenic nucleus and permit diaphragm pacing.",
+          "Phrenic irritation refers pain to the shoulder tip (C4) — suspect subphrenic abscess or hepatosplenic pathology when shoulder pain defies local explanation.",
+          "The sniff test on fluoroscopy shows paradoxical ascent of a paralyzed dome; congenital Bochdalek hernias let gut fill the chest and cause neonatal respiratory distress."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "muscle",
+        "inspiration",
+        "phrenic-nerve",
+        "pressure-pump"
+      ],
+      "relatedIds": [
+        "lungs",
+        "pleura",
+        "inferior-vena-cava",
+        "trachea",
+        "alveoli"
+      ],
+      "diagram": "respiratory-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "alveoli",
+      "name": {
+        "en": "Alveoli (with respiratory zone)"
+      },
+      "latin": {
+        "en": "Alveoli pulmonis"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The respiratory zone: hundreds of millions of thin-walled sacs where oxygen and carbon dioxide cross a barrier under half a micron thick."
+      },
+      "function": {
+        "en": "Alveoli are the terminus of the airway tree and the entire point of the respiratory system — the surfaces where gases exchange with blood. Each is a cup roughly 0.2-0.5 mm across, and the 300-500 million of them per lung pair unfold a gas-exchange area of some 70 square meters. Type I pneumocytes form the paper-thin barrier; type II pneumocytes secrete surfactant, the phospholipid film that keeps small alveoli from collapsing into large ones. Gas moves purely by diffusion, driven by partial pressure gradients across a barrier ten times thinner than a red blood cell."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "The respiratory zone runs from respiratory bronchioles through alveolar ducts to alveolar sacs; pores of Kohn link neighboring alveoli, allowing collateral air drift."
+          },
+          {
+            "k": "Structure",
+            "v": "Type I squamous cells cover about 95% of the surface for exchange; type II cells make surfactant; alveolar macrophages patrol the lumen; the blood-air barrier spans surfactant, type I cell, fused basement membranes, and endothelium — about 0.5 micrometers."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Pulmonary capillaries web every alveolus in the densest capillary bed in the body; blood spends about 0.75 s in transit and completes gas equilibration within a third of that."
+          },
+          {
+            "k": "Relations",
+            "v": "Elastic fibers and lymphatics weave the interalveolar septa; the alveoli sit along the vertical gradients of blood flow and ventilation that define the West zones."
+          },
+          {
+            "k": "Mechanics",
+            "v": "Surfactant lowers surface tension and stabilizes small alveoli against Laplace's law, while septal elastic recoil powers quiet expiration — together they set the compliance the ventilator reads."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Neonatal respiratory distress syndrome is surfactant deficiency: stiff, collapsed alveoli treated with antenatal steroids and exogenous surfactant replacement.",
+          "Emphysema destroys alveolar walls — surface area falls, elastic recoil is lost, and hyperinflation traps air, drawing the scooped expiratory curve on the flow-volume loop.",
+          "DLCO, the diffusing capacity test, is alveolar bioengineering at the bedside: inhaled carbon monoxide uptake quantifies the barrier's surface area and thickness."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "gas-exchange",
+        "surfactant",
+        "diffusion",
+        "respiratory-zone"
+      ],
+      "relatedIds": [
+        "bronchi",
+        "lungs",
+        "pleura",
+        "diaphragm",
+        "pulmonary-trunk"
+      ],
+      "diagram": "respiratory-map",
+      "partOf": "lungs",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "epiglottis",
+      "name": {
+        "en": "Epiglottis"
+      },
+      "latin": {
+        "en": "Epiglottis"
+      },
+      "region": "head-neck",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The leaf-shaped elastic cartilage lid that seals the laryngeal inlet with every swallow — the airway’s trapdoor."
+      },
+      "function": {
+        "en": "At rest the epiglottis stands erect, letting air flow over it into the larynx. During swallowing, the larynx rises and the epiglottis folds down like a lid, diverting the bolus into the piriform fossae and esophagus while the vocal cords close beneath. It is elastic cartilage, which bends millions of times without fatigue, and its lingual surface is the only laryngeal part with taste buds — a vestige of its pharyngeal-arch origin. The entire sequence is a brainstem reflex with a ~1-second latency: if you talk while swallowing, the trapdoor mistimes and aspiration follows."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Structure",
+            "v": "Elastic cartilage with a perforated central \"stalk\" (petiole) attached to the thyroid cartilage by the thyroepiglottic ligament."
+          },
+          {
+            "k": "Innervation",
+            "v": "Internal superior laryngeal nerve (Vagus X) carries its mucosal sensation — the afferent of the cough and swallow reflexes."
+          },
+          {
+            "k": "Function",
+            "v": "Directs rather than hermetically seals: the real seal is the closed glottis; the epiglottis deflects the bolus sideways."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Acute epiglottitis (the \"cherry-red\" swollen epiglottis, classically paediatric H. influenzae type b, now increasingly adult streptococci): drooling, muffled voice, tripod posture — do NOT examine the throat; secure the airway first.",
+          "Aspiration pneumonia in stroke and dementia patients reflects failed epiglottic timing — videofluoroscopic swallow studies show the bolus entering the trachea.",
+          "The epiglottis is visible during laryngoscopy intubation (the Macintosh blade lifts it to reveal the cords) — the anatomy every anaesthetist lives by."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "larynx",
+        "swallowing",
+        "cartilage",
+        "airway-protection"
+      ],
+      "relatedIds": [
+        "larynx",
+        "pharynx",
+        "trachea",
+        "esophagus"
+      ],
+      "diagram": "respiratory-map",
+      "partOf": "larynx",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "thyroid-cartilage",
+      "name": {
+        "en": "Thyroid cartilage"
+      },
+      "latin": {
+        "en": "Cartilago thyroidea"
+      },
+      "region": "head-neck",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The shield of the larynx — its angled front edge is the laryngeal prominence, the \"Adam’s apple\"."
+      },
+      "function": {
+        "en": "The thyroid cartilage is the largest laryngeal cartilage: two hyaline laminae fused in front at roughly 90° in men (prominent laryngeal prominence) and ~120° in women (subtler). It is the anterior anchor of the vocal ligaments — the vocalis muscle and ligament attach to its inner surface at the vocal process level, so its geometry sets the length and tension baseline of the cords. Testosterone at puberty grows it, lengthening the cords and dropping the voice — the visible and audible secondary sex characteristic in one."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Landmarks",
+            "v": "Laryngeal prominence (most anterior point), superior horn (suspends the larynx from the greater horn of the hyoid), inferior horn articulates with the cricoid."
+          },
+          {
+            "k": "Membranes",
+            "v": "Thyrohyoid membrane above; cricothyroid membrane below — the emergency surgical airway target."
+          },
+          {
+            "k": "Ossification",
+            "v": "Uniquely among laryngeal cartilage it ossifies from ~25 years on, visible on lateral neck X-ray and a useful age clue."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The thyroid cartilage shield protects the cords: direct blunt laryngeal trauma fractures it and can crush the airway — urgent airway, then repair.",
+          "Its prominence is the palpation landmark for locating the cricothyroid membrane just below — where a cricothyrotomy is cut when intubation fails.",
+          "In thyroid surgery a deliberately preserved external laryngeal nerve prevents cricothyroid palsy and its monotonous, low-pitched voice."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "larynx",
+        "cartilage",
+        "voice",
+        "adam-apple"
+      ],
+      "relatedIds": [
+        "larynx",
+        "cricoid-cartilage",
+        "hyoid",
+        "thyroid"
+      ],
+      "diagram": "respiratory-map",
+      "partOf": "larynx",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "cricoid-cartilage",
+      "name": {
+        "en": "Cricoid cartilage"
+      },
+      "latin": {
+        "en": "Cartilago cricoidea"
+      },
+      "region": "head-neck",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The only complete ring of cartilage in the airway — the signet-ring foundation of the larynx and the anchor of the first tracheal ring."
+      },
+      "function": {
+        "en": "Shaped like a signet ring with the broad lamina posterior, the cricoid cartilage is the structural base on which the larynx sits. It carries the cricoarytenoid joints — the rocker bearings on which the arytenoid cartiloids rotate to open, close and tension the vocal cords — and the cricothyroid muscle that spans to the thyroid cartilage, fine-tuning pitch. Being the only complete ring, it is the pediatric airway’s narrowest point and the pressure point of the Sellick maneuver."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Joints",
+            "v": "Cricoarytenoid joints (cord abduction/adduction) and cricothyroid joint (thyroid tilts to lengthen cords) — the two axes of voicing."
+          },
+          {
+            "k": "Ligaments",
+            "v": "Cricotracheal ligament to the first tracheal ring; the cricothyroid membrane (conus elasticus) thickens medially as the vocal ligament."
+          },
+          {
+            "k": "Level",
+            "v": "C6 vertebral level — the neck landmark where larynx ends, trachea begins, oesophagus starts, carotid bifurcates and the pharynx becomes oesophagus."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cricothyrotomy pierces the cricothyroid membrane between cricoid and thyroid — the fastest surgical airway; identify the ring first.",
+          "In children the cricoid is the narrowest airway point, so uncuffed tubes are sized to it and subglottic edema stridor occurs here (croup).",
+          "Cricoid pressure (Sellick maneuver) during rapid-sequence intubation was taught to prevent regurgitation — evidence has tempered its routine use."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "larynx",
+        "cartilage",
+        "airway",
+        "cricothyrotomy"
+      ],
+      "relatedIds": [
+        "larynx",
+        "thyroid-cartilage",
+        "trachea",
+        "esophagus"
+      ],
+      "diagram": "respiratory-map",
+      "partOf": "larynx",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 22"
+      }
+    },
+    {
+      "id": "respiratory-membrane",
+      "name": {
+        "en": "Respiratory membrane"
+      },
+      "latin": {
+        "en": "Membrana respiratoria"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The blood-gas barrier — alveolar epithelium, fused basement membrane, and capillary endothelium, together about half a micrometer thick."
+      },
+      "function": {
+        "en": "The respiratory membrane is where the respiratory system stops being plumbing and becomes physiology. It spans the type I alveolar cell, the fused basement membranes, and the capillary endothelial cell — three sheets totaling roughly 0.5 micrometers, folded into some 70 square meters of interface. Gases cross it by simple diffusion down partial-pressure gradients: oxygen flows from alveolar gas (about 100 mmHg) into deoxygenated blood (about 40 mmHg), and carbon dioxide moves the opposite way down an even steeper gradient. By Fick's law, exchange scales with area and gradient and falls with thickness — which is exactly why edema, fibrosis, and emphysema all cause hypoxemia by different routes."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "At every point where an alveolus is embraced by a pulmonary capillary — the alveolar-capillary interface throughout both lungs."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "Not a discrete organ but a composite interface: type I pneumocyte plus shared basement membrane plus capillary endothelium, repeated across 300-500 million alveoli and roughly 70 square meters."
+          },
+          {
+            "k": "Histology",
+            "v": "Type I squamous cells (about 95% of the alveolar surface) whose basal lamina fuses with that of the continuous capillary endothelium; a surfactant film lines the alveolar side; total barrier thickness approx 0.5 micrometers."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Perfused by the entire output of the right ventricle through the pulmonary arterial capillary bed — the membrane is itself the exchange face of the pulmonary circulation, with blood dwell time under a second."
+          },
+          {
+            "k": "Innervation",
+            "v": "None of its own — diffusion is passive and unregulated; only surrounding bronchiolar and arteriolar smooth muscle receives autonomic fibers."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "The alveolar-capillary wall itself has no lymphatics; interstitial fluid drains to lymphatics beginning around the alveolar ducts and bronchovascular sheaths, then to bronchopulmonary (hilar) nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Nothing is actively transported across this barrier — oxygen and carbon dioxide move purely by passive diffusion down partial-pressure gradients. 'Respiratory membrane' also names the barrier itself, not the whole alveolar wall: the surfactant layer lies outside it, on the luminal face."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics - the Bellows (ventilation sets the alveolar side of the gradient the membrane exploits)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pulmonary edema thickens the barrier with fluid — hypoxemia that outruns the chest x-ray findings is the early tell.",
+          "Fibrosis thickens the membrane while emphysema destroys its area; DLCO testing separates the two mechanisms at the bedside."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "gas-exchange",
+        "alveoli",
+        "diffusion"
+      ],
+      "relatedIds": [
+        "alveoli",
+        "lungs",
+        "bronchi"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.4",
+        "topic": "Gas Exchange"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "right-upper-lobe",
+      "name": {
+        "en": "Right upper lobe"
+      },
+      "latin": {
+        "en": "Lobus superior pulmonis dextri"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The uppermost division of the right lung, separated by the horizontal fissure, ventilated by the right superior lobar bronchus."
+      },
+      "function": {
+        "en": "The right upper lobe sits above the horizontal fissure and receives its own secondary (lobar) bronchus, so a single obstruction or infection can be confined to it. Its apical segment reaches above the clavicle, which is why apical tuberculosis and Pancoast tumours declare themselves here first. Perfusion and ventilation are both slightly reduced upright compared with the bases, but the lobe still contributes a substantial share of total gas exchange surface."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Fissures",
+            "v": "Horizontal fissure separates it from the middle lobe; oblique fissure from the lower lobe."
+          },
+          {
+            "k": "Segmental anatomy",
+            "v": "Three bronchopulmonary segments: apical, anterior and posterior."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Drains to right hilar nodes, then to the right paratracheal chain."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Apical segment pneumonia is easily missed on an under-penetrated film; ask for a lordotic view or CT if the apex is obscured by the clavicle."
+        ]
+      },
+      "tags": [
+        "lungs",
+        "lobes",
+        "bronchi"
+      ],
+      "relatedIds": [
+        "lungs",
+        "right-middle-lobe"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "lungs",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "right-middle-lobe",
+      "name": {
+        "en": "Right middle lobe"
+      },
+      "latin": {
+        "en": "Lobus medius pulmonis dextri"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The small wedge-shaped right lung division between the horizontal and oblique fissures, served by the right middle lobar bronchus."
+      },
+      "function": {
+        "en": "The middle lobe is bounded by the horizontal fissure above and the oblique fissure below and is ventilated by a dedicated lobar bronchus that angles forward. Its long, narrow bronchus with surrounding hilar lymph nodes makes it prone to collapse (middle-lobe syndrome) when nodes compress the airway. The lobe lies against the heart border, so its pathology blurs the right heart silhouette on frontal films."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Boundaries",
+            "v": "Horizontal fissure above, oblique fissure below, heart border medially."
+          },
+          {
+            "k": "Bronchus",
+            "v": "Right middle lobar bronchus, about 2 cm long — easily compressed."
+          },
+          {
+            "k": "Silhouette sign",
+            "v": "Middle-lobe consolidation erases the right heart border on X-ray."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Middle-lobe syndrome — chronic collapse from nodal compression or mucus plugging — presents with recurrent infection and requires bronchoscopy if persistent.",
+          "The right middle lobe depends on one long, narrow bronchus, so it collapses easily: middle-lobe syndrome - recurrent atelectasis from compressed nodes in tuberculosis or sarcoid - is the textbook example."
+        ]
+      },
+      "tags": [
+        "lungs",
+        "lobes"
+      ],
+      "relatedIds": [
+        "lungs",
+        "right-upper-lobe"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "lungs",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "right-lower-lobe",
+      "name": {
+        "en": "Right lower lobe"
+      },
+      "latin": {
+        "en": "Lobus inferior pulmonis dextri"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The largest right lung division, occupying the posterior and diaphragmatic costophrenic regions below the oblique fissure."
+      },
+      "function": {
+        "en": "The right lower lobe forms the bulk of the lung's posterior base and rests directly on the dome of the diaphragm. Gravity makes it the best-perfused region in the upright lung, which is why aspiration pneumonia settles in its superior and posterior basal segments. Four to five bronchopulmonary segments give it generous functional reserve; a lobectomy here costs meaningful diffusion surface but is generally tolerated."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Segments",
+            "v": "Superior, medial basal, anterior basal, lateral basal and posterior basal segments."
+          },
+          {
+            "k": "Aspiration target",
+            "v": "The superior segment is the classic site for aspirated material in a supine patient."
+          },
+          {
+            "k": "Diaphragm contact",
+            "v": "Forms the right costophrenic angle on frontal radiographs."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Basal crackles in heart failure appear first here: dependent alveoli are the last to clear of oedema fluid when the patient lies flat."
+        ]
+      },
+      "tags": [
+        "lungs",
+        "lobes"
+      ],
+      "relatedIds": [
+        "lungs",
+        "right-middle-lobe"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "lungs",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "left-upper-lobe",
+      "name": {
+        "en": "Left upper lobe"
+      },
+      "latin": {
+        "en": "Lobus superior pulmonis sinistri"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The left lung's superior division, combining what would be upper and middle lobes on the right because the heart indents the left lung."
+      },
+      "function": {
+        "en": "Because the cardiac notch and lingula replace the right lung's middle lobe, the left upper lobe is a single large division supplied by the left superior lobar bronchus with an apicoposterior and an anterior segment joined together. It drapes forward over the pericardium, so left upper-lobe disease can blur the aortic knuckle. Its lingular segments are the left-sided mirror of middle-lobe physiology and share the same tendency to retain secretions."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Cardiac notch",
+            "v": "Heart impression scoops the anteroinferior border of the lobe."
+          },
+          {
+            "k": "Lingula",
+            "v": "The tongue-like inferior projection homologous to the right middle lobe."
+          },
+          {
+            "k": "Bronchus",
+            "v": "One left superior lobar bronchus supplies the whole lobe."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Lingular consolidation erases the left heart border — the counterpart of the right middle-lobe silhouette sign."
+        ]
+      },
+      "tags": [
+        "lungs",
+        "lobes"
+      ],
+      "relatedIds": [
+        "lungs",
+        "left-lower-lobe"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "lungs",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "left-lower-lobe",
+      "name": {
+        "en": "Left lower lobe"
+      },
+      "latin": {
+        "en": "Lobus inferior pulmonis sinistri"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The left lung's inferior division beneath the oblique fissure, tucked behind the heart against the diaphragm."
+      },
+      "function": {
+        "en": "The left lower lobe lies posterior to the heart shadow and below the oblique fissure; its medial border is hollowed by the descending aorta. Like its right counterpart it is the dependent, best-perfused lobe upright and a magnet for aspiration and recumbent oedema. Its posterior basal segment hides behind the cardiac silhouette on frontal films, so a lateral view is often needed to see left lower-lobe collapse."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Retrocardiac position",
+            "v": "Much of the lobe is hidden behind the heart on a frontal X-ray."
+          },
+          {
+            "k": "Segments",
+            "v": "Superior plus anteromedial, lateral and posterior basal segments."
+          },
+          {
+            "k": "Aortic impression",
+            "v": "The descending aorta grooves its medial surface."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Left lower-lobe collapse produces a sail-shaped density behind the heart — the 'sail sign' — easily missed without a lateral projection."
+        ]
+      },
+      "tags": [
+        "lungs",
+        "lobes"
+      ],
+      "relatedIds": [
+        "lungs",
+        "left-upper-lobe"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "lungs",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "lobar-bronchi",
+      "name": {
+        "en": "Lobar (secondary) bronchi"
+      },
+      "latin": {
+        "en": "Bronchi lobares"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The second-generation airways, one for each lung lobe, branching from the main bronchi inside the lung."
+      },
+      "function": {
+        "en": "Each lobar bronchus is a second-generation branch: three on the right and two on the left, each wrapped in the same cartilage rings, smooth muscle and ciliated epithelium as the mainstream bronchi. They define lobar anatomy for surgeons and radiologists, and each subdivides into segmental (tertiary) bronchi that ventilate independently functioning bronchopulmonary segments. Because they carry cartilage, they are conducting airways — dead space that conditions air but exchanges no gas."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Generations",
+            "v": "Main bronchus to lobar to segmental: about the third branch from the trachea."
+          },
+          {
+            "k": "Right side",
+            "v": "Three lobar bronchi (upper, middle, lower); left side two (upper, lower)."
+          },
+          {
+            "k": "Epithelium",
+            "v": "Ciliated pseudostratified columnar with goblet cells continuing from the trachea."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "An inhaled peanut classically lodges in the right main bronchus, then migrates into a lobar bronchus — usually the right lower or middle — producing segmental hyperinflation on X-ray."
+        ]
+      },
+      "tags": [
+        "bronchi",
+        "airway-tree"
+      ],
+      "relatedIds": [
+        "bronchi",
+        "lungs"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "bronchi",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "bronchioles",
+      "name": {
+        "en": "Bronchioles"
+      },
+      "latin": {
+        "en": "Bronchioli"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Small airways under 1 mm in diameter with no cartilage, whose walls are dominated by smooth muscle."
+      },
+      "function": {
+        "en": "Bronchioles are the first airways to abandon cartilage entirely; their patency depends on the radial traction of surrounding alveolar walls and the tone of their abundant smooth muscle. This makes them the choke points of asthma (bronchoconstriction) and of emphysema (loss of radial traction). A ciliated cuboidal epithelium with sparse Clara cells replaces the columnar lining, and mucus is scarce — clearance relies mostly on the mucociliary escalator upstream."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Diameter",
+            "v": "Below about 1 mm; terminal bronchioles near 0.5 mm."
+          },
+          {
+            "k": "Cartilage",
+            "v": "None — patency depends on elastic recoil and smooth-muscle tone."
+          },
+          {
+            "k": "Clara cells",
+            "v": "Non-ciliated secretory cells that also detoxify inhaled compounds."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In asthma, hypertrophied smooth muscle plus mucus and oedema narrow these airways, causing the musical wheeze and hyperinflated chest.",
+          "Bronchioles lack cartilage and depend on smooth muscle, making them the choke point of asthma: methacholine hyper-reactivity, eosinophilic inflammation, and mucus plugging respond to albuterol and inhaled steroids."
+        ]
+      },
+      "tags": [
+        "airway-tree",
+        "bronchi"
+      ],
+      "relatedIds": [
+        "bronchi",
+        "terminal-bronchioles"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "bronchi",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "terminal-bronchioles",
+      "name": {
+        "en": "Terminal bronchioles"
+      },
+      "latin": {
+        "en": "Bronchioli terminales"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The last purely conducting bronchioles, marking the end of the anatomical dead space before the respiratory zone begins."
+      },
+      "function": {
+        "en": "Terminal bronchioles are the final branches that conduct without exchanging gas; each ventilates a pulmonary lobule of a few thousand alveoli through its respiratory bronchiole daughters. Their thin walls of cuboidal epithelium and a single muscle layer minimize resistance, and the total cross-sectional area here is so vast that airflow velocity falls almost to zero — diffusion takes over. This is the acinar threshold: beyond it, every wall participates in gas exchange."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Lobule definition",
+            "v": "A terminal bronchiole plus its distal acinus defines the pulmonary lobule."
+          },
+          {
+            "k": "Airflow",
+            "v": "Velocity drops to near zero as cross-sectional area explodes; gas moves by diffusion."
+          },
+          {
+            "k": "Epithelium",
+            "v": "Simple cuboidal, ciliated, with Clara cells — no goblet cells."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Small-airway disease — the earliest change in smoking-related obstruction — begins exactly here, detectable only by sensitive tests like the closing volume."
+        ]
+      },
+      "tags": [
+        "airway-tree",
+        "acinus"
+      ],
+      "relatedIds": [
+        "bronchioles",
+        "respiratory-bronchioles"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "bronchi",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "respiratory-bronchioles",
+      "name": {
+        "en": "Respiratory bronchioles"
+      },
+      "latin": {
+        "en": "Bronchioli respiratorii"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Transitional airways whose walls begin to sprout alveoli, starting the gas-exchange zone."
+      },
+      "function": {
+        "en": "Respiratory bronchioles are the bridge between conduction and respiration: their walls are interrupted by scattered alveoli so that some gas exchange already occurs while the epithelium thins from cuboidal to squamous. Each gives rise to two to eleven alveolar ducts. Their delicate, muscle-poor walls rely on the surrounding elastic matrix for support, which is why destruction of that matrix in emphysema preferentially sinks these first respiratory units."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Alveolar sprinkling",
+            "v": "Walls carry occasional alveoli — exchange is partial, not maximal."
+          },
+          {
+            "k": "Transition",
+            "v": "Epithelium shifts from cuboidal to squamous along the branch."
+          },
+          {
+            "k": "Daughter units",
+            "v": "Each opens into two to eleven alveolar ducts."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In centriacinar emphysema, the respiratory bronchiole is the first structure to dissolve — the lesion tracks exactly along this transition zone."
+        ]
+      },
+      "tags": [
+        "acinus",
+        "airway-tree"
+      ],
+      "relatedIds": [
+        "terminal-bronchioles",
+        "alveolar-duct"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "bronchi",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "alveolar-duct",
+      "name": {
+        "en": "Alveolar ducts"
+      },
+      "latin": {
+        "en": "Ductuli alveolares"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Thin-walled channels lined entirely by alveoli, leading from respiratory bronchioles to the alveolar sacs."
+      },
+      "function": {
+        "en": "Alveolar ducts have no walls of their own in the conventional sense — they are corridors framed by openings (atria) into alveoli, with only tiny knobs of smooth muscle marking the mouths of side branches. Virtually every square micrometre of their surface is exchange epithelium. They end in blind alveolar sacs, typically two or three per duct, completing the acinar architecture."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Wall structure",
+            "v": "No true wall; rings of smooth muscle dot the alveolar mouths."
+          },
+          {
+            "k": "Number",
+            "v": "Two to eleven per respiratory bronchiole."
+          },
+          {
+            "k": "Function",
+            "v": "Pure gas-exchange conduit — no conditioning of air."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Restrictive diseases that fibrose the duct walls (asbestosis, hypersensitivity pneumonitis) stiffen the acinus and drop lung compliance measurably."
+        ]
+      },
+      "tags": [
+        "acinus",
+        "gas-exchange"
+      ],
+      "relatedIds": [
+        "respiratory-bronchioles",
+        "alveolar-sac"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "lungs",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "alveolar-sac",
+      "name": {
+        "en": "Alveolar sacs"
+      },
+      "latin": {
+        "en": "Sacculi alveolares"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Blind-ended clusters of alveoli at the end of the alveolar ducts — the final destination of inspired air."
+      },
+      "function": {
+        "en": "Each alveolar sac is a shared terminal chamber whose walls are two to three alveoli on each side, opening off the last alveolar duct. The sacs maximise the exchange surface per unit volume: the adult lung packs roughly 480 million alveoli into this architecture, yielding 70 to 100 square metres of membrane. Pores of Kohn connect neighbouring alveoli, letting air — and unfortunately bacteria — sidestep blocked ducts."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Alveoli count",
+            "v": "About 480 million in the adult, giving 70-100 square metres of surface."
+          },
+          {
+            "k": "Pores of Kohn",
+            "v": "Interalveolar pores that collateralise ventilation."
+          },
+          {
+            "k": "Surfactant",
+            "v": "Lining film of phospholipid lowers surface tension throughout the sac."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Neonatal respiratory distress syndrome is surfactant deficiency at exactly this level: sacs collapse on every breath and each breath re-opens them at huge energy cost."
+        ]
+      },
+      "tags": [
+        "alveoli",
+        "gas-exchange",
+        "acinus"
+      ],
+      "relatedIds": [
+        "alveolar-duct",
+        "alveoli"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "partOf": "lungs",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "type-i-pneumocytes",
+      "name": {
+        "en": "Type I pneumocytes"
+      },
+      "latin": {
+        "en": "Pneumocyti typi I"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The ultra-thin squamous cells covering about 95% of the alveolar surface, forming the gas-exchange membrane."
+      },
+      "function": {
+        "en": "Type I pneumocytes are broad, paper-thin cells (0.2 micrometres of cytoplasm) whose sole job is to get out of the way of gas diffusion. A single cell can spread across several alveoli, and together they tile nearly the whole exchange surface, fusing their basement membrane with that of the capillary endothelium to create the 0.5-micrometre blood-air barrier. They are terminally differentiated and cannot divide; repair after injury depends on type II cells transiting to type I."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Coverage",
+            "v": "95% of the alveolar surface area, only 40% of the cell number."
+          },
+          {
+            "k": "Thickness",
+            "v": "Cytoplasm about 0.2 micrometres — the diffusion barrier's main component."
+          },
+          {
+            "k": "Turnover",
+            "v": "Cannot divide; type II cells regenerate them after injury."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Diffuse alveolar damage (ARDS) strips type I cells wholesale, leaving hyaline membranes — regeneration lags, and fibrosis threatens the surviving surface."
+        ]
+      },
+      "tags": [
+        "alveoli",
+        "histology",
+        "gas-exchange"
+      ],
+      "relatedIds": [
+        "type-ii-pneumocytes",
+        "respiratory-membrane"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "type-ii-pneumocytes",
+      "name": {
+        "en": "Type II pneumocytes"
+      },
+      "latin": {
+        "en": "Pneumocyti typi II"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "Cuboidal alveolar cells that secrete pulmonary surfactant and serve as the stem cells of the alveolar lining."
+      },
+      "function": {
+        "en": "Type II pneumocytes are the alveolus's maintenance crew: cuboidal cells with lamellar bodies that exocytose surfactant (dipalmitoyl phosphatidylcholine) onto the lining, cutting surface tension and stabilising small alveoli against collapse. They are also the progenitor population — after injury they proliferate and transdifferentiate into type I cells to re-tile the surface. Though only a minority of cells, they cover the corner work between alveoli."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Surfactant",
+            "v": "Lamellar bodies release phospholipid that lowers surface tension below water's by an order of magnitude."
+          },
+          {
+            "k": "Stem role",
+            "v": "Progenitors of type I cells after alveolar injury."
+          },
+          {
+            "k": "Coverage",
+            "v": "About 5% of surface area but 60% of alveolar cell count."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Premature infants lack mature type II function; antenatal corticosteroids accelerate surfactant production, and exogenous surfactant therapy rescues the immature lung.",
+          "Surfactant production matures around weeks 34-35 of gestation; babies born earlier get neonatal respiratory distress syndrome, prevented by antenatal betamethasone and treated with exogenous surfactant down the tube.",
+          "Type II cells are the alveolar stem cells: they re-epithelialize damaged alveoli after ARDS and convert into type I cells, and their hyperplasia is the biopsy marker of interstitial lung disease."
+        ]
+      },
+      "tags": [
+        "alveoli",
+        "surfactant",
+        "histology"
+      ],
+      "relatedIds": [
+        "type-i-pneumocytes",
+        "alveoli"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "alveolar-macrophages",
+      "name": {
+        "en": "Alveolar macrophages"
+      },
+      "latin": {
+        "en": "Macrophagi alveolares"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "Dust cells patrolling the alveolar lumen, phagocytosing debris and microbes that evade the mucociliary escalator."
+      },
+      "function": {
+        "en": "Alveolar macrophages are the lung's last line of innate defence: monocyte-derived phagocytes crawling the epithelial lining fluid, engulfing inhaled particles, bacteria and apoptotic cells. They present antigen to recruit adaptive immunity and secrete cytokines that orchestrate inflammation. Loaded with indigestible dust, they ride the mucociliary escalator out or cross into lymphatics — the anthracotic pigment in smokers' and city-dwellers' nodes marks the route."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Origin",
+            "v": "From blood monocytes, replenished from the bone marrow."
+          },
+          {
+            "k": "Exit routes",
+            "v": "Up the mucociliary escalator in mucus, or through interstitial lymphatics."
+          },
+          {
+            "k": "Signalling",
+            "v": "Secrete tumour necrosis factor, interleukins and chemokines on activation."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In silicosis, macrophages that engulf quartz crystals die and release their contents, recruiting more cells in a self-amplifying fibrotic spiral.",
+          "Alveolar macrophages that ingest silica die and release fibrogenic factors: silicosis forms upper-zone nodules with eggshell hilar calcification, and it multiplies the risk of active tuberculosis."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "alveoli",
+        "histology"
+      ],
+      "relatedIds": [
+        "alveoli",
+        "lymph-nodes"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pulmonary-capillaries",
+      "name": {
+        "en": "Pulmonary capillary network"
+      },
+      "latin": {
+        "en": "Rete capillare pulmonale"
+      },
+      "region": "thorax",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The dense capillary mesh surrounding every alveolus, carrying the entire cardiac output through a 1-second transit."
+      },
+      "function": {
+        "en": "Pulmonary capillaries form an almost continuous sheet around the alveoli: the interalveolar septum carries a shared network so blood may pass through several alveolar walls in one transit. The entire cardiac output crosses this bed at low pressure, with a blood-air barrier of roughly half a micrometre. Hypoxic pulmonary vasoconstriction is its signature regulation — poorly ventilated units constrict their arterioles to redirect flow."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Flow",
+            "v": "Entire cardiac output, about 5 L/min at rest, through a 0.5-1 s transit."
+          },
+          {
+            "k": "Pressure",
+            "v": "Mean pulmonary artery pressure about 15 mmHg — one-sixth of systemic."
+          },
+          {
+            "k": "Regulation",
+            "v": "Hypoxic vasoconstriction diverts flow from poorly ventilated regions."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In pulmonary hypertension the bed remodels and thickens, raising resistance until the right ventricle fails — cor pulmonale.",
+          "The entire cardiac output filters through pulmonary capillaries, so emboli stop there: perfusion drops while ventilation continues, creating dead space, a widened A-a gradient, and sudden dyspnea with clear lungs."
+        ]
+      },
+      "tags": [
+        "gas-exchange",
+        "circulation"
+      ],
+      "relatedIds": [
+        "alveoli",
+        "respiratory-membrane"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "visceral-pleura",
+      "name": {
+        "en": "Visceral pleura"
+      },
+      "latin": {
+        "en": "Pleura visceralis"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The serous membrane clothing the lung itself, dipping into every fissure and secreting pleural fluid."
+      },
+      "function": {
+        "en": "The visceral pleura is the inner layer of the pleural sac: a thin serous membrane of mesothelium over elastic connective tissue that follows the lung surface into every fissure and recess. Its mesothelium secretes the thin film of pleural fluid that lets lung and chest wall glide over each other. It is innervated by visceral afferents, so inflammation here is felt as poorly localised chest unease rather than sharp pain."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Sensitivity",
+            "v": "Visceral afferent supply — pain is dull and hard to localise."
+          },
+          {
+            "k": "Fissures",
+            "v": "Extends into horizontal, oblique and accessory fissures."
+          },
+          {
+            "k": "Fluid",
+            "v": "Mesothelial secretion keeps the film a few millilitres thick."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pleuritic pain — sharp, catch-like, worse on inspiration — arises when the parietal (not visceral) layer is inflamed; knowing the layer tells you why the pain maps to the chest wall.",
+          "The visceral pleura carries no somatic pain fibers, so lung disease hurts silently; sharp, localized pleuritic pain comes from the parietal pleura - intercostal nerves over the chest wall, phrenic referral to the shoulder tip."
+        ]
+      },
+      "tags": [
+        "pleura",
+        "serous-membrane"
+      ],
+      "relatedIds": [
+        "pleura",
+        "parietal-pleura",
+        "lungs"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "parietal-pleura",
+      "name": {
+        "en": "Parietal pleura"
+      },
+      "latin": {
+        "en": "Pleura parietalis"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The outer serous layer lining the ribcage, diaphragm and mediastinum, richly innervated by somatic nerves."
+      },
+      "function": {
+        "en": "The parietal pleura clothes the thoracic wall, diaphragm and mediastinum, named costal, diaphragmatic and mediastinal parts by location. Unlike its visceral partner it has somatic innervation — the costal part via intercostal nerves, the diaphragmatic part via the phrenic nerve — so its inflammation produces sharp, precisely localised pain referred along those nerves to the shoulder tip. Its costophrenic recesses are the dependent gutters where effusions collect."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Innervation",
+            "v": "Intercostal nerves (costal) and phrenic nerve (diaphragmatic) — sharp, localised pain."
+          },
+          {
+            "k": "Recesses",
+            "v": "Costophrenic recesses hold the dependent fluid of a pleural effusion."
+          },
+          {
+            "k": "Landmark",
+            "v": "Extends about two rib spaces below the lung edge — a safety margin for procedures."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Thoracentesis for an effusion targets the costophrenic recess, typically posterior at the 7th-8th intercostal space, always above a rib to spare the neurovascular bundle."
+        ]
+      },
+      "tags": [
+        "pleura",
+        "serous-membrane"
+      ],
+      "relatedIds": [
+        "visceral-pleura",
+        "pleura",
+        "diaphragm"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pleural-cavity",
+      "name": {
+        "en": "Pleural cavity"
+      },
+      "latin": {
+        "en": "Cavitas pleuralis"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The razor-thin potential space between the pleural layers, holding a film of fluid that couples lung to chest wall."
+      },
+      "function": {
+        "en": "The pleural cavity is a potential space of a few millilitres of serous fluid — not air — whose negative pressure (minus 4 to minus 6 cm of water during quiet inspiration) is the coupling mechanism of ventilation: the lung is pulled open by the chest wall it hangs from. Fluid here reduces friction to near zero; pressure changes here drive lung inflation. Any break of the seal — air (pneumothorax), blood (haemothorax), pus (empyema) or transudate — uncouples the system and the lung recoils inward."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Pressure",
+            "v": "Minus 4 to minus 6 cm water in quiet inspiration — the engine of lung expansion."
+          },
+          {
+            "k": "Fluid volume",
+            "v": "A few millilitres of fluid, continuously turned over by lymphatics."
+          },
+          {
+            "k": "Separation",
+            "v": "The two pleural layers touch; the space exists only as a fluid film."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A knife wound admitting air abolishes the negative pressure — the lung collapses while the chest wall springs out: the mechanics of pneumothorax in one sentence.",
+          "Pleural effusions split by Light's criteria: pleural-to-serum protein over 0.5 or LDH over 0.6 marks an exudate (infection, malignancy, embolism), while transudates point to heart failure, cirrhosis, or nephrotic syndrome."
+        ]
+      },
+      "tags": [
+        "pleura",
+        "thorax",
+        "ventilation"
+      ],
+      "relatedIds": [
+        "visceral-pleura",
+        "parietal-pleura",
+        "pleura"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 22 — The Respiratory System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "nasal-septum",
+      "name": {
+        "en": "Nasal septum"
+      },
+      "latin": {
+        "en": "Septum nasi"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The midline wall that splits the nasal cavity in two — pliable cartilage in front where you can feel it, bone behind where it holds the frame."
+      },
+      "function": {
+        "en": "The nasal septum divides the nasal cavity into left and right halves. Its front is the septal cartilage — the flexible part you can wiggle with a finger — while behind it the perpendicular plate of the ethmoid above and the vomer below form a rigid bony plate reaching back toward the nasopharynx. The septum's job is to channel airflow into two orderly streams so the conchae can warm, humidify and clean it, and its own mucosa shares in that conditioning work. It is also drainage-critical: when it deviates, one airway narrows and the sinus ostia on that side may suffer."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Midline wall of the nasal cavity, running from the nostrils back to the choanae, with the cribriform plate region above and the palatal bones below."
+          },
+          {
+            "k": "Structure",
+            "v": "Anterior quadrangular (septal) cartilage, the perpendicular plate of the ethmoid superoposteriorly, and the vomer inferoposteriorly — cartilage in the impact zone, bone in the structural zone."
+          },
+          {
+            "k": "Histology",
+            "v": "Lined by pseudostratified ciliated columnar respiratory epithelium with goblet cells; the anterior-most centimeter is stratified squamous, where drying air first hits."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Kiesselbach's plexus on the anteroinferior septum joins branches of both carotid systems: sphenopalatine, anterior ethmoidal, superior labial and greater palatine arteries."
+          },
+          {
+            "k": "Innervation",
+            "v": "Olfactory patches at the roof serve smell (CN I); general sensation comes from the trigeminal nerve's nasociliary and nasopalatine branches."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "A perfectly straight septum is the exception — most adults deviate to some degree; only obstruction, recurrent one-sided sinusitis or nosebleeds make it clinical."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Smell & Taste - the Chemical Senses (olfactory mucosa at the septum roof); Thermoregulation: Holding the 37° Line (air conditioning before the lungs)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "About 90% of nosebleeds start at Kiesselbach's plexus on the anterior septum — pinch the soft part of the nose, not the bony bridge, to stop them.",
+          "A septal hematoma after nasal trauma can destroy cartilage and saddle the nose if it is not drained promptly.",
+          "Significant deviation can obstruct one airway and block sinus drainage, presenting as one-sided congestion and recurrent sinusitis."
+        ]
+      },
+      "tags": [
+        "nose",
+        "nasal-cavity",
+        "septum",
+        "respiratory"
+      ],
+      "relatedIds": [
+        "nasal-cavity",
+        "nasal-conchae",
+        "paranasal-sinuses",
+        "vomer",
+        "ethmoid"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Nose and Nasal Cavity"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "nasal-conchae",
+      "name": {
+        "en": "Nasal conchae (turbinates)"
+      },
+      "latin": {
+        "en": "Conchae nasales"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Three pairs of scrolled, mucosa-covered shelves that make inhaled air swirl, warm, humidify and get filtered before it ever reaches the lungs."
+      },
+      "function": {
+        "en": "The nasal conchae are long, curled shelves projecting inward from the lateral nasal wall — superior, middle and inferior on each side. As air is inhaled they force it into turbulent eddies rather than a straight jet, multiplying its contact time and area with the warm, wet mucosa: by the pharynx, air is close to body temperature and nearly fully humidified whatever the weather outside. Their mucus layer snags dust, pollen and microbes, and the scrollwork conserves water by trapping humid air on exhalation. Beneath each concha is a meatus where sinuses and the tear duct drain — which is why swollen conchae feel blocked and make the eyes water."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Lateral wall of each nasal cavity: the superior and middle conchae are parts of the ethmoid bone, while the inferior conchae are separate bones — and the largest airflow shapers."
+          },
+          {
+            "k": "Structure",
+            "v": "Thin scroll-shaped bones carrying a thick submucosa of venous sinusoids — erectile-like tissue that swells and shrinks in the alternating nasal cycle every few hours."
+          },
+          {
+            "k": "Histology",
+            "v": "Respiratory epithelium — pseudostratified ciliated columnar with goblet cells — over the venous plexus; olfactory epithelium appears only near the superior concha and septum roof."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Sphenopalatine and ethmoidal arteries feed the rich plexus, which works as a radiator: warm blood transfers heat to the incoming air stream."
+          },
+          {
+            "k": "Innervation",
+            "v": "Trigeminal branches (V1 and V2) carry sensation; autonomic fibers command the swelling and shrinking of the venous sinusoids."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Conchae are not the sinuses — they are solid shelves air flows past, while sinuses are air cavities inside skull bones; and 'turbinate' and 'concha' are two names for the same structure."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Smell & Taste - the Chemical Senses (olfactory patches near the superior concha); Thermoregulation: Holding the 37° Line (heat and water economy of the airway)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Decongestant sprays used more than a few days cause rebound swelling of the inferior conchae — rhinitis medicamentosa, the nose that will not stay open without the bottle.",
+          "Turbinate surgery must be conservative: over-resection leaves 'empty nose' syndrome — paradoxically obstructed, dry, crusted airways.",
+          "The middle meatus beneath the middle concha is the sinus drainage highway — swelling there backs up the maxillary, frontal and anterior ethmoid sinuses."
+        ]
+      },
+      "tags": [
+        "nose",
+        "nasal-cavity",
+        "air-conditioning",
+        "respiratory"
+      ],
+      "relatedIds": [
+        "nasal-cavity",
+        "nasal-septum",
+        "paranasal-sinuses",
+        "ethmoid"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Nose and Nasal Cavity"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "paranasal-sinuses",
+      "name": {
+        "en": "Paranasal sinuses"
+      },
+      "latin": {
+        "en": "Sinus paranasales"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Four paired sets of air-filled chambers in the skull bones — frontal, maxillary, ethmoid and sphenoid — each opening into the nasal cavity."
+      },
+      "function": {
+        "en": "The paranasal sinuses are mucosa-lined air cavities inside the frontal, maxillary, ethmoid and sphenoid bones, each draining into the nasal cavity through a small ostium. They lighten the front of the skull — shaving weight the neck muscles must carry — add resonance to the voice, and add their mucus to the air-conditioning effort of the nose. Because their linings are continuous with the nasal mucosa, whatever swells the nose swells the sinus ostia; blocked drainage turns a sinus into a warm, stagnant culture chamber, which is the whole story of sinusitis. They are present at birth but only reach full size through childhood pneumatisation."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Frontal sinuses above the eyes, maxillary in the cheeks (the largest), the ethmoid honeycomb between the eyes, and the sphenoid behind the nose below the sella turcica."
+          },
+          {
+            "k": "Structure",
+            "v": "Paired, asymmetric cavities of varying size; each drains through ostia millimeters wide into the middle meatus (or the superior meatus for the sphenoid)."
+          },
+          {
+            "k": "Histology",
+            "v": "Thin respiratory mucosa — ciliated pseudostratified epithelium with goblet cells — continuous with the nasal lining, sweeping mucus toward the ostium even uphill in the maxillary sinus."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Branches of the ophthalmic and maxillary arteries; venous drainage partly enters ophthalmic veins that connect to the cavernous sinus — the route that makes infection near the orbits dangerous."
+          },
+          {
+            "k": "Innervation",
+            "v": "Trigeminal divisions V1 and V2; sinusitis pain localizes accordingly — forehead, cheek, or deep behind the eyes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Sinuses do not exist to cause headaches — they lighten the skull, humidify and warm air, and shape voice resonance; and they are not absent in children, merely small and growing."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Smell & Taste - the Chemical Senses (airflow over olactory mucosa); Thermoregulation: Holding the 37° Line (air conditioning of inspired air)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Maxillary sinusitis is the commonest adult sinus infection — its ostium sits high on the wall so it must drain uphill, which is why staying upright helps.",
+          "Infection in the danger triangle of the face can travel via ophthalmic veins to the cavernous sinus — an emergency of headache, eye swelling and cranial nerve signs.",
+          "The maxillary sinus floor sits just above the upper molar roots — dental abscesses seed it directly, and tooth pain often masquerades as sinusitis."
+        ]
+      },
+      "tags": [
+        "sinuses",
+        "skull",
+        "nasal-cavity",
+        "respiratory"
+      ],
+      "relatedIds": [
+        "nasal-cavity",
+        "nasal-conchae",
+        "nasal-septum",
+        "ethmoid",
+        "maxilla"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Nose and Nasal Cavity"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "vocal-folds",
+      "name": {
+        "en": "Vocal folds (vocal cords)"
+      },
+      "latin": {
+        "en": "Plicae vocales"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The paired membranous bands inside the larynx whose free edges vibrate in airflow to make sound — and clamp shut to protect the airway."
+      },
+      "function": {
+        "en": "The true vocal folds are two pale, membranous bands stretched between the thyroid cartilage in front and the arytenoid cartilages behind, each with a free inner edge that can oscillate. To speak, muscles adduct the folds and exhaled air is forced between them: Bernoulli suction draws the edges together, pressure blows them apart, and the cycle repeats — roughly 100-150 times a second in typical male voices and 200-250 in female voices — producing the buzz that throat, mouth and nose then shape into words. The same adduction seals the airway during swallowing and braces the chest for lifting by closing the glottis. Longer, thicker folds vibrate slower and sound deeper."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Inside the larynx, below the vestibular (false) folds; the slit between them is the rima glottidis, and folds plus opening together form the glottis."
+          },
+          {
+            "k": "Structure",
+            "v": "A layered instrument: mucosa over a loose superficial layer (Reinke's space), the vocal ligament at the free edge, and the thyroarytenoid muscle as the body — stiffness and mass adjusted per pitch."
+          },
+          {
+            "k": "Histology",
+            "v": "Thin stratified squamous epithelium over a delicate lamina propria; the vibrating edge has no glands of its own and depends on mucus drifting from neighboring glands — hence hydration changes the voice."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Laryngeal branches of the superior and inferior thyroid arteries; the tenuous supply at the free edge is where nodules form."
+          },
+          {
+            "k": "Innervation",
+            "v": "All movement except the cricothyroid muscle comes from the recurrent laryngeal nerve (vagus); sensation above the folds is the internal superior laryngeal, below them the recurrent."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The 'cords' are folds of mucous membrane, not cord-like tendons; and whispering is not rest — the folds stay tense and can strain more than in soft voiced speech."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Sound Wave to Nerve Impulse (the voice as the acoustic source); Respiratory Mechanics - the Bellows (exhaled airflow powers phonation)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Unilateral recurrent laryngeal nerve palsy leaves one fold immobile — breathy voice, weak cough and aspiration risk; thyroid surgery is the classic cause.",
+          "Vocal nodules form where collision forces peak, at the free edge midpoint — 'screamer's nodules' in singers and children respond to voice therapy.",
+          "Hoarseness lasting beyond two to three weeks warrants laryngoscopy — persistent fold lesions can be early laryngeal cancer."
+        ]
+      },
+      "tags": [
+        "larynx",
+        "voice",
+        "airway-protection",
+        "respiratory"
+      ],
+      "relatedIds": [
+        "larynx",
+        "glottis",
+        "arytenoid-cartilage",
+        "thyroid-cartilage",
+        "epiglottis"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Larynx"
+      },
+      "partOf": "larynx",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "glottis",
+      "name": {
+        "en": "Glottis"
+      },
+      "latin": {
+        "en": "Glottis"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The voice box's working aperture — the vestibular folds, the true vocal folds and the opening between them, which opens to breathe and seals to speak or brace."
+      },
+      "function": {
+        "en": "The glottis is the variable aperture of the larynx, built from the two vestibular (false) folds, the two true vocal folds, and the space between them — the rima glottidis. It is the throat's busiest door: abducted wide during quiet breathing, narrowed to a whistle during hard exercise, snapped shut when the epiglottis rests on it during swallowing, and held closed for the Valsalva maneuver — the pressure brace behind coughing, lifting and childbirth. Intubation and airway rescue pass a tube through this space between the vocal folds, and losing control of it, as in laryngospasm, can seal the airway within seconds."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Mid-larynx, between the supraglottic vestibule above and the subglottic cricoid region below; the epiglottis rests against it in the closed, swallowing position."
+          },
+          {
+            "k": "Structure",
+            "v": "Vestibular folds above, true vocal folds below, and the adjustable rima glottidis — the slit between the true folds — as the opening; strictly, all three together are the glottis."
+          },
+          {
+            "k": "Histology",
+            "v": "The true folds carry thin, smooth mucosa built to vibrate; the vestibular folds are thicker, gland-rich membranes that protect rather than phonate."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Superior and inferior laryngeal branches of the thyroid arteries supply the whole region and anastomose freely across the midline."
+          },
+          {
+            "k": "Innervation",
+            "v": "The recurrent laryngeal nerve runs just behind the glottis in the tracheoesophageal groove — chest lesions far from the throat can still paralyze it."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "'Glottis' is often used to mean just the opening, but anatomically it is the whole apparatus — both sets of folds plus the space between them; the Adam's apple above is thyroid cartilage, not the glottis."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics - the Bellows (glottic resistance shapes airflow); From Sound Wave to Nerve Impulse (the glottal buzz as the sound source)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Laryngospasm — reflex glottic closure after airway irritation or extubation — can seal the airway completely; breaking it needs positive pressure and jaw thrust.",
+          "The Valsalva maneuver is deliberate glottic closure against a braced trunk: popping ears on descent, lifting a heavy load and straining are all the same reflex.",
+          "Endotracheal tubes pass through the glottis between the vocal folds — they are the landmark every anesthetist hunts on the scope view."
+        ]
+      },
+      "tags": [
+        "larynx",
+        "airway",
+        "voice",
+        "respiratory"
+      ],
+      "relatedIds": [
+        "vocal-folds",
+        "epiglottis",
+        "arytenoid-cartilage",
+        "larynx",
+        "trachea"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Larynx"
+      },
+      "partOf": "larynx",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "arytenoid-cartilage",
+      "name": {
+        "en": "Arytenoid cartilages"
+      },
+      "latin": {
+        "en": "Cartilagines arytaenoideae"
+      },
+      "region": "neck",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The paired little swivel joints of the larynx — perched on the cricoid, they rock and glide to open, close and tension the vocal folds."
+      },
+      "function": {
+        "en": "The arytenoid cartilages are two small, pyramid-shaped cartilages perched on the sloping upper rim of the cricoid cartilage at the back of the larynx. They are the moving anchor of each vocal fold: muscles rock them together and apart to close or open the glottis, rotate them to tighten or slacken the folds, and slide them along the cricoid rim to shorten or lengthen them. Every change of pitch and every defense of the airway is executed through these two tiny synovial joints — the fixed thyroid cartilage provides the front anchor, but the arytenoids are the handles that pull the strings."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Atop the cricoid lamina in the posterior larynx, each forming a cricoarytenoid joint with its own capsule and ligaments."
+          },
+          {
+            "k": "Structure",
+            "v": "Each is pyramidal with a vocal process projecting forward for the vocal ligament, a lateral muscular process for the intrinsic muscles, and a concave base for the cricoid."
+          },
+          {
+            "k": "Histology",
+            "v": "Hyaline cartilage that tends to ossify with age — one reason elderly voices change; the tip of the vocal process carries elastic cartilage that stays springy."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Laryngeal branches of the superior and inferior thyroid arteries, shared with the rest of the larynx."
+          },
+          {
+            "k": "Innervation",
+            "v": "Every muscle that moves them (except the cricothyroid) is driven by the recurrent laryngeal nerve; sensation arrives via the internal branch of the superior laryngeal."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The arytenoids are not redundant 'small cartilages' — they are the only mobile attachment of the vocal folds, and arytenoid adduction alone can close the glottis even when the front of the folds is scarred."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Sound Wave to Nerve Impulse (pitch as an arytenoid maneuver); Respiratory Mechanics - the Bellows (glottic aperture control)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Intubation trauma can dislocate a cricoarytenoid joint — a fold that fails to move mimics nerve palsy and needs laryngoscopy to tell the two apart.",
+          "Rheumatoid arthritis attacks these synovial joints: laryngeal pain, morning hoarseness and, rarely, airway compromise.",
+          "Arytenoid adduction surgery repositions a paralyzed cartilage to improve voice and swallowing in unilateral vocal fold palsy."
+        ]
+      },
+      "tags": [
+        "larynx",
+        "cartilage",
+        "voice",
+        "respiratory"
+      ],
+      "relatedIds": [
+        "vocal-folds",
+        "cricoid-cartilage",
+        "thyroid-cartilage",
+        "glottis",
+        "larynx"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Larynx"
+      },
+      "partOf": "larynx",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pulmonary-arteries",
+      "name": {
+        "en": "Pulmonary arteries"
+      },
+      "latin": {
+        "en": "Arteriae pulmonales"
+      },
+      "region": "thorax",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The right and left branches of the pulmonary trunk — the only arteries in the body that carry oxygen-poor blood, on a one-way trip to the alveoli."
+      },
+      "function": {
+        "en": "The pulmonary arteries are the two branches of the pulmonary trunk, one to each lung. They are a physiological inside-out: arteries by definition — carrying blood away from the heart — yet carrying the most deoxygenated blood in the body, destined for the alveolar capillaries where carbon dioxide is dropped and oxygen collected. The circuit they serve runs at low pressure — mean pulmonary artery pressure near 15 mmHg against roughly 100 mmHg systemically — with walls far thinner than the aorta's. And their tone runs backwards from systemic vessels: hypoxia constricts them, steering blood toward better-ventilated lung."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "The pulmonary trunk leaves the right ventricle and bifurcates beneath the aortic arch; the right artery passes behind the ascending aorta and SVC, the left crosses in front of the descending aorta."
+          },
+          {
+            "k": "Structure",
+            "v": "Thin-walled elastic arteries sized for a third of systemic pressure; the ligamentum arteriosum marks the former ductus arteriosus at the left branch's origin."
+          },
+          {
+            "k": "Histology",
+            "v": "Tunica media with fewer elastic laminae and thinner smooth muscle than the aorta — architecture matched to a low-pressure circuit that never sees systolic spikes."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Their walls are fed by vasa vasorum from the bronchial circulation; the blood they carry is mixed venous blood pumped by the right ventricle."
+          },
+          {
+            "k": "Innervation",
+            "v": "Autonomic plexuses invest them, but the dominant reflex is local — hypoxic pulmonary vasoconstriction acting on the vessel itself."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Calling the pulmonary trunk 'the pulmonary artery' muddles three vessels: one trunk, then a right and a left pulmonary artery; and 'artery' never promises oxygen-rich blood."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Gas Exchange & Transport - Gradient to Hemoglobin (the circuit where blood is renewed); One Loop, Two Circuits (pulmonary versus systemic hemodynamics); Altitude & Hypoxia - Climbing the Acclimatisation Curve (why hypoxia constricts these vessels)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pulmonary embolism is a clot delivered into these arteries — sudden breathlessness, sharp chest pain, and a right ventricle straining against a blocked low-pressure circuit.",
+          "Pulmonary hypertension thickens and narrows them until the right ventricle fails; hypoxic constriction, useful locally, becomes lethal when global — as at altitude or in chronic lung disease."
+        ]
+      },
+      "tags": [
+        "pulmonary-circuit",
+        "arteries",
+        "lungs",
+        "gas-exchange"
+      ],
+      "relatedIds": [
+        "pulmonary-trunk",
+        "pulmonary-veins",
+        "pulmonary-capillaries",
+        "right-ventricle",
+        "alveoli"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "20.5",
+        "topic": "Circulatory Pathways - The Pulmonary Circuit"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pulmonary-veins",
+      "name": {
+        "en": "Pulmonary veins"
+      },
+      "latin": {
+        "en": "Venae pulmonales"
+      },
+      "region": "thorax",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The four large veins — two from each lung — that return freshly oxygenated blood to the left atrium: the body's only oxygen-carrying veins."
+      },
+      "function": {
+        "en": "Four pulmonary veins, two from each lung, carry oxygenated blood from the alveolar capillary beds to the left atrium — the only veins in the body transporting oxygen-rich blood. They emerge from the lung hila, superior and inferior on each side, and pierce the pericardium to enter the heart's most posterior chamber. Their cargo leaves the alveoli about 98% saturated — the best blood in the adult body. Clinically these veins matter beyond plumbing: the muscular sleeves where they join the left atrium are the ectopic hotspots that trigger most atrial fibrillation, which is why ablation lines circle their mouths."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "From the lung hila through the mediastinum to the left atrium's posterior wall — the atrium sits deepest in the chest largely because these four veins arrive behind it."
+          },
+          {
+            "k": "Structure",
+            "v": "Two right and two left veins with a short intrapericardial course; common trunks and extra veins are common anatomical variants."
+          },
+          {
+            "k": "Histology",
+            "v": "Thin walls and wide lumens compared with the paired arteries, with cardiac muscle extending from the atrium into the venous walls — the pulmonary vein 'sleeves'."
+          },
+          {
+            "k": "Blood supply",
+            "v": "They carry the oxygenated blood itself; their walls receive small vasa vasorum largely from the bronchial circulation."
+          },
+          {
+            "k": "Innervation",
+            "v": "Autonomic plexuses and ganglia cluster on the atrial sleeves, which is what makes the ostia an arrhythmia factory."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "There are normally four pulmonary veins, not two — a pair per lung; and they carry the most oxygen-rich blood in the adult body, proof that 'vein' describes direction, not content."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Gas Exchange & Transport - Gradient to Hemoglobin (loading oxygen in the alveoli); Cardiac Cycle - the Wiggers Story (left atrial filling); Oxygen Content & Delivery - the Fick Perspective."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Atrial fibrillation usually fires from the pulmonary vein ostia — catheter ablation electrically isolates the veins from the left atrium to cure it.",
+          "Anomalous pulmonary venous return — one or more veins draining to the wrong atrium or vein — causes cyanosis in newborns and needs early surgical repair."
+        ]
+      },
+      "tags": [
+        "pulmonary-circuit",
+        "veins",
+        "lungs",
+        "gas-exchange"
+      ],
+      "relatedIds": [
+        "pulmonary-arteries",
+        "left-atrium",
+        "pulmonary-capillaries",
+        "alveoli",
+        "left-ventricle"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "20.5",
+        "topic": "Circulatory Pathways - The Pulmonary Circuit"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "surfactant",
+      "name": {
+        "en": "Pulmonary surfactant"
+      },
+      "latin": {
+        "en": "Surfactans pulmonale"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The phospholipid-protein film that type II pneumocytes spread over the alveolar lining, cutting surface tension so tiny air sacs do not collapse."
+      },
+      "function": {
+        "en": "Pulmonary surfactant is a mixture of phospholipids (mainly dipalmitoylphosphatidylcholine) and proteins secreted by type II alveolar cells onto the alveolar lining. Water's surface tension would otherwise make the 300-500 million alveoli collapse like wet bubbles — the smaller the sac, the harder the squeeze. Surfactant breaks that rule: as an alveolus shrinks, its surfactant molecules crowd together and cut surface tension even further, stabilizing small sacs next to large ones and dramatically lowering the work of breathing. Production matures around gestational weeks 34-35 — a premature baby without it fights a chest that wants to snap shut with every exhalation."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "A monolayer at the air-liquid interface covering every alveolar surface, secreted by type II pneumocytes from their lamellar bodies."
+          },
+          {
+            "k": "Composition",
+            "v": "About 90% phospholipid (dipalmitoyl phosphatidylcholine is the workhorse) and 10% protein: SP-A and SP-D are immune collectins, SP-B and SP-C are spreading agents."
+          },
+          {
+            "k": "Histology",
+            "v": "Lamellar bodies extrude the film, which reforms as tubular myelin before spreading; type II cells also recycle spent surfactant."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Raw materials arrive across the alveolar-capillary membrane; type II cells run one of the lung's busiest lipid factories."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Surfactant does not 'inflate' alveoli — it prevents their collapse; and it is not a static coat but a turning-over film, one reason lung mechanics shift with breathing pattern."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics - the Bellows (surface tension and compliance); Gas Exchange & Transport - Gradient to Hemoglobin (why collapsed alveoli shunt blood); Altitude & Hypoxia - Climbing the Acclimatisation Curve."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Neonatal respiratory distress syndrome is surfactant deficiency of the premature lung — treated with antenatal steroids to mature production and exogenous surfactant down the tube.",
+          "ARDS in adults floods the film with protein-rich edema — the same physics on a bigger battlefield; prone positioning and low-tidal-volume ventilation protect the compliance that remains."
+        ]
+      },
+      "tags": [
+        "alveoli",
+        "surfactant",
+        "lung-mechanics",
+        "respiratory"
+      ],
+      "relatedIds": [
+        "type-ii-pneumocytes",
+        "alveoli",
+        "type-i-pneumocytes",
+        "respiratory-membrane"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1-22.2",
+        "topic": "The Respiratory Zone and The Lungs - Alveoli and Pulmonary Surfactant"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "alveolar-pore",
+      "name": {
+        "en": "Alveolar pores (of Kohn)"
+      },
+      "latin": {
+        "en": "Pori alveolares"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "Microscopic holes in the alveolar walls — collateral air channels that equalize pressure between neighboring alveoli and let macrophages crawl through."
+      },
+      "function": {
+        "en": "Alveolar pores are tiny holes piercing the interalveolar septa so neighboring alveoli share air. Their first job is housekeeping: with 300-500 million alveoli packed like grapes, pores equalize pressure so small sacs do not overinflate while their neighbors collapse, and they let alveolar macrophages crawl from sac to sac on patrol. When a bronchiole is blocked, pores become the detour: air drifts through the walls from well-ventilated neighbors — a collateral circulation of gas that can keep lung tissue aerated past an obstructed airway, and, in disease, a highway along which bacteria and tumor cells spread."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Interalveolar septa throughout both lungs, typically several pores per wall, complemented by the larger canals of Lambert linking alveoli to respiratory bronchioles."
+          },
+          {
+            "k": "Structure",
+            "v": "Round gaps in the shared septal wall, framed by the septum's connective tissue, with the capillary meshwork of the respiratory membrane detouring around them."
+          },
+          {
+            "k": "Histology",
+            "v": "The epithelium and basement membranes of the two adjoining sacs fuse around each opening, keeping the pore a stable channel rather than a tear."
+          },
+          {
+            "k": "Blood supply",
+            "v": "None of their own — they are holes in tissue fed by the surrounding alveolar capillary plexus."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Pores do not connect alveoli to bronchioles (those are the canals of Lambert) or to the pleural space — they are strictly alveolus-to-alveolus shortcuts."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics - the Bellows (collateral ventilation and compliance); Gas Exchange & Transport - Gradient to Hemoglobin (pores keep shunt low past blocked airways)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In emphysema the pores enlarge and coalesce, merging alveoli into bullae — the grape cluster becomes a few limp balloons with a fraction of the exchange surface.",
+          "Pneumonia spreads partly through these pores, which is why lobar consolidation crosses segmental boundaries.",
+          "Macrophage patrol routes through pores make them the lung's customs corridor: particles that beat the mucociliary escalator meet their defenders here."
+        ]
+      },
+      "tags": [
+        "alveoli",
+        "collateral-ventilation",
+        "histology",
+        "respiratory"
+      ],
+      "relatedIds": [
+        "alveoli",
+        "alveolar-sac",
+        "alveolar-macrophages",
+        "type-ii-pneumocytes",
+        "surfactant"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1-22.2",
+        "topic": "The Respiratory Zone and The Lungs - Alveoli and Alveolar Pores"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "olfactory-epithelium",
+      "name": {
+        "en": "Olfactory epithelium"
+      },
+      "latin": {
+        "en": "Epithelium olfactorium"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "A yellowish patch of nose-lining at the very top of the nasal cavity where millions of nerve cells sniff the air directly — brain tissue pushed out to meet the world."
+      },
+      "function": {
+        "en": "The olfactory epithelium is a specialized strip of mucosa clothing the roof of each nasal cavity, the superior concha and the upper septum. Unlike the ordinary respiratory lining it contains true neurons: bipolar olfactory receptor cells whose dendrites swell into knobs carrying non-motile cilia loaded with odorant receptors, lying in a thin mucus film dissolved with odour molecules. Each receptor neuron expresses one of roughly 400 receptor gene types, and its axon runs straight through the cribriform plate to the olfactory bulb. Sustentacular cells support the neurons, while Bowman's glands keep the mucus film fresh, and basal stem cells replace the whole neuronal population every month or two — one of the nervous system's rare sites of routine adult renewal, and the reason smell can recover after damage."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Roof of the nasal cavity and upper lateral wall (superior concha) plus the facing septum — a region of a few square centimetres in total, tucked above the airflow's main stream so only diffusing odorant molecules reach it."
+          },
+          {
+            "k": "Histology",
+            "v": "Pseudostratified columnar epithelium with three residents: ciliated bipolar olfactory receptor neurons, sustentacular supporting cells and a basal stem-cell layer; beneath it, Bowman's glands secrete the serous film that dissolves odorants."
+          },
+          {
+            "k": "Innervation",
+            "v": "The receptor cells are first-order neurons of cranial nerve I; their unmyelinated axons bundle in the olfactory nerve and cross the cribriform foramina to synapse in the olfactory bulb."
+          },
+          {
+            "k": "Turnover",
+            "v": "Basal cells replace olfactory neurons roughly every 30-60 days; new neurons re-grow axons along existing trails to the bulb, which is why anosmia after chemical injury can partially recover."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "We smell with neurons, not with cilia hairs — the cilia are the receptor-loaded sails, but they belong to nerve cells sitting in the mucosa itself. The patch is also not the whole nose-lining: it occupies only the uppermost cavity."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Chemoreception (receptor-ligand binding and sensory coding); Action Potential (generator currents in receptor neurons); Immune Response (mucosal defence beside the smell patch)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Anosmia — the loss of smell — most often follows viral infections or head trauma that shears the receptor axons at the cribriform plate; boxers and crash victims may lose it permanently.",
+          "Because olfactory neurons regenerate, smell that fades after a cold or chemical exposure can return over weeks to months — a prognosis starkly different from most nerve injuries.",
+          "Diminished smell is an early and underused clue in Parkinson and Alzheimer disease, detectable years before movement or memory symptoms — scratch-and-smell testing is being explored as a screening tool."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "olfaction",
+        "nasal-cavity",
+        "chemoreception",
+        "neurogenesis"
+      ],
+      "relatedIds": [
+        "nasal-cavity",
+        "nasal-conchae",
+        "nasal-septum",
+        "olfactory-bulb"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Nose and Nasal Cavity"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "nasal-vestibule",
+      "name": {
+        "en": "Nasal vestibule"
+      },
+      "latin": {
+        "en": "Vestibulum nasi"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The skin-lined front lobby of each nostril — coarse hairs, oily glands and tough lining that stop big debris before it ever reaches the delicate airways beyond."
+      },
+      "function": {
+        "en": "The nasal vestibule is the slightly widened chamber just inside each nostril, reaching back about a centimetre to the limen nasi, where skin gives way to the respiratory mucosa. It is the only part of the nasal cavity lined not by respiratory epithelium but by stratified squamous epithelium continuous with the outside skin, bearing sebaceous glands, sweat glands and the coarser guard-hairs called vibrissae. Its job is coarse screening: vibrissae snag dust, insects and lint at the door, while the tough lining tolerates the drying, scratching and nose-picking to which the entrance is subjected. Just behind it lies Kiesselbach's area on the anterior septum, the commonest source of nosebleeds, fed by an anastomotic plexus of four arteries."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Inside each nostril from the nare back to the limen nasi — the ridge where the vestibule's skin lining meets the pseudostratified respiratory mucosa at the entrance of the proper nasal cavity."
+          },
+          {
+            "k": "Structure",
+            "v": "Dilated chamber walled by alar cartilage; the medial wall is the mobile septal cartilage covered in skin, which is why the vestibule can flare with breathing and collapse with vigorous sniffing."
+          },
+          {
+            "k": "Histology",
+            "v": "Stratified squamous keratinized epithelium with hair follicles (vibrissae), sebaceous and sweat glands — skin, in every histological sense."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Branches of the facial and ophthalmic arteries, including the septal contributions to Kiesselbach's plexus just posterior to the vestibule on Little's area of the septum."
+          },
+          {
+            "k": "Innervation",
+            "v": "Trigeminal nerve — the external nasal branch of the anterior ethmoidal nerve (V1) and nasal branches of the infraorbital nerve (V2); the vestibule is exquisitely touch-sensitive compared with the cavity behind it."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Vestibular hairs are not the nose's main filter — the real conditioning work happens behind them on the conchae's mucus blanket; the vestibule is only the bouncer at the door."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Chemoreception (sniffing drives airflow across the olfactory roof); Immune Response (the vestibule as the first microbial barrier of the airway)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Nasal vestibulitis — painful crusting and folliculitis, usually from nose-picking or aggressive wiping — matters because infections here drain through valveless facial veins toward the cavernous sinus, the classic danger-triangle warning.",
+          "Ninety percent of nosebleeds start at Kiesselbach's plexus just behind the vestibule; pinching the soft alae shut for ten minutes directly compresses it, which is why the instruction works.",
+          "Cocaine sniffing erodes first the vestibule's lining and then the septal cartilage behind it — a perforated septum is the endpoint of chronic local vasoconstriction and ischemia."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "nasal-cavity",
+        "airway-defence",
+        "nosebleed"
+      ],
+      "relatedIds": [
+        "nasal-cavity",
+        "nasal-septum",
+        "nasal-conchae",
+        "pharynx"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Nose and Nasal Cavity"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pharyngeal-tonsil",
+      "name": {
+        "en": "Pharyngeal tonsil (adenoid)"
+      },
+      "latin": {
+        "en": "Tonsilla pharyngea"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "A single mound of lymphoid tissue on the roof of the nasopharynx — the adenoid — sampling every breath and swallowing bolus that passes the back of the nose."
+      },
+      "function": {
+        "en": "The pharyngeal tonsil is a soft, lobulated mass of lymphoid reticular tissue plastered against the roof and posterior wall of the nasopharynx, right where the nasal airway empties into the throat. Unlike the palatine tonsils it is a single unpaired structure covered by a ciliated epithelium thrown into folds, which traps inhaled pathogens and presents them to its dense lymphocyte population. It is a founding member of Waldeyer's ring — the tonsillar collar guarding the entrance to both airway and gut — and its size runs on a childhood timetable: prominent in early childhood and gradually regressing after puberty as the immune system's memory takes over the watch. Its neighbours explain its mischief: the Eustachian tube opens beside it, and the choanae lie just in front."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Roof and posterior wall of the nasopharynx, behind the choanae and above the soft palate's resting position — midline, unlike the paired palatine tonsils below it."
+          },
+          {
+            "k": "Structure",
+            "v": "Lobulated lymphoid tissue without a crypt system like the palatine tonsils; its surface folds form pits that trap inhaled material; no distinct capsule, which makes complete surgical removal harder."
+          },
+          {
+            "k": "Histology",
+            "v": "Lymphoid follicles with germinal centres under a pseudostratified ciliated epithelium with goblet cells — an unusual covering for a tonsil, matched to its airway rather than gut location."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Branches of the ascending pharyngeal and maxillary arteries, with tonsillar twigs; venous drainage to the pharyngeal plexus — a consideration for the uncommon but real post-adenoidectomy bleed."
+          },
+          {
+            "k": "Development",
+            "v": "Physiologically largest between early childhood and school age, regressing through adolescence; when it swells beyond its doorway the result is the blocked-nose child who breathes through the mouth."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The adenoid is not a disease — it is one of several tonsils; adenoid hypertrophy is normal immune growth in a small child, pathological only when it blocks breathing or the Eustachian tubes."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Immune Response (mucosa-associated lymphoid sampling); Hearing Cochlea (Eustachian tube obstruction and middle-ear fluid)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Adenoid hypertrophy in small children produces the classic picture of mouth breathing, snoring, open-mouth facies and interrupted sleep — and when it presses the nearby Eustachian tube cushions, persistent glue ear follows.",
+          "Adenoidectomy — often with tonsillectomy or tube insertion — relieves obstruction; the absence of a true capsule means residual tissue can regrow, especially in very young children.",
+          "An unrelenting unilateral nasal blockage with bleeding in an adult is NOT simple adenoid enlargement — it demands biopsy to rule out nasopharyngeal carcinoma, which arises in this exact niche."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "lymphoid",
+        "nasopharynx",
+        "adenoid",
+        "waldeyer-ring"
+      ],
+      "relatedIds": [
+        "pharynx",
+        "nasal-cavity",
+        "tonsils"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - Pharynx"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "carina",
+      "name": {
+        "en": "Carina of the trachea"
+      },
+      "latin": {
+        "en": "Carina tracheae"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The keel-shaped ridge where the trachea splits into the two main bronchi — the most cough-sensitive spot in the airway and the bronchoscopist's halfway landmark."
+      },
+      "function": {
+        "en": "The carina is a sharp, saddle-shaped ridge projecting into the airway at the tracheal bifurcation, formed where the last tracheal cartilage broadens and divides. Its mucosa carries the densest concentration of rapidly-irritant receptors in the respiratory tree: touch it and the vagal reflex fires a violent, protective cough — the airway's alarm button. It sits near the sternal angle, roughly at the fourth to fifth thoracic vertebra, splitting airflow into a right main bronchus that is wider, shorter and more vertical, and a left one that must duck beneath the aortic arch. The carina is also a mobile signpost: masses in the mediastinum — enlarged left atrium or subcarinal nodes — push it out of line long before they produce much else."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Posterior to the manubriosternal junction at about T4-T5, anterior to the oesophagus; the subcarinal space below it holds lymph node station 7, a standard staging target."
+          },
+          {
+            "k": "Structure",
+            "v": "The last tracheal cartilage ring is broader than the rest and bifurcates to form the keel; the ridge's mucosa overlies dense nervous plexus tissue of vagal afferents."
+          },
+          {
+            "k": "Histology",
+            "v": "Pseudostratified ciliated columnar epithelium with goblet cells — the same respiratory lining as the trachea, but with a uniquely high density of irritant receptors beneath it."
+          },
+          {
+            "k": "Innervation",
+            "v": "Vagus nerve afferents carry the cough reflex from here; stimulation produces the most forceful cough in the entire airway — the reason bronchoscopists anaesthetize it with topical lidocaine."
+          },
+          {
+            "k": "Relations",
+            "v": "Above lie the aortic arch and its crossing of the left main bronchus; behind is the oesophagus; below, the subcarinal lymph nodes; the right pulmonary artery crosses beneath the bifurcation."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The carina is not a valve — it simply divides flow. Aspirated objects prefer the right bronchus because it is wider and more vertical, not because the carina somehow directs them there."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics (airway branching and resistance); Immune Response (mucociliary escalator converging at the bifurcation)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "An inhaled peanut or bead reliably lodges first in the right main bronchus — wider, shorter, straighter — producing a one-sided wheeze and hyperinflation; the carina is the bronchoscopic fork where the hunt begins.",
+          "A widened, splayed or deviated carina on chest X-ray or bronchoscopy signals subcarinal disease — usually node metastases from lung cancer or an enlarging left atrium pressing from above.",
+          "Carinal tumours are among the most challenging in thoracic surgery: resecting the bifurcation and re-implanting both main bronchi (sleeve carinal resection) is reserved for fit patients in expert centres."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "trachea",
+        "bronchi",
+        "cough-reflex",
+        "landmark"
+      ],
+      "relatedIds": [
+        "trachea",
+        "bronchi",
+        "lobar-bronchi",
+        "segmental-bronchi"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - Bronchial Tree"
+      },
+      "partOf": "trachea",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "segmental-bronchi",
+      "name": {
+        "en": "Segmental bronchi (tertiary bronchi)"
+      },
+      "latin": {
+        "en": "Bronchi segmentales"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Third-generation bronchi, each the private airway of one bronchopulmonary segment — a wedge of lung with its own artery, its own walls and its own surgical identity."
+      },
+      "function": {
+        "en": "Beyond the lobar bronchi, the airway tree branches again into the segmental bronchi — about ten per lung, with the left usually carrying eight to ten because some segments share a bronchus. Each segmental bronchus ventilates one bronchopulmonary segment: a pyramid-shaped wedge of lung with its apex aimed at the hilum, walled off from its neighbours by connective-tissue septa and supplied by its own segmental branch of the pulmonary artery. This modular design is the anatomical basis of precision lung surgery — a surgeon can remove a diseased segment along its boundaries and leave the rest of the lobe working. From this generation onward the cartilage support changes from rings to irregular plates embedded in the wall, and smooth muscle gains a say in airway calibre — the layer that seizes in asthma."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Third generation of the bronchial tree, within the lung substance, each entering the centre of its segment — named wedges such as apical, posterior, anterior (upper lobes) and medial basal, anterior basal, lateral basal, posterior basal (lower lobes)."
+          },
+          {
+            "k": "Structure",
+            "v": "Each bronchus travels with a segmental pulmonary artery branch and drains via segmental veins running in the septa; the segment is thus a self-contained compartment of lung."
+          },
+          {
+            "k": "Histology",
+            "v": "Respiratory epithelium — pseudostratified ciliated columnar with goblet cells — over cartilage plates (no longer C-rings), with a spiralling smooth-muscle layer and submucosal glands decreasing with each generation."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Bronchial arteries from the descending aorta supply the bronchial walls themselves, while the accompanying segmental pulmonary artery carries the blood to be oxygenated."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Segments are not lobes — each lobe contains several; and their boundaries are real connective-tissue planes, which is why segmentectomy, not just lobectomy, is technically possible."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics (small-airway resistance); Gas Exchange Transport (ventilation-perfusion matching by segment); Immune Response (retained secretions and segmental pneumonia)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Segmentectomy — removing one anatomical wedge along its septal boundaries — spares lung tissue in early lung cancer, metastases and tuberculosis, trading a smaller margin for better postoperative lung function.",
+          "Each segment drains best in its own posture: chest physiotherapists tip patients into positions named for the affected segment so gravity pulls secretions toward the segmental bronchus and out.",
+          "A mucus plug or inhaled object in a segmental bronchus seals its whole segment — the X-ray shows a wedge-shaped atelectasis with the segment's own borders, one of the most satisfying pattern-diagnoses in radiology."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "bronchi",
+        "bronchopulmonary-segment",
+        "airway-tree"
+      ],
+      "relatedIds": [
+        "bronchi",
+        "lobar-bronchi",
+        "bronchioles",
+        "lungs",
+        "carina"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - Bronchial Tree"
+      },
+      "partOf": "bronchi",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pulmonary-hilum",
+      "name": {
+        "en": "Pulmonary hilum (root of lung)"
+      },
+      "latin": {
+        "en": "Hilum pulmonis"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The concave doorway on each lung's medial face where the main bronchus, pulmonary artery, two pulmonary veins, lymphatics and nerves enter and leave together."
+      },
+      "function": {
+        "en": "The pulmonary hilum is the wedge-shaped depression on the mediastinal surface of each lung where everything the lung needs travels in and out: a main bronchus with its bronchial vessels, a pulmonary artery bringing venous blood to be oxygenated, two pulmonary veins carrying it back oxygenated, plus lymphatics and the autonomic pulmonary plexus. The packing order is remarkably constant — veins lowest and most anterior, bronchus most posterior, artery between — with one signature difference: on the right, the upper lobe bronchus rides above the artery (the eparterial bronchus), while on the left the artery is the topmost structure. The two layers of pleura hug the hilum and hang below it as the pulmonary ligament, a double fold that gives the vessels a little slack for the heart's motion."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Mediastinal (medial) surface of each lung, spanning roughly T5-T7 in front of the vertebral column, level with the cardiac notch's shadow on the left."
+          },
+          {
+            "k": "Structure",
+            "v": "Right hilum: upper lobe bronchus above the pulmonary artery, main bronchus and artery between, two veins lowest; left hilum: pulmonary artery is the roof, bronchus and veins below — veins always anterior and inferior, bronchus always posterior."
+          },
+          {
+            "k": "Contents",
+            "v": "Main (primary) bronchus, pulmonary artery, superior and inferior pulmonary veins, bronchial arteries and veins, anterior and posterior pulmonary nerve plexuses, and hilar (N1) lymph nodes."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Bronchial arteries from the descending aorta (usually one right, two left) feed the bronchi and hilar connective tissue; pulmonary veins cross the hilum in the pericardial sleeve."
+          },
+          {
+            "k": "Relations",
+            "v": "The phrenic nerve and pericardium pass in front of each hilum, the vagus nerve behind — the surgeon's midline between them; on the left the aortic arch arches over, on the right the azygos vein hooks over the hilum."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The hilum is not a hole in the lung — it is a compact bundle in a pleural sleeve; and its contents differ side-to-side, which is why 'the bronchus is posteriormost' is true on both sides but 'the artery is on top' is true only on the left."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Gas Exchange Transport (the plumbing junction of the pulmonary circuit); Respiratory Mechanics (lymphatic and nerve traffic at the root)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Bulky, sausage-shaped hila on a chest X-ray mean enlarged hilar nodes — sarcoidosis, tuberculosis, lymphoma or lung cancer top the differential list.",
+          "Lung cancer staging hinges on the hilum: N1 disease (hilar nodes) may still be surgical, while subcarinal spread changes the operation — which is why bronchoscopy with EBUS samples station 7 below the carina.",
+          "A penetrating wound through the hilum is among the deadliest chest injuries — the short pulmonary vessels lie in a bare pleural sleeve, so they bleed into the chest within minutes and clamp times are measured in seconds."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "lungs",
+        "hilum",
+        "bronchi",
+        "pulmonary-vessels"
+      ],
+      "relatedIds": [
+        "lungs",
+        "bronchi",
+        "pulmonary-arteries",
+        "pulmonary-veins"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.2",
+        "topic": "The Lungs"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "cardiac-notch",
+      "name": {
+        "en": "Cardiac notch of the left lung"
+      },
+      "latin": {
+        "en": "Incisura cardiaca pulmonis sinistri"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The concave cutout on the left lung's front border where the pericardium and heart press through — the bare window of chest wall where a stethoscope hears the heart best."
+      },
+      "function": {
+        "en": "The cardiac notch is the crescentic indentation carved into the anterior border of the left lung between roughly the fourth and sixth costal cartilages, where the pericardium-covered heart bulges forward against the chest wall. Because the heart leans left, the left lung is trimmed back for it — one reason the left lung is narrower than the right, which makes do with a liver pushing from below. Below the notch the lung's anterior border dangles as the lingula, a tongue of lower-lobe tissue that curls beneath the cardiac window, the developmental cousin of the right middle lobe. The notch is thus a working compromise: the lung keeps its surface area by wrapping around the heart, while the heart gets an unobstructed — and unventilated — piece of the examiner's chest."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Anterior border of the left lung, deep to the 4th to 6th costal cartilages just lateral to the sternum's left edge; the notch's floor is the pericardium over the right ventricle."
+          },
+          {
+            "k": "Structure",
+            "v": "A concavity of the lung's costomediastinal surface; its lower edge continues as the lingula of the left lower lobe, which projects below and in front like a tongue."
+          },
+          {
+            "k": "Relations",
+            "v": "Immediately deep to the notch lie pericardium and the right ventricle — the reason the apex beat is palpable at the left fifth intercostal space, midclavicular line."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The notch itself is absence of lung; the bordering lung is served by the left upper and lower lobe bronchial and pulmonary branches."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The right lung also contacts the heart but has no comparable notch — the heart's mass is leftward; and the notch is not the cardiac impression, which is the broader hollow on the lung's medial surface behind it."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Cardiac Cycle - the Wiggers Story (apex beat and auscultation windows); Respiratory Mechanics (why breath sounds are quieter over the heart)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A needle or knife entering the left chest at the fourth or fifth intercostal space near the sternum strikes the ventricle itself — through the cardiac notch the lung gives no protective interposition — which is why that spot is chosen for pericardiocentesis and feared in stab wounds.",
+          "The apex beat is felt at the left fifth intercostal space midclavicular line precisely where the cardiac notch leaves the heart bare; displacement of that impulse maps ventricular enlargement.",
+          "Auscultation's magic spots — aortic and pulmonary valves at the sternal border, apex at the midclavicular line — all live around the notch, where lung does not muffle the heart sounds."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "lungs",
+        "left-lung",
+        "surface-anatomy",
+        "heart"
+      ],
+      "relatedIds": [
+        "lungs",
+        "left-upper-lobe",
+        "left-lower-lobe",
+        "pericardium",
+        "diaphragm"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.2",
+        "topic": "The Lungs"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "costodiaphragmatic-recess",
+      "name": {
+        "en": "Costodiaphragmatic recess"
+      },
+      "latin": {
+        "en": "Recessus costodiaphragmaticus"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The deep pleural pocket where rib-lining meets diaphragm-lining pleura — lung never reaches it in quiet breathing, so it is both the lung's breathing reserve and the cellar where fluid collects."
+      },
+      "function": {
+        "en": "At the bottom of each pleural cavity the costal pleura turns sharply inward to become the diaphragmatic pleura, and the fold between them forms the costodiaphragmatic recess — the lowest point of the pleural space. In quiet breathing the lung's base stops roughly two rib-heights short of the recess's floor, leaving a potential space that only a deep breath unfolds; on full inspiration the lung edge slides down into it and the recess all but vanishes. Its geometry makes it the great collecting basin of the chest: gravity drags any free fluid, blood or pus to its floor, and the sharp pleural reflection at the costophrenic angle is the first thing to blur on an X-ray when effusion begins. The recess also dips lower than the lung over the liver and spleen — protection and peril at once, since a needle placed too low punches abdominal organs."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "The gutter between the diaphragm's dome and the lower chest wall, deepest posteriorly and laterally; parietal pleura extends down to about the 8th rib at the midclavicular line, the 10th at the midaxillary and the 12th posteriorly — the lung edge runs about two ribs higher."
+          },
+          {
+            "k": "Structure",
+            "v": "A slit of the pleural cavity, its walls being costal and diaphragmatic parietal pleura with a mere film of pleural fluid between; normally only a few millilitres of fluid occupy the entire pleural space."
+          },
+          {
+            "k": "Function",
+            "v": "Reserve volume for the lung's descent on deep inspiration; drainage sump for gravity-dependent fluid; the phrenic nerve's pleural floor means basal pleurisy refers pain to the shoulder tip."
+          },
+          {
+            "k": "Relations",
+            "v": "Across the diaphragm below the right recess lies the liver, below the left the spleen and stomach — structures famously at risk from low-placed chest needles and chest tubes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The recess is not a fixed empty room — in expiration the two pleural surfaces are in contact, and it is re-created as the lung retracts downward; only pathology fills it substantially."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics (transpulmonary pressure and lung descent); Wound Healing (pleural fluid dynamics); Immune Response (empyema as infected effusion)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pleural effusion first blunts the costophrenic angle — the sharp recess silhouette — needing roughly 200 mL to show on a frontal film, while as little as 50 mL can be seen on a lateral decubitus view.",
+          "Thoracentesis taps the recess through the 8th to 10th intercostal spaces posteriorly, always over the top of the lower rib to dodge its neurovascular bundle, and never so low as to hit liver or spleen.",
+          "A chest tube for effusion or haemothorax is aimed at the recess — typically the 5th intercostal space midaxillary line — so the tube's eyelets sit in the lowest dependent pocket of the pleural space."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "pleura",
+        "pleural-effusion",
+        "thoracentesis"
+      ],
+      "relatedIds": [
+        "pleura",
+        "parietal-pleura",
+        "visceral-pleura",
+        "pleural-cavity",
+        "diaphragm"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.2",
+        "topic": "The Lungs"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "intrinsic-laryngeal-muscles",
+      "name": {
+        "en": "Intrinsic laryngeal muscles"
+      },
+      "latin": {
+        "en": "Musculi intrinsics laryngis"
+      },
+      "region": "neck",
+      "layer": 2,
+      "paired": true,
+      "summary": {
+        "en": "The small muscles inside the voice box that part the folds to breathe, slam them shut to cough and protect, and fine-tune their tension for speech — one opens, several close, two tune."
+      },
+      "function": {
+        "en": "The intrinsic laryngeal muscles are the rigging that works the vocal folds from inside the larynx. The single most important member is the posterior cricoarytenoid — the only abductor — which swings the arytenoid cartilages apart to open the glottis for every breath; the lateral cricoarytenoids and the transverse arytenoid counter them, pulling the folds to the midline for phonation, coughing and the protective Valsalva closure. The thyroarytenoid shortens and bulks the fold for a lower, softer voice, while the cricothyroid — technically sitting on the outside but functionally intrinsic — rocks the thyroid ring forward on the cricoid, stretching and thinning the folds to raise pitch. All are commanded by the recurrent laryngeal nerve except the cricothyroid, which the external branch of the superior laryngeal nerve supplies — a wiring split with unmistakable clinical signatures."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Within and upon the laryngeal cartilage frame from hyoid to cricoid: posterior cricoarytenoid on the back of the cricoid lamina, lateral cricoarytenoid and thyroarytenoid on the sides, transverse arytenoid bridging the arytenoids' backs, cricothyroid on the anterolateral front."
+          },
+          {
+            "k": "Structure",
+            "v": "Paired striated muscles (except the unpaired transverse arytenoid) acting on the cricoarytenoid synovial joint; tiny adjusters moving cartilages millimetres to change fold position and tension."
+          },
+          {
+            "k": "Innervation",
+            "v": "Recurrent laryngeal nerve (CN X) for all of them except the cricothyroid, which receives the external branch of the superior laryngeal nerve — so a recurrent nerve injury spares pitch-raising but not closure, and vice versa."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Superior and inferior laryngeal arteries (branches of the superior and inferior thyroid arteries) anastomose along the larynx, feeding these small muscles richly for their constant work."
+          },
+          {
+            "k": "Function",
+            "v": "Abduction for breathing (posterior cricoarytenoid), adduction for phonation, cough and swallow protection (lateral cricoarytenoid, transverse arytenoid, thyroarytenoid), tension for pitch (cricothyroid, thyroarytenoid)."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "There is only ONE abductor: bilateral recurrent nerve damage leaves the folds near the midline with good voice but a threatened airway, while a unilateral palsy gives a weak, breathy voice with adequate breathing — the paradox that catches students."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics (glottic aperture and airway resistance); Hearing Cochlea (source-filter coupling of voice); Action Potential (nerve supply and palsy patterns)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Thyroid surgery's feared complication is recurrent laryngeal injury: unilateral damage gives a breathy voice that may compensate, while bilateral damage folds the cords to the midline — a patient who speaks clearly but is strangling quietly, a true airway emergency.",
+          "External superior laryngeal nerve palsy silences only the cricothyroid — the voice loses its top octave and sounds monotone, a subtle loss easily missed after anterior neck surgery.",
+          "Laryngospasm is the adductors' reflex overdrive — the folds snap shut after water, vomit or extubation; the anaesthetist breaks it with oxygen under positive pressure and Larson's maneuver, firm backward pressure on the laryngeal prominence."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "larynx",
+        "muscles",
+        "vocal-folds",
+        "phonation"
+      ],
+      "relatedIds": [
+        "larynx",
+        "vocal-folds",
+        "arytenoid-cartilage",
+        "glottis",
+        "epiglottis"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Larynx"
+      },
+      "partOf": "larynx",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "cricothyroid-membrane",
+      "name": {
+        "en": "Cricothyroid membrane"
+      },
+      "latin": {
+        "en": "Membrana cricothyroidea"
+      },
+      "region": "neck",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The elastic sheet between the cricoid ring and the thyroid shield — thin, superficial and free of major vessels, and therefore the door for the emergency surgical airway."
+      },
+      "function": {
+        "en": "The cricothyroid membrane is a triangular sheet of yellow elastic tissue spanning the gap between the arch of the cricoid cartilage below and the thyroid cartilage above, with its free upper edges thickening into the vocal ligaments inside the vocal folds. Clinically it is the larynx's front door: the only spot on the airway where no cartilage, no major vessel and no muscle lies between skin and airway. Palpated in the neck it is the soft dip just below the Adam's apple's lower edge, and it marks the exact entry point for a cricothyrotomy — the rescue procedure performed in the seconds when a patient can neither be intubated nor oxygenated. Deep to the membrane the vocal folds lie barely more than a centimetre above; the entrance must therefore be made low and angled slightly downward to stay below them."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Anterior midline of the neck at the level of roughly C6, between the lower border of the thyroid cartilage and the arch of the cricoid; subcutaneous, usually no more than a centimetre or two beneath the skin in an adult."
+          },
+          {
+            "k": "Structure",
+            "v": "A cone of elastic membrane whose anterior midline thickens into the median cricothyroid ligament; its upper free margin is the vocal ligament, the skeleton of the true vocal fold."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Small cricothyroid branches of the superior thyroid arteries cross the upper membrane and anastomose in the midline — placed precisely where a high cricothyrotomy might nick them."
+          },
+          {
+            "k": "Innervation",
+            "v": "The overlying skin is supplied by the transverse cervical cutaneous nerves; the membrane itself is continuous with laryngeal mucosa whose sensation runs with the internal laryngeal nerve."
+          },
+          {
+            "k": "Relations",
+            "v": "Cricothyroid muscle lies just lateral on each side; the vocal folds lie about 1 cm above the membrane's upper border; the isthmus of the thyroid gland sits lower, over the second to fourth tracheal rings."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The membrane is not the gap between vocal cords — the cords attach to its upper edge; and an emergency airway through it is a bridge to a formal airway, not a destination: it is small, and within 30 minutes to hours a definitive tracheostomy or intubation must follow."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Respiratory Mechanics (upper-airway obstruction and work of breathing); Acid-Base Balance (airway emergency and respiratory acidosis)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cricothyrotomy — a horizontal stab through the membrane, dilated and tubed — is the final move of the cannot-intubate-cannot-oxygenate algorithm; landmarking the dip below the thyroid cartilage takes seconds, which is the whole point.",
+          "In children under about eight to ten years the larynx is conical, the membrane tiny and the cricoid the narrowest point — cricothyrotomy is avoided in favour of needle jet ventilation, since scarred subglottis in a child is a lifelong stenosis.",
+          "Bleeding during cricothyrotomy almost always comes from the cricothyroid arteries anastomosing across the membrane's upper edge — staying in the lower half of the membrane keeps the corridor bloodless."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "larynx",
+        "emergency-airway",
+        "cricothyrotomy",
+        "neck"
+      ],
+      "relatedIds": [
+        "cricoid-cartilage",
+        "thyroid-cartilage",
+        "larynx",
+        "vocal-folds",
+        "trachea"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Larynx"
+      },
+      "partOf": "larynx",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "olfactory-bulb",
+      "name": {
+        "en": "Olfactory bulb"
+      },
+      "latin": {
+        "en": "Bulbus olfactorius"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "A finger-sized relay of brain resting on the cribriform plate, where all smell fibres synapse — smell's only waystation en route to cortex, and one that rewires itself for life."
+      },
+      "function": {
+        "en": "The olfactory bulb is a forebrain outpost lying like a spindle on top of each side of the cribriform plate, above the nasal cavity's roof. Every olfactory receptor axon from the nose below pierces the plate and ends here in a glomerulus — a ball of synapses where all fibres carrying the same receptor type converge onto the same mitral cells. That convergence is the first act of smell coding: millions of receptor cells compressed into a spatial map of which receptor families fired. Mitral cell axons stream back along the olfactory tract to the piriform cortex, amygdala and entorhinal area, reaching cortex without a thalamic stopover — unique among the senses, and one reason odours hit emotion and memory with such unfiltered force. The bulb also keeps renewing its inputs: receptor neurons die and are replaced lifelong, their axons finding their correct glomeruli again."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "On the orbital surface of each frontal lobe's underside, straddling the cribriform plate of the ethmoid bone; the olfactory tract trails it back to the brain's underside."
+          },
+          {
+            "k": "Structure",
+            "v": "Layered relay: olfactory nerve fibres enter from below, synapse in thousands of glomeruli per bulb, and mitral and tufted cells carry the output; periglomerular and granule cells sharpen the signal by lateral inhibition."
+          },
+          {
+            "k": "Innervation",
+            "v": "It is itself nervous tissue — cranial nerve I's relay; its output fibres form the olfactory tract, which terminates in the primary olfactory (piriform) cortex, amygdala and entorhinal cortex without a thalamic stopover."
+          },
+          {
+            "k": "Development",
+            "v": "An evagination of the telencephalon; its lifelong acceptance of newly-born receptor-neuron axons from the epithelium makes it a classic model of adult neuroplasticity and axon guidance."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The bulb is not a sensory ganglion like those of other cranial nerves — it is brain cortex-adjacent tissue; and smell is not routed through the thalamus on its first pass, which distinguishes it from every other special sense."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Chemoreception (glomerular mapping of receptor types); Synaptic Transmission (lateral inhibition in the bulb); Sleep Circadian (smell's dormancy during sleep)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A frontal blow can shear the olfactory filaments at the cribriform plate, avulsing them from the bulb — post-traumatic anosmia is often permanent because the scarred foramina block regrowing axons.",
+          "A cribriform plate fracture leaks cerebrospinal fluid into the nose (clear rhinorrhoea) and opens a two-way street for meningitis; the bulb sits directly on the broken roof.",
+          "Olfactory loss can be the earliest flag of Parkinson and Alzheimer disease — measurable on scratch-and-smell cards years before other symptoms — making simple smell testing a surprisingly powerful screening question."
+        ]
+      },
+      "tags": [
+        "respiratory",
+        "olfaction",
+        "cranial-nerve-i",
+        "neuroplasticity",
+        "smell"
+      ],
+      "relatedIds": [
+        "olfactory-epithelium",
+        "cn-i-olfactory",
+        "nasal-cavity",
+        "nasal-septum"
+      ],
+      "diagram": "respiratory-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "22.1",
+        "topic": "Organs and Structures of the Respiratory System - The Nose and Nasal Cavity"
+      },
+      "reviewStatus": "generated"
+    }
+  ]
+}

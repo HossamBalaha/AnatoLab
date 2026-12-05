@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" role="img" aria-labelledby="t d" class="al-diagram">
+<title id="t">Circulation — dual pump, one loop</title>
+<desc id="d">Circulation — dual pump, one loop</desc>
+<style>
+  .al-bg { fill: none; }
+  .al-soft { fill: var(--al-diag-soft, #ece7db); }
+  .al-line { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .al-thin { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 3 4; }
+  .al-ink { fill: var(--al-diag-ink, #3a423b); }
+  .al-mut { fill: var(--al-diag-muted, #8b958c); }
+  .al-cap { font: 600 9px var(--font-sans, system-ui); fill: var(--al-diag-muted, #8b958c); letter-spacing: 0.06em; }
+  [data-struct] { fill: var(--al-diag-struct, #cfe8e4); stroke: var(--al-diag-struct-line, #0e8f86); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+  [data-struct]:hover { fill: var(--al-diag-struct-hot, #a8ddd6); }
+  .al-a { fill: var(--al-diag-art, #e2b3ad); stroke: var(--al-diag-art-line, #c25b52); }
+  .al-v { fill: var(--al-diag-ven, #b9c4e4); stroke: var(--al-diag-ven-line, #5a77c9); }
+  .al-bone { fill: var(--al-diag-bone, #f0e9d8); stroke: var(--al-diag-bone-line, #c9bfa5); }
+  .al-mus { fill: var(--al-diag-mus, #e7c1bb); stroke: var(--al-diag-mus-line, #c25b52); }
+  .al-ner { fill: var(--al-diag-ner, #f2e3b8); stroke: var(--al-diag-ner-line, #c1a23a); }
+  .al-org { fill: var(--al-diag-org, #ecd7d2); stroke: var(--al-diag-org-line, #b97a72); }
+  .al-lung { fill: var(--al-diag-lung, #f3d9dd); stroke: var(--al-diag-lung-line, #d69aa4); }
+  .al-liv { fill: var(--al-diag-liv, #d9b8a9); stroke: var(--al-diag-liv-line, #a6765f); }
+  .al-bra { fill: var(--al-diag-bra, #ecd9c9); stroke: var(--al-diag-bra-line, #b98d73); }
+</style>
+<text x="14" y="18" class="al-cap" text-anchor="start">ONE LOOP, TWO CIRCUITS — FOLLOW THE NUMBERS</text><g data-struct="body" role="button" aria-label="Body — systemic capillary beds" tabindex="0"><g ><ellipse cx="30" cy="96" rx="20" ry="30" class="al-soft" /><text x="18" y="96" class="" text-anchor="start">BODY</text><text x="18" y="108" class="" text-anchor="start">(systemic)</text></g></g><g data-struct="svc-in" role="button" aria-label="Venous return — SVC + IVC into the right atrium" tabindex="0"><path d="M52 80 C64 70, 76 66, 88 64" class="al-v" stroke-width="2.4"/></g><g data-struct="ra" role="button" aria-label="Right atrium — deoxygenated" tabindex="0"><path d="M 84 54 C 94.88 54, 108.4 46.32, 118 54 C 127.6 61.68, 123.6 70.32, 114 78 C 104.4 85.68, 96.32 78, 88 78 Z Z" class="" /></g><g data-struct="rv" role="button" aria-label="Right ventricle — pumps to the lungs" tabindex="0"><path d="M 88 78 C 96.32 78, 106.96 69.04, 114 78 C 121.04 86.96, 117.04 97.04, 110 106 C 102.96 114.96, 97.76 106, 92 106 Z Z" class="" /></g><g data-struct="pa-out" role="button" aria-label="Pulmonary trunk — to the lungs" tabindex="0"><path d="M100 106 C104 118, 96 128, 88 138" class="al-a" stroke-width="2.4"/></g><g data-struct="lungs-gas" role="button" aria-label="Lungs — O2 in, CO2 out" tabindex="0"><g ><ellipse cx="80" cy="156" rx="24" ry="20" class="al-lung" /><text x="66" y="158" class="" text-anchor="start">LUNGS</text><text x="66" y="170" class="" text-anchor="start">(gas exchange)</text></g></g><g data-struct="pv-in" role="button" aria-label="Pulmonary veins — oxygenated back to the heart" tabindex="0"><path d="M104 152 C112 144, 120 132, 124 118" class="al-v" stroke-width="2.4"/></g><g data-struct="la" role="button" aria-label="Left atrium — the only veins carrying red blood" tabindex="0"><path d="M 118 88 C 128.24 88, 141.04 80.32, 150 88 C 158.96 95.68, 154.96 104.32, 146 112 C 137.04 119.68, 129.68 112, 122 112 Z Z" class="" /></g><g data-struct="lv" role="button" aria-label="Left ventricle — the systemic pump" tabindex="0"><path d="M 122 112 C 129.68 112, 139.6 103.04, 146 112 C 152.4 120.96, 149.04 131.04, 142 140 C 134.96 148.96, 129.76 140, 124 140 Z Z" class="" /></g><g data-struct="aorta-out" role="button" aria-label="Aorta — to the body" tabindex="0"><path d="M134 140 C140 152, 148 160, 158 166" class="al-a" stroke-width="2.4"/></g><text x="150" y="60" class="al-cap" text-anchor="start">Right side = pump #1 (low pressure)</text><text x="150" y="84" class="al-cap" text-anchor="start">Left side = pump #2 (high pressure)</text><text x="150" y="108" class="al-cap" text-anchor="start">They beat as ONE muscle.</text>
+</svg>

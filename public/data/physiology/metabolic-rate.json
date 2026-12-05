@@ -1,0 +1,886 @@
+{
+ "topic": "metabolic-rate",
+ "title": {
+  "en": "Metabolic Rate — The Body's Furnace"
+ },
+ "system": "overview",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "digestion-path-diagram",
+ "summary": {
+  "en": "You are a 100-watt appliance at rest — roughly 70 kcal every hour for a 70-kg body — and every dial from thyroid tone to after-dinner digestion moves the needle. Scale it with Kleiber's three-quarter power, feed it through the Weir equation, and you can read anyone's daily energy bill straight off their breath. Set mass, activity, thyroid and meal thermogenesis, and audit the furnace."
+ },
+ "objectives": {
+  "en": [
+   "Estimate BMR with Kleiber's 70 × W^0.75 rule and in kcal/h.",
+   "Assemble TDEE from BMR, activity factor and the thermic effect of food.",
+   "Explain RQ and the Weir equation from gas exchange."
+  ]
+ },
+ "params": [
+  {
+   "id": "body-mass",
+   "label": {
+    "en": "Body mass"
+   },
+   "unit": "kg",
+   "min": 40,
+   "max": 140,
+   "step": 5,
+   "default": 70,
+   "normal": [
+    50,
+    90
+   ]
+  },
+  {
+   "id": "activity-factor",
+   "label": {
+    "en": "Activity factor"
+   },
+   "unit": "×",
+   "min": 1.1,
+   "max": 2.2,
+   "step": 0.05,
+   "default": 1.55,
+   "normal": [
+    1.2,
+    1.9
+   ]
+  },
+  {
+   "id": "thyroid-status",
+   "label": {
+    "en": "Thyroid status"
+   },
+   "unit": "×",
+   "min": 0.6,
+   "max": 1.4,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.85,
+    1.15
+   ]
+  },
+  {
+   "id": "thermic-food",
+   "label": {
+    "en": "Thermic effect of food"
+   },
+   "unit": "%",
+   "min": 5,
+   "max": 15,
+   "step": 0.5,
+   "default": 10,
+   "normal": [
+    8,
+    12
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "furnace-inventory",
+   "label": {
+    "en": "Who burns the fuel"
+   },
+   "narration": {
+    "en": "At rest a 70-kg adult burns about 70 kcal every hour — a 100-watt bulb glowing continuously. The bill is unevenly split: liver and brain together claim nearly half, though they are only a fiftieth of body mass; heart and kidneys, 1% of mass, take another 15%; all of skeletal muscle, 40% of mass, idles at around 20%. Follow the meal in the diagram — this furnace is fed mouth-first."
+   },
+   "duration": 6,
+   "highlight": [
+    "liver",
+    "cerebrum"
+   ],
+   "diagram": [
+    "mouth"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.6
+  },
+  {
+   "id": "kleiber-scaling",
+   "label": {
+    "en": "Kleiber's three-quarter law"
+   },
+   "narration": {
+    "en": "In 1932 Kleiber plotted heat production against body mass from mouse to steer and found a straight line on log axes: metabolic rate scales with mass to the three-quarter power. BMR ≈ 70 × W^0.75 kcal/day — about 1700 for a 70-kg human, 70 for a 20-gram mouse burning gram-for-gram dozens of times hotter. Bigger bodies are more efficient furnaces per kilogram; the exponent beats the two-thirds surface law that came before it."
+   },
+   "duration": 7,
+   "highlight": [
+    "liver",
+    "adipose-tissue"
+   ],
+   "diagram": [
+    "absorb"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.6
+  },
+  {
+   "id": "thyroid-idle",
+   "label": {
+    "en": "The thyroid idle screw"
+   },
+   "narration": {
+    "en": "Thyroid hormone sets the engine's idle speed. T3 ramps up Na⁺/K⁺-ATPase density and slips a percentage of mitochondrial proton flow as heat — leaky membranes by design. Hyperthyroidism pushes BMR up 30-60%: the patient is hot, restless and losing weight on full meals. Hypothyroidism drags it down 20-40%: cold, slow, gaining on salads. The pituitary-thyroid axis is the body's throttle cable."
+   },
+   "duration": 6,
+   "highlight": [
+    "thyroid",
+    "anterior-pituitary"
+   ],
+   "diagram": [
+    "duodenum"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "thermic-effect",
+   "label": {
+    "en": "The cost of eating"
+   },
+   "narration": {
+    "en": "Digestion has a cover charge. Processing a mixed meal raises metabolic rate by about 10% of its calories — the thermic effect of food — peaking an hour or two after the plate is cleared. The markup depends on the substrate: protein costs 20-30% of its energy to process, carbohydrate 5-10%, fat almost nothing. It is the one diet trick that is pure thermodynamics: 100 kcal of protein delivers ~75."
+   },
+   "duration": 6,
+   "highlight": [
+    "stomach",
+    "small-intestine",
+    "liver"
+   ],
+   "diagram": [
+    "stomach",
+    "jejunum"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.8
+  },
+  {
+   "id": "activity-mets",
+   "label": {
+    "en": "Activity — the big multiplier"
+   },
+   "narration": {
+    "en": "Muscle is the only tissue whose bill can be rewritten at will. TDEE = BMR × activity factor: 1.2 for the bed-to-chair day, 1.55 for the ordinary active life, 1.9 and above for laborers and endurance athletes. In METs — multiples of the resting rate — sleeping is 0.95, desk work 1.5, brisk walking 3.5, running near 10: a marathon can spend two days of resting budget in three hours."
+   },
+   "duration": 6,
+   "highlight": [
+    "quadriceps-femoris",
+    "gastrocnemius"
+   ],
+   "diagram": [
+    "absorb"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.2
+  },
+  {
+   "id": "breath-metabolism",
+   "label": {
+    "en": "Reading metabolism from a breath"
+   },
+   "narration": {
+    "en": "Every calorie burned consumes oxygen and exhales CO₂, so a breath is a utility meter. At rest a 70-kg body draws ~250 mL O₂ and releases ~200 mL CO₂ each minute; one litre of oxygen costs about 5 kcal of fuel. The Weir equation converts gas volumes straight into kcal/day, and the respiratory quotient — CO₂ over O₂ — reveals the fuel: 1.0 for carbohydrate, 0.70 for fat, 0.82 for the mixed diet. Indirect calorimetry: the furnace audited at the mouthpiece."
+   },
+   "duration": 7,
+   "highlight": [
+    "liver",
+    "thyroid"
+   ],
+   "diagram": [
+    "mouth"
+   ],
+   "flow": "air",
+   "flowRate": 1.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "kleiber-law",
+   "expr": {
+    "en": "BMR = 70 × W^0.75"
+   },
+   "note": {
+    "en": "Kleiber's law: basal metabolic rate in kcal/day equals seventy times body mass in kilograms raised to the three-quarter power. A 70-kg human computes to ~1700 kcal/day — the canonical resting furnace — while the same formula gives a mouse a per-gram burn many times higher."
+   },
+   "vars": [
+    {
+     "k": "BMR",
+     "v": {
+      "en": "basal metabolic rate (kcal/day)"
+     }
+    },
+    {
+     "k": "W",
+     "v": {
+      "en": "body mass (kg)"
+     }
+    },
+    {
+     "k": "0.75",
+     "v": {
+      "en": "Kleiber scaling exponent"
+     }
+    }
+   ],
+   "calc": {
+    "result": "bmr",
+    "inputs": {
+     "W": "@body-mass"
+    },
+    "expr": "70 * pow(W, 0.75)",
+    "unit": "kcal/day",
+    "normal": [
+     1400,
+     1800
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "bmr-hourly",
+   "expr": {
+    "en": "BMR_{\\text{hourly}} = \\frac{BMR}{24}"
+   },
+   "note": {
+    "en": "The hourly idling cost: dividing the Kleiber estimate by 24 gives about 70 kcal per hour for a 70-kg adult — the number to remember at the bedside. Eight hours of sleep still spends ~560 kcal before the day begins."
+   },
+   "vars": [
+    {
+     "k": "BMR_hour",
+     "v": {
+      "en": "hourly resting energy expenditure (kcal/h)"
+     }
+    },
+    {
+     "k": "BMR",
+     "v": {
+      "en": "daily basal rate (kcal/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "bmrH",
+    "inputs": {
+     "W": "@body-mass",
+     "Bmr": "70 * pow(W, 0.75)"
+    },
+    "expr": "Bmr / 24",
+    "unit": "kcal/h",
+    "normal": [
+     55,
+     90
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "harris-benedict",
+   "expr": {
+    "en": "BMR = 88.4 + 13.4W + 4.8H − 5.7A"
+   },
+   "note": {
+    "en": "The Harris-Benedict estimate for men (women: 447.6 + 9.25W + 3.10H − 4.33A) builds BMR from mass, height and age, and agrees with Kleiber within ~10% for typical adults. Age enters negatively because lean mass — the metabolically expensive tissue — erodes about 3-8% per decade after thirty."
+   },
+   "vars": [
+    {
+     "k": "W",
+     "v": {
+      "en": "mass (kg)"
+     }
+    },
+    {
+     "k": "H",
+     "v": {
+      "en": "height (cm)"
+     }
+    },
+    {
+     "k": "A",
+     "v": {
+      "en": "age (years)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hb",
+    "inputs": {
+     "W": 70,
+     "H": 175,
+     "A": 30
+    },
+    "expr": "88.4 + 13.4 * W + 4.8 * H - 5.7 * A",
+    "unit": "kcal/day",
+    "normal": [
+     1400,
+     1800
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "thyroid-adjusted-bmr",
+   "expr": {
+    "en": "BMR_{\\text{adj}} = BMR \\times f_{\\text{thyroid}}"
+   },
+   "note": {
+    "en": "Thyroid status multiplies the whole curve: hyperthyroid patients run 30-60% above their computed baseline, hypothyroid patients 20-40% below. It is why thyroid disease presents as weight change on an unchanged diet, and why no nutrition plan survives a deranged TSH."
+   },
+   "vars": [
+    {
+     "k": "BMR_adj",
+     "v": {
+      "en": "thyroid-adjusted metabolic rate (kcal/day)"
+     }
+    },
+    {
+     "k": "thyroid",
+     "v": {
+      "en": "thyroid multiplier (0.6-1.4)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "bmrAdj",
+    "inputs": {
+     "W": "@body-mass",
+     "T": "@thyroid-status",
+     "Bmr": "70 * pow(W, 0.75)"
+    },
+    "expr": "Bmr * T",
+    "unit": "kcal/day",
+    "normal": [
+     1300,
+     2000
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "tdee",
+   "expr": {
+    "en": "TDEE = BMR \\times f_{\\text{activity}}"
+   },
+   "note": {
+    "en": "Total daily energy expenditure stacks the activity multiplier on the basal rate: 1.2 sedentary, 1.375 light, 1.55 moderate, 1.725 heavy, 1.9-2.2 athletic or laboring. This single factor, not BMR, separates the 2000-kcal office day from the 4000-kcal construction shift."
+   },
+   "vars": [
+    {
+     "k": "TDEE",
+     "v": {
+      "en": "total daily energy expenditure (kcal/day)"
+     }
+    },
+    {
+     "k": "BMR",
+     "v": {
+      "en": "basal metabolic rate"
+     }
+    },
+    {
+     "k": "activity",
+     "v": {
+      "en": "activity multiplier (1.1-2.2)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tdee",
+    "inputs": {
+     "W": "@body-mass",
+     "Act": "@activity-factor",
+     "Bmr": "70 * pow(W, 0.75)"
+    },
+    "expr": "Bmr * Act",
+    "unit": "kcal/day",
+    "normal": [
+     2000,
+     3200
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "mets-definition",
+   "expr": {
+    "en": "METs = VO₂ ÷ (3.5 × W)"
+   },
+   "note": {
+    "en": "One MET is the resting metabolic rate: 3.5 mL of oxygen per kilogram per minute, about 1 kcal per kilogram per hour. Exercise prescriptions speak in METs — moderate activity is 3-6, vigorous above 6 — and cardiac patients are graded by how many METs they can climb before angina."
+   },
+   "vars": [
+    {
+     "k": "METs",
+     "v": {
+      "en": "metabolic equivalents of task"
+     }
+    },
+    {
+     "k": "VO₂",
+     "v": {
+      "en": "oxygen uptake (mL/min)"
+     }
+    },
+    {
+     "k": "3.5 × W",
+     "v": {
+      "en": "resting uptake for mass W (mL/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "mets",
+    "inputs": {
+     "V": 1400,
+     "W": "@body-mass"
+    },
+    "expr": "V / (3.5 * W)",
+    "unit": "METs",
+    "normal": [
+     1,
+     12
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "weir-equation",
+   "expr": {
+    "en": "REE = (3.941·VO₂ + 1.106·VCO₂) × 1.44"
+   },
+   "note": {
+    "en": "The Weir equation converts measured gas exchange into energy: oxygen and carbon dioxide volumes (L/min), weighted by the energy each fuel releases, times 1440 minutes. Resting values of 250 and 200 mL/min compute to ~1740 kcal/day — indirect calorimetry in one line, accurate within a few percent of a whole-body calorimeter."
+   },
+   "vars": [
+    {
+     "k": "REE",
+     "v": {
+      "en": "resting energy expenditure (kcal/day)"
+     }
+    },
+    {
+     "k": "VO₂",
+     "v": {
+      "en": "oxygen consumed (L/min)"
+     }
+    },
+    {
+     "k": "VCO₂",
+     "v": {
+      "en": "carbon dioxide produced (L/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "weir",
+    "inputs": {
+     "Vo2": 250,
+     "Vco2": 200
+    },
+    "expr": "(3.941 * Vo2 + 1.106 * Vco2) * 1.44",
+    "unit": "kcal/day",
+    "normal": [
+     1400,
+     1900
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "respiratory-quotient",
+   "expr": {
+    "en": "RQ = VCO₂ ÷ VO₂"
+   },
+   "note": {
+    "en": "The respiratory quotient fingerprints the fuel: carbohydrate oxidation releases one CO₂ per O₂ consumed (RQ 1.0), fat only ~0.7 because fat's extra hydrogens need extra oxygen to become water. A resting RQ near 0.8 marks a mixed diet; overfeeding carbs pushes it toward 1.0 — and toward more CO₂ to blow off, which is why overfed COPD patients struggle."
+   },
+   "vars": [
+    {
+     "k": "RQ",
+     "v": {
+      "en": "respiratory quotient (0.7-1.0)"
+     }
+    },
+    {
+     "k": "VCO₂",
+     "v": {
+      "en": "carbon dioxide produced"
+     }
+    },
+    {
+     "k": "VO₂",
+     "v": {
+      "en": "oxygen consumed"
+     }
+    }
+   ],
+   "calc": {
+    "result": "rq",
+    "inputs": {
+     "Vo2": 250,
+     "Vco2": 200
+    },
+    "expr": "Vco2 / Vo2",
+    "unit": "ratio",
+    "normal": [
+     0.7,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "thermic-effect",
+   "expr": {
+    "en": "TEF = E_{\\text{intake}} \\times TEF\\%"
+   },
+   "note": {
+    "en": "The thermic effect of food: roughly 10% of every mixed-calorie meal is spent digesting, absorbing and storing it. Protein's 20-30% markup dwarfs fat's 0-3% — the physiological kernel inside every high-protein satiety claim."
+   },
+   "vars": [
+    {
+     "k": "TEF",
+     "v": {
+      "en": "thermic effect of food (kcal/day)"
+     }
+    },
+    {
+     "k": "intake",
+     "v": {
+      "en": "daily energy intake (kcal)"
+     }
+    },
+    {
+     "k": "TEF%",
+     "v": {
+      "en": "percentage spent on processing (5-15%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tef",
+    "inputs": {
+     "W": "@body-mass",
+     "Act": "@activity-factor",
+     "T": "@thermic-food",
+     "Intake": "70 * pow(W, 0.75) * Act"
+    },
+    "expr": "Intake * T / 100",
+    "unit": "kcal/day",
+    "normal": [
+     150,
+     350
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "energy-balance",
+   "expr": {
+    "en": "\\Delta m = \\frac{D \\times 7}{7700}"
+   },
+   "note": {
+    "en": "One kilogram of body fat stores ~7700 kcal, so a daily 500-kcal deficit melts about half a kilogram per week — the 3500-kcal-per-pound rule in SI dress. The body fights back with adaptive thermogenesis: BMR drifts down ~5-15% as deficit persists, which is why plateau is physiology, not failure of character Units: deficit D in kcal; mass change in kg (1 kg fat ≈ 7700 kcal)."
+   },
+   "vars": [
+    {
+     "k": "Δfat",
+     "v": {
+      "en": "fat mass change (kg/week)"
+     }
+    },
+    {
+     "k": "deficit",
+     "v": {
+      "en": "daily energy deficit (kcal)"
+     }
+    },
+    {
+     "k": "7700",
+     "v": {
+      "en": "kcal per kg of adipose tissue"
+     }
+    }
+   ],
+   "calc": {
+    "result": "fat",
+    "inputs": {
+     "Def": 500
+    },
+    "expr": "Def * 7 / 7700",
+    "unit": "kg/week",
+    "digits": 2
+   }
+  },
+  {
+   "id": "oxygen-energy",
+   "expr": {
+    "en": "REE = VO_2 \\times 5 \\times 1440"
+   },
+   "note": {
+    "en": "The quick bedside conversion: a litre of oxygen costs about 5 kcal of fuel (4.7-5.05 depending on substrate). At 250 mL/min the arithmetic lands near 1800 kcal/day — Weir without the CO₂ term, accurate when the fuel mix is roughly average Units: VO₂ in L/min; REE in kcal/day."
+   },
+   "vars": [
+    {
+     "k": "REE",
+     "v": {
+      "en": "resting energy expenditure (kcal/day)"
+     }
+    },
+    {
+     "k": "VO₂",
+     "v": {
+      "en": "oxygen uptake (L/min)"
+     }
+    },
+    {
+     "k": "5",
+     "v": {
+      "en": "kcal per litre of O₂ (approx)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ree",
+    "inputs": {
+     "V": 0.25
+    },
+    "expr": "V * 5 * 1440",
+    "unit": "kcal/day",
+    "normal": [
+     1400,
+     1900
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "organ-metabolic-map",
+   "expr": {
+    "en": "\\text{liver} \\approx 200,\\ \\text{brain} \\approx 240,\\ \\text{heart} \\approx 440,\\ \\text{kidney} \\approx 440,\\ \\text{muscle} \\approx 13"
+   },
+   "note": {
+    "en": "Per kilogram, the viscera incinerate muscle: heart and kidneys run ~440 kcal/kg/day — a tireless constancy that never rests — versus 13 for skeletal muscle at rest and ~4.5 for fat. This is why lean mass, not total weight, is the honest variable in every metabolic prediction Units: metabolic rate per kilogram of organ, in kcal/kg/day."
+   },
+   "vars": [
+    {
+     "k": "kcal/kg/day",
+     "v": {
+      "en": "metabolic rate per kg of organ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "surface-vs-quarter",
+   "expr": {
+    "en": "BMR ∝ W^0.67 (surface) vs W^0.75 (observed)"
+   },
+   "note": {
+    "en": "The old surface law predicted a two-thirds exponent — heat loss should track skin area. Kleiber's data said 0.75, and modern network theory agrees: nutrient delivery through branching vessels, not surface area, sets the scale. Small animals stay hotter per gram because their delivery networks are proportionally shorter and faster."
+   },
+   "vars": [
+    {
+     "k": "W^0.67",
+     "v": {
+      "en": "surface-law prediction"
+     }
+    },
+    {
+     "k": "W^0.75",
+     "v": {
+      "en": "observed metabolic scaling"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "bodybuilder-offseason",
+   "label": {
+    "en": "Off-season mass builder"
+   },
+   "values": {
+    "body-mass": 105,
+    "activity-factor": 1.9,
+    "thyroid-status": 1.05,
+    "thermic-food": 12
+   },
+   "question": {
+    "en": "A 105-kg lifter with heavy training days computes his maintenance energy. What does the furnace bill?"
+   },
+   "options": {
+    "en": [
+     "Around 3400-3800 kcal/day — lean mass and activity compound",
+     "Under 2500 kcal/day — muscle is metabolically cheap",
+     "Impossible to estimate without body fat measurement",
+     "The same as a sedentary 70-kg man"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Kleiber gives ~2380 kcal/day at 105 kg before any multiplier; the 1.9 activity factor of serious training lifts TDEE toward 4500 on hard days, settling near 3500-3800 across a week. Add the 12% protein-heavy thermic effect and the meal plan becomes arithmetic: to grow, he must eat past maintenance — slowly."
+   },
+   "structure": "liver"
+  },
+  {
+   "id": "hypothyroid-slump",
+   "label": {
+    "en": "Hypothyroid slump"
+   },
+   "values": {
+    "body-mass": 80,
+    "activity-factor": 1.3,
+    "thyroid-status": 0.65,
+    "thermic-food": 8
+   },
+   "question": {
+    "en": "Untreated hypothyroidism drops the thyroid multiplier to 0.65. On her usual 2200 kcal, the patient…"
+   },
+   "options": {
+    "en": [
+     "Gains weight — her adjusted expenditure falls hundreds of kcal below intake",
+     "Loses weight effortlessly",
+     "Stays exactly balanced — the body defends mass",
+     "Burns protein only"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Kleiber at 80 kg gives ~1890 kcal/day; the 0.65 thyroid multiplier drags it to ~1230, and even with light activity TDEE lands near 1900 — below her intake. Cold intolerance, fatigue and a pound a week arrive on an unchanged menu. Replace the hormone and the thermostat resets."
+   },
+   "structure": "thyroid"
+  },
+  {
+   "id": "sedentary-desk",
+   "label": {
+    "en": "Desk-bound year"
+   },
+   "values": {
+    "body-mass": 95,
+    "activity-factor": 1.2,
+    "thyroid-status": 1,
+    "thermic-food": 9
+   },
+   "question": {
+    "en": "A 95-kg office worker at activity factor 1.2 eats on a 2900-kcal appetite built in more active years. The ledger says…"
+   },
+   "options": {
+    "en": [
+     "A ~300-600 kcal daily surplus — roughly 15-25 kg of fat over two years",
+     "Perfect balance — appetite tracks expenditure exactly",
+     "A deficit, since digestion is expensive",
+     "Weight gain only if carbs are the surplus"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "BMR at 95 kg is ~2180 kcal/day; times 1.2 the day costs ~2615 kcal, and even the 9% thermic effect claws back only a fraction — surplus ~285 kcal/day, about 13 kg of fat a year if unbroken. The fix is visible in the same formula: nudge activity to 1.55 and the ledger closes without a diet."
+   },
+   "structure": "small-intestine"
+  },
+  {
+   "id": "alpine-trek",
+   "label": {
+    "en": "Alpine trekking week"
+   },
+   "values": {
+    "body-mass": 70,
+    "activity-factor": 2.2,
+    "thyroid-status": 1.05,
+    "thermic-food": 10
+   },
+   "question": {
+    "en": "Seven days hauling a pack at altitude, activity factor 2.2. Why do trekkers eat butter bars?"
+   },
+   "options": {
+    "en": [
+     "Daily expenditure tops 3800 kcal — fat is the only light way to carry it",
+     "Altitude lowers BMR, so appetite falls",
+     "Cold suppresses the thermic effect",
+     "Carbohydrate is toxic at altitude"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "BMR ~1694 at 70 kg, times 2.2 plus cold-induced shivering and thermogenesis: the mountain bills over 3800 kcal/day. A kilogram of carbohydrate carries 4000 kcal; a kilogram of butter, 9000. Energy density is the hiker's packing problem — physiology explains the pantry."
+   },
+   "structure": "quadriceps-femoris"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "A resting 70-kg adult burns energy at roughly what hourly rate?"
+   },
+   "options": {
+    "en": [
+     "7 kcal/h",
+     "70 kcal/h",
+     "700 kcal/h",
+     "7000 kcal/h"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "About 70 kcal every hour — 1700 kcal per day by Kleiber's 70 × 70^0.75 ≈ 1694, or a continuous ~100 watts. The furnace idles all night: even sleep spends ~550 kcal."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Kleiber's law scales metabolic rate with body mass to the power…"
+   },
+   "options": {
+    "en": [
+     "0.5",
+     "0.67",
+     "0.75",
+     "1.0"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "The observed exponent is 0.75 — three-quarters — across mammals from shrew to whale. The naive surface law predicts 0.67; branching supply networks explain why reality runs slightly hotter than geometry."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "A respiratory quotient of 0.70 indicates the fuel is mostly…"
+   },
+   "options": {
+    "en": [
+     "Carbohydrate",
+     "Fat",
+     "Protein",
+     "Lactate"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Fat oxidation produces less CO₂ per oxygen consumed (RQ 0.70) because fat's long chains carry extra hydrogens that leave as water. Carbohydrate runs at 1.0, protein near 0.82; a fasting morning subject drifts toward 0.75 as overnight fat oxidation dominates."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "BMR ≈ 70 × W^0.75 kcal/day — about 70 kcal per hour for a 70-kg body.",
+   "TDEE = BMR × activity + TEF: the daily bill has three lines.",
+   "Metabolism can be read from a breath: RQ for the fuel mix, Weir for the kcal."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "24.6",
+  "topic": "Energy, Metabolism and Heat"
+ }
+}

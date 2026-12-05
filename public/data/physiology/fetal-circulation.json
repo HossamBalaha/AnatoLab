@@ -1,0 +1,949 @@
+{
+ "topic": "fetal-circulation",
+ "title": {
+  "en": "Fetal Circulation - Three Shunts and a Placenta"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "lab",
+  "flow3d",
+  "diagram"
+ ],
+ "diagram": "fetal-shunts",
+ "summary": {
+  "en": "Before birth the placenta is lung, liver and kidney at once, and three shunts - ductus venosus, foramen ovale and ductus arteriosus - route oxygen-rich blood where it matters. Watch saturations step down from an 80 percent umbilical vein to a 60 percent descending aorta, then flip the switches at the first breath and watch pulmonary vascular resistance collapse and the shunts seal."
+ },
+ "objectives": {
+  "en": [
+   "Trace fetal blood from placenta through the three shunts to the aorta.",
+   "Explain the saturation ladder and why the fetus tolerates a low PaO2.",
+   "Predict what happens at the first breath and when shunts fail to close."
+  ]
+ },
+ "params": [
+  {
+   "id": "umbilical-sat",
+   "label": {
+    "en": "Umbilical vein saturation"
+   },
+   "unit": "%",
+   "min": 40,
+   "max": 90,
+   "step": 1,
+   "default": 80,
+   "normal": [
+    70,
+    85
+   ]
+  },
+  {
+   "id": "lung-flow",
+   "label": {
+    "en": "Pulmonary flow share"
+   },
+   "unit": "% of output",
+   "min": 2,
+   "max": 60,
+   "step": 1,
+   "default": 10,
+   "normal": [
+    5,
+    15
+   ]
+  },
+  {
+   "id": "ductus-flow",
+   "label": {
+    "en": "Ductus arteriosus share"
+   },
+   "unit": "% of output",
+   "min": 20,
+   "max": 80,
+   "step": 1,
+   "default": 55,
+   "normal": [
+    45,
+    65
+   ]
+  },
+  {
+   "id": "placental-flow",
+   "label": {
+    "en": "Placental flow share"
+   },
+   "unit": "% of output",
+   "min": 10,
+   "max": 60,
+   "step": 1,
+   "default": 40,
+   "normal": [
+    35,
+    50
+   ]
+  },
+  {
+   "id": "fetal-hb",
+   "label": {
+    "en": "Fetal haemoglobin"
+   },
+   "unit": "g/dL",
+   "min": 8,
+   "max": 20,
+   "step": 0.5,
+   "default": 16,
+   "normal": [
+    14,
+    18
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "placenta-organ",
+   "label": {
+    "en": "The placenta is lung, liver and kidney at once"
+   },
+   "narration": {
+    "en": "Before birth, gas exchange, nutrient processing and waste clearance all happen across the placenta: maternal blood bathes the chorionic villi while fetal blood runs a hair's breadth away. Two umbilical arteries carry the fetus's tired blood (saturation near 55 percent) out; one umbilical vein brings back its best blood at roughly 80 percent saturation and a PaO2 of only 25-30 mmHg. Low tension, high content - that is the fetal way."
+   },
+   "duration": 7,
+   "highlight": [
+    "umbilical-vein",
+    "umbilical-arteries"
+   ],
+   "diagram": [
+    "placenta-fetal",
+    "umbilical-vein-f"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.2
+  },
+  {
+   "id": "ductus-venosus-step",
+   "label": {
+    "en": "Shunt 1 - the liver bypass"
+   },
+   "narration": {
+    "en": "The umbilical vein meets the portal system at the liver, but the fetus routes about half this flow straight through the ductus venosus into the inferior vena cava, bypassing the hepatic capillaries. The stream that survives the trip keeps its oxygen advantage, hugs the Eustachian valve at the IVC opening and is aimed like a hose at the foramen ovale."
+   },
+   "duration": 6,
+   "highlight": [
+    "ductus-venosus",
+    "hepatic-portal-vein"
+   ],
+   "diagram": [
+    "ductus-venosus-f",
+    "liver-bypass"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 1
+  },
+  {
+   "id": "foramen-ovale-step",
+   "label": {
+    "en": "Shunt 2 - the atrial shortcut"
+   },
+   "narration": {
+    "en": "The oxygen-rich IVC jet crosses the interatrial septum through the foramen ovale: left atrium, left ventricle, ascending aorta. The brain and the coronary arteries drink first, at roughly 65 percent saturation - the highest blood in the fetal body. Meanwhile SVC blood, poor and used, takes the normal tricuspid route to the right ventricle."
+   },
+   "duration": 7,
+   "highlight": [
+    "foramen-ovale",
+    "right-atrium",
+    "left-atrium"
+   ],
+   "diagram": [
+    "foramen-ovale-f",
+    "ra-f",
+    "la-f",
+    "lv-f"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 1.4
+  },
+  {
+   "id": "ductus-arteriosus-step",
+   "label": {
+    "en": "Shunt 3 - the arterial bypass"
+   },
+   "narration": {
+    "en": "Fetal lungs are liquid-filled and fiercely vasoconstricted, so the right ventricle - pumping about 60 percent of combined output - needs an exit: the ductus arteriosus, a wide vessel from pulmonary trunk to descending aorta, downstream of the head vessels. Mixing drops descending-aorta saturation to about 60 percent, which is exactly what the placenta is for. From there the aorta feeds the lower body and returns via the umbilical arteries."
+   },
+   "duration": 7,
+   "highlight": [
+    "ductus-arteriosus",
+    "pulmonary-trunk",
+    "aorta",
+    "right-ventricle"
+   ],
+   "diagram": [
+    "ductus-arteriosus-f",
+    "pulmonary-bypass",
+    "aorta-f",
+    "ivc-f"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.5
+  },
+  {
+   "id": "first-breath-step",
+   "label": {
+    "en": "Birth - the great switch"
+   },
+   "narration": {
+    "en": "The first cry does in minutes what nine months of plumbing prepared for. Air replaces liquid in the alveoli, pulmonary vascular resistance collapses five-fold or more, and lung flow jumps from a tenth of output to all of it. Pulmonary venous return fills the left atrium just as cord clamping removes the placenta and raises systemic resistance: left-atrial pressure overtakes right, slamming the foramen flap shut. Rising oxygen and falling prostaglandin E2 then constrict the ductus arteriosus."
+   },
+   "duration": 8,
+   "highlight": [
+    "lungs",
+    "pulmonary-arteries",
+    "left-atrium"
+   ],
+   "diagram": [
+    "first-breath",
+    "shunts-close"
+   ],
+   "flow": "pulmonary",
+   "flowRate": 1.8
+  },
+  {
+   "id": "pda-step",
+   "label": {
+    "en": "When the shunts refuse to close"
+   },
+   "narration": {
+    "en": "A preterm ductus often stays open - its oxygen sensors are immature and circulating PGE2 is high. Blood then flows left-to-right, aorta to pulmonary trunk: a continuous machinery murmur, wide pulse pressure, bounding pulses and flooded lungs. Indomethacin or ibuprofen blocks prostaglandins and closes it; in ductal-dependent congenital heart disease the same prostaglandins are infused to keep it open. The foramen stays probe-patent in about a quarter of adults - usually silent, occasionally a clot's shortcut past the lungs."
+   },
+   "duration": 8,
+   "highlight": [
+    "ductus-arteriosus",
+    "aorta"
+   ],
+   "diagram": [
+    "patent-ductus-risk",
+    "ductus-arteriosus-f"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.2
+  }
+ ],
+ "formulas": [
+  {
+   "id": "cao2-fetal",
+   "expr": {
+    "en": "C_{aO_2} = 1.34 \\times [Hb] \\times S_{aO_2} + 0.003 \\times P_{aO_2}"
+   },
+   "note": {
+    "en": "The fetus' answer to a PaO2 of 30: pack more haemoglobin and fill it further left-shifted. At Hb 16 and 80 percent saturation, umbilical venous blood carries nearly the same oxygen per decilitre as your arterial blood - content, not tension, is what tissues read."
+   },
+   "vars": [
+    {
+     "k": "CaO2",
+     "v": {
+      "en": "arterial oxygen content (mL/dL)"
+     }
+    },
+    {
+     "k": "1.34",
+     "v": {
+      "en": "mL O2 bound per gram of haemoglobin"
+     }
+    },
+    {
+     "k": "Hb",
+     "v": {
+      "en": "haemoglobin concentration (g/dL)"
+     }
+    },
+    {
+     "k": "SaO2",
+     "v": {
+      "en": "oxygen saturation (fraction)"
+     }
+    },
+    {
+     "k": "0.003",
+     "v": {
+      "en": "dissolved O2 per mmHg (mL/dL/mmHg)"
+     }
+    },
+    {
+     "k": "PaO2",
+     "v": {
+      "en": "oxygen tension (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "CaO2",
+    "inputs": {
+     "Hb": "@fetal-hb",
+     "Sat": "@umbilical-sat",
+     "PaO2": 30
+    },
+    "expr": "1.34 * Hb * Sat / 100 + 0.003 * PaO2",
+    "unit": "mL/dL",
+    "digits": 1,
+    "normal": [
+     15,
+     19
+    ]
+   }
+  },
+  {
+   "id": "combined-output",
+   "expr": {
+    "en": "CVO = CO_{RV} + CO_{LV} \\approx 500"
+   },
+   "note": {
+    "en": "Combined ventricular output: the two ventricles pump in parallel, not series, and the placenta is effectively a second systemic circuit - which is why per-kilogram output runs about double an adult's Units: combined cardiac output ≈ 500 mL/kg/min at term."
+   },
+   "vars": [
+    {
+     "k": "CVO",
+     "v": {
+      "en": "combined ventricular output (mL/kg/min)"
+     }
+    },
+    {
+     "k": "CO_RV",
+     "v": {
+      "en": "right ventricular output, ~60 percent"
+     }
+    },
+    {
+     "k": "CO_LV",
+     "v": {
+      "en": "left ventricular output, ~40 percent"
+     }
+    }
+   ],
+   "calc": {
+    "result": "CVO",
+    "inputs": {
+     "Rv": 300,
+     "Lv": 200
+    },
+    "expr": "Rv + Lv",
+    "unit": "mL/kg/min",
+    "digits": 0,
+    "normal": [
+     420,
+     550
+    ]
+   }
+  },
+  {
+   "id": "placental-share",
+   "expr": {
+    "en": "Q_{\\text{placenta}} = CVO \\times f_{\\text{placenta}}"
+   },
+   "note": {
+    "en": "The placenta takes the single largest slice of fetal output - about 40 percent. Perfusion of the exchange organ outranks nearly every organ because it is lung, gut and kidney at once."
+   },
+   "vars": [
+    {
+     "k": "Q_placenta",
+     "v": {
+      "en": "placental blood flow (mL/kg/min)"
+     }
+    },
+    {
+     "k": "CVO",
+     "v": {
+      "en": "combined ventricular output"
+     }
+    },
+    {
+     "k": "fraction",
+     "v": {
+      "en": "share of output sent to the placenta"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PlacentalFlow",
+    "inputs": {
+     "Cvo": 500,
+     "Pct": "@placental-flow"
+    },
+    "expr": "Cvo * Pct / 100",
+    "unit": "mL/kg/min",
+    "digits": 0,
+    "normal": [
+     170,
+     260
+    ]
+   }
+  },
+  {
+   "id": "ductus-share",
+   "expr": {
+    "en": "Q_{DA} = CO_{RV} \\times (1 - f_{\\text{pulmonary}})"
+   },
+   "note": {
+    "en": "Whatever the right ventricle pumps and the lungs do not take crosses the ductus - in the healthy fetus that is most of the right side's work."
+   },
+   "vars": [
+    {
+     "k": "Q_DA",
+     "v": {
+      "en": "ductus arteriosus flow (mL/kg/min)"
+     }
+    },
+    {
+     "k": "CO_RV",
+     "v": {
+      "en": "right ventricular output"
+     }
+    },
+    {
+     "k": "pulmonary share",
+     "v": {
+      "en": "fraction of output the lungs receive"
+     }
+    }
+   ],
+   "calc": {
+    "result": "DuctalFlow",
+    "inputs": {
+     "Rv": 300,
+     "Lung": "@lung-flow"
+    },
+    "expr": "Rv * (100 - Lung) / 100",
+    "unit": "mL/kg/min",
+    "digits": 0,
+    "normal": [
+     250,
+     290
+    ]
+   }
+  },
+  {
+   "id": "saturation-ladder",
+   "expr": {
+    "en": "S_{\\text{umb. vein}} \\approx 80 > S_{\\text{IVC}} \\approx 70 > S_{\\text{LV}} \\approx 65 > S_{\\text{aorta}} \\approx 60"
+   },
+   "note": {
+    "en": "The saturation ladder: every mixing station with venous blood costs a step. Streaming protects the top rung - the brain drinks the ductus-venosus jet before the ductus arteriosus dilutes the rest."
+   },
+   "vars": [
+    {
+     "k": "umb. vein",
+     "v": {
+      "en": "placenta-returning saturation, ~80 percent"
+     }
+    },
+    {
+     "k": "LA/LV",
+     "v": {
+      "en": "left-heart saturation after streaming, ~65 percent"
+     }
+    },
+    {
+     "k": "desc. aorta",
+     "v": {
+      "en": "post-ductus saturation, ~60 percent"
+     }
+    }
+   ],
+   "calc": {
+    "result": "DescAortaSat",
+    "inputs": {
+     "Uv": "@umbilical-sat"
+    },
+    "expr": "Uv - 20",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     55,
+     65
+    ]
+   }
+  },
+  {
+   "id": "hb-ohdc",
+   "expr": {
+    "en": "P_{50,\\text{fetal}} \\approx 19 < P_{50,\\text{adult}} \\approx 27"
+   },
+   "note": {
+    "en": "Haemoglobin F binds oxygen tighter at any tension: its curve sits left of adult haemoglobin. At a PaO2 of 30 mmHg, HbF is comfortably loaded where adult Hb would be half-empty - one number that explains fetal tolerance of 'hypoxia' Units: P50 in mmHg."
+   },
+   "vars": [
+    {
+     "k": "P50",
+     "v": {
+      "en": "PaO2 at half saturation (mmHg)"
+     }
+    },
+    {
+     "k": "HbF",
+     "v": {
+      "en": "fetal haemoglobin, two alpha two gamma chains"
+     }
+    },
+    {
+     "k": "HbA",
+     "v": {
+      "en": "adult haemoglobin"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Shift",
+    "inputs": {
+     "Hbf": 19,
+     "Hba": 27
+    },
+    "expr": "Hba / Hbf",
+    "unit": "x",
+    "digits": 2,
+    "normal": [
+     1.3,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "o2-delivery",
+   "expr": {
+    "en": "DO_2 = C_{aO_2} \\times CVO"
+   },
+   "note": {
+    "en": "Fetal oxygen delivery per kilogram rivals an adult's, at half the tension - high content multiplied by high flow. That is the entire compensation strategy in one line."
+   },
+   "vars": [
+    {
+     "k": "DO2",
+     "v": {
+      "en": "oxygen delivery (mL/kg/min)"
+     }
+    },
+    {
+     "k": "CaO2",
+     "v": {
+      "en": "arterial content (mL/dL)"
+     }
+    },
+    {
+     "k": "CVO",
+     "v": {
+      "en": "combined output (mL/kg/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "DO2",
+    "inputs": {
+     "Cao2": 17.2,
+     "Cvo": 500
+    },
+    "expr": "Cao2 * Cvo / 100",
+    "unit": "mL/kg/min",
+    "digits": 0,
+    "normal": [
+     70,
+     100
+    ]
+   }
+  },
+  {
+   "id": "pvr-collapse",
+   "expr": {
+    "en": "PVR at birth = PVR fetal / 5-10"
+   },
+   "note": {
+    "en": "First breaths replace liquid with air: alveoli open, vessels unclamp, and resistance collapses within minutes. Lung flow leaps from a tenth of output to essentially all of it - the biggest haemodynamic U-turn of a lifetime."
+   },
+   "vars": [
+    {
+     "k": "PVR",
+     "v": {
+      "en": "pulmonary vascular resistance"
+     }
+    },
+    {
+     "k": "before",
+     "v": {
+      "en": "fetal liquid-lung resistance"
+     }
+    },
+    {
+     "k": "after",
+     "v": {
+      "en": "air-filled-lung resistance"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Fall",
+    "inputs": {
+     "Before": 10,
+     "After": 100
+    },
+    "expr": "After / Before",
+    "unit": "x",
+    "digits": 0,
+    "normal": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "foramen-flip",
+   "expr": {
+    "en": "\\text{closure}\\colon P_{LA} > P_{RA}"
+   },
+   "note": {
+    "en": "The foramen ovale is a pressure-operated door, not a muscle: when pulmonary venous return surges and placatal return stops, left-atrial pressure wins and the septum primum flap seals. Functional closure in minutes to hours; anatomical fusion over the first year."
+   },
+   "vars": [
+    {
+     "k": "LA",
+     "v": {
+      "en": "left atrial pressure"
+     }
+    },
+    {
+     "k": "RA",
+     "v": {
+      "en": "right atrial pressure"
+     }
+    },
+    {
+     "k": "flap",
+     "v": {
+      "en": "septum primum one-way valve"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ductus-timeline",
+   "expr": {
+    "en": "t_{\\text{functional}} < t_{\\text{anatomical}}"
+   },
+   "note": {
+    "en": "Ductal closure is chemistry: oxygen tension rises, prostaglandin E2 falls, the wall constricts. Term infants usually seal the ductus within two to three days; the anatomical ligament forms over weeks Units: ductus arteriosus — functional closure 12–72 h, anatomical 2–3 weeks (ligamentum arteriosum)."
+   },
+   "vars": [
+    {
+     "k": "functional",
+     "v": {
+      "en": "flow stops, 12-72 hours postnatal"
+     }
+    },
+    {
+     "k": "anatomical",
+     "v": {
+      "en": "lumen obliterated, 2-3 weeks"
+     }
+    },
+    {
+     "k": "ligamentum",
+     "v": {
+      "en": "the fibrous remnant"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dv-pfo-timeline",
+   "expr": {
+    "en": "t_{\\text{FO}} \\ll t_{\\text{DV}};\\quad P(\\text{PFO persists}) \\approx 25\\%"
+   },
+   "note": {
+    "en": "The lesser-known deadlines: the ductus venosus closes functionally within days (ligamentum venosum over weeks), and the foramen's flap, though shut at birth, fuses anatomically in the first year - or never, leaving a probe-patent foramen ovale in about a quarter of adults Units: foramen ovale flap seals in minutes–hours, the ductus venosus in days."
+   },
+   "vars": [
+    {
+     "k": "DV",
+     "v": {
+      "en": "ductus venosus - days to close"
+     }
+    },
+    {
+     "k": "FO",
+     "v": {
+      "en": "foramen ovale - flap then fusion"
+     }
+    },
+    {
+     "k": "PFO",
+     "v": {
+      "en": "probe-patent foramen in ~25 percent"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cvo-distribution",
+   "expr": {
+    "en": "f_{\\text{placenta}} \\approx 0.40,\\quad f_{\\text{body}} \\approx 0.50,\\quad f_{\\text{lungs}} \\approx 0.10"
+   },
+   "note": {
+    "en": "The fetal budget: the placenta takes two-fifths, the body's organs about half, and the liquid-filled lungs barely a tenth. After birth the lungs demand everything and the placenta's share goes to zero - the mirrors of the PVR collapse."
+   },
+   "vars": [
+    {
+     "k": "placenta",
+     "v": {
+      "en": "~40 percent of combined output"
+     }
+    },
+    {
+     "k": "body",
+     "v": {
+      "en": "~50 percent - brain, gut, muscles"
+     }
+    },
+    {
+     "k": "lungs",
+     "v": {
+      "en": "~5-10 percent before the first breath"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Budget",
+    "inputs": {
+     "Plac": 40,
+     "Body": 50,
+     "Lung": 10
+    },
+    "expr": "Plac + Body + Lung",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "cord-clamping",
+   "expr": {
+    "en": "\\Delta V_{\\text{placental transfusion}} \\approx 20\\text{--}30"
+   },
+   "note": {
+    "en": "Waiting 30-60 seconds before clamping lets the placenta finish its last transfusion: a higher haematocrit, better iron stores, and in preterms a real reduction in transfusion needs - at the price of a slightly higher jaundice rate Units: delayed cord clamping adds 20–30 mL/kg — about 80–100 mL at term."
+   },
+   "vars": [
+    {
+     "k": "transfer",
+     "v": {
+      "en": "extra blood volume (mL/kg)"
+     }
+    },
+    {
+     "k": "term mass",
+     "v": {
+      "en": "about 3.4 kg"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Transfer",
+    "inputs": {
+     "Mass": 3.4,
+     "Dose": 25
+    },
+    "expr": "Mass * Dose",
+    "unit": "mL",
+    "digits": 0,
+    "normal": [
+     70,
+     105
+    ]
+   }
+  },
+  {
+   "id": "pge2-ductus",
+   "expr": {
+    "en": "PGE_2 \\Rightarrow \\text{ductus open};\\quad O_2 \\uparrow,\\ PGE_2 \\downarrow \\Rightarrow \\text{closure}"
+   },
+   "note": {
+    "en": "The pharmacology of the ductus in one line: prostaglandin inhibitors (indomethacin, ibuprofen) close a sick preterm's PDA; prostaglandin infusions keep ductal-dependent lesions alive until surgery. Oxygen is the physiological trigger, prostaglandins the brake."
+   },
+   "vars": [
+    {
+     "k": "PGE2",
+     "v": {
+      "en": "prostaglandin E2 - ductal relaxant"
+     }
+    },
+    {
+     "k": "indomethacin",
+     "v": {
+      "en": "cyclooxygenase blocker, closes PDA"
+     }
+    },
+    {
+     "k": "PGE1 infusion",
+     "v": {
+      "en": "keeps the ductus open surgically vital"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "preterm-pda",
+   "label": {
+    "en": "Day 3 in a 29-week neonate - machinery murmur"
+   },
+   "values": {
+    "umbilical-sat": 75,
+    "lung-flow": 25,
+    "ductus-flow": 65,
+    "placental-flow": 10,
+    "fetal-hb": 14
+   },
+   "question": {
+    "en": "A 29-week infant develops a continuous machinery murmur and bounding pulses on day 3. The ductus has not closed. Which way is blood flowing, and why?"
+   },
+   "options": {
+    "en": [
+     "Left-to-right - aortic pressure now exceeds pulmonary, so the aorta floods the lung circuit with each beat",
+     "Right-to-left, exactly as in the fetus",
+     "No net flow - the pressures have equalised",
+     "Only during diastole, which is why the murmur is continuous"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Fetal right-to-left flow depended on high pulmonary resistance. Once PVR falls, the gradient reverses and the open ductus steals systemic output to over-perfuse the lungs: wide pulse pressure, bounding pulses, and a murmur that never stops. Indomethacin or ibuprofen blocks prostaglandin E2 and closes it."
+   },
+   "structure": "ductus-arteriosus"
+  },
+  {
+   "id": "pphn-meconium",
+   "label": {
+    "en": "Meconium aspiration - the switch that never happened"
+   },
+   "values": {
+    "umbilical-sat": 60,
+    "lung-flow": 5,
+    "ductus-flow": 70,
+    "placental-flow": 40,
+    "fetal-hb": 16
+   },
+   "question": {
+    "en": "A term newborn aspirates meconium; the lungs cannot aerate and pulmonary resistance stays high. What happens to the shunts, and to the baby?"
+   },
+   "options": {
+    "en": [
+     "Both shunts close anyway - oxygen is all that matters",
+     "They stay fetal: right-to-left flow across foramen and ductus keeps the baby cyanotic despite 100 percent oxygen",
+     "Only the ductus reverses; the foramen seals on schedule",
+     "The ductus venosus reopens to compensate"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Persistent pulmonary hypertension of the newborn: if PVR never falls, right-heart pressures stay above left, and the foramen and ductus keep their fetal right-to-left directions. The treatment is the treatment of the resistance - ventilation, oxygen, nitric oxide - not the shunts themselves."
+   },
+   "structure": "foramen-ovale"
+  },
+  {
+   "id": "transition-normal",
+   "label": {
+    "en": "The vigorous first cry"
+   },
+   "values": {
+    "umbilical-sat": 80,
+    "lung-flow": 55,
+    "ductus-flow": 30,
+    "placental-flow": 15,
+    "fetal-hb": 17
+   },
+   "question": {
+    "en": "Minutes after a vigorous cry, pulmonary flow climbs past half of cardiac output while the cord is clamped. What actually seals the ductus arteriosus?"
+   },
+   "options": {
+    "en": [
+     "The foramen ovale pinches it mechanically",
+     "A surge of maternal antibody constricts the wall",
+     "Rising oxygen tension and falling prostaglandin E2 constrict its muscular wall - functional closure within 12-72 hours",
+     "The first cry permanently raises intrathoracic pressure"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Ductal closure is biochemical: the oxygen sensor in the wall fires as PaO2 rises, and the loss of placental prostaglandin E2 removes the relaxant brake. Functional closure usually completes within the first two to three days; the ligamentum arteriosum remains as a fibrous scar."
+   },
+   "structure": "ductus-arteriosus"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-fc-1",
+   "question": {
+    "en": "Which vessel carries the most oxygen-rich blood in the fetus?"
+   },
+   "options": {
+    "en": [
+     "The umbilical artery",
+     "The umbilical vein",
+     "The descending aorta",
+     "The pulmonary vein"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The umbilical vein returns placenta-fresh blood at about 80 percent saturation - the best blood the fetus will ever see. In the fetus even pulmonary venous blood is oxygen-poor, because the liquid-filled lung consumes oxygen without exchanging much."
+   }
+  },
+  {
+   "id": "sc-fc-2",
+   "question": {
+    "en": "Why does the fetal brain receive better-oxygenated blood than the legs?"
+   },
+   "options": {
+    "en": [
+     "Streaming: the umbilical-IVC jet crosses the foramen ovale to the left heart and ascending aorta, upstream of the ductus mixing point",
+     "The brain generates its own oxygen reserve",
+     "Legs receive no blood before birth",
+     "The ductus venosus directs its best blood caudally"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The Eustachian valve aims the oxygen-rich IVC stream through the foramen ovale, so the left ventricle feeds the brain and heart before the ductus arteriosus dumps relatively desaturated right-ventricular blood into the descending aorta. Plumbing is destiny."
+   }
+  },
+  {
+   "id": "sc-fc-3",
+   "question": {
+    "en": "The foramen ovale closes functionally at birth because:"
+   },
+   "options": {
+    "en": [
+     "It is sutured shut by the first breath",
+     "Left-atrial pressure rises above right-atrial as pulmonary flow surges and placental return stops",
+     "Right-atrial pressure rises even higher than left",
+     "The Eustachian valve atrophies within minutes"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The flap is a pressure-actuated door: lung aeration floods the left atrium while cord clamping cuts the low-resistance placental return. Left beats right, the septum primum seals, and the fetal right-to-left shortcut is over within minutes to hours."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "The placenta is lung, liver and kidney; the three shunts are its plumbing.",
+   "Streaming gives the brain the top rung of the saturation ladder; below the ductus runs about 60 percent.",
+   "First breath flips the pressure gradients; oxygen and falling PGE2 seal the ducts."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "20.6",
+  "topic": "Development of Blood Vessels and Fetal Circulation"
+ }
+}

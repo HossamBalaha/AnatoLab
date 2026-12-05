@@ -1,0 +1,3632 @@
+{
+  "system": "urinary",
+  "structures": [
+    {
+      "id": "kidney",
+      "name": {
+        "en": "Kidney"
+      },
+      "latin": {
+        "en": "Ren"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The paired retroperitoneal blood filter. Regulates fluid, electrolytes, and acid-base while producing urine, renin, and activated vitamin D."
+      },
+      "function": {
+        "en": "Each kidney filters about 180 liters of plasma a day down to 1-2 liters of urine, tuning water, sodium, potassium, and acid excretion minute by minute. Beyond waste removal it is an endocrine organ: renin from juxtaglomerular cells regulates blood pressure, erythropoietin drives red cell production in the marrow, and 1-alpha hydroxylation activates vitamin D. The kidneys sit retroperitoneally at T12-L3, the right slightly lower beneath the liver, and glide 2-3 cm with each breath. They receive a fifth of the cardiac output — the plumbing that makes all this filtration possible."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Outer cortex holding the glomeruli; a medulla of 8-12 renal pyramids tipped by papillae; minor calyces cupping each papilla, major calyces joining the renal pelvis; capsule, perirenal fat, and renal fascia wrap it all."
+          },
+          {
+            "k": "Histology",
+            "v": "Cortex holds glomerular tufts and convoluted tubules; medulla holds loops of Henle and collecting ducts in parallel arrays; juxtaglomerular cells at the vascular pole secrete renin."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The renal artery from the aorta carries 20-25% of cardiac output, dividing into segmental end arteries, then interlobar, arcuate, and interlobular branches; the renal vein drains to the IVC; hilum order front to back is vein, artery, pelvis."
+          },
+          {
+            "k": "Relations",
+            "v": "Posteriorly the diaphragm, quadratus lumborum, and psoas, with the 12th rib crossing behind; the right kidney tucks under the liver, the left under stomach and spleen; both are retroperitoneal."
+          },
+          {
+            "k": "Flow",
+            "v": "Filtrate leaves each pyramid's papilla into a minor calyx, funnels through major calyces into the renal pelvis, and exits the hilum into the ureter — the start of the outflow tract."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The kidneys are often imagined as passive sieves that 'make urine' directly; in fact urine is the tail end of a nephron assembly line in which about 99% of the initial filtrate is reclaimed. Both kidneys do not sit at the same height - the right rides roughly a centimeter lower, displaced by the liver, so the LEFT is the higher one. And because they are retroperitoneal, only their anterior surfaces touch peritoneum: they are firmly anchored to the posterior abdominal wall, not floating free."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (how arteriolar tone sets the 125 mL/min filtration rate); Nephron Transport - Filtrate to Urine (the tubular assembly line); Acid-Base Balance (renal bicarbonate reclamation and H+ secretion)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Costovertebral angle tenderness — a fist strike over the kidney against the 12th rib — is the classic bedside sign of pyelonephritis or obstruction.",
+          "Kidney stones jam at three spots on the outflow tract: the ureteropelvic junction, the pelvic brim, and the vesicoureteric junction; non-contrast CT maps them.",
+          "Hemodialysis is bioengineering compensation: an arteriovenous fistula reroutes arterial flow into a superficial forearm vein, engineering the high flow a dialyzer membrane needs."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "filter",
+        "retroperitoneal",
+        "homeostasis",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "nephron",
+        "ureter",
+        "renal-artery",
+        "renal-vein",
+        "urinary-bladder",
+        "aorta"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "nephron",
+      "name": {
+        "en": "Nephron"
+      },
+      "latin": {
+        "en": "Nephroneum"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The kidney's functional unit — about a million per kidney. A glomerulus for filtration, then a tubule that reclaims, fine-tunes, and concentrates."
+      },
+      "function": {
+        "en": "Each nephron starts by force-filtering plasma across the glomerular capillary tuft — 180 liters a day, with cells and protein held back. The tubule then reclaims the bulk: the proximal convoluted tubule takes back about two-thirds of salt and water plus all glucose, the loop of Henle builds the medullary salt gradient, and the distal nephron fine-tunes sodium, potassium, and acid under hormonal control. The collecting duct, gated by ADH, decides how much water leaves as urine. Roughly one million nephrons per kidney work in parallel, and none can be replaced once lost."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "The glomerulus inside Bowman's capsule; the proximal convoluted tubule; the loop of Henle with descending and ascending limbs; the distal convoluted tubule; and the collecting duct — about one million nephrons per kidney."
+          },
+          {
+            "k": "Histology",
+            "v": "Podocyte foot processes wrap the glomerular basement membrane; proximal tubule cells carry brush-border microvilli; thin loop segments are squamous; collecting ducts hold principal and intercalated cells."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The afferent arteriole feeds the glomerular tuft, the efferent arteriole drains it into peritubular capillaries and the vasa recta; the juxtaglomerular apparatus links tubule to vessel for feedback."
+          },
+          {
+            "k": "Relations",
+            "v": "Cortical nephrons lie almost entirely in the cortex; juxtamedullary nephrons send long loops deep into the medulla — the ones that build the gradient concentrated urine depends on."
+          },
+          {
+            "k": "Flow",
+            "v": "Ultrafiltrate forms in the glomerulus, is two-thirds reclaimed in the proximal tubule, concentrated by the countercurrent loop, fine-tuned in the distal tubule, and ADH-gated in the collecting duct before entering the renal pelvis."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "A nephron is not 'just the glomerulus' - it is one complete filter-plus-tubule unit, roughly a million per kidney, of which only about 15% are long-looped juxtamedullary nephrons; the other 85% are cortical. Nephrons lost in adulthood are not regenerated, so the survivors hyperfilter to compensate. Also, the collecting duct is technically downstream of - not part of - each nephron, even though diagrams usually draw them together."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (segment-by-segment reabsorption and secretion); GFR Control - the Glomerular Tap (how the JGA steadies filtrate delivery); Acid-Base Balance (intercalated-cell handling of H+ and bicarbonate)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Estimated GFR from creatinine clearance is the clinical proxy for functioning nephron mass — a value under 15 mL/min defines kidney failure needing renal replacement.",
+          "Diuretics are nephron pharmacology: loop agents block the NKCC2 cotransporter, thiazides hit the distal tubule, and each segment's physiology predicts its side effects.",
+          "The dialyzer is an engineered glomerulus — semi-permeable hollow-fiber membranes replicate ultrafiltration and diffusion when the real nephrons have failed.",
+          "Albuminuria is the footprint of a leaky filtration barrier — podocyte or basement membrane damage — and the earliest alarm of chronic kidney disease."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "filtration",
+        "tubule",
+        "functional-unit",
+        "countercurrent"
+      ],
+      "relatedIds": [
+        "kidney",
+        "ureter",
+        "renal-artery",
+        "renal-vein"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "ureter",
+      "name": {
+        "en": "Ureter"
+      },
+      "latin": {
+        "en": "Ureter"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The muscular tube that peristalses urine from renal pelvis to bladder, 25-30 cm long, narrowed at three classic points where stones lodge."
+      },
+      "function": {
+        "en": "The ureter is a retroperitoneal muscular tube that moves urine not by gravity but by peristalsis — spiraling smooth muscle milks a bolus toward the bladder a few times a minute. It descends over psoas major, crosses the pelvic brim over the bifurcation of the common iliac artery, then runs along the lateral pelvic wall to enter the bladder obliquely. That oblique intramural tunnel acts as a flap valve: bladder pressure clamps it shut and blocks reflux. Its lumen narrows at the ureteropelvic junction, the pelvic brim, and the vesicoureteric junction — the three stone traps."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "An abdominal segment from renal pelvis to the pelvic brim; a pelvic segment to the bladder base; and an oblique intramural segment tunneling through the bladder wall for about 2 cm."
+          },
+          {
+            "k": "Histology",
+            "v": "Transitional (urothelial) epithelium; inner longitudinal, middle circular, and an outer longitudinal muscle layer that appears toward the bladder; adventitia carries its segmental vessels."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Segmental from renal, gonadal, aortic, common iliac, and vesical or uterine arteries — vessels approach from medially, which is why pelvic surgery endangers the ureter."
+          },
+          {
+            "k": "Relations",
+            "v": "Lies on psoas major beneath the gonadal vessels, crossing the genitofemoral nerve; at the pelvic brim it crosses the iliac bifurcation; in women the uterine artery crosses above it near the cervix."
+          },
+          {
+            "k": "Flow",
+            "v": "Urine arrives from the renal pelvis, rides peristaltic waves to the bladder, and exits through the ureteric orifice into the trigone; the intramural tunnel blocks backflow."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Urine does not dribble down the ureter by gravity - several peristaltic waves a minute actively milk it toward the bladder, which is why the system still works lying down or in microgravity. Students also forget the ureter is retroperitoneal along its entire course, and that its three narrowings (ureteropelvic junction, pelvic brim, ureterovesical junction) are the answer to 'where do stones stick?'"
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (outflow obstruction backs hydrostatic pressure into the nephron and throttles GFR); Nephron Transport - Filtrate to Urine (delivery of finished urine to the reservoir)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Ureteric colic is loin-to-groin pain as a stone scrapes through the three narrowings; hydronephrosis on ultrasound with a non-contrast CT pinpoints level and size.",
+          "Water under the bridge: the uterine artery crosses above the ureter, making it the most injured structure in pelvic surgery — identify it before any vessel is clamped.",
+          "The double-J stent is drainage bioengineering: curls anchor in renal pelvis and bladder, restoring flow past a stone, stricture, or anastomosis."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "retroperitoneal",
+        "peristalsis",
+        "urolithiasis",
+        "paired"
+      ],
+      "relatedIds": [
+        "kidney",
+        "urinary-bladder",
+        "urethra",
+        "renal-artery"
+      ],
+      "diagram": "urinary-tract",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.2",
+        "topic": "Gross Anatomy of Urine Transport"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "urinary-bladder",
+      "name": {
+        "en": "Urinary bladder"
+      },
+      "latin": {
+        "en": "Vesica urinaria"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The collapsible muscular reservoir that stores urine and, on demand, contracts the detrusor to void. Comfortably holds 400-600 mL."
+      },
+      "function": {
+        "en": "The bladder stores urine delivered by both ureters while signaling fullness — first urge at about 150-300 mL, capacity around 400-600 mL. Its detrusor smooth muscle runs in interlacing bundles, so contraction raises pressure evenly in all directions and collapses the organ like a deflating balloon. The trigone, the triangle between both ureteric orifices and the internal urethral orifice, is embryologically distinct, smooth-walled, and barely stretches. Voiding is a spinal reflex coordinated by the pons: parasympathetic outflow from S2-S4 contracts the detrusor while the sphincters relax, and continence is the same circuit under voluntary override."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Apex with the urachus remnant, body, fundus or base, and neck; the trigone between the two ureteric orifices and the internal urethral orifice; the detrusor muscle forms the wall."
+          },
+          {
+            "k": "Histology",
+            "v": "Urothelium — transitional epithelium that flattens as it stretches yet stays urine-tight; a distensible lamina propria; detrusor smooth muscle in interlacing bundles without true layers."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Superior and inferior vesical arteries from the internal iliac; a vesical venous plexus drains to the internal iliac veins; lymphatics run to the internal and external iliac nodes."
+          },
+          {
+            "k": "Relations",
+            "v": "Sits behind the pubic symphysis, rising into the abdomen when full; in men it rests on prostate and seminal vesicles with the rectum behind; in women it lies in front of uterus and vagina."
+          },
+          {
+            "k": "Flow",
+            "v": "Urine arrives from both ureters and waits; on voiding the detrusor contracts, the internal sphincter relaxes reflexly, and the external sphincter opens under conscious command."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The trigone is a mucosal region, not a muscle - and its different embryologic origin explains why it is unusually prone to certain tumors and infections. The bladder also does not directly 'know' how full it is: stretch receptors report wall tension, so a flaccid bladder can hold a liter silently while a tense one urges at 200 mL. Finally, voiding is not one reflex but a negotiation: sympathetic storage, parasympathetic emptying, pudendal voluntary control."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Acid-Base Balance (the reservoir holds the variable-pH end product of renal compensation); Nephron Transport - Filtrate to Urine (what remains after tubular processing)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A full bladder is an abdominal organ — safe ground for suprapubic catheter placement; an empty one retreats behind the pubis where a needle would find bowel.",
+          "Urodynamics is bladder bioengineering: pressure-flow studies and cystometry quantify detrusor overactivity, compliance, and outlet obstruction, guiding everything from drugs to sacral neuromodulation.",
+          "In spinal cord injury above T6, bladder distension can trigger autonomic dysreflexia with runaway hypertension — drain the bladder first."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "reservoir",
+        "detrusor",
+        "pelvis",
+        "micturition"
+      ],
+      "relatedIds": [
+        "ureter",
+        "urethra",
+        "kidney",
+        "nephron"
+      ],
+      "diagram": "urinary-tract",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.2",
+        "topic": "Gross Anatomy of Urine Transport"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "urethra",
+      "name": {
+        "en": "Urethra"
+      },
+      "latin": {
+        "en": "Urethra"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The final urinary outlet from bladder neck to surface. About 4 cm in women; in men 18-20 cm with prostatic, membranous, and spongy segments."
+      },
+      "function": {
+        "en": "The urethra is the last tube of the urinary tract, carrying stored urine out of the body during voiding. In women it runs a short, straight course from the bladder neck, behind the pubic symphysis, to open in the vestibule in front of the vaginal opening — its brevity is why urinary infections favor women. In men it is nearly five times longer, with the prostate wrapped around its first segment, a short membranous part girded by the striated sphincter, and a long spongy segment that doubles as the semen channel. Two sphincters guard the lumen: an involuntary smooth internal sphincter at the bladder neck and a voluntary skeletal external sphincter below."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Female: a single short channel to the vestibule. Male: the prostatic urethra with the ejaculatory duct openings, the short membranous urethra through the pelvic floor, and the long spongy urethra ending at the navicular fossa."
+          },
+          {
+            "k": "Histology",
+            "v": "Transitional epithelium near the bladder gives way to pseudostratified columnar, then stratified squamous near the external opening; smooth and skeletal sphincters guard the lumen."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Internal pudendal, inferior vesical, and prostatic or vaginal branches from the internal iliac artery; venous plexuses drain to the internal iliac veins."
+          },
+          {
+            "k": "Relations",
+            "v": "Female: runs directly in front of the vagina through the perineal membrane. Male: the prostate embraces the first segment, the external sphincter wraps the membranous part, and the corpus spongiosum encases the rest."
+          },
+          {
+            "k": "Flow",
+            "v": "The last step of the urinary path: urine leaves the bladder through the internal sphincter, crosses the external sphincter's control point, and exits through the external meatus."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The internal sphincter is involuntary smooth muscle; only the external sphincter is voluntary (pudendal nerve, S2-S4). In men the urethra is not one uniform tube but prostatic, membranous, and spongy segments with different linings, injuries, and stricture patterns. In women the roughly 4 cm length - far shorter than the male's ~20 cm - is the main anatomic reason urinary infections are more common, not hygiene differences."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (the terminal exit for processed filtrate); Acid-Base Balance (variable urine pH mirrors renal compensation)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Catheterization is length-dependent: male catheters must round the prostatic curve and pass the membranous narrowing — never force against resistance; blood at the meatus signals urethral injury.",
+          "The female urethra's 4 cm makes it a bacterial highway — periurethral flora reach the bladder easily, explaining the female excess of cystitis.",
+          "Straddle injuries crush the spongy urethra against the pubic arch, while pelvic fractures tear the membranous part; retrograde urethrography decides the catheter question.",
+          "Uroflowmetry quantifies outlet obstruction: peak flow rate and curve shape are the bioengineering numbers behind prostate enlargement assessment."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "outflow",
+        "sphincters",
+        "pelvis",
+        "catheterization"
+      ],
+      "relatedIds": [
+        "urinary-bladder",
+        "ureter",
+        "kidney"
+      ],
+      "diagram": "urinary-tract",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.2",
+        "topic": "Gross Anatomy of Urine Transport"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-cortex",
+      "name": {
+        "en": "Renal cortex"
+      },
+      "latin": {
+        "en": "Cortex renis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The kidney's outer working zone — all glomeruli live here, wrapped in convoluted tubules."
+      },
+      "function": {
+        "en": "The cortex is where filtration begins and most reclamation runs. Every glomerulus with its Bowman capsule sits in this outer band, fed by cortical radiate arteries branching off the arcuates, and the proximal and distal convoluted tubules coil through the same territory so filtrate never leaves the zone before its bulk processing is done. Cortical blood flow is enormous — roughly a fifth of cardiac output passes through both cortices each minute — which is why the cortex is bright, vascular and fast, and why ischemic injury strikes it first. Under the microscope its granular look comes from the millions of tightly packed tubules: this is the metabolic engine room of the kidney."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Extent",
+            "v": "The outer ~1 cm of kidney below the capsule; it dips between pyramids as the columns of Bertin."
+          },
+          {
+            "k": "Contents",
+            "v": "All glomeruli, Bowman capsules, PCT and DCT, and the arcuate vessels marking its deeper border."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Interlobar arteries → arcuate arteries → cortical radiate (interlobular) arteries → afferent arterioles."
+          },
+          {
+            "k": "Clinical",
+            "v": "Cortical thickness on ultrasound (normally ≥ 6-7 mm) is a bedside proxy for chronic kidney disease severity."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The cortex is not decorative wrapping: every glomerulus - all filtration - lives here, and most of the kidney's metabolic work happens in its convoluted tubules. The columns of Bertin are cortex, not medulla, and a thick column can masquerade as a tumor on imaging. Cortical thinning is also a chronic finding, not an acute one - a small kidney with a thin cortex means long-standing disease."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (every glomerulus and its arterioles are cortical); Nephron Transport - Filtrate to Urine (PCT and DCT bulk reabsorption); Acid-Base Balance (proximal bicarbonate reclamation)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cortical thinning on ultrasound is the radiologist's flag for chronic kidney disease — the working zone has scarred and shrunk.",
+          "In renal infarction (embolus to a segmental artery) a wedge of cortex dies and the patient feels sudden flank pain with bloody urine; the medulla survives longer because of its lower oxygen demand."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "cortex",
+        "filtration"
+      ],
+      "relatedIds": [
+        "renal-medulla",
+        "kidney",
+        "nephron"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Internal Anatomy"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-medulla",
+      "name": {
+        "en": "Renal medulla"
+      },
+      "latin": {
+        "en": "Medulla renis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The inner pyramid zone — loops of Henle and collecting ducts build the osmotic gradient that concentrates urine."
+      },
+      "function": {
+        "en": "The medulla is the kidney's concentrating apparatus. Pyramids packed with loops of Henle and collecting ducts run a countercurrent exchange that stacks salt and urea into an osmotic gradient — roughly 300 mOsm at the corticomedullary border rising to about 1200 at the papillary tip. Every millilitre of water ADH reclaims from the collecting duct is bought with this gradient, which is why the medulla runs at the edge of hypoxia: it gets only about 10% of renal blood flow, delivered by the long straight vessels that also preserve the gradient. When the gradient is lost — loop diuretics, sickle disease, prolonged low flow — the kidney can only make dilute urine."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Architecture",
+            "v": "8–12 renal pyramids per kidney, each draining through a papilla into a minor calyx."
+          },
+          {
+            "k": "Contents",
+            "v": "Thin and thick ascending limbs (the Na-K-2Cl pump's home), collecting ducts, and the vasa recta."
+          },
+          {
+            "k": "Gradient",
+            "v": "Corticomedullary osmolality climbs from ~300 to ~1200 mOsm — the energy source for water reabsorption."
+          },
+          {
+            "k": "Clinical",
+            "v": "The medulla's low oxygen budget makes it the first casualty of ischemia and of sickle-cell crisis in the kidney."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The medulla does not 'make concentrated urine' by itself - it builds and warehouses an osmotic gradient (roughly 300 to 1200 mOsm) that only becomes useful when ADH lets the collecting duct exploit it. There are no glomeruli here either, so medullary damage spares filtration but wrecks concentration, presenting as high-volume dilute urine rather than a falling GFR."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (countercurrent multiplication and exchange); Acid-Base Balance (ammoniagenesis feeds medullary buffering); GFR Control - the Glomerular Tap (slow vasa-recta flow is the price of preserving the gradient)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Loop diuretics (furosemide) work by blocking the medulla's Na-K-2Cl transporter — they abolish the gradient and with it the kidney's ability to concentrate urine.",
+          "Papillary necrosis — sloughing of pyramid tips — classically follows sickle cell crisis, diabetes or chronic analgesic use; fragments can block a ureter and mimic stone colic."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "medulla",
+        "concentration"
+      ],
+      "relatedIds": [
+        "renal-cortex",
+        "nephron",
+        "ureter"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Internal Anatomy"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "juxtaglomerular-apparatus",
+      "name": {
+        "en": "Juxtaglomerular Apparatus"
+      },
+      "latin": {
+        "en": "Apparatus juxtaglomerularis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The kidney’s blood-pressure sensor at each glomerulus — granular cells that secrete renin and macula-densa cells that taste tubular salt, together steering GFR."
+      },
+      "function": {
+        "en": "At the vascular pole of every glomerulus, three neighbors cooperate to steer single-nephron filtration. Granular juxtaglomerular cells — smooth muscle cells of the afferent arteriole turned endocrine — secrete renin whenever they sense falling stretch, falling pressure or sympathetic drive. Renin launches the renin–angiotensin–aldosterone cascade: angiotensin II constricts vessels (efferent before afferent), drives thirst, and with aldosterone reclaimed salt and water — all to defend blood pressure and filtration. Beside them, the macula densa — a plaque of distal-tubule cells — samples the sodium and chloride arriving from the loop. Too little salt (the filter running dry) triggers prostaglandins that dilate the afferent arteriole and prod renin; too much triggers adenosine that constricts it. That loop, tubuloglomerular feedback, holds each nephron’s filtration in a healthy band."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Granular (renin-secreting) cells of the afferent arteriole, the macula densa of the distal tubule, and extraglomerular mesangial cells."
+          },
+          {
+            "k": "Signals out",
+            "v": "Renin → angiotensin II → aldosterone; prostaglandins (dilate afferent); adenosine (constricts afferent)."
+          },
+          {
+            "k": "Tubuloglomerular feedback",
+            "v": "Macula-densa NaCl sensing couples distal delivery to afferent tone, holding each nephron’s GFR near its set point."
+          },
+          {
+            "k": "Autoregulation",
+            "v": "With the myogenic response, the JGA keeps GFR flat across mean arterial pressures of roughly 80–180 mmHg."
+          },
+          {
+            "k": "Clinical link",
+            "v": "ACE inhibitors, ARBs and renin inhibitors all act on this cascade; they are the most-prescribed JGA-targeting drugs."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The JGA is a cortical structure hugging the glomerular vascular pole - not a medullary one. Renin is released by the granular cells of the afferent arteriole; the macula densa only senses NaCl and flow and signals, it does not secrete renin itself. And angiotensin II's sustained hypertensive power comes less from vasoconstriction than from aldosterone-driven salt and water retention."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (tubuloglomerular feedback is this lab's centerpiece); Nephron Transport - Filtrate to Urine (aldosterone fine-tunes distal Na+ and K+); Acid-Base Balance (angiotensin II-aldosterone interactions in acid handling)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A 58-year-old smoker presents with hypertension that resists three drugs and a bruit over the left flank. A stenosed renal artery delivers low pressure to the JGA, which reads it as shock and pours out renin — renovascular hypertension, one kidney shouting for volume the whole body then keeps.",
+          "A patient on an ACE inhibitor for heart failure returns with a potassium of 6.1. Blocking the JGA’s cascade lowers aldosterone, and aldosterone’s other job is exchanging potassium for sodium — the price of protecting the kidney’s pressure sensor is watching serum potassium.",
+          "A child with chronic hypokalemia and low blood pressure has grown poorly since infancy. Bartter syndrome breaks the Na-K-2Cl transporter the macula densa relies on, so it persistently reads \"not enough salt\" and drives renin forever — a JGA fooled by its own sensor."
+        ]
+      },
+      "tags": [
+        "renin",
+        "raas",
+        "blood-pressure"
+      ],
+      "relatedIds": [
+        "nephron",
+        "kidney",
+        "renal-cortex"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - Juxtaglomerular Apparatus"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-pelvis",
+      "name": {
+        "en": "Renal Pelvis"
+      },
+      "latin": {
+        "en": "Pelvis renalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The funnel-shaped upper end of each ureter — the calyces of the kidney converge on it, and it hands collected urine to the ureter with a peristaltic squeeze."
+      },
+      "function": {
+        "en": "The renal pelvis is the apex of the kidney’s collecting tree. Urine drains from the papilla of each renal pyramid into a minor calyx; three or four minor calyces merge into major calyces, and the major calyces fold together into the pelvis — the funnel that tapers into the ureter at the ureteropelvic junction. Its wall is transitional epithelium over smooth muscle, the same design as the ureter below: the epithelium stretches as urine accumulates, and rhythmic peristaltic waves — myogenic, pacing down from the calyces — milk urine toward the bladder in spurts, keeping flow one-way against gravity. The pelvis is also the first and roomiest of the ureter’s three physiological narrowings, which is why it is a classic place for a stone to lodge and hurt."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Minor calyces cup each papilla; major calyces merge into the pelvis, which tapers at the ureteropelvic junction."
+          },
+          {
+            "k": "Wall",
+            "v": "Transitional (urothelium) lining, lamina propria, and smooth muscle that generates peristalsis — no submucosa or glands."
+          },
+          {
+            "k": "Transport",
+            "v": "Peristaltic waves starting in the calyces push urine down the ureter several times a minute, one-way."
+          },
+          {
+            "k": "Narrowings",
+            "v": "The ureteropelvic junction, the pelvic brim crossing and the ureterovesical junction are the three classic stone-trap sites."
+          },
+          {
+            "k": "Imaging",
+            "v": "Distended on ultrasound as hydronephrosis — the pelvis is where obstruction first shows."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The pelvis is the funnel-shaped upper end of the ureter formed where the major calyces merge - it performs no urine processing at all. Urine is pushed through it by peristalsis rather than spilling passively, and on ultrasound a 'baggy' renal pelvis in a patient with a full bladder can be normal reflux rather than obstruction."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (pelvic obstruction feeds back on filtration pressure); Nephron Transport - Filtrate to Urine (the terminal reservoir of finished urine)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A young man presents with waves of flank pain radiating to the groin and cannot lie still. A stone has lodged at the ureteropelvic junction, and the pelvis stretches against the blockage — renal colic, the kidney’s collecting funnel dilating with every peristaltic squeeze.",
+          "An infant’s prenatal ultrasound shows a fluid-filled left kidney with a normal bladder. A congenital ureteropelvic junction obstruction narrows the outflow, so the pelvis balloons into hydronephrosis long before birth — the funnel drains through too small a neck.",
+          "A diabetic woman has fever, flank pain and pyuria with infected urine. In acute pyelonephritis the infection ascends from bladder to calyces, and pus fills the pelvis and its calyceal tree — collecting-system anatomy that turns a simple cystitis into a kidney infection."
+        ]
+      },
+      "tags": [
+        "urine",
+        "calyces",
+        "peristalsis"
+      ],
+      "relatedIds": [
+        "kidney",
+        "ureter",
+        "urinary-bladder",
+        "renal-medulla"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Renal Hilum"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-pyramids",
+      "name": {
+        "en": "Renal pyramids"
+      },
+      "latin": {
+        "en": "Pyramides renales"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The cone-shaped units of the renal medulla - 8 to 12 per kidney - built of loops of Henle and collecting ducts converging on a papilla."
+      },
+      "function": {
+        "en": "Each pyramid is the kidney's concentrating engine room. Parallel bundles of loops of Henle and collecting ducts, packed between the hairpin capillaries of the vasa recta, stack solute into an osmotic gradient that climbs from roughly 300 mOsm at the corticomedullary border to about 1200 mOsm at the papillary tip. That corticomedullary gradient is what antidiuretic hormone later exploits to reclaim water from the collecting duct. Urine assembled by thousands of nephrons runs down the pyramid's collecting ducts and exits through the papilla into a minor calyx."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "In the renal medulla of each kidney, one pyramid per lobe, base facing the cortex and apex (the papilla) projecting into a minor calyx; neighboring pyramids are separated by the renal columns of Bertin."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "Classically 8-12 pyramids per kidney, each a cone of medullary tissue; together with the overlying cortex and the renal columns they define the kidney's 8-12 lobes (one per pyramid)."
+          },
+          {
+            "k": "Histology",
+            "v": "Straight parallel arrays of descending and ascending limbs of loops of Henle and collecting ducts, with vasa recta capillary loops interposed; there are no glomeruli here - filtration is exclusively cortical."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Served indirectly by the vasa recta, hairpin capillary loops branching from efferent arterioles of juxtamedullary glomeruli; arcuate arteries and veins run along each pyramid's cortical base."
+          },
+          {
+            "k": "Innervation",
+            "v": "Postganglionic sympathetic fibers from the renal plexus (T10-L1) follow the vasa recta and are chiefly vasomotor; their visceral afferent fibers carry the loin pain of renal colic."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Medullary lymphatics ascend alongside the vasa recta and interlobar vessels, joining cortical channels to reach the lateral aortic (para-aortic) nodes at the renal hilum."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Pyramids are often mislabeled the site of filtration - there are no glomeruli anywhere in the medulla. The medulla also does not 'make' urine; it concentrates filtrate the cortex has already produced, so pure medullary disease spares GFR while wrecking concentrating ability."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (the countercurrent multiplier that builds each pyramid's gradient); GFR Control - the Glomerular Tap (slow vasa-recta flow preserves it)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Papillary necrosis - sloughing of pyramid tips after sickle-cell crisis, severe pyelonephritis, or chronic analgesic abuse - can obstruct a ureter with the detached fragment.",
+          "Medullary sponge kidney dilates the collecting ducts inside the pyramids, seeding recurrent stones and colic."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "medulla",
+        "concentration",
+        "urinary"
+      ],
+      "relatedIds": [
+        "renal-medulla",
+        "renal-papilla",
+        "renal-columns",
+        "minor-calyx",
+        "collecting-duct",
+        "kidney"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Internal Anatomy"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-columns",
+      "name": {
+        "en": "Renal columns (of Bertin)"
+      },
+      "latin": {
+        "en": "Columnae renales"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "Columns of Bertin - inward extensions of cortical tissue between the renal pyramids that carry the interlobar vessels and define the kidney's lobes."
+      },
+      "function": {
+        "en": "The renal columns are cortex that dips inward, separating neighboring pyramids and locking the kidney into its lobar architecture. Their working significance is plumbing: each column conveys interlobar arteries and veins between the renal sinus and the arcuate vessels at the pyramid bases. Because those arteries are end-arteries with no collateral overlap, an embolus lodged in one kills a sharply demarcated wedge of kidney. A prominent column can also bulge into the renal sinus and impersonate a tumor on imaging."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Between adjacent renal pyramids, running from the cortical surface down through the medulla toward the renal sinus and hilum."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "One column of Bertin between each pair of pyramids; with the pyramids they parcellate the kidney into 8-12 lobes (one per pyramid) and provide the supportive framework for vessels entering and leaving the cortex."
+          },
+          {
+            "k": "Histology",
+            "v": "Identical to cortex - glomeruli plus proximal and distal convoluted tubules in loose stroma - because the columns simply are cortex projecting inward, and they carry the interlobar vessels through their core."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Interlobar arteries ascend within the columns (branches of segmental arteries) to reach arcuate arteries at the pyramid bases, with matching interlobar veins descending; these are end-arteries without collateral flow."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic vasomotor fibers of the renal plexus (T10-L1) travel with the interlobar vessels through the columns."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Lymphatic channels accompany the interlobar vessels through the columns to the renal hilar trunks and lateral aortic nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The columns are cortex - not medulla and not fibrous septa, a very common exam error. A hypertrophied column of Bertin is benign cortex that mimics a renal mass on ultrasound or CT; it enhances in lockstep with the rest of the cortex, which is the diagnostic tell."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (segmental and interlobar flow underpin the filtration supply); Nephron Transport - Filtrate to Urine (the cortical tubules inside columns do the bulk reabsorbing)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Hypertrophied column of Bertin is the classic benign mimic of a renal mass - confirm by showing enhancement identical to normal cortex.",
+          "Because interlobar arteries are end-arteries, emboli delivered through them produce sharply wedge-shaped renal infarcts."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "cortex",
+        "lobes",
+        "urinary"
+      ],
+      "relatedIds": [
+        "renal-cortex",
+        "renal-pyramids",
+        "kidney",
+        "renal-artery"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Internal Anatomy"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "minor-calyx",
+      "name": {
+        "en": "Minor calyx"
+      },
+      "latin": {
+        "en": "Calyx renalis minor"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "A small urine-collecting cup that sheathes each renal papilla, catching the fine jets of urine leaving the collecting ducts."
+      },
+      "function": {
+        "en": "Each minor calyx is the outflow tract's first chamber: it wraps a single renal papilla and receives urine streaming from the collecting-duct openings of the area cribrosa. Its thin smooth-muscle coat belongs to the peristaltic chain that begins in the calyces themselves, pushing urine onward to the major calyces and renal pelvis as a one-way, gravity-proof conveyor. The calyceal lining of urothelium must stay urine-tight while tolerating constant stretch and a wide range of pH and osmolarity."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "In the renal sinus, each cupping one renal papilla - typically 8-12 minor calyces per kidney, one per pyramid, converging into 2-3 major calyces."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A cup-shaped chamber whose wall contains smooth muscle; the sharp rim where calyx meets papilla is one of the classic edges where small stones snag."
+          },
+          {
+            "k": "Histology",
+            "v": "Transitional (urothelial) epithelium over a lamina propria with a thin smooth-muscle coat - the same urine-proof lining continued without interruption through the renal pelvis and ureter."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Small branches of the interlobar and renal arteries within the renal sinus, with mirrored venous drainage to the renal vein; the calyx owns no large territory of its own."
+          },
+          {
+            "k": "Innervation",
+            "v": "Visceral afferents travel with renal-plexus sympathetic fibers (T10-L1); calyceal distension produces deep loin pain, while peristalsis is driven by intrinsic pacemaker activity under autonomic modulation."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Follows the renal sinus and hilar lymph channels to the lateral aortic (para-aortic) nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Calyces are often drawn as passive funnels, but their smooth muscle generates the peristaltic wave that starts urine transport. They also neither filter nor modify anything - every drop arriving is finished urine, not filtrate."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (an obstructed calyx backs pressure up into the nephron and throttles net filtration); Nephron Transport - Filtrate to Urine (terminal delivery of concentrated urine)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Stones frequently lodge where a papilla meets the calyceal rim, producing hematuria and obstructive hydronephrosis.",
+          "Calyceal diverticula - congenital outpouchings of the lining - stagnate urine and seed recurrent stone formation and infection."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "outflow",
+        "calyx",
+        "urinary"
+      ],
+      "relatedIds": [
+        "renal-papilla",
+        "major-calyx",
+        "renal-pelvis",
+        "renal-pyramids",
+        "ureter"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Internal Anatomy"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "major-calyx",
+      "name": {
+        "en": "Major calyx"
+      },
+      "latin": {
+        "en": "Calyx renalis major"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "One of the 2-3 mid-tier funnels per kidney that merge the minor calyces into the renal pelvis."
+      },
+      "function": {
+        "en": "Major calyces form the second tier of the renal collecting tree: each receives three or four minor calyces and funnels their contents into the renal pelvis. Their muscular walls are part of the same peristaltic chain, so contraction waves started in the minor calyces ripple through pelvis and ureter several times per minute - urine is pumped toward the bladder, not poured. Because the whole collecting system is a low-pressure conduit, it dilates visibly within minutes of any downstream obstruction, which is exactly what ultrasound screens for."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Within the renal sinus, formed where groups of minor calyces merge, narrowing centrally into the renal pelvis near the hilum."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "Typically 2-3 per kidney, each a smooth-muscle funnel continuous with the renal pelvis; the minor-to-major-to-pelvis merger is the branching pattern seen on every retrograde pyelogram."
+          },
+          {
+            "k": "Histology",
+            "v": "Urothelium over lamina propria and a thin smooth-muscle coat - the same layered wall as the ureter but thinner, with no submucosal glands."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Branches of the renal artery and vein within the renal sinus; the major calyx is a conduit rather than the owner of a distinct vascular territory."
+          },
+          {
+            "k": "Innervation",
+            "v": "Renal-plexus sympathetic fibers (T10-L1) with visceral afferents - distension registers as deep loin-to-groin pain."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Hilar renal lymphatics carry it to the lateral aortic (para-aortic) nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The major calyx is not a reservoir - the bladder is the urinary tract's only true storage chamber; calyces only conduct. Students also swap the renal pelvis (single, funnel-shaped) with the major calyces (2-3, its tributaries)."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (calyceal obstruction quickly raises tubular pressure and throttles filtration); Nephron Transport - Filtrate to Urine (the final common path of finished urine)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Hydronephrosis blunts the calyces first - loss of the sharp calyceal cups on ultrasound is the earliest sign of obstruction.",
+          "Staghorn calculi grow in the pelvis and major calyces, casting the collecting system's shape on a plain film."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "outflow",
+        "calyx",
+        "urinary"
+      ],
+      "relatedIds": [
+        "minor-calyx",
+        "renal-pelvis",
+        "kidney",
+        "ureter"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Internal Anatomy"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-papilla",
+      "name": {
+        "en": "Renal papilla"
+      },
+      "latin": {
+        "en": "Papilla renalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The pointed apex of each renal pyramid, pierced by dozens of collecting-duct openings - the cribriform area where urine exits the kidney."
+      },
+      "function": {
+        "en": "Each papilla is a pyramid's exit nozzle. Here the merging papillary ducts of Bellini perforate the tip in a sieve-like field - the area cribrosa - through which finished urine jets into a minor calyx. The papilla also sits at the far, hypertonic end of the medullary gradient and at the end of the vasa recta's oxygen supply line, which makes it the kidney's most fragile real estate: first to slough in sickle-cell crisis, ischemia, and analgesic nephropathy."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "At the apex of each renal pyramid, projecting into the lumen of a minor calyx; 8-12 per kidney, one per pyramid."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A bluntly pointed tip whose surface bears the area cribrosa - the peppered field of terminal collecting-duct openings, roughly 20-30 ducts emptying per papilla."
+          },
+          {
+            "k": "Histology",
+            "v": "Papillary (Bellini) ducts lined by simple columnar-to-cuboidal epithelium pierce the tip, surfacing onto a thin urothelial-type covering continuous with the calyx."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Only the hairpin vasa recta reach the papilla, making it the kidney's most hypoxic zone; there is no dedicated lymphatic network of its own - drainage ascends with the vasa recta to the renal hilar lymphatics and para-aortic nodes."
+          },
+          {
+            "k": "Innervation",
+            "v": "Visceral afferents run with the renal-plexus sympathetic supply (T10-L1); papillary distension or necrosis registers as colicky flank pain."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "No intrinsic papillary lymphatics - medullary channels accompanying the vasa recta and interlobar vessels serve it, ending in lateral aortic nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Urine is not made at the papilla - it merely exits there, and everything crossing it is already final urine. The papilla (the tip) and the pyramid (the whole cone) are also not synonyms, though exams routinely blur them."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (the terminal event of the concentrating cascade); GFR Control - the Glomerular Tap (the papilla's tenuous perfusion is the fragile price of concentration)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Papillary necrosis in sickle-cell disease, diabetes, or chronic NSAID use sloughs tips that can obstruct the ureter and cause gross hematuria.",
+          "Upper-tract urothelial tumors arise at or near the papilla - any unilateral hematuria with a negative cystoscopy warrants upper-tract imaging."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "medulla",
+        "outflow",
+        "urinary"
+      ],
+      "relatedIds": [
+        "renal-pyramids",
+        "minor-calyx",
+        "collecting-duct",
+        "renal-medulla"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - Collecting Ducts"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "glomerulus",
+      "name": {
+        "en": "Glomerulus"
+      },
+      "latin": {
+        "en": "Glomerulus renis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The ~200-micrometer tuft of fenestrated capillaries inside Bowman's capsule where pressure-driven plasma filtration begins."
+      },
+      "function": {
+        "en": "The glomerulus is a ball of deliberately leaky capillaries held between two arterioles - fed by the afferent and drained by the narrower efferent - an arrangement that keeps capillary pressure high (about 55 mmHg) and forces 10-20% of arriving plasma through a three-layer filter. The filtration membrane - fenestrated endothelium, the shared glomerular basement membrane, and podocyte foot processes - passes water and small solutes freely while excluding cells and nearly all protein by size and negative charge. Together with Bowman's capsule it forms the renal corpuscle, and its output rate (GFR, roughly 125 mL/min) is the single number the whole kidney is organized to defend."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "In the renal cortex, wrapped by Bowman's capsule to form the renal corpuscle - about a million per kidney, each with a vascular pole (arterioles) and a urinary pole (start of the PCT)."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A capillary tuft roughly 200 micrometers wide; the only portal system in the body with an arteriole interposed between its two capillary beds (glomerulus first, peritubular capillaries or vasa recta second)."
+          },
+          {
+            "k": "Histology",
+            "v": "Fenestrated endothelium with pores near 70-100 nm, the shared glomerular basement membrane, and visceral podocytes whose interdigitating pedicels leave filtration slits; mesangial cells between capillaries contract to tune the filtering surface."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Blood enters by the afferent arteriole and leaves by the efferent arteriole - the tuft is served before, not after, the tubules it feeds; about 20% of the plasma delivered is filtered off."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic vasoconstrictor fibers of the renal plexus ride the afferent arteriole; the tuft itself has no parasympathetic supply."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "No lymphatics inside the corpuscle - cortical interstitial lymph begins in peritubular spaces and runs with interlobular vessels to the renal hilar trunks."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The glomerulus filters by charge as well as size - its negative charges repel albumin, which is why minimal-change disease leaks protein with a structurally intact-looking filter. It also neither reabsorbs nor concentrates anything: that is downstream, tubular work."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (autoregulation and the Starling forces acting on this very filter); Nephron Transport - Filtrate to Urine (the ~180 L/day it hands the tubule)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Diabetic nephropathy begins with glomerular hyperfiltration and mesangial expansion, surfacing clinically as microalbuminuria.",
+          "Crescentic glomerulonephritis - proliferating parietal cells crushing the tuft - is the fastest route to irreversible renal failure.",
+          "Nephrotic-range proteinuria exceeds 3.5 g per day and drags albumin and antithrombin with it - edema, hyperlipidemia, and thrombotic risk; in children, minimal change disease with fused podocyte foot processes is the classic cause."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "filtration",
+        "cortex",
+        "urinary"
+      ],
+      "relatedIds": [
+        "bowman-capsule",
+        "afferent-arteriole",
+        "efferent-arteriole",
+        "nephron",
+        "renal-cortex",
+        "juxtaglomerular-apparatus"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - Renal Corpuscle"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "bowman-capsule",
+      "name": {
+        "en": "Bowman's capsule"
+      },
+      "latin": {
+        "en": "Capsula glomerularis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The double-walled epithelial cup around each glomerulus - parietal shell outside, podocyte visceral layer inside - that captures filtrate for the proximal tubule."
+      },
+      "function": {
+        "en": "Bowman's capsule is the funnel half of the renal corpuscle. Its visceral layer invests the glomerular capillaries as podocytes, whose interlocking foot processes form the epithelial tier of the filtration barrier; its parietal layer is a simple squamous coat that simply holds the cup's shape. Between the two lies the urinary (Bowman's) space, which receives the plasma ultrafiltrate and drains it into the proximal convoluted tubule at the urinary pole. The capsule therefore converts a pressure-driven weep into a directed stream - capture and conveyance, not filtration itself."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Renal cortex, enclosing the glomerulus; the vascular pole is where afferent and efferent arterioles enter, and the urinary pole is where the parietal epithelium becomes the PCT."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A two-layered cup - outer parietal and inner visceral - separated by the urinary space; with the glomerulus it composes the renal corpuscle."
+          },
+          {
+            "k": "Histology",
+            "v": "Parietal layer of simple squamous epithelium; visceral layer of podocytes whose pedicels interdigitate over the basement membrane, leaving filtration slits bridged by slit diaphragms."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The capsule itself is avascular - the tuft it encloses sits between the afferent and efferent arterioles, and its thin wall lives on diffusion from peritubular capillaries."
+          },
+          {
+            "k": "Innervation",
+            "v": "No intrinsic nerves; sympathetic fibers of the renal plexus govern the adjacent arterioles rather than the capsule."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "None within the corpuscle - cortical interstitial lymph collects in peritubular spaces and exits along interlobular vessels to the renal hilum."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Bowman's capsule does not filter - filtration occurs across the glomerular capillary wall it merely wraps. And the fluid in its space is not urine but plasma minus cells and protein, with 99% of it still fated for reclamation downstream."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (capsular hydrostatic pressure is one of the four Starling forces setting filtration); Nephron Transport - Filtrate to Urine (the starting volume handed to the PCT)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Rapidly progressive glomerulonephritis is defined by 'crescents' - proliferating parietal epithelial cells filling Bowman's space.",
+          "Minimal change disease fuses podocyte foot processes, leaking albumin through a filter that looks normal on light microscopy."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "filtration",
+        "cortex",
+        "urinary"
+      ],
+      "relatedIds": [
+        "glomerulus",
+        "proximal-tubule",
+        "nephron",
+        "renal-cortex"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - Renal Corpuscle"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "proximal-tubule",
+      "name": {
+        "en": "Proximal convoluted tubule"
+      },
+      "latin": {
+        "en": "Tubulus proximalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The PCT - the nephron's bulk-reabsorption workhorse, its brush border reclaiming about 65% of everything the glomerulus filtered."
+      },
+      "function": {
+        "en": "The proximal convoluted tubule does the nephron's heavy lifting. A brush border of microvilli multiplies its luminal surface and, powered by basolateral Na+/K+-ATPase, it reclaims roughly 65% of the filtrate - virtually all filtered glucose and amino acids, most sodium, chloride, and bicarbonate, plus the water that follows osmotically. It also secretes organic acids and bases (creatinine, penicillin, diuretics) into the lumen and manufactures ammonium from glutamine, seeding the kidney's acid-base machinery. Its cells are the most mitochondria-rich in the nephron and the first casualties of ischemic and toxic injury."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Renal cortex, coiling in the immediate neighborhood of its parent renal corpuscle, between the urinary pole of Bowman's capsule and the loop of Henle."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "The longest and most convoluted nephron segment; its epithelium continues seamlessly from the capsule's parietal layer at the urinary pole."
+          },
+          {
+            "k": "Histology",
+            "v": "Simple cuboidal cells with a prominent apical brush border of microvilli, deep basolateral infoldings studded with Na+/K+-ATPase, and abundant mitochondria - the nephron's oxidative engine room."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Enveloped by peritubular capillaries, which arrive with high oncotic and low hydrostatic pressure - the ideal setup for taking up reabsorbate and returning it to blood."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic fibers from the renal plexus enhance sodium reabsorption (and promote renin release) when volume is depleted."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Cortical interstitial lymphatics run with the interlobular vessels, draining peritubular spaces toward the renal hilum."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Glucose reabsorption is not limitless - it is a saturable SGLT-mediated process here, which is why glycosuria begins when plasma glucose outruns transport capacity and why SGLT2 inhibitors are PCT drugs. The PCT also works isosmotically and does not concentrate urine; concentration is a medullary, ADH-dependent affair."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (the 65% bulk-reabsorption step); Acid-Base Balance (proximal bicarbonate reclamation and ammoniagenesis); GFR Control - the Glomerular Tap (sets the filtered load it must process)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Fanconi syndrome - generalized PCT failure - spills glucose, phosphate, amino acids, and bicarbonate into the urine.",
+          "Acetazolamide blocks proximal carbonic anhydrase, trading bicarbonate loss for metabolic acidosis; aminoglycosides and cisplatin concentrate in, and poison, PCT cells.",
+          "Proximal tubule failure is Fanconi syndrome - glycosuria, aminoaciduria, phosphaturia, and type 2 renal tubular acidosis - from tenofovir toxicity, myeloma light chains, or Wilson disease."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "reabsorption",
+        "cortex",
+        "urinary"
+      ],
+      "relatedIds": [
+        "bowman-capsule",
+        "loop-of-henle",
+        "peritubular-capillaries",
+        "nephron",
+        "glomerulus"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - Proximal Convoluted Tubule"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "loop-of-henle",
+      "name": {
+        "en": "Loop of Henle"
+      },
+      "latin": {
+        "en": "Ansa nephroni"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The nephron's hairpin - a water-permeable descending limb beside a water-tight ascending limb whose counterflow multiplies the medullary osmotic gradient."
+      },
+      "function": {
+        "en": "The loop of Henle turns one tubule into a gradient-making machine. Its descending limb is freely water-permeable, so filtrate concentrates as it plunges into the hypertonic medulla - reaching roughly 1200 mOsm at the hairpin. The thick ascending limb is the mirror image: water-tight but salt-pumping, its Na+/K+/2Cl- (NKCC2) transporters strip NaCl into the interstitium and dilute the tubular fluid to as little as 100 mOsm. Because the two limbs run side by side in opposite directions, this single effect is multiplied along the loop's length into a 300-to-1200 mOsm corticomedullary gradient - the energy store that ADH and the collecting duct later spend to concentrate urine."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Dips from the renal cortex into the medulla and back: about 85% of nephrons are cortical with loops barely entering the outer medulla, while the ~15% juxtamedullary nephrons send long loops nearly to the papillary tips."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A hairpin of descending and ascending limbs running adjacent and parallel, with the vasa recta as a third counterflowing channel alongside."
+          },
+          {
+            "k": "Histology",
+            "v": "Descending thin limb: simple squamous with abundant aquaporins. Thin ascending limb: simple squamous, water-tight. Thick ascending limb: simple cuboidal without a brush border, packed with Na+/K+-ATPase and NKCC2 symporters - the 'diluting segment'."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The vasa recta - hairpin capillary loops from juxtamedullary efferent arterioles - supply and drain the loop's neighborhood while passively sparing the gradient."
+          },
+          {
+            "k": "Innervation",
+            "v": "Renal-plexus sympathetic fibers govern vasa recta tone; the tubular cells obey circulating hormones (ADH, aldosterone, ANP) more than nerves."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Medullary lymphatic capillaries ascend with the vasa recta and interlobar vessels to the renal hilar trunks and para-aortic nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The loop reclaims only about 15% of filtered water - the PCT does the bulk; the loop's true product is a gradient. And the descending limb pumps nothing: water leaves it passively, while the ascending limb's active transport is the motor of the whole multiplier."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (countercurrent multiplication is its centerpiece); Acid-Base Balance (the gradient supports urea cycling and NH4+ trapping); GFR Control - the Glomerular Tap (the medulla's oxygen budget caps transport work)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Loop diuretics (furosemide) block NKCC2, dissolving the medullary gradient and producing potent diuresis - with ototoxicity as the dose-related risk.",
+          "The medulla's thin oxygen margin makes the thick ascending limb the classic victim of ischemic acute tubular necrosis.",
+          "The thick ascending limb's NKCC2 cotransporter is furosemide's docking site: loop diuretics abort salt reabsorption, dismantle the medullary gradient, and trade brisk diuresis for hypokalemia and metabolic alkalosis."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "medulla",
+        "concentration",
+        "countercurrent",
+        "urinary"
+      ],
+      "relatedIds": [
+        "proximal-tubule",
+        "distal-tubule",
+        "vasa-recta",
+        "collecting-duct",
+        "nephron",
+        "renal-medulla"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.6",
+        "topic": "Tubular Reabsorption - Countercurrent Multiplier System"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "distal-tubule",
+      "name": {
+        "en": "Distal convoluted tubule"
+      },
+      "latin": {
+        "en": "Tubulus distalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The DCT - a short cortical fine-tuning segment adjusting Na+, K+, and Ca2+ under aldosterone and PTH, and the thiazide diuretics' target."
+      },
+      "function": {
+        "en": "By the time fluid reaches the DCT it is already dilute - the ascending limb saw to that - and only about a fifth of filtered water and a tenth of filtered sodium remain. The DCT is therefore a precision instrument rather than bulk machinery: its thiazide-sensitive Na+/Cl- cotransporter reclaims salt, aldosterone upregulates its pumps to trade sodium for potassium, and parathyroid hormone opens apical calcium channels so Ca2+ is retrieved even against the dilution the nephron just created. Its opening stretch, the macula densa, also samples tubular NaCl as the sensor of tubuloglomerular feedback - making the DCT both chemist and security guard."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Renal cortex, beginning at the macula densa - where the thick ascending limb passes its own glomerulus - and ending where it joins the collecting duct."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "Shorter and less coiled than the PCT; its point of contact with the afferent arteriole builds the juxtaglomerular apparatus."
+          },
+          {
+            "k": "Histology",
+            "v": "Simple cuboidal epithelium with sparse microvilli (no true brush border) and fewer mitochondria than the PCT - still enough to pump ions uphill."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Peritubular capillaries envelop it, carrying reabsorbed solutes away to the interlobular veins."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic renal-plexus fibers raise sodium reabsorption; macula-densa signaling to the afferent arteriole is paracrine (ATP, adenosine, nitric oxide), not neural."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Cortical peritubular lymphatics run with interlobular channels to the renal hilar trunks."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "ADH's chief water-saving act is in the collecting duct, not here - the DCT is only modestly water-permeable. And Bartter (thick ascending limb, NKCC2) and Gitelman (DCT, NCC) syndromes are systematically swapped: remember 'Bartter = loop drug site, Gitelman = thiazide site'."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (fine-tuning of Na+, K+, and Ca2+); GFR Control - the Glomerular Tap (macula densa feedback); Acid-Base Balance (distal acid handling just downstream)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Thiazides block the DCT's NCC cotransporter - gentler diuresis than loop agents, at the cost of hypokalemia, hyperglycemia, and hyperuricemia.",
+          "Gitelman syndrome (loss-of-function NCC) mimics chronic thiazide use: hypokalemic metabolic alkalosis with hypocalciuria and hypomagnesemia."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "fine-tuning",
+        "cortex",
+        "urinary"
+      ],
+      "relatedIds": [
+        "loop-of-henle",
+        "collecting-duct",
+        "juxtaglomerular-apparatus",
+        "nephron",
+        "peritubular-capillaries"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.6",
+        "topic": "Tubular Reabsorption - Distal Convoluted Tubule"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "collecting-duct",
+      "name": {
+        "en": "Collecting duct"
+      },
+      "latin": {
+        "en": "Ductus colligens"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The nephron's shared downstream drain - ADH-gated aquaporins in principal cells and acid-base work in intercalated cells set final urine volume and pH."
+      },
+      "function": {
+        "en": "Each collecting duct gathers filtrate from several nephrons and makes the final, hormone-controlled decisions about water and salt. Principal cells insert aquaporin-2 channels when ADH arrives, letting the medullary gradient pull water out of the lumen and concentrating urine severalfold; without ADH the duct stays water-tight and urine leaves dilute. Aldosterone drives principal-cell sodium channels to reclaim salt and secrete potassium, while intercalated cells secrete H+ or bicarbonate - the kidney's last word on acid-base. The ducts merge into papillary ducts, so this tree is also the outflow plumbing that delivers finished urine to the renal papilla."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Runs from a medullary ray of the cortex straight down through the medulla to a papilla; roughly 30 terminal ducts empty onto each renal papilla."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A converging tree - several nephrons per duct, ducts merging as they descend and ending as papillary ducts of Bellini; technically not part of any single nephron."
+          },
+          {
+            "k": "Histology",
+            "v": "Two cell types: principal cells (basolateral Na+/K+-ATPase, apical sodium channels and aquaporin-2, with ADH and aldosterone receptors) and intercalated cells (H+-ATPase and H+/K+ exchangers for acid-base); simple cuboidal, becoming columnar near the papilla."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Cortical portions are wrapped in peritubular capillaries, medullary portions in vasa recta, which carry away the water ADH has reclaimed."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic renal-plexus fibers stimulate sodium reabsorption, but the decisive controls are endocrine - ADH, aldosterone, and natriuretic peptides."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Medullary lymphatics ascend beside the vasa recta to the renal hilar trunks and lateral aortic nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "ADH does not 'pull' water directly - it inserts aquaporin channels so the medullary gradient can do the pulling; with no gradient (loop diuretics, sickled medulla), even maximal ADH yields dilute urine. And the collecting duct lies downstream of the nephron - it is shared plumbing, not the nephron's final segment."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (ADH and aldosterone control of final urine); Acid-Base Balance (intercalated-cell H+ and bicarbonate handling is the kidney's pH endgame); GFR Control - the Glomerular Tap (tubular flow feeds macula-densa sensing upstream)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Lithium interferes with V2-receptor signaling in principal cells - a classic drug cause of nephrogenic diabetes insipidus.",
+          "Type 1 (distal) renal tubular acidosis is intercalated-cell failure: inappropriately alkaline urine despite systemic acidosis.",
+          "The collecting duct is the final regulator: ADH docks V2 receptors to insert aquaporin-2 channels (lithium blocks them, causing nephrogenic diabetes insipidus), and aldosterone fine-tunes Na for K exchange."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "concentration",
+        "acid-base",
+        "urinary"
+      ],
+      "relatedIds": [
+        "distal-tubule",
+        "renal-papilla",
+        "loop-of-henle",
+        "vasa-recta",
+        "nephron",
+        "renal-medulla"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.6",
+        "topic": "Tubular Reabsorption - Collecting Ducts and Recovery of Water"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "afferent-arteriole",
+      "name": {
+        "en": "Afferent arteriole"
+      },
+      "latin": {
+        "en": "Arteriola glomerularis afferens"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The feeder arteriole carrying blood into each glomerulus - wider than the efferent, myogenically responsive, and the kidney's renin source at the JGA."
+      },
+      "function": {
+        "en": "The afferent arteriole is the tap that sets glomerular filtration. Arising from an interlobular (cortical radiate) artery, it enters the corpuscle with a lumen wider than the efferent outflow, so glomerular capillary pressure stays high - around 55 mmHg - and filtration proceeds. Its smooth muscle is autoregulation's actuator: it contracts when stretched (the myogenic response) and when the macula densa reports high distal NaCl delivery (tubuloglomerular feedback), holding GFR nearly flat across mean arterial pressures of roughly 80-180 mmHg. Its modified myocytes - the juxtaglomerular granular cells - store and release renin, the endocrine trigger of the entire renin-angiotensin cascade."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Renal cortex, from an interlobular artery to the vascular pole of its glomerulus; the granular cells sit in its wall just before the tuft, in contact with the macula densa."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A short, muscular vessel whose caliber, set against the narrower efferent, is what makes the glomerulus a high-pressure filter rather than a passive exchange bed."
+          },
+          {
+            "k": "Histology",
+            "v": "Typical arteriolar wall whose smooth-muscle layer is modified at the glomerular end into epithelioid granular (juxtaglomerular) cells packed with renin secretory granules."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The final artery of the renal cascade - fed by interlobular branches of arcuate, interlobar, segmental, and renal arteries; about 20-25% of cardiac output flows through these vessels."
+          },
+          {
+            "k": "Innervation",
+            "v": "Rich sympathetic innervation from the renal plexus (T10-L1): norepinephrine constricts it, dropping GFR to redirect blood during stress or hemorrhage."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Cortical perivascular lymphatics accompany the interlobular vessels to the renal hilar trunks and para-aortic nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Constricting the afferent arteriole lowers GFR - it is the efferent whose constriction raises it; exam questions live on this inversion. Renin also comes from the afferent arteriole's granular cells, not from the macula densa, which only senses and signals."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (this vessel is the tap of the title: myogenic response, tubuloglomerular feedback, sympathetic override); Nephron Transport - Filtrate to Urine (flow delivery to the tubule)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "NSAIDs block prostaglandin-mediated afferent vasodilation - dangerous in volume depletion, where prostaglandins are the only thing propping the afferent tap open.",
+          "In bilateral renal artery stenosis, GFR depends entirely on transmitted afferent pressure, so ACE inhibitors (which dilate the efferent side) can precipitate acute kidney injury."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "gfr",
+        "autoregulation",
+        "renin",
+        "urinary"
+      ],
+      "relatedIds": [
+        "glomerulus",
+        "efferent-arteriole",
+        "juxtaglomerular-apparatus",
+        "nephron",
+        "renal-cortex"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.7",
+        "topic": "Regulation of Renal Blood Flow"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "efferent-arteriole",
+      "name": {
+        "en": "Efferent arteriole"
+      },
+      "latin": {
+        "en": "Arteriola glomerularis efferens"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The outflow arteriole draining each glomerulus - its relative narrowing holds filtration pressure, and its branches become the peritubular capillaries and vasa recta."
+      },
+      "function": {
+        "en": "The efferent arteriole is the drain with a thumb over it. Narrower than the afferent, it throttles glomerular outflow so capillary hydrostatic pressure stays filtration-high; when angiotensin II preferentially constricts it during hypovolemia, GFR is defended even as total renal blood flow falls. Downstream it resolves into the kidney's second capillary bed - peritubular capillaries in cortical nephrons, vasa recta in juxtamedullary ones - making this the only portal arrangement in the body with an arteriole between its two capillary beds. The post-glomerular blood it delivers arrives protein-concentrated and pressure-poor, exactly what avid tubular reabsorption requires."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Exits the glomerulus at the vascular pole, opposite the afferent arteriole, and branches within the renal cortex."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A short arteriole continuous with the glomerular tuft; from cortical glomeruli it feeds peritubular capillary networks, from juxtamedullary glomeruli it plunges medially as the vasa recta."
+          },
+          {
+            "k": "Histology",
+            "v": "Continuous endothelium wrapped by a contractile smooth-muscle and pericyte coat; the one vessel in the body linking two capillary beds in series."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Carries post-glomerular blood - already stripped of 10-20% of its plasma - into the second capillary bed; its tone is dominated by circulating angiotensin II."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic fibers from the renal plexus reach it, though endocrine angiotensin II is the physiologically dominant constrictor."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Peritubular cortical lymphatics run with the interlobular vessels toward the renal hilar trunks and para-aortic nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Efferent constriction raises GFR up to a point - the mirror image of afferent constriction, and the reason angiotensin II defends filtration in hypovolemia. The blood inside it is also still arterial: it has been filtered, not deoxygenated."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (efferent tone is the other half of the tap); Nephron Transport - Filtrate to Urine (the peritubular capillaries it spawns are reabsorption's return network)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Starting an ACE inhibitor or ARB removes angiotensin II's efferent grip - the mechanism behind RAAS-blocker AKI in renal artery stenosis.",
+          "Lowering intraglomerular pressure by efferent dilation is exactly why RAAS blockade slows glomerular scarring in chronic kidney disease."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "gfr",
+        "portal-system",
+        "urinary"
+      ],
+      "relatedIds": [
+        "glomerulus",
+        "afferent-arteriole",
+        "peritubular-capillaries",
+        "vasa-recta",
+        "nephron"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Nephrons and Vessels"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "peritubular-capillaries",
+      "name": {
+        "en": "Peritubular capillaries"
+      },
+      "latin": {
+        "en": "Vasa peritubularia"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The low-pressure, high-oncotic capillary mesh around the cortical tubules that sweeps up everything the PCT and DCT reabsorb."
+      },
+      "function": {
+        "en": "Peritubular capillaries are reabsorption's return network. Formed from efferent arterioles, their blood arrives protein-rich - the glomerulus left water and small solutes behind - and pressure-poor, ideal conditions for taking up the sodium, glucose, bicarbonate, and water that proximal and distal tubules hand back. They also oxygenate the metabolically ravenous cortical tubules and carry tubular secretions toward excretion. The division of labor is elegant: the glomerulus spends pressure on filtration; these capillaries spend their remaining Starling forces on recovery."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "An anastomosing plexus enveloping the convoluted tubules throughout the renal cortex."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "Arise from efferent arterioles of cortical nephrons and drain into interlobular and stellate veins; with the glomerulus they complete the renal portal system."
+          },
+          {
+            "k": "Histology",
+            "v": "Fenestrated, highly permeable endothelium with a large surface area and deliberately sluggish flow - a capillary built for bulk uptake rather than resistance."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Post-glomerular blood from the efferent arteriole, arriving with high oncotic pull and hydrostatic pressure only about a third of a systemic capillary's - the Starling recipe for fluid uptake."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic vasomotor fibers of the renal plexus; in shock, constriction shunts flow away from the cortex."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Cortical lymphatic capillaries begin in the peritubular interstitium and run with the interlobular vessels to hilar and para-aortic nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "These are not 'little veins' but true exchange capillaries doing secretory as well as reabsorptive work. And the blood inside them has already been filtered once - up to a fifth of its plasma was siphoned off by one glomerulus upstream."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (the return path for the ~65% of filtrate reclaimed in the PCT); GFR Control - the Glomerular Tap (their uptake is governed by the same Starling forces the lab manipulates)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Renal venous congestion - heart failure or transplant outflow stenosis - raises peritubular pressure, blunting reabsorption and producing edema.",
+          "Acute interstitial nephritis - inflammatory edema around these capillaries and tubules - is a classic drug-hypersensitivity AKI."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "reabsorption",
+        "cortex",
+        "urinary"
+      ],
+      "relatedIds": [
+        "efferent-arteriole",
+        "proximal-tubule",
+        "distal-tubule",
+        "nephron",
+        "renal-cortex"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - Peritubular Capillaries and Vasa Recta"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "vasa-recta",
+      "name": {
+        "en": "Vasa recta"
+      },
+      "latin": {
+        "en": "Vasa recta renis"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The straight hairpin capillaries of the medulla - a countercurrent exchanger that feeds the loops of Henle without washing away the osmotic gradient."
+      },
+      "function": {
+        "en": "The vasa recta are the medulla's compromise between feeding tissue and preserving its work. These long, straight capillary loops descend from juxtamedullary efferent arterioles alongside the loops of Henle, dip toward the papilla, and return. Because blood crawls slowly and the two limbs run in opposite directions, solutes that diffuse out on the way down diffuse back in on the way up - a passive countercurrent exchange that keeps the 300-to-1200 mOsm gradient intact. They are also the kidney's most hypoxic vessels: the medulla runs on a whisper of oxygen so that its concentration machinery can survive."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Renal medulla, bundled in parallel with the long loops of Henle and collecting ducts, descending to variable depths toward the papillae."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "Hairpin vascular loops arising from efferent arterioles of juxtamedullary glomeruli; descending limbs carry blood inward, ascending limbs return it to arcuate and interlobar veins."
+          },
+          {
+            "k": "Histology",
+            "v": "Descending vasa recta are fenestrated capillaries wrapped by contractile pericytes; ascending vasa recta are thin, continuous vessels - the pairing that makes solute recycling efficient."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Fed by juxtamedullary efferent arterioles; flow is deliberately sluggish, because fast flow would strip NaCl and urea from the interstitium and collapse the gradient - so-called medullary washout."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic vasoconstrictor fibers from the renal plexus; medullary perfusion is among the first sacrifices in shock."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Medullary lymphatics ascend with the vasa recta and interlobar vessels to the renal hilar trunks and lateral aortic nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The vasa recta do not create the medullary gradient - the loop of Henle's active transport does; the vasa recta merely protect it (exchanger versus multiplier is a favorite exam distinction). They also serve juxtamedullary nephrons only - cortical nephrons get peritubular capillaries instead."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport - Filtrate to Urine (countercurrent exchange is the multiplier's bodyguard); GFR Control - the Glomerular Tap (medullary perfusion and the oxygen budget of concentration)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The outer medulla's tenuous oxygen supply makes it the classic site of contrast-induced nephropathy and ischemic acute tubular necrosis.",
+          "Osmotic diuresis in uncontrolled diabetes drags flow through the vasa recta, washing out the gradient and presenting as polyuria.",
+          "Vasa recta are slow hairpin exchangers whose sluggish flow preserves the medullary osmotic gradient; in sickle cell disease the hypoxic medulla polymerizes hemoglobin S, occludes them, and produces papillary necrosis with gross hematuria."
+        ]
+      },
+      "tags": [
+        "nephron",
+        "medulla",
+        "countercurrent",
+        "urinary"
+      ],
+      "relatedIds": [
+        "loop-of-henle",
+        "efferent-arteriole",
+        "renal-medulla",
+        "collecting-duct",
+        "renal-papilla"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.6",
+        "topic": "Tubular Reabsorption - Countercurrent Multiplier System"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-capsule",
+      "name": {
+        "en": "Renal capsule"
+      },
+      "latin": {
+        "en": "Capsula fibrosa renis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The tough fibrous coat of dense irregular connective tissue clinging to each kidney's surface - it holds renal shape and fences off bleeding and infection."
+      },
+      "function": {
+        "en": "The renal capsule is the kidney's own skin: a thin, tough sleeve of dense irregular connective tissue that follows every cortical contour, maintains renal shape against pulsatile internal pressure, and helps confine hemorrhage and infection to the kidney. It lies deep to the shock-absorbing perirenal fat pad and the outer renal (Gerota's) fascia. Its pain-responsive innervation also makes capsular stretch - acute hydronephrosis, subcapsular hematoma - a genuine renal pain source, deep and constant rather than colicky."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Directly on the cortical surface of each kidney, deep to perirenal fat and renal fascia; it follows the parenchyma inward around the renal sinus at the hilum."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "A glistening fibrous membrane that strips cleanly off healthy cortex - a surgical sign - but adheres when inflammation or tumor has invaded the surface."
+          },
+          {
+            "k": "Histology",
+            "v": "Dense irregular connective tissue: collagen and elastin bundles with scattered fibroblasts, and no muscle or glands."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Tiny capsular branches from the renal artery (with adrenal and gonadal twigs) form a superficial plexus anastomosing with perirenal vessels; the capsule's own metabolic needs are trivial."
+          },
+          {
+            "k": "Innervation",
+            "v": "Capsular pain fibers travel with the renal plexus and the subcostal and iliohypogastric nerves; stretch produces a dull, constant loin ache distinct from ureteric colic."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "A superficial capsular plexus drains to lateral aortic (para-aortic) nodes - the escape route by which renal carcinoma first reaches lymph nodes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The capsule is neither the renal (Gerota's) fascia nor peritoneum - three distinct layers with distinct clinical meanings: perinephric abscess collects between fascia and fat, while the kidney's posterior surface has no peritoneum at all. Ease of stripping is also a diagnostic: a capsule that peels off suggests healthy cortex; one that is stuck suggests disease."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (a subcapsular hematoma can compress the parenchyma and throttle filtration - the Page kidney); Nephron Transport - Filtrate to Urine (the capsule bounds the compartment where the tubules work)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Page kidney: a subcapsular hematoma from trauma or biopsy compresses the parenchyma, causing renin-mediated hypertension.",
+          "Perinephric abscess collects between the renal capsule and Gerota's fascia and often needs drainage, not antibiotics alone."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "capsule",
+        "protection",
+        "urinary"
+      ],
+      "relatedIds": [
+        "kidney",
+        "renal-cortex",
+        "renal-hilum"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - External Anatomy"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-hilum",
+      "name": {
+        "en": "Renal hilum"
+      },
+      "latin": {
+        "en": "Hilum renale"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The kidney's medial doorway - renal vein, renal artery, and ureter pass through it in that front-to-back order (VAU)."
+      },
+      "function": {
+        "en": "The hilum is a doorway, not a filter: everything the kidney needs and everything it ships out - artery, vein, lymphatics, nerves, and the renal pelvis with its ureter - passes through this medial cleft. The mnemonic VAU fixes the anterior-to-posterior order: Vein in front, Artery in the middle, Ureter (with the renal pelvis) behind. That order is the anatomical backbone of renal surgery and transplantation alike: a donor kidney is taken with its hilar vessels, and a graft is plumbed by joining its artery and vein to the recipient's iliac vessels while the ureter is reimplanted into the bladder."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "A vertical cleft on the medial border of each kidney at about the L1-L2 level, tucked beneath the overhanging convexity of the anterior surface."
+          },
+          {
+            "k": "Gross anatomy",
+            "v": "Transmits, from anterior to posterior, the renal vein, the renal artery (often with accessory branches), and the renal pelvis with the ureter, together with lymphatics and the renal plexus."
+          },
+          {
+            "k": "Histology",
+            "v": "No functioning parenchyma - dense connective tissue and renal-sinus fat surrounding the walls of the vessels and collecting system that pass through."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The gateway of the blood supply itself: segmental arterial branches divide within the sinus just after entry, and the renal vein exits across its front."
+          },
+          {
+            "k": "Innervation",
+            "v": "The renal plexus - sympathetic fibers (T10-L1) with visceral afferents, plus vagal parasympathetic contributions - enters alongside the artery here."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Hilar lymphatics run with the great vessels to the lateral aortic (para-aortic) nodes, the first stop for renal carcinoma spread."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The front-to-back order is VAU - vein, artery, ureter - the reverse of how people casually list them, and the ureter is posterior because the renal pelvis nests behind the vessels. Accessory renal arteries (present in roughly a quarter of people) also enter at the hilum or the poles and are end-arteries a surgeon must respect."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (both ends of the glomerular Starling balance pass through here); Nephron Transport - Filtrate to Urine (outflow through the hilum completes the urine pathway)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Renal transplantation is hilum anatomy realized: donor renal artery and vein are anastomosed to the recipient's iliac vessels and the donor ureter implanted into the bladder.",
+          "Tumor or lymphadenopathy at the hilum can compress the renal vein, producing sudden renal venous hypertension and hematuria."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "hilum",
+        "surgery",
+        "urinary"
+      ],
+      "relatedIds": [
+        "kidney",
+        "renal-artery",
+        "renal-vein",
+        "renal-pelvis",
+        "ureter"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Renal Hilum"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "interlobar-arteries",
+      "name": {
+        "en": "Interlobar arteries"
+      },
+      "latin": {
+        "en": "Arteriae interlobares"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The renal artery branches that climb between the medullary pyramids through the renal columns, feeding everything upstream of the cortex."
+      },
+      "function": {
+        "en": "Interlobar arteries are the middle rung of the renal arterial ladder: after the renal artery splits into segmental branches at the hilum, these vessels enter the kidney substance and climb between the medullary pyramids, wrapped in the renal columns of cortical tissue. At the cortex-medulla junction each interlobar artery turns sideways into an arcuate artery, from which interlobular arteries radiate up into the cortex to feed the glomeruli. Their between-the-pyramids route keeps the large vessels out of the medulla's concentrating machinery, and because the branches are end-arteries, a renal infarct — like the vessels — is wedge-shaped, apex at the hilum."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Renal columns (of Bertin) between adjacent medullary pyramids, running from the hilum outward to the corticomedullary junction."
+          },
+          {
+            "k": "Structure",
+            "v": "Straight, non-anastomosing vessels, each the trunk of a segmental territory: renal artery to segmental arteries to interlobar arteries to arcuate arteries."
+          },
+          {
+            "k": "Histology",
+            "v": "Small muscular arteries whose walls thin progressively with each branching toward the cortex; companion interlobar veins return alongside them."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Between them they carry about a fifth of the cardiac output to the kidneys; there is little collateral rescue if one is blocked."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "'Interlobar' and 'interlobular' differ by one letter and a whole branching level — interlobar vessels run between the lobes (the pyramids), interlobular vessels within the cortex between lobules."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (the plumbing that sets glomerular pressure); Nephron Transport - Filtrate to Urine."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Because these are end arteries, an embolus in one produces a clean wedge-shaped renal infarct — flank pain and hematuria with overall function often preserved.",
+          "Renal artery stenosis upstream starves the whole ladder; the kidney's renin response to low perfusion is the mechanical basis of renovascular hypertension."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "renal-artery",
+        "circulation",
+        "urinary"
+      ],
+      "relatedIds": [
+        "renal-artery",
+        "arcuate-arteries",
+        "interlobular-arteries",
+        "renal-columns",
+        "renal-pyramids"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Renal Circulation"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "arcuate-arteries",
+      "name": {
+        "en": "Arcuate arteries"
+      },
+      "latin": {
+        "en": "Arteriae arcuatae"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The bow-shaped arteries arching along the cortex-medulla boundary — the junction box where the kidney's arterial tree turns toward the surface."
+      },
+      "function": {
+        "en": "Arcuate arteries arc across the base of each renal pyramid like rainbows along the corticomedullary junction. Each is the terminal bend of an interlobar artery, and from its convexity a spray of interlobular (cortical radiate) arteries rises into the cortex to supply glomeruli, while at the juxtamedullary end of the tree straight arterioles drop toward the medulla to become the vasa recta. The arch sits precisely at the boundary between the kidney's two functional worlds — the high-flow cortex and the low-oxygen medulla — and its branches decide which world each unit of blood will serve."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Along the corticomedullary junction capping each pyramid's base — the landmark that divides cortex from medulla on imaging."
+          },
+          {
+            "k": "Structure",
+            "v": "One arch per pyramid, giving off interlobular arteries upward and, near juxtamedullary glomeruli, straight arterioles downward into the medulla."
+          },
+          {
+            "k": "Histology",
+            "v": "Small muscular arteries thinning with each branching, accompanied by mirror-image arcuate veins in a parallel arcade."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Carry the kidney's share of cardiac output; the arcuate-to-interlobular handoff is where flow is divided between cortical and juxtamedullary nephrons."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The arcuates do not supply the medulla directly — medullary flow comes from the efferent arterioles of juxtamedullary glomeruli, as the vasa recta; the arch is a switching yard, not the destination."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap; Nephron Transport - Filtrate to Urine (cortical versus juxtamedullary supply)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "On renal Doppler ultrasound the arcuate region marks the corticomedullary junction — its blurring signals chronic scarring and long-standing kidney disease.",
+          "Vasculitis and thrombotic microangiopathy strike arcuate-caliber vessels — the dramatic renal crisis of scleroderma is a textbook example."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "renal-artery",
+        "circulation",
+        "urinary"
+      ],
+      "relatedIds": [
+        "interlobar-arteries",
+        "interlobular-arteries",
+        "renal-cortex",
+        "renal-medulla",
+        "vasa-recta"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Renal Circulation"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "interlobular-arteries",
+      "name": {
+        "en": "Interlobular arteries"
+      },
+      "latin": {
+        "en": "Arteriae interlobulares"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The cortical radiate arteries fanning up from the arcuates, delivering an afferent arteriole to every glomerulus they pass."
+      },
+      "function": {
+        "en": "Interlobular arteries — also called cortical radiate arteries — rise from the arcuate arches straight through the renal cortex toward the capsule, giving off an afferent arteriole to every glomerulus they pass. They are the last conductance vessels before the kidney's filter: each afferent arteriole they emit leads into a glomerular tuft, and the efferent arteriole leaving that tuft decides whether the blood will irrigate nearby peritubular capillaries or dive into the medulla as the vasa recta. Their orderly vertical spacing is why the cortex looks so uniform on cut section, and their small caliber makes them the immunologic battleground of transplant and hypertensive disease."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Radiating vertically through the cortex from the arcuate arteries toward the renal capsule, each accompanied by an interlobular vein."
+          },
+          {
+            "k": "Structure",
+            "v": "Straight small arteries emitting afferent arterioles at intervals along their length, plus capsular branches that anastomose with adrenal and renal capsular vessels."
+          },
+          {
+            "k": "Histology",
+            "v": "Muscular small-artery-to-arteriolar caliber; the final muscular wall of each afferent arteriole carries the juxtaglomerular renin-secreting cells."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Terminal twigs reach the capsule and can collateralize with adrenal vessels — a minor detour that only rarely rescues a stenosed renal artery."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Interlobular arteries are one branching step below the interlobar arteries and never enter the medulla; the similar names trip students more than the vessels themselves."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (afferent arteriolar tone as the tap handle); Nephron Transport - Filtrate to Urine."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Malignant hypertension causes 'onion-skin' proliferation in exactly these small arteries — fibrinoid necrosis here is what makes kidneys fail in a hypertensive emergency.",
+          "Antibody-mediated rejection of a transplant kidney attacks peritubular and interlobular capillaries first — the small vessels are the immunologic front line."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "renal-artery",
+        "cortex",
+        "urinary"
+      ],
+      "relatedIds": [
+        "arcuate-arteries",
+        "afferent-arteriole",
+        "glomerulus",
+        "renal-cortex",
+        "interlobar-arteries"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney - Renal Circulation"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "macula-densa",
+      "name": {
+        "en": "Macula densa"
+      },
+      "latin": {
+        "en": "Macula densa"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The plaque of sensing cells in the distal tubule wall that tastes the filtrate and negotiates with the afferent arteriole — the nephron's flow meter."
+      },
+      "function": {
+        "en": "The macula densa is a patch of tightly packed, tall cuboidal cells in the wall of the distal convoluted tubule, exactly where the tubule loops back to hug its own glomerulus. These cells sample the tubular fluid — its sodium content and flow rate — and act on what they taste. Fast, sodium-rich filtrate means GFR is running too high: they release ATP and adenosine to constrict the afferent arteriole and slow filtration. Slow, sodium-poor filtrate means the kidney is underperfused: they signal the neighboring juxtaglomerular cells to release renin and raise blood pressure system-wide. This feedback, tubuloglomerular feedback, holds each nephron's filtrate delivery within narrow limits."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Distal convoluted tubule at its return to the vascular pole of its parent glomerulus, wedged between afferent and efferent arterioles; with them it forms the juxtaglomerular apparatus."
+          },
+          {
+            "k": "Structure",
+            "v": "A crescent of crowded columnar cells — the 'dense spot' of the histology slide — with no barrier to the interstitium, so paracrine signals pass freely."
+          },
+          {
+            "k": "Histology",
+            "v": "Nuclei packed so tightly the patch stains darkly; each cell carries a single nonmotile cilium deflected by flow — a mechanical as well as chemical sensor."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Its business is the neighbor's blood: it sits between the two arterioles whose tone it tunes, with mesangial cells passing the messages."
+          },
+          {
+            "k": "Innervation",
+            "v": "No direct nerves — a purely local chemical conversation, which is why the mechanism survives denervation and transplantation intact."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The macula densa senses sodium, not 'urine concentration' in general — and it does not make renin itself; the granular juxtaglomerular cells of the afferent arteriole do, on the macula's instruction."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (tubuloglomerular feedback is the tap's governor); Sodium & Potassium Balance - the Electrolyte Ledger (renin release)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Loop diuretics block salt reabsorption upstream, so the macula densa reads a sodium flood and drives renin hard — part of why these drugs activate the renin-angiotensin system.",
+          "SGLT2 inhibitors reload this sensor with distal sodium, restoring tubuloglomerular feedback and dropping intraglomerular pressure — the heart of their kidney protection.",
+          "Macula-densa cells taste tubular sodium chloride at the end of the loop; when delivery falls they signal juxtaglomerular cells to release renin, the same axis ACE inhibitors blunt - hence their hyperkalemia risk."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "juxtaglomerular-apparatus",
+        "renin",
+        "urinary"
+      ],
+      "relatedIds": [
+        "juxtaglomerular-apparatus",
+        "distal-tubule",
+        "afferent-arteriole",
+        "glomerulus",
+        "mesangial-cells"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - The Juxtaglomerular Apparatus"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "mesangial-cells",
+      "name": {
+        "en": "Mesangial cells"
+      },
+      "latin": {
+        "en": "Cellulae mesangiales"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The glomerulus's support-and-control crew — contractile, phagocytic cells that hold the capillary tuft together and tune its working surface."
+      },
+      "function": {
+        "en": "Mesangial cells are specialized pericyte-like cells sitting between and around the glomerular capillaries, embedded in their own matrix. They are the tuft's multitool: contractile, so they can squeeze capillaries and vary the effective filtration surface; phagocytic, so they mop up trapped immune complexes and debris; and secretory, laying down the matrix that anchors the tuft — and, when overactive, the matrix that scars it. They also relay signals from the macula densa to the arterioles and hold the whole glomerular architecture in shape; without them the capillary loops would flail loose under arterial pressure."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Between and around glomerular capillary loops (intraglomerular) and along the vascular pole outside the tuft (extraglomerular), where they complete the juxtaglomerular apparatus."
+          },
+          {
+            "k": "Structure",
+            "v": "Irregular, star-shaped cells with contractile microfilaments, joined to one another by gap junctions and embedded in mesangial matrix."
+          },
+          {
+            "k": "Histology",
+            "v": "Smooth-muscle lineage cells that stain with actin markers; the extraglomerular ones (lacis cells) fill the corner between macula densa and arterioles."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Bathed by the same capillary blood they support — no separate supply; angiotensin II is their strongest contractile signal."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Mesangial cells are neither endothelium nor podocytes but a third, connective-tissue population inside the tuft; and mesangial proliferation is a disease pattern (as in IgA nephropathy), not a normal state."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (mesangial tone adjusts the filter's working area); From Barrier to Antibody: The Immune Response (immune-complex trapping)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "IgA nephropathy deposits its immune complexes in the mesangium — mesangial proliferation and episodic hematuria follow, often after a cold.",
+          "Diabetic nephropathy is partly mesangial disease: high glucose drives matrix expansion until the tuft is encased in scar (glomerulosclerosis)."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "glomerulus",
+        "histology",
+        "urinary"
+      ],
+      "relatedIds": [
+        "glomerulus",
+        "podocytes",
+        "glomerular-basement-membrane",
+        "juxtaglomerular-apparatus",
+        "macula-densa"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - The Filtration Membrane"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "podocytes",
+      "name": {
+        "en": "Podocytes"
+      },
+      "latin": {
+        "en": "Podocyti"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The octopus-like epithelial cells on the glomerular capillaries whose interlocking foot processes form the filtration barrier's final, size-selective sieve."
+      },
+      "function": {
+        "en": "Podocytes are the outermost layer of the kidney's filter: elaborate epithelial cells wrapping each glomerular capillary, extending primary processes and thousands of finger-like foot processes (pedicels) that interdigitate with the neighbors' like zipper teeth. The slits between foot processes — filtration slits bridged by nephrin proteins — are the last gate plasma must pass, after the fenestrated endothelium and the shared basement membrane. Together the three layers hold back cells and nearly all protein while letting roughly 180 liters of filtrate through per day. Podocytes are terminally differentiated: injured ones detach into the urine, and the survivors hypertrophy but cannot divide — their loss is permanent."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Visceral layer of Bowman's capsule, smothering every glomerular capillary loop; cell bodies float in the urinary space, standing on foot processes that grip the basement membrane."
+          },
+          {
+            "k": "Structure",
+            "v": "Cell body, primary processes, and interdigitating pedicels; the slit diaphragm between pedicels is a molecular zipper of nephrin and podocin."
+          },
+          {
+            "k": "Histology",
+            "v": "Actin-rich foot processes anchor to the GBM and help maintain it from outside; the slit diaphragm does the final size-and-charge discrimination."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Fed by diffusion from the fenestrated capillaries they embrace — which makes them exquisitely vulnerable to ischemia and hypertension."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The barrier is not just 'small holes' — it is three layers with both size and charge discrimination, and podocytes are its living epithelial half, not passive wrapping; they also cannot regenerate, so a scarred glomerulus stays scarred."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (hydraulic pressure versus barrier); Nephron Transport - Filtrate to Urine (what the filtrate contains); Renal Clearance - Creatinine, PAH and the GFR Proxy."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Minimal change disease erases foot processes (effacement) under the electron microscope while light microscopy looks normal — a child with massive proteinuria, beautifully steroid-responsive.",
+          "Focal segmental glomerulosclerosis is podocyte death in patches — the commonest cause of nephrotic-range proteinuria in adults, often heading for transplant.",
+          "Podocytes detach intact into the urine in preeclampsia, making podocyturia a promising early biomarker."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "glomerulus",
+        "filtration-barrier",
+        "urinary"
+      ],
+      "relatedIds": [
+        "glomerulus",
+        "bowman-capsule",
+        "glomerular-basement-membrane",
+        "fenestrated-endothelium",
+        "nephron"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - The Filtration Membrane"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "glomerular-basement-membrane",
+      "name": {
+        "en": "Glomerular basement membrane"
+      },
+      "latin": {
+        "en": "Membrana basalis glomerularis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The fused, electrically charged collagen sieve between the glomerular capillary and its podocytes — the middle layer of the filtration barrier."
+      },
+      "function": {
+        "en": "The glomerular basement membrane is the shared foundation on which the glomerulus is built: the basement membranes of the fenestrated endothelium and of the podocytes fused into a single sheet 300-400 nanometers thick — several times the thickness of basement membranes elsewhere. It is a dense felt of type IV collagen, laminin and heparan sulfate, and the heparan sulfate carries a strong negative charge. The membrane therefore filters twice: the collagen meshwork excludes by size, holding back medium-to-large plasma proteins such as globulins, and its negative charge repels albumin, which is small but also negative. In diabetes it thickens; in anti-GBM disease it is the target of friendly fire."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Between the fenestrated capillary endothelium and the podocyte foot processes, encircling every glomerular capillary loop."
+          },
+          {
+            "k": "Structure",
+            "v": "Three laminae — lamina rara interna facing the blood, the dense collagen core, and lamina rara externa facing the podocytes — assembled jointly by the cells on both sides."
+          },
+          {
+            "k": "Histology",
+            "v": "A type IV collagen network with laminin, nidogen and heparan sulfate proteoglycans; the negative charge is the electrostatic half of the barrier."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Acellular and avascular — nourished purely by diffusion from the capillary it wraps; it is the only barrier layer with no cells of its own."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The GBM is not a passive coffee filter — it is a charged, self-renewing felt whose two faces are made by two different cells; and albumin is held back mostly by charge, not size alone."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (what pressure forces across); Nephron Transport - Filtrate to Urine (the composition of filtrate)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Anti-GBM disease (Goodpasture syndrome) — antibodies against the collagen network — causes explosive glomerulonephritis with lung hemorrhage; plasmapheresis is the rescue.",
+          "Diabetic nephropathy thickens and leaks the membrane: microalbuminuria is the first measurable breach, before proteinuria and renal failure.",
+          "Alport syndrome, an inherited type IV collagen defect, leaves thin splitting membranes — hereditary nephritis with sensorineural deafness."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "glomerulus",
+        "filtration-barrier",
+        "urinary"
+      ],
+      "relatedIds": [
+        "podocytes",
+        "fenestrated-endothelium",
+        "glomerulus",
+        "nephron"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - The Filtration Membrane"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "fenestrated-endothelium",
+      "name": {
+        "en": "Fenestrated endothelium"
+      },
+      "latin": {
+        "en": "Endothelium fenestratum"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The hole-punched capillary lining of the glomerulus — 70-100 nanometer windows that let plasma pour through while blood cells stay behind."
+      },
+      "function": {
+        "en": "The glomerular capillaries are lined by fenestrated endothelium: endothelial cells punched with billions of circular windows 70-100 nanometers across. The fenestrations make this the most permeable capillary bed in the body by design — water, ions, glucose, amino acids and small proteins gush through, while blood cells, at 7-8 micrometers, physically cannot fit. The endothelium's surface coat of glycocalyx also carries negative charge, adding electrostatic restraint to the filter. Fenestrated capillaries appear wherever high exchange is the job — endocrine glands, intestinal villi, the choroid plexus — but only in the glomerulus does the outflow collect in a capsule as filtrate."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Glomerular capillary loops; the same fenestrated design recurs in peritubular capillaries, endocrine glands, gut villi and the choroid plexus."
+          },
+          {
+            "k": "Structure",
+            "v": "Endothelial cells bridged by fenestrae — round pores often spanned by a thin diaphragm — with a continuous, negatively charged glycocalyx facing the blood."
+          },
+          {
+            "k": "Histology",
+            "v": "Simple squamous endothelium on the shared glomerular basement membrane; one of three barrier layers, here specialized for throughput."
+          },
+          {
+            "k": "Contrast",
+            "v": "Continuous capillaries (muscle, brain) have no fenestrae; sinusoids (liver, marrow) are wide, irregular and open-ended — three capillary designs for three jobs."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Bear the entire renal plasma flow — roughly 600 mL per minute — of which about a fifth is forced out as filtrate."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Fenestrae are engineered pores, not leaks or damage; and the barrier is not the endothelium alone — basement membrane charge and podocyte slits finish the job the fenestrae begin."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control - the Glomerular Tap (why filtration is massive here); Nephron Transport - Filtrate to Urine; Fluid Compartments & Osmolarity (what crosses a capillary wall)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Thrombotic microangiopathy (HUS, TTP) shreds the glomerular endothelium and its glycocalyx — the triad of microangiopathic hemolysis, thrombocytopenia and acute kidney injury.",
+          "Diabetes glycates and thickens the endothelial glycocalyx early — loss of its charge barrier is one of the first cracks in the filter."
+        ]
+      },
+      "tags": [
+        "kidney",
+        "glomerulus",
+        "capillaries",
+        "urinary"
+      ],
+      "relatedIds": [
+        "glomerulus",
+        "podocytes",
+        "glomerular-basement-membrane",
+        "endothelium",
+        "peritubular-capillaries"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney - The Filtration Membrane"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "internal-urethral-sphincter",
+      "name": {
+        "en": "Internal urethral sphincter"
+      },
+      "latin": {
+        "en": "Sphincter urethrae internus"
+      },
+      "region": "pelvis",
+      "layer": 2,
+      "paired": false,
+      "summary": {
+        "en": "The involuntary smooth-muscle gate at the bladder neck — it holds urine in reflexly and opens only when the micturition reflex fires."
+      },
+      "function": {
+        "en": "The internal urethral sphincter is the smooth-muscle seal at the bladder neck, where detrusor and trigonal fibers loop around the internal urethral opening. It works automatically: sympathetic nerves keep it contracted between voids, sealing the bladder's exit while it fills toward 400-500 mL; during micturition, sympathetic drive is withdrawn and detrusor contraction pulls the bladder neck open. Because it is smooth muscle, it cannot be consciously squeezed — the voluntary component of continence belongs entirely to the external sphincter downstream. In men it sits just above the prostate; in women the same region is functionally weaker, which shapes the different incontinence patterns of the sexes."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Bladder neck in both sexes — in men immediately above the prostate, in women at the junction of bladder and urethra."
+          },
+          {
+            "k": "Structure",
+            "v": "Not a separate anatomical ring but a functional sphincter of interlacing detrusor and trigonal smooth-muscle fibers around the internal urethral orifice."
+          },
+          {
+            "k": "Histology",
+            "v": "Smooth muscle with dense sympathetic (hypogastric, T11-L2) innervation; alpha-1 adrenergic receptors keep it closed between voids."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Vesical branches of the internal iliac vessels, shared with the bladder base."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic hypogastric nerves contract it; parasympathetic pelvic nerves drive the detrusor, and the sphincter opens passively as the neck is pulled open."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The internal sphincter is not under voluntary command, and Kegel exercises cannot train it — they target the external sphincter and pelvic floor."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Micturition - The Bladder Reflex and Its Control (the reflex arc in full); Autonomic Balance - the Body's Two Throttles (sympathetic storage versus parasympathetic voiding)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Alpha-blocker drugs for benign prostatic obstruction relax exactly this sphincter's receptors — easing voiding at some cost to its sealing grip.",
+          "Bladder neck injury during prostate surgery is a classic contributor to post-prostatectomy incontinence."
+        ]
+      },
+      "tags": [
+        "bladder",
+        "continence",
+        "smooth-muscle",
+        "urinary"
+      ],
+      "relatedIds": [
+        "urinary-bladder",
+        "urethra",
+        "external-urethral-sphincter"
+      ],
+      "diagram": "urinary-tract",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.2",
+        "topic": "Gross Anatomy of Urine Transport - The Urethra and Micturition"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "external-urethral-sphincter",
+      "name": {
+        "en": "External urethral sphincter"
+      },
+      "latin": {
+        "en": "Sphincter urethrae externus"
+      },
+      "region": "pelvis",
+      "layer": 2,
+      "paired": false,
+      "summary": {
+        "en": "The voluntary skeletal-muscle brake on the urethra — the consciously squeezable sphincter that keeps you dry between urges."
+      },
+      "function": {
+        "en": "The external urethral sphincter is a ring of striated, voluntarily controlled muscle around the urethra below the bladder neck — in men just below the prostate, in women where the urethra passes through the pelvic floor. It is the continence of last resort: when the bladder first signals an urge at about 150 mL, the detrusor may twitch, but the external sphincter can clamp shut and hold, buying minutes to hours. On command it relaxes for voiding and re-tightens to stop mid-stream. Driven by the pudendal nerve, it is skeletal muscle and fatigues like it — which is why suppressing the urge has a time limit, and why pelvic-floor training improves its endurance."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "In women, encircling the mid-urethra at the pelvic floor together with compressor urethrae slips; in men, wrapping the membranous urethra below the prostate."
+          },
+          {
+            "k": "Structure",
+            "v": "Striated muscle distinct from, but working with, the levator ani pelvic floor; in women a complex of slips rather than one neat ring."
+          },
+          {
+            "k": "Histology",
+            "v": "Skeletal muscle with predominantly slow-twitch type I fibers — built to hold tone for hours without fatigue."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Internal pudendal branches shared with the perineum."
+          },
+          {
+            "k": "Innervation",
+            "v": "Pudendal nerve, roots S2-S4 — 'S2, 3, 4 keeps the urine off the floor'; Onuf's nucleus in the sacral cord houses its motor neurons."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "You cannot train the internal sphincter — Kegel exercises target this one and the pelvic floor; and a spinal cord injury can disconnect it from the brain while leaving the reflex arc intact."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Micturition - The Bladder Reflex and Its Control (the voluntary brake on the reflex); Action Potential - the Signal Wave (somatic motor control of a striated sphincter)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Stress incontinence — leakage with cough, laugh or sneeze — is pelvic floor and sphincter weakness, common after childbirth; Kegel exercises are first-line therapy.",
+          "Spinal cord injury above the sacral cord disconnects brain from sphincter: detrusor-sphincter dyssynergia traps urine until it is catheterized.",
+          "Vaginal delivery stretches the pudendal nerve — transient postpartum continence trouble usually recovers."
+        ]
+      },
+      "tags": [
+        "urethra",
+        "continence",
+        "skeletal-muscle",
+        "urinary"
+      ],
+      "relatedIds": [
+        "internal-urethral-sphincter",
+        "urinary-bladder",
+        "urethra"
+      ],
+      "diagram": "urinary-tract",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.2",
+        "topic": "Gross Anatomy of Urine Transport - The Urethra and Micturition"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-fascia",
+      "name": {
+        "en": "Renal fascia (Gerota's fascia)"
+      },
+      "latin": {
+        "en": "Fascia renalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The tough fibrous envelope that wraps each kidney with its fat and adrenal — anchored, compartmentalized and open at the bottom, so infection and blood can trickle down into the pelvis."
+      },
+      "function": {
+        "en": "The renal fascia is a cone of dense connective tissue enclosing each kidney, its adrenal gland and the perirenal fat around them, suspending the whole package from the posterior abdominal wall in true retroperitoneal fashion. It condenses into an anterior layer (Gerota's fascia proper) and a posterior layer, which fuse with each other laterally to form the lateroconal fascia and blend above with the diaphragmatic fascia. Inferiorly, however, the layers remain open — a design that keeps the kidney mobile with breathing but also creates a highway: pus from a perinephric abscess or blood from a renal injury can track down the fascial funnel into the pelvis. The fascia also draws a line surgeons and oncologists live by, because a renal tumour that stays inside it is a different stage from one that bursts through."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Retroperitoneal, on each side spanning from the diaphragmatic fascia above (where it seals over the adrenal) down to the iliac fossa below, where the layers fade out without fusing."
+          },
+          {
+            "k": "Structure",
+            "v": "Anterior and posterior layers of collagenous membrane with the lateroconal fascia as their lateral seam; a thin septum separates the adrenal from the kidney inside the same envelope."
+          },
+          {
+            "k": "Relations",
+            "v": "Outside it lies the pararenal fat (especially posteriorly); inside, the perirenal fat, kidney and adrenal; the fascia fuses medially with the sheaths of the renal vessels and the aorta and IVC."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The fascia itself is fed by small branches of the lumbar, subcostal and renal vessels; it is the anchor plane that retroperitoneoscopic surgery inflates."
+          },
+          {
+            "k": "Function",
+            "v": "Fixes the kidney in place with perirenal fat as the cushion; compartmentalizes infection and tumour spread; defines the surgical plane for partial and radical nephrectomy."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The renal fascia is NOT the renal capsule — the capsule is the thin fibrous coat directly on the kidney; the fascia is the outer camping tent, the capsule the inner shrink-wrap."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport (the retroperitoneal kidney at work); Fluid Compartments (retroperitoneal fat planes on imaging)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Perinephric abscess classically respects the fascia — pain, fever and a psoas-spasm limp — but because the envelope is open below, pus can descend into the groin and pelvis, mimicking hip disease.",
+          "Renal cell carcinoma staging pivots on this fascia: tumour invading beyond Gerota's fascia is T4 disease, which reshapes the surgical plan from radical nephrectomy toward wider en-bloc resection.",
+          "Rapid perirenal haematoma from kidney trauma is tamponaded inside the fascial cone — the reason blunt renal injury is often managed without surgery, but a fascial breach signals high-grade injury."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "kidney",
+        "retroperitoneal",
+        "fascia",
+        "oncology-staging"
+      ],
+      "relatedIds": [
+        "kidney",
+        "renal-capsule",
+        "perirenal-fat",
+        "renal-sinus"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "perirenal-fat",
+      "name": {
+        "en": "Perirenal fat (adipose capsule)"
+      },
+      "latin": {
+        "en": "Textus adiposus perirenalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The cushioning layer of fat between the renal capsule and Gerota's fascia — the kidney's shock absorber, insulation and packing foam, continuing inward as the fat of the renal sinus."
+      },
+      "function": {
+        "en": "Perirenal fat is the layer of adipose tissue packed between the kidney's own capsule and the renal fascia, completely enveloping the kidney and adrenal on each side. It is structural packaging rather than mere storage: a centimetre or more of fat in a well-nourished adult cushions the kidney against blows, holds it in its hammock of fascia so it glides 2-3 cm with each breath instead of wrenching its vessels, and serves as a spreading block that slows infection and haemorrhage. At the hilum it runs inward with the vessels to become the fat of the renal sinus, wrapping the pelvis, calyces and arteries in the same protective packing. When the body's fat stores vanish — in cachexia or after extreme weight loss — this layer melts too, and the kidney's hold on the posterior wall slackens."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Between renal capsule and renal fascia on each side, filling every crevice around the kidney and adrenal and continuing through the hilum into the renal sinus."
+          },
+          {
+            "k": "Structure",
+            "v": "Lobules of white adipose tissue in a fibrous stroma, traversed by the adrenal and renal vessels and lymphatics; thickness varies from a few millimetres to several centimetres."
+          },
+          {
+            "k": "Relations",
+            "v": "Inner neighbour is the true renal capsule; outer is the renal fascia with the pararenal fat beyond; superiorly it merges around the adrenal, which it cradles separately from the kidney."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Small perforating branches from the renal, adrenal, lumbar and capsular vessels; the fat is vascular enough to be a real contributor to perinephric haematoma."
+          },
+          {
+            "k": "Function",
+            "v": "Mechanical shock absorption, fixation with breathing mobility, thermal insulation, and a connective-tissue highway for infection-fighting cells around the kidney."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Perirenal fat and pararenal fat are different layers: perirenal lies inside the fascia hugging the kidney; pararenal lies outside it, chiefly behind the fascia. Only the perirenal layer continues into the sinus."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Metabolic Rate (adipose as energy store and endocrine organ); Nephron Transport (kidney mobility with respiration)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Perinephric abscess and haematoma collect in this fat inside Gerota's fascia — on CT the fat stranding around the kidney is the radiologist's first clue to kidney injury or infection.",
+          "When perirenal fat disappears in cachexia or rapid weight loss, nephroptosis — a wandering kidney — can follow, with vessel kinking and loin pain on standing as classic though rare consequences.",
+          "During partial nephrectomy, surgeons deliberately peel the tumour-bearing segment out of this fat while leaving the rest of the capsule's padding intact — the fat is the kidney's own protective margin."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "kidney",
+        "adipose",
+        "retroperitoneal",
+        "protection"
+      ],
+      "relatedIds": [
+        "kidney",
+        "renal-capsule",
+        "renal-fascia",
+        "renal-sinus"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "filtration-slit-diaphragm",
+      "name": {
+        "en": "Filtration slit diaphragm"
+      },
+      "latin": {
+        "en": "Diaphragma fissurae filtrationis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The protein zipper stretched between podocyte foot processes — the last and finest gate of the glomerular filter, and the structure whose failure floods urine with protein."
+      },
+      "function": {
+        "en": "Between the interdigitating foot processes of podocytes, gaps roughly 30-40 nanometres wide are bridged by the filtration slit diaphragm — a sheet of interlocking proteins, with nephrin and podocin as its star molecules, zipped between neighbouring pedicels like a tight denim seam. This is the third and final layer of the filtration membrane, after the fenestrated capillary endothelium (pores about 70-100 nm) and the shared glomerular basement membrane. Together they pass water, ions and small solutes freely while holding back cells and nearly all protein: albumin, at about 69 kilodaltons and negatively charged, is refused at both the slit diaphragm and the charged basement membrane. When podocytes are injured — their foot processes effaced and flattened — the zippers are torn out and the defining sign of glomerular disease appears: proteinuria."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "In the glomerulus of every renal corpuscle, bridging the slits between podocyte pedicels that carpet the outer face of the glomerular capillaries, inside Bowman's capsule."
+          },
+          {
+            "k": "Structure",
+            "v": "A macromolecular mesh of nephrin, NEPH1, podocin and associated proteins forming a zipper with central pores; anchored to the pedicel cytoskeleton through podocin and CD2AP so foot processes hold their shape."
+          },
+          {
+            "k": "Function",
+            "v": "Final size-and-charge gate: with the endothelial fenestrae and GBM it lets 10-20% of plasma water and small solutes filter per pass while retaining albumin and larger proteins."
+          },
+          {
+            "k": "Histology",
+            "v": "Visible only by electron microscopy; in minimal change disease the foot processes are effaced and the diaphragms are lost — light microscopy looks deceptively normal, hence the name."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The slit is not simply an open gap — the diaphragm is a working filter; and proteinuria does not only come from GBM failure: slit diaphragm genes alone cause massive congenital protein loss."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control (the three-layer filter and its permeability); Nephron Transport (protein handling downstream of the corpuscle); Fluid Compartments (hypoalbuminemia and oedema)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Mutations of nephrin (NPHS1) cause Finnish-type congenital nephrotic syndrome — a newborn losing grams of protein per day through zippers that never assembled, proving the diaphragm is indispensable.",
+          "Minimal change disease effaces the foot processes and strips the diaphragm, producing selective albumin loss and soft oedema in a child — and usually a complete remission with steroids.",
+          "Focal segmental glomerulosclerosis scars patches of the same filter; the slit diaphragm injury persists and proteinuria returns, which is why FSGS, unlike minimal change, can progress to kidney failure."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "glomerulus",
+        "podocyte",
+        "filtration",
+        "proteinuria"
+      ],
+      "relatedIds": [
+        "podocytes",
+        "glomerular-basement-membrane",
+        "fenestrated-endothelium",
+        "glomerulus",
+        "bowman-capsule"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "medullary-ray",
+      "name": {
+        "en": "Medullary ray"
+      },
+      "latin": {
+        "en": "Radii medullares"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The pale striations streaming from each pyramid's base into the cortex — bundles of straight tubules and collecting ducts that funnel the output of hundreds of nephrons toward the medulla."
+      },
+      "function": {
+        "en": "Medullary rays are the straight, pale lines radiating from the base of each renal pyramid into the cortex, visible even on a cut kidney with the naked eye. Each ray is a bundle of the straightest parts of the tubular system — the straight proximal tubules, the thick ascending limbs of loops of Henle, and the cortical collecting ducts — all running in parallel like subway lines converging on a station. The rays mark the architecture of the renal lobule: the cortical tissue between two interlobular arteries, centred on a ray, is the working unit of the cortex. Functionally they are the transit corridors through which the urine concentrating machinery connects to the medulla: the collecting ducts of a ray descend together into the pyramid, where the countercurrent gradients they build and exploit finish the job of concentrating urine."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Extensions of medullary tissue into the cortex, one ray for each renal pyramid's base; they never reach the cortical surface, stopping a few millimetres short beneath the capsule."
+          },
+          {
+            "k": "Structure",
+            "v": "Parallel arrays of straight proximal tubules, thick ascending limbs, and collecting ducts bound by sparse interstitium; a ray is the axis of a renal lobule carrying the collective drains of hundreds of nephrons."
+          },
+          {
+            "k": "Histology",
+            "v": "On section, cross-cut tubule profiles in strict parallel order; distinguishing straight from convoluted segments within a ray is a classic histology exercise."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The capillaries of the cortex (from interlobular arteries) weave around the ray's tubules; the ray itself is avascular in the sense of having no named vessel — it is a duct highway, not a vessel one."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Medullary rays contain no glomeruli — those stay in the convoluted cortex around them; and rays belong to the cortex even though they look medullary, being the pyramid's sending-lines outward."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport (the tubular assembly line); GFR Control (why the rays carry no filtering units); Acid-Base Balance (collecting duct segments within the rays)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In medullary sponge kidney the collecting ducts of rays and papillae dilate into little cysts — streaks of contrast and papillary calcification on imaging, with colicky stones and recurrent infections as lifelong companions.",
+          "The parallel ducts of a ray are why pyelonephritic pus and debris spread in streaks along the cortex — a striated nephrogram on CT that follows the rays' geometry.",
+          "Renal infarcts are wedge-shaped because the rays and lobules they feed share a single interlobular artery's territory — the segmental blood supply writes the shape of the scar."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "kidney",
+        "nephron",
+        "collecting-ducts",
+        "histology"
+      ],
+      "relatedIds": [
+        "renal-cortex",
+        "renal-medulla",
+        "renal-pyramids",
+        "collecting-duct",
+        "loop-of-henle"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "juxtaglomerular-cells",
+      "name": {
+        "en": "Juxtaglomerular cells"
+      },
+      "latin": {
+        "en": "Cellulae juxtaglomerulares"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Modified muscle cells in the afferent arteriole wall, packed with renin granules — the kidney's blood-pressure sensors that launch the angiotensin cascade and switch on thirst."
+      },
+      "function": {
+        "en": "Juxtaglomerular cells are smooth muscle cells of the afferent arteriole wall that have transformed into secretory granule factories at the vascular pole of each glomerulus. They are the kidney's baroreceptors: when they feel renal perfusion pressure sag, they release renin — a 304-amino-acid enzyme that cleaves angiotensinogen into angiotensin I, which the lungs' converting enzyme turns into angiotensin II, the body's most potent systemic vasoconstrictor and the trigger for aldosterone, sodium retention, ADH and thirst. They also listen to the macula densa across the way, whose ATP and adenosine signals report sodium delivery and let them tighten or relax the arteriole (tubuloglomerular feedback), while sympathetic nerve endings can order renin release outright. Pressure, tubule chemistry and nerves converge on this one cell — the meeting point of haemodynamics and endocrinology."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "In the wall of the afferent arteriole where it enters Bowman's capsule, directly opposed to the macula densa of the distal tubule — together forming the juxtaglomerular apparatus."
+          },
+          {
+            "k": "Structure",
+            "v": "Myoepithelioid cells full of membrane-bound renin granules; they retain contractile ability, so the same cell can squeeze the arteriole and broadcast hormonal alarm simultaneously."
+          },
+          {
+            "k": "Secretion control",
+            "v": "Three triggers: falling stretch (renal perfusion pressure), macula densa signals of low sodium delivery, and sympathetic beta-1 stimulation; all converge on renin granule exocytosis."
+          },
+          {
+            "k": "Function",
+            "v": "Renin release activates the renin-angiotensin-aldosterone system — restoring blood pressure by vasoconstriction, sodium reclamation in the distal nephron, and thirst."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Renin is not a vasoconstrictor itself — it is an enzyme; and the JGA does not 'regulate blood pressure' alone, it is one arm of a system whose every step (ACE, angiotensin II, aldosterone) is a drug target."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "GFR Control (tubuloglomerular feedback); Fluid Compartments (aldosterone-driven volume shifts); Electrolyte Balance (sodium handling); Hemodynamics Lab (angiotensin II and vascular resistance)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Renal artery stenosis fools these cells: a narrowed artery reads as low pressure, renin floods out, and the result is secondary hypertension that is curable by fixing the artery or blocking the cascade.",
+          "ACE inhibitors, ARBs and renin inhibitors all attack the pathway these cells ignite — and in bilateral renal artery stenosis they also disable the kidney's defence of its own filtration pressure, provoking acute kidney injury.",
+          "A rare renin-secreting tumour of juxtaglomerular cells (reninoma) causes severe, surgically curable hypertension in young people with high renin and secondary aldosteronism — a diagnosis of exclusion worth remembering."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "renin",
+        "juxtaglomerular-apparatus",
+        "blood-pressure",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "juxtaglomerular-apparatus",
+        "macula-densa",
+        "afferent-arteriole",
+        "efferent-arteriole",
+        "kidney"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney"
+      },
+      "partOf": "nephron",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "arcuate-veins",
+      "name": {
+        "en": "Arcuate veins"
+      },
+      "latin": {
+        "en": "Venae arcuatae"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The veins arching over the base of every renal pyramid at the cortex-medulla boundary — collecting cortical blood and passing it to the interlobar veins on the way to the renal vein."
+      },
+      "function": {
+        "en": "Arcuate veins run alongside the arcuate arteries along the corticomedullary boundary, arched like rainbows over the base of each pyramid. They receive the interlobular veins descending from the cortex and straight venules rising from the outer medulla, then pass their load to the interlobar veins that course between the pyramids toward the renal sinus. The venous pattern echoes the arterial one but with a crucial safety difference: while the segmental arteries are end arteries whose blockage infarcts a wedge of kidney, the renal veins anastomose freely at every level, so an arcuate or interlobar occlusion is usually bypassed without drama. This generous cross-connection is also why a kidney tolerates the ligation of minor venous branches during partial nephrectomy — the network reroutes."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "At the junction of cortex and medulla in each kidney, over the base of every renal pyramid, running parallel to the arcuate arteries they accompany."
+          },
+          {
+            "k": "Structure",
+            "v": "Arch-shaped veins receiving interlobular veins from above and straight venules from the medulla below; their freely anastomosing pattern contrasts with the arterial tree's sealed territories."
+          },
+          {
+            "k": "Drains",
+            "v": "Cortical venous plexuses (including stellate and interlobular veins) plus outer-medullary venules; outflow passes to interlobar veins, then lobar and renal veins to the inferior vena cava."
+          },
+          {
+            "k": "Relations",
+            "v": "Arcuate arteries sit beside them in the same boundary; medullary rays stream past above; the vasa recta of the medulla hang from the efferent arterioles below, their venous returns joining the arcuate system."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Renal veins are not end-vessels — only the arteries are; venous occlusion in the kidney is usually silent thanks to collaterals, while arterial occlusion infarcts tissue."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport (venous return mirrors tubular reabsorption); Hemodynamics Lab (venous anastomoses and pressure)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Renal vein thrombosis — classically in nephrotic syndrome's hypercoagulable state, especially membranous nephropathy — propagates through this venous web; flank pain, haematuria and a kidney that swells but often survives on collaterals.",
+          "On the left, the renal vein is squeezed between the aorta and the superior mesenteric artery — the nutcracker phenomenon — and the intrarenal venous network including the arcuate system drains itself through collaterals to cope.",
+          "Doppler ultrasound interrogates the arcuate and interlobar vessels to calculate the resistive index — a bedside gauge of how stiffly blood is flowing through a transplanted or injured kidney."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "kidney",
+        "vein",
+        "venous-drainage",
+        "corticomedullary"
+      ],
+      "relatedIds": [
+        "arcuate-arteries",
+        "interlobar-arteries",
+        "renal-vein",
+        "interlobular-veins",
+        "stellate-veins"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "interlobular-veins",
+      "name": {
+        "en": "Interlobular veins"
+      },
+      "latin": {
+        "en": "Venae interlobulares"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The veins running between the cortex's lobules alongside the interlobular arteries — receiving the surface stellate veins and draining peritubular blood into the arcuate veins."
+      },
+      "function": {
+        "en": "Interlobular veins are the fine venous collectors of the renal cortex, coursing through the lobular tissue in company with the interlobular arteries and the afferent and efferent arterioles they serve. They arise in part from the starburst stellate veins just beneath the capsule and in part from the peritubular capillary plexuses that bathe the convoluted tubules, and they drain at intervals into the arcuate veins at the corticomedullary boundary. Lying more superficially in the cortex than their arterial partners, they are the gentle return half of the cortical circulation: after the glomerulus and the peritubular capillaries have done their work, this venous lattice carries reabsorbed water, glucose and sodium back toward the renal vein and the general circulation — the plumbing behind the kidney's enormous daily round trip of 180 litres filtered and reclaims."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Throughout the renal cortex, radiating from the arcuate veins toward the capsule within the cortical labyrinth, typically more superficial than the interlobular arteries they accompany."
+          },
+          {
+            "k": "Structure",
+            "v": "Thin-walled veins with frequent cross-connections, receiving stellate veins from the surface and peritubular venules along their course; they anastomose freely, unlike the arteries."
+          },
+          {
+            "k": "Drains",
+            "v": "Stellate (subcapsular) veins, peritubular capillaries of the cortex, and small capsular veins; outflow is segmental into the arcuate veins."
+          },
+          {
+            "k": "Relations",
+            "v": "Interlobular arteries and their glomerular branches run alongside; medullary rays pass between adjacent interlobular vessels, defining the lobules the veins' name acknowledges."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The kidney's veins do not trace the arteries' every step — there are no 'efferent venules' from tubules; blood returns from the peritubular capillaries directly into these veins and their stellate feeders."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport (peritubular reabsorption into the venous limb); GFR Control (cortical blood flow distribution)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "On delayed-phase CT the cortical venous pattern — interlobular and stellate veins — normally fades evenly; patchy retention is an early sign of cortical infiltration or scarring.",
+          "Renal biopsy needles pass through cortex rich in these thin-walled veins — the reason post-biopsy bleeding, usually perinephric, is the procedure's main complication and bed rest follows.",
+          "In renal vein thrombosis the freely anastomosing interlobular and arcuate network decompresses the congestion — flank pain may be mild precisely because the collateral web is so effective."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "kidney",
+        "vein",
+        "cortex",
+        "venous-drainage"
+      ],
+      "relatedIds": [
+        "interlobular-arteries",
+        "arcuate-veins",
+        "stellate-veins",
+        "renal-vein"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "stellate-veins",
+      "name": {
+        "en": "Stellate veins"
+      },
+      "latin": {
+        "en": "Venae stellatae"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "Star-shaped venous plexuses just beneath the renal capsule — the surface constellation that drains the outermost cortex and links, through small capsular veins, to the perirenal circulation."
+      },
+      "function": {
+        "en": "Stellate veins are the kidney's most superficial vessels: tiny, starburst-shaped venules converging just under the capsule, where peritubular capillaries of the outer cortex pool their blood. Each star drains centrally into an interlobular vein for the descent to the arcuate system, but the stellate plexus also exchanges with small capsular veins that pierce outward to communicate with the perirenal and retroperitoneal veins. That double connection makes them a pressure-relief valve: when the renal vein is obstructed, cortical blood can escape through the capsular anastomoses to the systemic veins of the body wall, and the kidney survives. Seen from the surface — in corrosion casts or during surgery — they give the fresh kidney its fine tracery of surface stars."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Immediately beneath the renal capsule across the outer cortex of each kidney, most conspicuous over the poles and between the lobulations."
+          },
+          {
+            "k": "Structure",
+            "v": "Converging venules forming a star-like figure around a central radicle; multiple stars feed each interlobular vein, which runs deeper to the arcuate veins."
+          },
+          {
+            "k": "Drains",
+            "v": "Outer cortical peritubular capillaries; their outflow is dual — inward via interlobular veins to the arcuate system, and outward through minute capsular veins to perirenal fat and body-wall veins."
+          },
+          {
+            "k": "Relations",
+            "v": "The capsule and perirenal fat lie outside; the convoluted tubules and glomeruli of the outer cortex lie beneath, whose capillary beds the stars collect."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Stellate veins are venules, not arteries — there are no stellate arteries; the kidney's surface 'grain' on cast specimens mixes venous stars with straight interlobular artery impressions."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport (outer cortical perfusion); Hemodynamics Lab (collateral flow under venous obstruction)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In renal vein obstruction — thrombosis or the nutcracker anatomy — the stellate-to-capsular communications enlarge and reroute blood to the body-wall veins: the kidney's own built-in bypass.",
+          "During partial nephrectomy the capsule is peeled with its stellate vessels; meticulous haemostasis of these tiny stars distinguishes a clean surgical margin from a bloody one.",
+          "Under the capsule these veins are thin enough that a renal transplant biopsy taken too superficially nicks them — biopsies are aimed deeper, toward cortex proper, and pressed afterward."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "kidney",
+        "vein",
+        "capsule",
+        "collaterals"
+      ],
+      "relatedIds": [
+        "interlobular-veins",
+        "arcuate-veins",
+        "renal-cortex",
+        "renal-capsule"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "renal-sinus",
+      "name": {
+        "en": "Renal sinus"
+      },
+      "latin": {
+        "en": "Sinus renalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The fat-filled cavity inside each kidney's doorway — the harbor holding the pelvis, calyces, vessels, nerves and lymphatics, cushioned by fat continuous with the perirenal layer."
+      },
+      "function": {
+        "en": "The renal sinus is the deep central cavity that the hilum opens into: a fat-packed harbor hollowed into the medial border of each kidney, lodging the renal pelvis and its calyces, the major branches of the renal artery and vein, lymphatics and the renal nerve plexus, all embedded in yellow fat that continues outward through the hilum to join the perirenal fat. This fat does more than fill space — it lets the pulsating vessels and the peristalsing pelvis move without chafing, absorbs the pressure waves of urine delivery, and holds everything in working order inside the kidney's rigid shell. It also defines how kidney disease declares itself: because the sinus is the roomiest compartment inside the kidney, anything that grows — an obstructed, ballooning pelvis, a cyst, a tumour — expands into it first, pushing the functioning tissue to the margins before it ever breaches the surface."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "The central space of each kidney, opening medially at the hilum and extending deep between the renal columns toward each pyramid's base."
+          },
+          {
+            "k": "Structure",
+            "v": "Not an empty cavity but a fat-filled space; its contents are the major calyces, renal pelvis, segmental and interlobar vessels, lymphatics and the renal plexus, all cushioned in sinus fat."
+          },
+          {
+            "k": "Relations",
+            "v": "The renal parenchyma — pyramids, columns and cortex — surrounds it; the hilum's structures enter anterior to posterior as vein, artery, pelvis (VAP); outside the hilum lies the perirenal fat it communicates with."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The sinus houses the segmental and interlobar arteries and their venous partners before they fan into the parenchyma; sinus fat is fed by tiny capsular and pelvic branches."
+          },
+          {
+            "k": "Innervation",
+            "v": "The renal plexus — sympathetic fibres arriving via the splanchnic nerves with vagal parasympathetic company — enters the sinus and ramifies around the vessels; its irritation is the anatomical root of renal colic's ferocity."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The sinus is inside the kidney, not behind it — renal sinus fat on imaging is normal, not a tumour or 'fatty replacement' of the organ itself."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport (urine delivery from papilla to pelvis); Micturition Control (pelvic peristalsis downstream); Fluid Compartments (imaging planes through the sinus)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Hydronephrosis expands into the sinus first: the pelvis and calyces balloon and flatten the parenchyma from within, sparing a surprising rim of cortex — the reason a hugely obstructed kidney can still recover function after relief.",
+          "Peripelvic and renal sinus cysts sit among these vessels and can be mistaken for hydronephrosis on ultrasound — CT with contrast separates simple cyst from dilated collecting system in seconds.",
+          "Renal sinus lipomatosis, an exaggeration of sinus fat in the elderly, cachectic or steroid-treated patient, can compress the pelvis and mimic a mass — the 'fatty kidney' that worries imagers but usually behaves."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "kidney",
+        "hilum",
+        "renal-pelvis",
+        "retroperitoneal"
+      ],
+      "relatedIds": [
+        "kidney",
+        "renal-hilum",
+        "renal-pelvis",
+        "renal-fascia",
+        "perirenal-fat"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.3",
+        "topic": "Gross Anatomy of the Kidney"
+      },
+      "partOf": "kidney",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "juxtamedullary-nephrons",
+      "name": {
+        "en": "Juxtamedullary nephrons"
+      },
+      "latin": {
+        "en": "Nephri juxtamedullares"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The 15 percent of nephrons whose glomeruli hug the medulla and send loops of Henle plunging to the papilla — the architects and operators of the kidney's urine-concentrating gradient."
+      },
+      "function": {
+        "en": "Juxtamedullary nephrons are the minority of nephrons — about 15% — whose renal corpuscles sit at the very edge of the medulla. Their signature is the long loop of Henle: a hairpin that descends deep into the medulla, in some all the way to the papilla, shepherded by equally long vasa recta capillary loops. This geometry builds the kidney's osmotic staircase: salt pumped by the loop's thick ascending limbs piles up in the interstitium, deepest at the papilla where the fluid approaches about 1200 mOsm/kg, against roughly 300 in plasma. The collecting ducts of every nephron then exploit that gradient — under antidiuretic hormone they let water follow it out, and urine is concentrated as much as fourfold. Cortical nephrons handle routine filtration; these deep-loop specialists are why a dehydrated student can survive on sips."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Glomeruli in the juxtamedullary zone of the cortex, adjacent to the medulla; their loops of Henle descend through the outer medulla into the inner medulla and papilla."
+          },
+          {
+            "k": "Structure",
+            "v": "Long-thin-looped nephrons with elongated thin descending and ascending segments; efferent arterioles drain not into peritubular capillaries but into the vasa recta bundles that descend with the loops."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Efferent arterioles give rise to straight descending vasa recta, whose countercurrent arrangement — descending alongside ascending — traps solute in the medulla (countercurrent exchange) while feeding it oxygen."
+          },
+          {
+            "k": "Function",
+            "v": "Countercurrent multiplication builds the medullary osmotic gradient (up to ~1200 mOsm/kg at the papilla); their collecting ducts, under ADH, recover water along that gradient, concentrating urine."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "They are not a different organ or cell type — just a nephron with a long loop; and the medullary gradient belongs to the whole kidney, but only long loops can build its deep, strongest floor."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport (countercurrent multiplication); Fluid Compartments (ADH and water recovery); GFR Control (why cortical flow dominates filtration)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The vasa recta of these nephrons are slow, sluggish capillaries — in sickle cell disease the rigid, deoxygenated cells jam exactly there, producing papillary necrosis with its haematuria and colic.",
+          "The inner medulla runs on the edge of hypoxia, which is why prolonged hypotension or contrast load injures the deepest loops and papillae — the typical terrain of hospital-acquired acute kidney injury.",
+          "Loop diuretics do their work in these nephrons' thick ascending limbs, blocking the NKCC transporter that builds the gradient — effective diuresis at the price of the kidney's concentrating ability while the drug is aboard."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "nephron",
+        "loop-of-henle",
+        "urine-concentration",
+        "vasa-recta"
+      ],
+      "relatedIds": [
+        "nephron",
+        "loop-of-henle",
+        "vasa-recta",
+        "collecting-duct",
+        "renal-medulla"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "papillary-ducts",
+      "name": {
+        "en": "Papillary ducts (ducts of Bellini)"
+      },
+      "latin": {
+        "en": "Ductus papillares"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The largest collecting ducts, formed by merger upon merger in the medulla — about thirty open at each papilla's sieved tip, delivering the kidney's finished urine into the calyces."
+      },
+      "function": {
+        "en": "Papillary ducts are the wide final channels of the collecting system. As cortical collecting ducts descend into the medulla they fuse repeatedly, merging into roughly thirty terminal ducts of Bellini per papilla, each far wider than the ones that fed them. Lined by tall epithelium whose principal cells studded with aquaporin-2 channels answer to antidiuretic hormone, these ducts make the last great decision of renal physiology: in the presence of ADH their walls open to water, and the hypertonic medullary interstitium — up to about 1200 mOsm/kg at the papilla — pulls water out, concentrating urine as much as fourfold; without ADH the duct stays sealed and dilute urine streams out. The ducts empty through the area cribrosa, the sieve-like tip of the papilla, directly into a minor calyx: a drop of urine leaves an opening, gravity does the rest."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Running lengthwise through the medullary pyramids and papillae of each kidney, converging on the area cribrosa at each papillary tip where they open into minor calyces."
+          },
+          {
+            "k": "Structure",
+            "v": "About 30 terminal ducts per papilla, each formed from the merger of many collecting ducts; the largest ducts of the kidney, lined by tall columnar epithelium with interspersed acid-secreting intercalated cells."
+          },
+          {
+            "k": "Histology",
+            "v": "Large pale-staining profiles in histological sections of the papilla; principal cells carry ADH-responsive aquaporin-2 channels, intercalated cells manage acid-base fine tuning."
+          },
+          {
+            "k": "Function",
+            "v": "Final water recovery under ADH control — urine osmolality swings between roughly 50 and 1200 mOsm/kg depending on hydration; also the last site of potassium and acid secretion adjustments."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Papillary ducts do not 'make' urine — they only adjust its concentration and fine-tune its composition; the nephron's work is done, the ducts simply protect the body's water and finish the balance."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Nephron Transport (concentration of the tubular fluid); Fluid Compartments (ADH and water recovery); Acid-Base Balance (intercalated cells of the ducts)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Renal papillary necrosis — from sickle cell disease, diabetes, chronic NSAID use or severe pyelonephritis — sloughs the papillae and their ducts: the sloughed tissue obstructs the ureter, causing colic and haematuria.",
+          "The desmopressin test hinges on these ducts: giving synthetic ADH concentrates the urine in central diabetes insipidus but does nothing when the defect is renal resistance to the hormone.",
+          "Collecting duct carcinoma — the rare, aggressive Bellini duct tumour — arises from these exact cells, often at an advanced stage, and is treated as a distinct variant of renal cancer."
+        ]
+      },
+      "tags": [
+        "urinary",
+        "collecting-ducts",
+        "papilla",
+        "adh",
+        "urine-concentration"
+      ],
+      "relatedIds": [
+        "collecting-duct",
+        "renal-papilla",
+        "minor-calyx",
+        "renal-pyramids"
+      ],
+      "diagram": "kidney-nephron",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "25.4",
+        "topic": "Microscopic Anatomy of the Kidney"
+      },
+      "reviewStatus": "generated"
+    }
+  ]
+}

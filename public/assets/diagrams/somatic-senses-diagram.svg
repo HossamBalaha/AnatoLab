@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 284" role="img" aria-labelledby="t d" class="al-diagram">
+<title id="t">Somatic senses and pain — receptors, thresholds and pathways</title>
+<desc id="d">Skin receptors with their depths, the temperature response bands, receptor adaptation curves, and the fast and slow pain pathways with dorsal-horn gating.</desc>
+<style>
+  .al-bg { fill: none; }
+  .al-soft { fill: var(--al-diag-soft, #ece7db); }
+  .al-line { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .al-thin { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 3 4; }
+  .al-ink { fill: var(--al-diag-ink, #3a423b); }
+  .al-mut { fill: var(--al-diag-muted, #8b958c); }
+  .al-cap { font: 600 9px var(--font-sans, system-ui); fill: var(--al-diag-muted, #8b958c); letter-spacing: 0.06em; }
+  [data-struct] { fill: var(--al-diag-struct, #cfe8e4); stroke: var(--al-diag-struct-line, #0e8f86); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+  [data-struct]:hover { fill: var(--al-diag-struct-hot, #a8ddd6); }
+  .al-a { fill: var(--al-diag-art, #e2b3ad); stroke: var(--al-diag-art-line, #c25b52); }
+  .al-v { fill: var(--al-diag-ven, #b9c4e4); stroke: var(--al-diag-ven-line, #5a77c9); }
+  .al-bone { fill: var(--al-diag-bone, #f0e9d8); stroke: var(--al-diag-bone-line, #c9bfa5); }
+  .al-mus { fill: var(--al-diag-mus, #e7c1bb); stroke: var(--al-diag-mus-line, #c25b52); }
+  .al-ner { fill: var(--al-diag-ner, #f2e3b8); stroke: var(--al-diag-ner-line, #c1a23a); }
+  .al-org { fill: var(--al-diag-org, #ecd7d2); stroke: var(--al-diag-org-line, #b97a72); }
+  .al-bra { fill: var(--al-diag-bra, #ecd9c9); stroke: var(--al-diag-bra-line, #b98d73); }
+</style>
+<text x="14" y="18" class="al-cap" text-anchor="start">SOMATIC SENSES — RECEPTORS, THRESHOLDS, PAIN PATHWAYS</text>
+
+<!-- ————— left: skin cross-section with receptor depths ————— -->
+<g data-struct="receptor-basics" role="button" aria-label="From stimulus to sensation — receptor, afferent fibre, brain" tabindex="0">
+  <rect x="16" y="30" width="164" height="178" rx="8" class="al-soft" opacity="0.5"/>
+  <text x="26" y="44" class="al-cap" text-anchor="start">SKIN — WHO LIVES WHERE</text>
+</g>
+<rect x="26" y="52" width="144" height="26" rx="3" class="al-ner" opacity="0.5"/>
+<text x="31" y="68" class="al-cap" text-anchor="start">epidermis — free nerve endings</text>
+<rect x="26" y="84" width="144" height="30" rx="3" class="al-org" opacity="0.45"/>
+<text x="31" y="98" class="al-cap" text-anchor="start">dermis — Meissner: fine touch</text>
+<text x="31" y="109" class="al-cap" text-anchor="start">thermoreceptors W / C</text>
+<rect x="26" y="120" width="144" height="30" rx="3" class="al-mus" opacity="0.35"/>
+<text x="31" y="135" class="al-cap" text-anchor="start">subcutaneous + tendons:</text>
+<text x="31" y="146" class="al-cap" text-anchor="start">Pacinian — pressure, vibration</text>
+<g data-struct="touch-pressure" role="button" aria-label="Touch and pressure receptors by depth — itch, fine touch, heavy pressure" tabindex="0">
+  <circle cx="36" cy="58" r="4" class="al-ner"/>
+  <circle cx="60" cy="58" r="4" class="al-ner"/>
+  <ellipse cx="44" cy="96" rx="7" ry="5" class="al-org"/>
+  <ellipse cx="132" cy="98" rx="7" ry="5" class="al-org"/>
+  <ellipse cx="44" cy="134" rx="8" ry="6" class="al-bone"/>
+  <ellipse cx="132" cy="136" rx="8" ry="6" class="al-bone"/>
+</g>
+<g data-struct="somatic-groups" role="button" aria-label="Three somatic groups — exteroceptive, visceroceptive, proprioceptive" tabindex="0">
+  <text x="26" y="164" class="al-cap" text-anchor="start">extero- surface · viscero- organs</text>
+  <text x="26" y="175" class="al-cap" text-anchor="start">proprio- muscles, tendons, joints</text>
+</g>
+<g data-struct="receptor-types" role="button" aria-label="Five receptor families — chemoreceptors, nociceptors, thermoreceptors, mechanoreceptors, photoreceptors" tabindex="0">
+  <text x="26" y="193" class="al-cap" text-anchor="start">families: chemo · noci · thermo</text>
+  <text x="26" y="203" class="al-cap" text-anchor="start">mechano · photo — five ways in</text>
+</g>
+
+<!-- ————— middle-top: temperature bands ————— -->
+<g data-struct="temperature-bands" role="button" aria-label="Temperature response bands — cold pain below 10, cold 10 to 20, warm above 25, heat pain above 45 degrees" tabindex="0">
+  <rect x="196" y="30" width="258" height="66" rx="8" class="al-soft" opacity="0.5"/>
+  <text x="204" y="44" class="al-cap" text-anchor="start">SKIN TEMPERATURE — WHO FIRES</text>
+  <rect x="204" y="52" width="40" height="26" rx="3" class="al-v"/>
+  <rect x="244" y="52" width="52" height="26" rx="3" class="al-ner"/>
+  <rect x="296" y="52" width="52" height="26" rx="3" class="al-soft"/>
+  <rect x="348" y="52" width="48" height="26" rx="3" class="al-a"/>
+  <rect x="396" y="52" width="48" height="26" rx="3" fill="var(--al-diag-art, #e2b3ad)" stroke="var(--al-diag-art-line, #c25b52)" stroke-dasharray="4 3"/>
+  <text x="206" y="68" class="al-cap" text-anchor="start">&lt;10°</text>
+  <text x="246" y="68" class="al-cap" text-anchor="start">10–20°</text>
+  <text x="298" y="68" class="al-cap" text-anchor="start">20–25°</text>
+  <text x="350" y="68" class="al-cap" text-anchor="start">&gt;25°</text>
+  <text x="398" y="68" class="al-cap" text-anchor="start">&gt;45°</text>
+  <text x="206" y="90" class="al-cap" text-anchor="start">pain · cold · quiet · warm · pain</text>
+</g>
+
+<!-- ————— right-top: referred pain note ————— -->
+<g data-struct="referred-pain" role="button" aria-label="Referred pain — visceral pain felt on the skin of its shared embryologic root" tabindex="0">
+  <rect x="466" y="30" width="78" height="66" rx="8" class="al-org" opacity="0.4"/>
+  <text x="472" y="46" class="al-cap" text-anchor="start">REFERRED</text>
+  <text x="472" y="58" class="al-cap" text-anchor="start">viscus + skin</text>
+  <text x="472" y="70" class="al-cap" text-anchor="start">share a cord</text>
+  <text x="472" y="82" class="al-cap" text-anchor="start">segment — the</text>
+  <text x="472" y="90" class="al-cap" text-anchor="start">brain blames skin</text>
+</g>
+
+<!-- ————— middle-bottom: adaptation curves ————— -->
+<g data-struct="adaptation" role="button" aria-label="Sensory adaptation — slowly and rapidly adapting receptors decay; nociceptors barely adapt" tabindex="0">
+  <rect x="196" y="106" width="168" height="102" rx="8" class="al-soft" opacity="0.5"/>
+  <text x="204" y="120" class="al-cap" text-anchor="start">ADAPTATION — FIRING vs TIME</text>
+  <line x1="210" y1="198" x2="352" y2="198" class="al-line" stroke-width="1.2"/>
+  <line x1="210" y1="198" x2="210" y2="128" class="al-line" stroke-width="1.2"/>
+  <path d="M 210 132 L 222 134 L 238 156 L 260 178 L 300 192 L 350 194" class="al-thin" stroke-dasharray="none"/>
+  <path d="M 210 132 L 352 130" class="al-a" stroke-width="2.2" fill="none" stroke="var(--al-diag-art-line, #c25b52)"/>
+  <text x="258" y="150" class="al-cap" text-anchor="start">Pacinian: fast off</text>
+  <text x="284" y="126" class="al-cap" text-anchor="start">nociceptor: stays on</text>
+</g>
+
+<!-- ————— right-bottom: fast vs slow pain ————— -->
+<g data-struct="fast-slow" role="button" aria-label="Fast pain in myelinated A-delta fibres at up to 30 m/s; slow pain in unmyelinated C fibres at up to 2 m/s" tabindex="0">
+  <rect x="378" y="106" width="166" height="102" rx="8" class="al-soft" opacity="0.5"/>
+  <text x="386" y="120" class="al-cap" text-anchor="start">TWO ROADS OF PAIN</text>
+  <path d="M 386 198 L 400 138 L 470 138" class="al-thin" stroke-dasharray="none" stroke="var(--al-diag-struct-line, #0e8f86)" stroke-width="2.4"/>
+  <text x="392" y="134" class="al-cap" text-anchor="start">Aδ 30 m/s — sharp, located</text>
+  <path d="M 386 198 C 410 196, 430 188, 470 172" class="al-a" stroke-width="2" fill="none"/>
+  <text x="398" y="194" class="al-cap" text-anchor="start">C 2 m/s — dull, diffuse</text>
+</g>
+
+<!-- ————— bottom strip: the gate and where pain is felt ————— -->
+<g data-struct="gate-control" role="button" aria-label="Dorsal horn gate — enkephalins and serotonin inhibit pain; endorphins descend from the brain; thalamus begins the sensation, cortex judges it" tabindex="0">
+  <rect x="16" y="220" width="528" height="54" rx="8" class="al-soft" opacity="0.55"/>
+  <text x="24" y="234" class="al-cap" text-anchor="start">THE GATE — dorsal horn gray matter</text>
+  <rect x="24" y="240" width="70" height="26" rx="5" class="al-bra"/>
+  <text x="29" y="256" class="al-cap" text-anchor="start">cortex</text>
+  <rect x="112" y="240" width="70" height="26" rx="5" class="al-bra"/>
+  <text x="117" y="256" class="al-cap" text-anchor="start">thalamus</text>
+  <path d="M 94 248 L 112 248" class="al-line"/>
+  <path d="M 182 248 C 220 248, 240 242, 262 242" class="al-line" stroke="var(--al-diag-ner-line, #c1a23a)"/>
+  <rect x="262" y="234" width="86" height="30" rx="5" class="al-ner"/>
+  <text x="268" y="252" class="al-cap" text-anchor="start">dorsal horn ⊕ inhibition</text>
+  <text x="356" y="244" class="al-cap" text-anchor="start">enkephalins + serotonin (cord)</text>
+  <text x="356" y="256" class="al-cap" text-anchor="start">endorphins (brain) — close the gate</text>
+  <path d="M 262 264 C 200 272, 120 270, 60 266" class="al-thin"/>
+  <text x="392" y="270" class="al-cap" text-anchor="start">rubbing feeds mechanoreceptors into the same gate</text>
+</g>
+</svg>

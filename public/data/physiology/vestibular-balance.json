@@ -1,0 +1,872 @@
+{
+ "topic": "vestibular-balance",
+ "title": {
+  "en": "Vestibular Balance - the Ear's Gyroscopes"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "vestibular-apparatus",
+ "summary": {
+  "en": "Three semicircular canals and two otolith organs turn head rotation, tilt and linear acceleration into eye movements and posture. Bend a cupula with endolymph, watch the VOR hold the world still at 200 degrees per second, learn why nystagmus is named for its fast phase and why calorics follow COWS. Then let an otolith fall into the wrong canal - BPPV - and fix it with the Epley roll."
+ },
+ "objectives": {
+  "en": [
+   "Map angular and linear acceleration onto canals and otolith organs.",
+   "Explain the VOR, its gain, and the fast and slow phases of nystagmus.",
+   "Interpret caloric and Dix-Hallpike findings and apply the Epley manoeuvre."
+  ]
+ },
+ "params": [
+  {
+   "id": "head-velocity",
+   "label": {
+    "en": "Head turn velocity"
+   },
+   "unit": "deg/s",
+   "min": 0,
+   "max": 400,
+   "step": 5,
+   "default": 200,
+   "normal": [
+    100,
+    300
+   ]
+  },
+  {
+   "id": "vor-gain",
+   "label": {
+    "en": "VOR gain (eye/head)"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "canal-tau",
+   "label": {
+    "en": "Canal time constant"
+   },
+   "unit": "s",
+   "min": 1,
+   "max": 20,
+   "step": 0.5,
+   "default": 5.5,
+   "normal": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "head-frequency",
+   "label": {
+    "en": "Head shake frequency"
+   },
+   "unit": "Hz",
+   "min": 0.2,
+   "max": 8,
+   "step": 0.1,
+   "default": 2,
+   "normal": [
+    0.5,
+    5
+   ]
+  },
+  {
+   "id": "otoconia-burden",
+   "label": {
+    "en": "Displaced otoconia burden"
+   },
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 0,
+   "normal": [
+    0,
+    10
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "gyroscope-array",
+   "label": {
+    "en": "Three gyroscopes at right angles"
+   },
+   "narration": {
+    "en": "Each inner ear owns three semicircular canals - anterior, posterior and lateral - arranged roughly at right angles so the pair of ears spans every plane of rotation. The lateral canal is tilted about 30 degrees off the horizontal plane, which is why the bedside head-shake test works best with the chin tucked. Each canal pairs with a mirror-image canal on the other side: the two laterals together, and the LARP and RARP pairs for the verticals."
+   },
+   "duration": 7,
+   "highlight": [
+    "inner-ear",
+    "cn-viii-vestibulocochlear"
+   ],
+   "diagram": [
+    "scc-anterior",
+    "scc-lateral",
+    "scc-posterior"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "cupula-mechanics",
+   "label": {
+    "en": "Spinning endolymph - bending the cupula"
+   },
+   "narration": {
+    "en": "Turn your head and the canal wall moves, but the endolymph inside lags by inertia. The lagging fluid pushes a gelatinous sail - the cupula - that spans the canal's swelling, the ampulla. Bend the cupula one way and the hair cells beneath fire like mad; bend it the other way and they fall silent. At constant spin the cupula drifts back to centre within seconds - rotation is signalled as change, not as state."
+   },
+   "duration": 7,
+   "highlight": [
+    "inner-ear"
+   ],
+   "diagram": [
+    "cupula",
+    "endolymph",
+    "ampulla",
+    "hair-cells"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.3
+  },
+  {
+   "id": "otolith-organs",
+   "label": {
+    "en": "The tilt sensors - utricle and saccule"
+   },
+   "narration": {
+    "en": "Below the canals, two maculae do the job rotation cannot: linear acceleration and static tilt. Their hair cells are crowned by otoconia - crystals of calcium carbonate, nearly three times denser than endolymph - embedded in a gelatinous sheet. Accelerate or tilt, and the heavy sheet slides, bending the hairs. The utricle reads the horizontal plane; the saccule, the vertical. Close your eyes and you still know which way is down - thank an otolith."
+   },
+   "duration": 7,
+   "highlight": [
+    "inner-ear"
+   ],
+   "diagram": [
+    "utricle",
+    "saccule",
+    "otoliths"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "vor-circuit",
+   "label": {
+    "en": "The VOR - holding the world still"
+   },
+   "narration": {
+    "en": "The vestibulo-ocular reflex is a three-neuron arc from canal to extraocular muscle, and it is the fastest reflex in the body - a latency near 10 milliseconds, a full order of magnitude quicker than any visual tracking. Canal afferents hit the vestibular nuclei; interneurons race up the medial longitudinal fasciculus to the abducens and oculomotor nuclei; the eyes rotate exactly opposite to the head. At gain 1.0 the world stands still at 200 degrees per second."
+   },
+   "duration": 8,
+   "highlight": [
+    "eye",
+    "cn-viii-vestibulocochlear",
+    "cn-iii-oculomotor",
+    "cn-vi-abducens"
+   ],
+   "diagram": [
+    "vestibular-nerve",
+    "nystagmus"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.6
+  },
+  {
+   "id": "nystagmus-calorics",
+   "label": {
+    "en": "Nystagmus and the COWS rule"
+   },
+   "narration": {
+    "en": "When vestibular tone is unbalanced the eyes drift slowly toward the quieter side and snap back by a fast cortical saccade - and the beating direction is named for the FAST phase. Caloric testing hijacks the same circuit with water: warm irrigation (44 degrees C) mimics endolymph rising, exciting the canal - fast phase to the same side; cold (30 degrees C) inhibits it - fast phase to the opposite side. Cold Opposite, Warm Same."
+   },
+   "duration": 7,
+   "highlight": [
+    "eye",
+    "brainstem"
+   ],
+   "diagram": [
+    "nystagmus",
+    "vestibular-nerve"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "bppv-motion-sickness",
+   "label": {
+    "en": "Loose crystals and seasick mismatch"
+   },
+   "narration": {
+    "en": "Otoconia can detach - age, head trauma, or simple bad luck - and tumble into the posterior canal, the lowest and most hospitable. Roll into bed and gravity drags the debris: after a few seconds of lag, geotropic torsional nystagmus spins for under a minute, then fatigues. That is benign paroxysmal positional vertigo, and the Epley manoeuvre rolls the crystals home - roughly 80 percent cured in one session. Motion sickness is the system's other complaint: canals say moving, cabin says still, and the brainstem objects loudly."
+   },
+   "duration": 8,
+   "highlight": [
+    "inner-ear",
+    "cerebellum"
+   ],
+   "diagram": [
+    "otoliths",
+    "cupula"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.8
+  }
+ ],
+ "formulas": [
+  {
+   "id": "vor-gain-def",
+   "expr": {
+    "en": "G = \\frac{V_{\\text{eye}}}{V_{\\text{head}}}"
+   },
+   "note": {
+    "en": "The VOR's report card: one means perfect compensation - the eye matches the head exactly and the world holds still on the retina. A video head-impulse gain under 0.6-0.8 with a catch-up saccade is the bedside signature of a dead canal."
+   },
+   "vars": [
+    {
+     "k": "Gain",
+     "v": {
+      "en": "VOR gain, dimensionless"
+     }
+    },
+    {
+     "k": "V_eye",
+     "v": {
+      "en": "compensatory eye velocity (deg/s)"
+     }
+    },
+    {
+     "k": "V_head",
+     "v": {
+      "en": "head velocity (deg/s)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "EyeSpeed",
+    "inputs": {
+     "Head": "@head-velocity",
+     "Gain": "@vor-gain"
+    },
+    "expr": "Gain * Head",
+    "unit": "deg/s",
+    "digits": 0,
+    "normal": [
+     150,
+     250
+    ]
+   }
+  },
+  {
+   "id": "retinal-slip",
+   "expr": {
+    "en": "S = V_{\\text{head}} \\times (1 - G)"
+   },
+   "note": {
+    "en": "What the retina actually suffers when the reflex underperforms: residual image motion. Slip beyond a few degrees per second blurs the world during every head movement - the complaint of the unilateral vestibular patient who cannot read street signs while walking."
+   },
+   "vars": [
+    {
+     "k": "Slip",
+     "v": {
+      "en": "retinal image slip (deg/s)"
+     }
+    },
+    {
+     "k": "V_head",
+     "v": {
+      "en": "head velocity (deg/s)"
+     }
+    },
+    {
+     "k": "gain",
+     "v": {
+      "en": "VOR gain"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Slip",
+    "inputs": {
+     "Head": "@head-velocity",
+     "Gain": "@vor-gain"
+    },
+    "expr": "Head * (1 - Gain)",
+    "unit": "deg/s",
+    "digits": 0,
+    "normal": [
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "id": "ewald-laws",
+   "expr": {
+    "en": "\\text{Ewald: ampullopetal} \\Rightarrow \\text{lateral canal excites};\\quad \\text{response stays in the canal plane}"
+   },
+   "note": {
+    "en": "The three rules that connect plumbing to behaviour: push endolymph toward the ampulla and the lateral canal fires (the vertical canals are wired the opposite way); stimulation moves the eyes in the canal's plane. That is why lateral-canal lesions give horizontal nystagmus and posterior-canal BPPV gives torsional."
+   },
+   "vars": [
+    {
+     "k": "ampullopetal",
+     "v": {
+      "en": "flow toward the ampulla - excites lateral canal"
+     }
+    },
+    {
+     "k": "plane",
+     "v": {
+      "en": "each canal drives movement in its own plane"
+     }
+    },
+    {
+     "k": "vertical canals",
+     "v": {
+      "en": "reversed polarity - ampullofugal excites"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cupula-decay",
+   "expr": {
+    "en": "R(t) = R_0 \\times e^{-t/\\tau}"
+   },
+   "note": {
+    "en": "After a spin starts or stops, the cupula signal dies exponentially with a time constant of five to seven seconds. You feel rotation far longer because brainstem velocity storage stretches the effective tau toward 15-20 seconds - the reason post-rotatory nystagmus outlives the cupula deflection."
+   },
+   "vars": [
+    {
+     "k": "R(t)",
+     "v": {
+      "en": "canal afferent response (percent of peak)"
+     }
+    },
+    {
+     "k": "R0",
+     "v": {
+      "en": "peak response"
+     }
+    },
+    {
+     "k": "tau",
+     "v": {
+      "en": "cupula time constant, ~5-7 s"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Remain",
+    "inputs": {
+     "t": 11,
+     "Tau": "@canal-tau",
+     "R0": 100
+    },
+    "expr": "R0 * exp(-t / Tau)",
+    "unit": "% of peak",
+    "digits": 0,
+    "normal": [
+     10,
+     20
+    ]
+   }
+  },
+  {
+   "id": "canal-high-pass",
+   "expr": {
+    "en": "Gain(f) = 2 pi f tau / sqrt(1 + (2 pi f tau)^2)"
+   },
+   "note": {
+    "en": "The canal is a high-pass filter of head velocity: slow tilts and steady positions barely deflect the cupula, while fast rotations pass at full gain. The corner sits near 1/(2 pi tau) - about 0.03 Hz - far below natural head movement, which is exactly why the otoliths handle tilt while the canals handle jolts."
+   },
+   "vars": [
+    {
+     "k": "Gain(f)",
+     "v": {
+      "en": "canal response at frequency f"
+     }
+    },
+    {
+     "k": "f",
+     "v": {
+      "en": "head oscillation frequency (Hz)"
+     }
+    },
+    {
+     "k": "tau",
+     "v": {
+      "en": "time constant (s)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Response",
+    "inputs": {
+     "f": "@head-frequency",
+     "Tau": "@canal-tau"
+    },
+    "expr": "100 * 2 * 3.14159 * f * Tau / sqrt(1 + pow(2 * 3.14159 * f * Tau, 2))",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     80,
+     100
+    ]
+   }
+  },
+  {
+   "id": "nystagmus-naming",
+   "expr": {
+    "en": "\\text{nystagmus} \\equiv \\text{fast phase}"
+   },
+   "note": {
+    "en": "The vestibular system generates only the slow drift; the fast corrective saccade is bolted on by cortical and pontine circuitry. That division of labour is why deep coma abolishes the fast phase: caloric irrigation then yields only slow tonic deviation, and the eyes simply point toward the stimulated side."
+   },
+   "vars": [
+    {
+     "k": "slow phase",
+     "v": {
+      "en": "vestibular drift - the actual reflex"
+     }
+    },
+    {
+     "k": "fast phase",
+     "v": {
+      "en": "corrective saccade, named direction"
+     }
+    },
+    {
+     "k": "coma",
+     "v": {
+      "en": "slow deviation only - cortex offline"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cows-rule",
+   "expr": {
+    "en": "\\text{COWS: Cold} \\Rightarrow \\text{Opposite};\\quad \\text{Warm} \\Rightarrow \\text{Same}"
+   },
+   "note": {
+    "en": "The mnemonic for caloric nystagmus: warm water in the ear excites that canal and the fast phase beats toward it; cold water inhibits and the fast phase beats away. In the comatose patient with an intact brainstem the eyes deviate slowly toward the cold ear - a localising sign, not a name for beats."
+   },
+   "vars": [
+    {
+     "k": "cold",
+     "v": {
+      "en": "30 degrees C irrigation - inhibits the canal"
+     }
+    },
+    {
+     "k": "warm",
+     "v": {
+      "en": "44 degrees C - excites"
+     }
+    },
+    {
+     "k": "COWS",
+     "v": {
+      "en": "Cold Opposite, Warm Same"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vor-latency",
+   "expr": {
+    "en": "t_{\\text{VOR}} \\approx 10"
+   },
+   "note": {
+    "en": "Head impulses reach the eye muscles in roughly ten milliseconds through three neurons. Visual pursuit reacts in about one hundred; a reflex built on vision would smear the world with every footstep. Speed is the entire reason the VOR exists Units: ≈ 10 ms — the fastest reflex in the body."
+   },
+   "vars": [
+    {
+     "k": "t_VOR",
+     "v": {
+      "en": "vestibulo-ocular latency (ms)"
+     }
+    },
+    {
+     "k": "3 neurons",
+     "v": {
+      "en": "hair cell to ocular motor neuron"
+     }
+    },
+    {
+     "k": "visual latency",
+     "v": {
+      "en": "~100 ms - tenfold slower"
+     }
+    }
+   ]
+  },
+  {
+   "id": "push-pull-pairs",
+   "expr": {
+    "en": "Coplanar pairs: lateral + lateral - LARP - RARP"
+   },
+   "note": {
+    "en": "Each canal works push-pull with its mirror on the opposite side: one excites while the other is inhibited, doubling sensitivity and giving the brain a difference signal. A unilateral lesion leaves the pair unbalanced at rest - the tonic asymmetry behind spontaneous nystagmus beating away from the dead ear."
+   },
+   "vars": [
+    {
+     "k": "push-pull",
+     "v": {
+      "en": "one canal excites while its partner inhibits"
+     }
+    },
+    {
+     "k": "LARP",
+     "v": {
+      "en": "left anterior with right posterior"
+     }
+    },
+    {
+     "k": "spontaneous nystagmus",
+     "v": {
+      "en": "fast phase away from the lesion"
+     }
+    }
+   ]
+  },
+  {
+   "id": "resting-firing",
+   "expr": {
+    "en": "Rest ~ 90 spikes/s - excitation to ~400 - inhibition to ~0"
+   },
+   "note": {
+    "en": "Vestibular afferents idle at about ninety spikes per second so one nerve can report both directions: excitation triples the rate, inhibition silences it. This baseline is why ice water in a dead ear mimics a lesion, and why the system detects differences rather than absolutes."
+   },
+   "vars": [
+    {
+     "k": "rest",
+     "v": {
+      "en": "tonic discharge, ~90 spikes/s"
+     }
+    },
+    {
+     "k": "excitation",
+     "v": {
+      "en": "toward 300-400 spikes/s"
+     }
+    },
+    {
+     "k": "inhibition",
+     "v": {
+      "en": "toward silence"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dix-hallpike-signs",
+   "expr": {
+    "en": "t_{\\text{latency}} \\approx 1\\text{--}10 < t_{\\text{duration}} < 60"
+   },
+   "note": {
+    "en": "The posterior-canal signature on Dix-Hallpike: the debris must settle and drag the cupula (the latency), the nystagmus beats torsionally with the upper poles toward the down ear, exhausts itself within a minute, and fatigues on repeat testing - distinguishing it from a central positional nystagmus, which has no latency and never fatigues Units: seconds — torsional geotropic nystagmus that fatigues."
+   },
+   "vars": [
+    {
+     "k": "latency",
+     "v": {
+      "en": "seconds while debris settles"
+     }
+    },
+    {
+     "k": "duration",
+     "v": {
+      "en": "under a minute"
+     }
+    },
+    {
+     "k": "fatigable",
+     "v": {
+      "en": "weaker on repetition - peripheral only"
+     }
+    }
+   ]
+  },
+  {
+   "id": "epley-success",
+   "expr": {
+    "en": "P_{\\text{Epley}} \\approx 80\\%"
+   },
+   "note": {
+    "en": "The Epley manoeuvre rolls the patient through the canal's plane so gravity walks the crystals out of the posterior canal and back where they belong. One session fixes about 80 percent; repeats push past 90 - cheaper and safer than suppressants, which mostly sedate the elderly and add falls."
+   },
+   "vars": [
+    {
+     "k": "Epley",
+     "v": {
+      "en": "particle repositioning manoeuvre"
+     }
+    },
+    {
+     "k": "posterior canal",
+     "v": {
+      "en": "85-90 percent of BPPV cases"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PosteriorShare",
+    "inputs": {
+     "All": 100,
+     "Posterior": 85
+    },
+    "expr": "100 * Posterior / All",
+    "unit": "% of BPPV",
+    "digits": 0,
+    "normal": [
+     80,
+     90
+    ]
+   }
+  },
+  {
+   "id": "motion-mismatch",
+   "expr": {
+    "en": "\\text{canals} \\neq \\text{eyes} + \\text{body} \\Rightarrow \\text{nausea}"
+   },
+   "note": {
+    "en": "The sensory-conflict account of motion sickness: reading in a car holds the visual world still while the canals report acceleration - the mismatch reads as neurotoxin to the brainstem, and vomiting follows. Drivers rarely sicken; prediction and congruent input are the cure, which is also why habituation works."
+   },
+   "vars": [
+    {
+     "k": "conflict",
+     "v": {
+      "en": "incongruent vestibular, visual, proprioceptive input"
+     }
+    },
+    {
+     "k": "habituation",
+     "v": {
+      "en": "repeated exposure recalibrates"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unilateral-weakness",
+   "expr": {
+    "en": "UW\\% = \\frac{(R_C + R_W) - (L_C + L_W)}{\\text{total}} \\times 100"
+   },
+   "note": {
+    "en": "The Jongkees equation quantifies the caloric chart: sum each ear's warm and cold responses, take the difference over the total. Beyond 20-25 percent is canal paresis - one labyrinth is under-reporting - and the number tells you which side to chase."
+   },
+   "vars": [
+    {
+     "k": "UW",
+     "v": {
+      "en": "unilateral weakness (percent)"
+     }
+    },
+    {
+     "k": "R_C, R_W",
+     "v": {
+      "en": "right ear cold and warm responses"
+     }
+    },
+    {
+     "k": "L_C, L_W",
+     "v": {
+      "en": "left ear responses"
+     }
+    },
+    {
+     "k": "total",
+     "v": {
+      "en": "sum of all four responses"
+     }
+    }
+   ],
+   "calc": {
+    "result": "UW",
+    "inputs": {
+     "RC": 20,
+     "RW": 24,
+     "LC": 19,
+     "LW": 21
+    },
+    "expr": "100 * ((RC + RW) - (LC + LW)) / (RC + RW + LC + LW)",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     -20,
+     20
+    ]
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "vestibular-neuritis",
+   "label": {
+    "en": "Acute right vestibular neuritis"
+   },
+   "values": {
+    "head-velocity": 200,
+    "vor-gain": 0.35,
+    "canal-tau": 5.5,
+    "head-frequency": 2,
+    "otoconia-burden": 0
+   },
+   "question": {
+    "en": "Sudden spinning vertigo, vomiting, and left-beating spontaneous nystagmus. Head-impulse to the right shows gain 0.35 with a catch-up saccade. What does that gain mean?"
+   },
+   "options": {
+    "en": [
+     "The eyes outpace the head - picture smearing forward",
+     "The right canal under-drives the eyes; the brain patches the gap with catch-up saccades, and nystagmus beats away from the weak ear",
+     "0.35 is a normal caloric gain - reassurance only",
+     "The cerebellum has switched the VOR off entirely"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "One dead canal breaks the push-pull pair: at 200 deg/s of head turn the eyes manage only 70, leaving 130 deg/s of retinal slip that the cortex repairs late and visibly. The intact left side's unopposed tonic firing drives slow phases toward the right - fast phases beat left, away from the lesion. Steroids early, rehabilitation after."
+   },
+   "structure": "inner-ear"
+  },
+  {
+   "id": "bppv-dix-hallpike",
+   "label": {
+    "en": "Ten-second spins rolling into bed"
+   },
+   "values": {
+    "otoconia-burden": 70,
+    "head-velocity": 90,
+    "vor-gain": 1,
+    "canal-tau": 5.5,
+    "head-frequency": 1
+   },
+   "question": {
+    "en": "A 62-year-old reports brief spinning when rolling into bed or looking up at shelves. Right Dix-Hallpike, after about three seconds, evokes upbeating torsional nystagmus lasting 40 seconds, weaker on repeat. Diagnosis and treatment?"
+   },
+   "options": {
+    "en": [
+     "Vestibular neuritis - start steroids",
+     "Meniere disease - salt restriction and diuretics",
+     "Posterior-canal BPPV - Epley repositioning, about 80 percent cured in one session",
+     "Vestibular migraine - lifestyle diary"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Latency, brevity, fatigability, and the torsional plane all point at canalithiasis of the posterior canal - where 85-90 percent of BPPV lives. The Epley manoeuvre walks the displaced otoconia out of the canal; medication only masks. Slide the otoconia burden down and the spins stop."
+   },
+   "structure": "cn-viii-vestibulocochlear"
+  },
+  {
+   "id": "caloric-coma",
+   "label": {
+    "en": "Ice water in a comatose patient's ear"
+   },
+   "values": {
+    "head-velocity": 0,
+    "vor-gain": 0.3,
+    "canal-tau": 5.5,
+    "head-frequency": 0.5,
+    "otoconia-burden": 0
+   },
+   "question": {
+    "en": "Cold water in the right ear of an unresponsive patient: both eyes drift slowly to the right and hold there - no beating nystagmus. What does that tell you?"
+   },
+   "options": {
+    "en": [
+     "Brain death - the vestibular system has failed",
+     "Nothing useful - calorics only work in awake patients",
+     "The ear is perforated - switch to warm water",
+     "The brainstem arc is intact; the fast-phase generator in the cortex is offline - a reassuring localising sign"
+    ]
+   },
+   "answer": 3,
+   "explanation": {
+    "en": "Cold irrigation inhibits the right canal; the unopposed left side drives a slow tonic deviation toward the cold ear. Beating nystagmus needs an awake cortex to generate the corrective saccades, so its absence here is expected - but the slow deviation proves the reflex arc from ear to eye muscles still runs."
+   },
+   "structure": "brainstem"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-ve-1",
+   "question": {
+    "en": "Nystagmus direction is named by its:"
+   },
+   "options": {
+    "en": [
+     "Slow phase",
+     "Fast phase",
+     "Amplitude",
+     "Torsional component"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The slow drift is the actual vestibular reflex; the fast corrective saccade is cortical. The convention names the beating - the fast phase - which is why COWS reads fast-phase direction."
+   }
+  },
+  {
+   "id": "sc-ve-2",
+   "question": {
+    "en": "By COWS, warm-water irrigation of the right ear produces a fast phase:"
+   },
+   "options": {
+    "en": [
+     "To the left",
+     "Upward",
+     "To the right - the same side",
+     "Downward"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Warm (44 degrees C) water mimics endolymph rising toward the ampulla: the canal is excited and the fast phase beats toward the irrigated ear. Cold (30 degrees C) inhibits it and the fast phase beats opposite - Cold Opposite, Warm Same."
+   }
+  },
+  {
+   "id": "sc-ve-3",
+   "question": {
+    "en": "The otolith organs - utricle and saccule - primarily encode:"
+   },
+   "options": {
+    "en": [
+     "Angular acceleration of the head",
+     "Sound pressure frequencies",
+     "Pain and temperature of the face",
+     "Linear acceleration and static head tilt relative to gravity"
+    ]
+   },
+   "answer": 3,
+   "explanation": {
+    "en": "Otoconia, three times denser than endolymph, slide across the maculae with linear acceleration or tilt. Angular acceleration is the canals' department; the division of labour between canals and otoliths covers every way a head can move."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Canals encode angular acceleration via the cupula; otoliths encode tilt and linear acceleration.",
+   "The VOR runs at gain 1 with a 10 ms latency - and nystagmus is named for its fast, cortical phase.",
+   "Calorics (COWS) and head-impulse gain are the bedside tools that localise a dead canal."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "14.1 + 14.4",
+  "topic": "The Somatic Nervous System - Sensory Perception and the Cranial Nerve Exam"
+ }
+}

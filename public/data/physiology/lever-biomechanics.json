@@ -1,0 +1,535 @@
+{
+ "topic": "lever-biomechanics",
+ "title": {
+  "en": "Biomechanics of Levers — Muscle, Joint, Load"
+ },
+ "system": "skeletal",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "muscles-anterior",
+ "summary": {
+  "en": "Every joint is a lever system and every muscle a motor with a moment arm measured in centimetres. This lab computes the mechanical advantage of the biceps curl, the nuchal ligament's cantilever and the foot's second-class lever at push-off — and shows why the body trades force for speed and range at nearly every joint."
+ },
+ "objectives": {
+  "en": [
+   "Classify the three lever types by fulcrum, effort and load placement.",
+   "Compute mechanical advantage and torque from moment arms.",
+   "Explain why close-packed joints sacrifice force for speed and range."
+  ]
+ },
+ "params": [
+  {
+   "id": "effort-arm",
+   "label": {
+    "en": "Effort (muscle) moment arm"
+   },
+   "unit": "cm",
+   "min": 1,
+   "max": 15,
+   "step": 0.5,
+   "default": 5,
+   "normal": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "load-arm",
+   "label": {
+    "en": "Load moment arm"
+   },
+   "unit": "cm",
+   "min": 1,
+   "max": 60,
+   "step": 0.5,
+   "default": 30,
+   "normal": [
+    5,
+    40
+   ]
+  },
+  {
+   "id": "load-mass",
+   "label": {
+    "en": "Load"
+   },
+   "unit": "kg",
+   "min": 0,
+   "max": 120,
+   "step": 0.5,
+   "default": 10,
+   "normal": [
+    0,
+    20
+   ]
+  },
+  {
+   "id": "muscle-fibre-length",
+   "label": {
+    "en": "Muscle fibre length"
+   },
+   "unit": "cm",
+   "min": 2,
+   "max": 30,
+   "step": 1,
+   "default": 10
+  },
+  {
+   "id": "contraction-speed",
+   "label": {
+    "en": "Contraction speed"
+   },
+   "unit": "x",
+   "min": 0.5,
+   "max": 4,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.8,
+    2
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "torque",
+   "label": {
+    "en": "Torque is the currency"
+   },
+   "narration": {
+    "en": "Rotational mechanics governs every joint: torque equals force times the perpendicular distance — the moment arm — from the joint's axis. A muscle's force is fixed by its cross-section, but its effect depends entirely on where it attaches. The biceps inserts five centimetres from the elbow; the hand holds thirty centimetres away: a 6:1 force penalty on every curl, and the price of a limb that can sweep a full arc at speed."
+   },
+   "duration": 7,
+   "highlight": [
+    "biceps-brachii",
+    "humerus",
+    "radius"
+   ],
+   "diagram": [
+    "muscles-anterior"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "three-classes",
+   "label": {
+    "en": "The three lever classes"
+   },
+   "narration": {
+    "en": "Class 1 — fulcrum between effort and load: the head nodding on the atlanto-occipital joint, seesaw balance. Class 2 — load between fulcrum and effort: the calf at push-off, gastrocnemius behind the ankle with the metatarsal heads as fulcrum — a force-amplifying design. Class 3 — effort between fulcrum and load: almost the whole body, the biceps, the masseter's pennation: force-sacrificing, range-and-speed-winning. The body overwhelmingly chooses class 3."
+   },
+   "duration": 7,
+   "highlight": [
+    "gastrocnemius",
+    "biceps-brachii",
+    "masseter"
+   ],
+   "diagram": [
+    "muscles-anterior"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "mechanical-advantage",
+   "label": {
+    "en": "Trading force for speed"
+   },
+   "narration": {
+    "en": "Mechanical advantage is effort arm over load arm — mostly below one in the body. A 0.3 ratio means the muscle makes three times the force the hand feels but the hand moves three times the distance and speed. This is the design logic: muscles are short, joints are hinges, and the limb sweeps an arc. Evolution almost never buys force at the price of range — the jaw and the calf are the exceptions that prove the trade."
+   },
+   "duration": 6,
+   "highlight": [
+    "biceps-brachii",
+    "radius",
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "muscles-anterior"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "spine",
+   "label": {
+    "en": "The cantilever spine"
+   },
+   "narration": {
+    "en": "The lumbar spine is a stack of short levers loaded by a long one: lifting 10 kg at arm's length puts over 400 kg of compression on L4-L5 — the erector spinae's 6-cm moment arm against a 40-cm load arm. This is why lifting advice is geometric, not muscular: bring the load to the body and you shorten the load arm by an order of magnitude. Disc herniations are torque problems wearing a spinal costume."
+   },
+   "duration": 7,
+   "highlight": [
+    "erector-spinae",
+    "intervertebral-discs",
+    "lumbar-vertebrae"
+   ],
+   "diagram": [
+    "muscles-anterior"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "pennation",
+   "label": {
+    "en": "Pennation: packing force"
+   },
+   "narration": {
+    "en": "Fusiform muscles run fibre-to-tendon in line; pennate muscles feather their fibres into the tendon at an angle, packing more sarcomeres into the same length. The gastrocnemius and soleus sacrifice contraction distance and speed but multiply physiological cross-section — raw force per volume. Where the body needs power output (calf, quadriceps, masseter), it goes pennate; where it needs range (biceps, sartorius), fusiform."
+   },
+   "duration": 6,
+   "highlight": [
+    "gastrocnemius",
+    "soleus",
+    "deltoid"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "torque-eq",
+   "expr": {
+    "en": "\\tau = F \\times d_{\\perp}"
+   },
+   "note": {
+    "en": "The joint's whole economy: a 500 N muscle at 5 cm equals 25 Nm; gravity on a 10 kg forearm-load at 35 cm equals 34 Nm — muscle loses."
+   },
+   "vars": [
+    {
+     "k": "τ",
+     "v": {
+      "en": "torque (Nm)"
+     }
+    },
+    {
+     "k": "F",
+     "v": {
+      "en": "force (N)"
+     }
+    },
+    {
+     "k": "d⊥",
+     "v": {
+      "en": "perpendicular moment arm (m)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "torque",
+    "inputs": {
+     "loadMass": "@load-mass",
+     "arm": "@effort-arm"
+    },
+    "expr": "9.81 * loadMass * (arm / 100)",
+    "unit": "Nm",
+    "digits": 1
+   }
+  },
+  {
+   "id": "ma",
+   "expr": {
+    "en": "MA = \\frac{d_{\\text{effort}}}{d_{\\text{load}}}"
+   },
+   "note": {
+    "en": "Below 1 = force penalty, speed gain (most of the body). Above 1 = force gain (calf, class 2)."
+   },
+   "vars": [
+    {
+     "k": "MA",
+     "v": {
+      "en": "mechanical advantage — ratio of output to input force"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ma",
+    "inputs": {
+     "effort": "@effort-arm",
+     "load": "@load-arm"
+    },
+    "expr": "effort / load",
+    "unit": "ratio",
+    "digits": 2
+   }
+  },
+  {
+   "id": "muscle-force",
+   "expr": {
+    "en": "F_{\\text{muscle}} = F_{\\text{load}} \\times \\frac{d_{\\text{load}}}{d_{\\text{effort}}}"
+   },
+   "note": {
+    "en": "The biceps must make 6x the load force at typical curl geometry — 30 kg in the hand is 180 kg in the tendon."
+   },
+   "vars": [
+    {
+     "k": "F_muscle",
+     "v": {
+      "en": "required muscle force (N)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "fMuscle",
+    "inputs": {
+     "mass": "@load-mass",
+     "effort": "@effort-arm",
+     "load": "@load-arm"
+    },
+    "expr": "(9.81 * mass) * (load / effort)",
+    "unit": "N",
+    "digits": 0
+   }
+  },
+  {
+   "id": "work-balance",
+   "expr": {
+    "en": "W_{\\text{in}} = W_{\\text{out}}\\colon\\ F_{\\text{in}} \\times d_{\\text{in}} = F_{\\text{out}} \\times d_{\\text{out}}"
+   },
+   "note": {
+    "en": "The conservation logic behind force-speed trade: short strong pulls pay with distance."
+   },
+   "vars": [
+    {
+     "k": "Work",
+     "v": {
+      "en": "force x distance (J)"
+     }
+    },
+    {
+     "k": "d_in/d_out",
+     "v": {
+      "en": "displacement ratio = MA"
+     }
+    }
+   ],
+   "calc": {
+    "result": "work",
+    "inputs": {
+     "mass": "@load-mass",
+     "dist": 0.3
+    },
+    "expr": "9.81 * mass * dist",
+    "unit": "J",
+    "digits": 1
+   }
+  },
+  {
+   "id": "angle-of-pull",
+   "expr": {
+    "en": "F_{\\text{rotational}} = F \\times \\sin(\\theta)"
+   },
+   "note": {
+    "en": "A muscle's effective torque peaks mid-range and vanishes at the extremes of flexion/extension."
+   },
+   "vars": [
+    {
+     "k": "sin(angle)",
+     "v": {
+      "en": "the angle-of-pull correction"
+     }
+    },
+    {
+     "k": "Loose-packed",
+     "v": {
+      "en": "mid-range = maximum effectiveness"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "expr": {
+    "en": "\\sigma = \\frac{F}{A} \\approx 170"
+   },
+   "note": {
+    "en": "The femoral shaft carries 3-5x body weight in stance-phase loading; trabecular patterns trace the stress lines Units: bone tolerates ≈ 170 MPa of compression."
+   },
+   "vars": [
+    {
+     "k": "Stress",
+     "v": {
+      "en": "loading per unit area (Pa)"
+     }
+    },
+    {
+     "k": "Wolff",
+     "v": {
+      "en": "bone adapts its density to stress history)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "curl-q",
+   "label": {
+    "en": "Biceps moment arm 5 cm, load 10 kg at 35 cm. What force must"
+   },
+   "values": {
+    "effort-arm": 5,
+    "load-arm": 35,
+    "load-mass": 10
+   },
+   "question": {
+    "en": "Biceps moment arm 5 cm, load 10 kg at 35 cm. What force must the muscle generate (approximately)?"
+   },
+   "options": {
+    "en": [
+     "About 687 N — seven times the load's weight",
+     "98 N — equal to the load",
+     "49 N — half the load",
+     "No force needed — the joint locks"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Mechanical advantage 5/35 = 0.14: the muscle must supply roughly seven times the load's weight in force, paying for the hand's 35 cm travel with the tendon's 5 cm. The arm is a speed-and-range machine, not a forklift."
+   },
+   "structure": "biceps-brachii"
+  },
+  {
+   "id": "calf-q",
+   "label": {
+    "en": "Standing on tiptoe uses which lever class, and to what effec"
+   },
+   "values": {
+    "effort-arm": 12,
+    "load-arm": 8,
+    "load-mass": 70
+   },
+   "question": {
+    "en": "Standing on tiptoe uses which lever class, and to what effect?"
+   },
+   "options": {
+    "en": [
+     "Class 2 — load (body weight) between fulcrum (metatarsal heads) and effort (calf): force-amplifying",
+     "Class 1 — seesaw geometry",
+     "Class 3 — force-sacrificing like the biceps",
+     "No lever at all"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The calf inserts behind the ankle via the Achilles tendon; the fulcrum is the metatarsal heads, the load passes through the tibia between them. A rare class-2 bargain: the calf lifts multiples of body weight through a short push-off arc."
+   },
+   "structure": "gastrocnemius"
+  },
+  {
+   "id": "spine-q",
+   "label": {
+    "en": "Why does holding 10 kg at arm's length threaten L4-L5 more t"
+   },
+   "values": {
+    "effort-arm": 6,
+    "load-arm": 50,
+    "load-mass": 10
+   },
+   "question": {
+    "en": "Why does holding 10 kg at arm's length threaten L4-L5 more than 30 kg hugged close?"
+   },
+   "options": {
+    "en": [
+     "Load arm length dominates torque: 10 kg at 50 cm loads the disc more than 30 kg at 15 cm",
+     "Arm muscles are weaker than back muscles",
+     "Close loads use different discs",
+     "The spine senses absolute weight only"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Torque is mass times distance: 10 kg x 0.5 m = 5 kgm versus 30 kg x 0.15 m = 4.5 kgm. Add the torso's own 40 kg cantilever and the erector spinae's 6 cm moment arm, and disc compression exceeds 400 kg either way — the hugging advice is literally torque management."
+   },
+   "structure": "erector-spinae"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "lb-1",
+   "question": {
+    "en": "Which lever class dominates the musculoskeletal system?"
+   },
+   "options": {
+    "en": [
+     "Class 3 — effort between fulcrum and load: force sacrificed for speed and range",
+     "Class 1 — like a seesaw",
+     "Class 2 — like a wheelbarrow",
+     "No class applies"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Almost every muscle inserts close to the joint it moves while the load acts at the far end of the limb: the classic class 3 arrangement. The penalty is force; the winnings are arc speed and range — a hand that can move half a metre with a biceps that shortens five centimetres."
+   }
+  },
+  {
+   "id": "lb-2",
+   "question": {
+    "en": "Why do pennate muscles generate more force per volume?"
+   },
+   "options": {
+    "en": [
+     "Oblique fibres pack more sarcomeres into the same length at the cost of excursion",
+     "Their fibres are longer",
+     "They have extra tendons",
+     "They use elastic recoil only"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Pennation multiplies physiological cross-sectional area — the force-determining variable — by letting many short fibres pull into one tendon. The trade: each fibre's shortening contributes only its cosine to tendon travel, so speed and range drop. Calves and quads choose power; biceps and sartorius choose range."
+   }
+  },
+  {
+   "id": "lb-3",
+   "question": {
+    "en": "A muscle's torque about a joint is greatest at…"
+   },
+   "options": {
+    "en": [
+     "Mid-range of motion, where the angle of pull and moment arm peak",
+     "Full flexion",
+     "Full extension",
+     "Torque is constant through range"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Both the moment arm (joint geometry) and the angle of pull (rotational component F·sinθ) peak near mid-range — which is why the 'sticking point' of a lift is at the extremes and why joint designs centre the working range where muscle leverage is best."
+   }
+  },
+  {
+   "id": "lb-4",
+   "question": {
+    "en": "Wolff's law says bone adapts to load. What is its cellular mechanism?"
+   },
+   "options": {
+    "en": [
+     "Osteocyte mechanosensing in canaliculi directs remodelling toward loaded trajectories",
+     "Bone grows randomly and is trimmed",
+     "Cartilage converts to bone under load",
+     "Marrow pressure drives growth"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Load-driven fluid shear in the canaliculi signals osteocytes, which modulate sclerostin and RANKL pathways so that formation follows stress lines. The femoral neck's calcar trabeculae and the bow of the ribs are load histories written in bone."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Joints trade force for range: moment arms set the exchange rate, and the body nearly always pays.",
+   "Torque = force x perpendicular distance: bring loads close and the spine thanks you.",
+   "Pennation packs force; fusiform buys speed — muscle architecture is a lever-system decision."
+  ]
+ }
+}

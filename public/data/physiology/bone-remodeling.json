@@ -1,0 +1,566 @@
+{
+ "topic": "bone-remodeling",
+ "title": {
+  "en": "Bone Remodelling — The Osteoclast-Osteoblast Economy"
+ },
+ "system": "skeletal",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "bone-histology",
+ "summary": {
+  "en": "The skeleton is a bank vault with a renovation crew: osteoclasts tunnel, osteoblasts refill, and osteocytes supervise — replacing a tenth of the body's bone every year while keeping serum calcium at 2.4 mmol/L to two decimal places. This lab runs the basic multicellular unit across estrogen, PTH, mechanical load and vitamin D, and shows why menopause, immobilisation and steroids all bankrupt the same account."
+ },
+ "objectives": {
+  "en": [
+   "Describe the bone remodelling cycle: activation, resorption, reversal, formation.",
+   "Show how oestrogen, PTH, vitamin D and mechanical load each move the balance.",
+   "Explain osteoporosis, Paget's disease and steroid osteopaenia as economy failures."
+  ]
+ },
+ "params": [
+  {
+   "id": "remodelling-rate",
+   "label": {
+    "en": "Remodelling rate"
+   },
+   "unit": "x",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "estrogen",
+   "label": {
+    "en": "Oestrogen protection"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.5,
+    1.2
+   ]
+  },
+  {
+   "id": "mechanical-load",
+   "label": {
+    "en": "Mechanical load"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.6,
+    2
+   ]
+  },
+  {
+   "id": "vitamin-d",
+   "label": {
+    "en": "Vitamin D status"
+   },
+   "unit": "x",
+   "min": 0.1,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.2
+   ]
+  },
+  {
+   "id": "pth",
+   "label": {
+    "en": "PTH tone"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 4,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "id": "steroid",
+   "label": {
+    "en": "Glucocorticoid load"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 0,
+   "normal": [
+    0,
+    0.2
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "bmu",
+   "label": {
+    "en": "The renovation crew"
+   },
+   "narration": {
+    "en": "Bone remodels in crews called basic multicellular units: osteoclasts cut a tunnel or trench (resorption, about three weeks), the surface reverses, and osteoblasts follow to lay down osteoid that mineralises over months (formation). Under osteocyte supervision the crew replaces roughly a tenth of the skeleton each year — incomplete coupling leaves a deficit each cycle, which is why bone mass drifts down ~0.5-1% per year even in health after fifty."
+   },
+   "duration": 7,
+   "highlight": [
+    "osteoclasts",
+    "osteoblasts",
+    "osteocytes"
+   ],
+   "diagram": [
+    "bone-histology"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "mechanostat",
+   "label": {
+    "en": "The load meter"
+   },
+   "narration": {
+    "en": "Osteocytes in their canaliculi network sense fluid shear from loading — Frost's mechanostat. Load a bone and the crew builds; unload it (bed rest, spaceflight, paralysis) and resorption wins: astronauts lose 1-2% of hip bone per month. The anabolic signal travels through sclerostin suppression; the new antibody drugs that block sclerostin are the first agents that make the mechanostat's trick pharmacological."
+   },
+   "duration": 7,
+   "highlight": [
+    "osteocytes",
+    "canaliculi",
+    "compact-bone"
+   ],
+   "diagram": [
+    "bone-histology"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "calcium-first",
+   "label": {
+    "en": "The calcium autopilot"
+   },
+   "narration": {
+    "en": "Bone serves two masters: structure and the 2.4 mmol/L serum calcium. When calcium dips, PTH rises and recruits osteoclasts (indirectly, via osteoblast RANKL) — the skeleton is the body's calcium current account, and it will bankrupt itself to keep serum exact. Chronic PTH excess spends cortical bone first, which is why primary hyperparathyroidism thins the distal radius and femoral neck."
+   },
+   "duration": 6,
+   "highlight": [
+    "parathyroid-glands",
+    "osteoclasts",
+    "spongy-bone"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "menopause",
+   "label": {
+    "en": "Menopause: the brakes come off"
+   },
+   "narration": {
+    "en": "Oestrogen restrains both osteoclast recruitment and their lifespan; its loss at menopause releases remodelling rate two-to-three-fold, and each under-filled resorption cavity compounds. Trabecular bone — the highest-turnover compartment — pays first: vertebrae and distal radius fracture in the decade after menopause, hips a decade later. HRT, bisphosphonates and denosumab all act on this single economy, at different levers."
+   },
+   "duration": 7,
+   "highlight": [
+    "spongy-bone",
+    "lumbar-vertebrae"
+   ],
+   "diagram": [
+    "bone-histology"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "steroid",
+   "label": {
+    "en": "The steroid tax"
+   },
+   "narration": {
+    "en": "Glucocorticoids suppress osteoblasts directly, accelerate osteocyte apoptosis and increase renal calcium loss — the triple hit of steroid osteopaenia. Bone loss is fastest in the first months of therapy: any patient on 3+ months of prednisolone deserves bone protection alongside. The histology is striking: fewer osteoblasts on every surface, unbalanced remodelling in its purest form."
+   },
+   "duration": 6,
+   "highlight": [
+    "osteoblasts",
+    "osteocytes"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "paget",
+   "label": {
+    "en": "Paget's: the chaotic crew"
+   },
+   "narration": {
+    "en": "In Paget's disease a paramyxoviral-triggered (probably) osteoclast mutation makes giant, hypernucleated resorbers that tear through bone, chased by frantic, disordered formation — mosaic architecture on histology, sclerotic, expanded bones on X-ray. The laboratory signature is a skyscraper alkaline phosphatase with normal calcium. Rare complication: osteosarcoma in the pagetic bone."
+   },
+   "duration": 6,
+   "highlight": [
+    "osteoclasts",
+    "osteoblasts"
+   ],
+   "diagram": [
+    "bone-histology"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "balance",
+   "expr": {
+    "en": "\\text{bone balance} = \\text{formation} - \\text{resorption}"
+   },
+   "note": {
+    "en": "After ~age 40 each cycle runs slightly negative — 0.5-1%/yr drift; menopause triples the rate."
+   },
+   "vars": [
+    {
+     "k": "Formation",
+     "v": {
+      "en": "osteoblast refill (months)"
+     }
+    },
+    {
+     "k": "Resorption",
+     "v": {
+      "en": "osteoclast excavation (weeks)"
+     }
+    },
+    {
+     "k": "Coupling",
+     "v": {
+      "en": "the match between the two"
+     }
+    }
+   ],
+   "calc": {
+    "result": "annualLoss",
+    "inputs": {
+     "rate": "@remodelling-rate",
+     "estrogen": "@estrogen"
+    },
+    "expr": "0.7 + 1.5 * (1 - estrogen) * rate",
+    "unit": "%/yr",
+    "digits": 2
+   }
+  },
+  {
+   "id": "rankl-opg",
+   "expr": {
+    "en": "RANKL (resorb) vs osteoprotegerin (protect)"
+   },
+   "note": {
+    "en": "Osteoblasts set the pace: RANKL activates osteoclasts; OPG decoys it. Denosumab is an OPG-mimic antibody."
+   },
+   "vars": [
+    {
+     "k": "RANKL",
+     "v": {
+      "en": "the osteoclast activation signal"
+     }
+    },
+    {
+     "k": "OPG",
+     "v": {
+      "en": "the decoy receptor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sclerostin",
+   "expr": {
+    "en": "Load → osteocytes ↓ sclerostin → formation ↑"
+   },
+   "note": {
+    "en": "The mechanostat's messenger; sclerostin antibody (romosozumab) unlocks anabolic building."
+   },
+   "vars": [
+    {
+     "k": "Sclerostin",
+     "v": {
+      "en": "osteocyte-derived brake on osteoblasts"
+     }
+    }
+   ]
+  },
+  {
+   "id": "peak-bone-mass",
+   "expr": {
+    "en": "t_{\\text{peak mass}} \\approx 25\\text{--}30"
+   },
+   "note": {
+    "en": "Half of osteoporosis risk is set by young adulthood — calcium, vitamin D and impact exercise in youth Units: peak bone mass lands at 25–30 years; lifelong fracture risk tracks it."
+   },
+   "vars": [
+    {
+     "k": "Peak",
+     "v": {
+      "en": "maximum bone bank balance)"
+     }
+    },
+    {
+     "k": "Investment",
+     "v": {
+      "en": "adolescent building years"
+     }
+    }
+   ]
+  },
+  {
+   "id": "frax",
+   "expr": {
+    "en": "\\text{FRAX} = f(\\text{age},\\ \\text{BMD},\\ \\text{steroids},\\ \\text{prior fracture},\\ \\text{smoking},\\ \\text{alcohol})"
+   },
+   "note": {
+    "en": "Treatment thresholds: 20% hip or 30% major-osteoporotic 10-year risk."
+   },
+   "vars": [
+    {
+     "k": "FRAX",
+     "v": {
+      "en": "WHO risk calculator"
+     }
+    },
+    {
+     "k": "T-score",
+     "v": {
+      "en": "BMD vs young-adult mean; ≤ −2.5 = osteoporosis"
+     }
+    }
+   ],
+   "calc": {
+    "result": "annualTurnover",
+    "inputs": {
+     "rate": "@remodelling-rate"
+    },
+    "expr": "10 * rate",
+    "unit": "% of skeleton/yr",
+    "digits": 0,
+    "normal": [
+     8,
+     20
+    ]
+   }
+  },
+  {
+   "id": "marker-ratio",
+   "expr": {
+    "en": "Resorption markers (CTX) vs formation (P1NP, ALP)"
+   },
+   "note": {
+    "en": "Bisphosphonates drop CTX within weeks; anabolic teriparatide raises P1NP first."
+   },
+   "vars": [
+    {
+     "k": "CTX",
+     "v": {
+      "en": "C-telopeptide — resorption"
+     }
+    },
+    {
+     "k": "P1NP",
+     "v": {
+      "en": "procollagen peptide — formation"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "menopause-run",
+   "label": {
+    "en": "Oestrogen protection drops to zero with remodelling at 2.5x."
+   },
+   "values": {
+    "estrogen": 0,
+    "remodelling-rate": 2.5,
+    "mechanical-load": 1,
+    "vitamin-d": 1,
+    "pth": 1.1,
+    "steroid": 0
+   },
+   "question": {
+    "en": "Oestrogen protection drops to zero with remodelling at 2.5x. What is the trajectory?"
+   },
+   "options": {
+    "en": [
+     "Rapid trabecular loss — vertebral and wrist fractures within the decade",
+     "Cortical loss only",
+     "No change — PTH compensates",
+     "Bone density rises"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Unopposed remodelling with under-filled cavities spends the highest-turnover compartment first: trabecular vertebrae thin and perforate. The clinical sequela arrives as wedge fractures and height loss — the widow's stoop written in remodelling arithmetic."
+   },
+   "structure": "spongy-bone"
+  },
+  {
+   "id": "immobilisation-q",
+   "label": {
+    "en": "A spinal-cord patient loses 40% of bone below the lesion in "
+   },
+   "values": {
+    "mechanical-load": 0,
+    "remodelling-rate": 1.8,
+    "estrogen": 1,
+    "vitamin-d": 1,
+    "pth": 1,
+    "steroid": 0
+   },
+   "question": {
+    "en": "A spinal-cord patient loses 40% of bone below the lesion in a year. Why?"
+   },
+   "options": {
+    "en": [
+     "Unloaded osteocytes read disuse and resorption uncouples from formation — the mechanostat in reverse",
+     "The nerves secrete bone-dissolving hormone",
+     "Paralysis stops blood flow to bone",
+     "Muscle enzymes dissolve the matrix"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The skeleton adapts to load: remove load signals and the osteocytes license osteoclasts while osteoblasts idle. Nothing is wrong with the cells — the bank is simply closing branches nobody uses. Weight-bearing where possible, bisphosphonates and standing frames slow the loss."
+   },
+   "structure": "osteocytes"
+  },
+  {
+   "id": "steroid-q",
+   "label": {
+    "en": "Prednisolone 30 mg daily for 6 months. Where does bone loss "
+   },
+   "values": {
+    "steroid": 2.5,
+    "remodelling-rate": 1.4,
+    "estrogen": 0.8,
+    "mechanical-load": 0.8,
+    "vitamin-d": 0.8,
+    "pth": 1.3
+   },
+   "question": {
+    "en": "Prednisolone 30 mg daily for 6 months. Where does bone loss hit hardest?"
+   },
+   "options": {
+    "en": [
+     "Osteoblast suppression plus osteocyte apoptosis — rapid global loss, trabecular first",
+     "Only cortical bone",
+     "Only the skull",
+     "There is no bone loss from steroids"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Steroids are the commonest secondary osteoporosis cause: formation falls, resorption continues, calcium leaks renally. The first fracture can arrive within a year of high-dose therapy — bone protection starts with the prescription, not after the fracture."
+   },
+   "structure": "osteoblasts"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "br-1",
+   "question": {
+    "en": "Which cell DIRECTLY resorbs bone?"
+   },
+   "options": {
+    "en": [
+     "Osteoclast — the multinucleate, acid-pumping macrophage descendant",
+     "Osteoblast",
+     "Osteocyte",
+     "Chondrocyte"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Osteoclasts are haematopoietic (monocyte lineage) cells that seal off a Howship's lacuna, acidify it to dissolve mineral, and digest collagen with cathepsin K. Osteoblasts build; osteocytes sense; only osteoclasts excavate."
+   }
+  },
+  {
+   "id": "br-2",
+   "question": {
+    "en": "How does PTH recruit osteoclasts if osteoclasts have no PTH receptors?"
+   },
+   "options": {
+    "en": [
+     "Indirectly: PTH drives osteoblast-lineage RANKL, which activates osteoclast precursors",
+     "PTH dissolves bone chemically",
+     "PTH converts osteocytes to osteoclasts",
+     "It acts on the marrow only"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The stromal/osteoblast lineage holds both the PTH receptor and the RANKL signal — the osteoblast is the foreman that hires the demolition crew. This is also why teriparatide (intermittent PTH) is anabolic: pulsing favors the osteoblast side of the same signal."
+   }
+  },
+  {
+   "id": "br-3",
+   "question": {
+    "en": "Why do bisphosphonates specifically accumulate in bone?"
+   },
+   "options": {
+    "en": [
+     "They bind hydroxyapatite with high affinity and are ingested by osteoclasts during resorption",
+     "They bind collagen only",
+     "They are stored in marrow fat",
+     "They cannot leave the blood"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Bisphosphonates are hydroxyapatite analogues: they embed in mineral, then poison the osteoclast that swallows them during resorption (farnesyl pathway inhibition). The result is a self-targeting, bone-localised, decade-long drug depot."
+   }
+  },
+  {
+   "id": "br-4",
+   "question": {
+    "en": "Intermittent PTH builds bone but continuous PTH loses it. What explains the paradox?"
+   },
+   "options": {
+    "en": [
+     "Pulsatile dosing favors the osteoblast/formation side before resorption ramps",
+     "Different receptors exist for each",
+     "Continuous PTH is destroyed",
+     "Only intermittent dosing reaches bone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Continuous PTH exposure sustains RANKL-driven resorption (as in hyperparathyroidism); brief daily pulses preferentially stimulate osteoblast survival and formation. Teriparatide's 20 µg daily injection is the therapeutic exploitation of timing, not chemistry."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Bone is a renovation economy: osteoclasts excavate, osteoblasts refill, osteocytes supervise the loads.",
+   "Oestrogen and load are the two great brakes on resorption — lose either and the account drains fast.",
+   "Serum calcium is defended to two decimals — the skeleton is the bank it is defended from."
+  ]
+ }
+}

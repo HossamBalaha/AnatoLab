@@ -1,0 +1,425 @@
+{
+  "topic": "hemostasis",
+  "title": {
+    "en": "Sealing the Pipes — Hemostasis"
+  },
+  "system": "cardiovascular",
+  "modes": [
+    "narrated",
+    "lab",
+    "diagram"
+  ],
+  "diagram": "clotting-cascade",
+  "summary": {
+    "en": "Follow a cut from the first spasm to the final cleanup: the vessel clamps, platelets build a temporary plug, the coagulation cascade weaves a fibrin mesh, and plasmin later dismantles it. The lab bench plots plug growth against clot growth — and shows what thrombocytopenia does to both."
+  },
+  "objectives": {
+    "en": [
+      "Order hemostasis: spasm, plug, cascade, fibrinolysis.",
+      "Explain platelet count's effect on plug growth and bleeding risk.",
+      "Read the INR as a standardized clotting-time measure."
+    ]
+  },
+  "params": [
+    {
+      "id": "platelets",
+      "label": {
+        "en": "Platelet count"
+      },
+      "unit": "k/µL",
+      "min": 20,
+      "max": 450,
+      "step": 10,
+      "default": 250,
+      "normal": [
+        150,
+        350
+      ]
+    },
+    {
+      "id": "injury-mm",
+      "label": {
+        "en": "Cut width"
+      },
+      "unit": "mm",
+      "min": 0.5,
+      "max": 5,
+      "step": 0.5,
+      "default": 2
+    }
+  ],
+  "steps": [
+    {
+      "id": "spasm",
+      "label": {
+        "en": "Vascular spasm"
+      },
+      "narration": {
+        "en": "The vessel is cut. Within seconds its smooth muscle contracts — circular layers narrow the bore while longitudinal layers pull the severed ends back into the tissue. Chemicals released by the injured lining (endothelins) and local pain fibers drive the spasm, which can hold for half an hour. It is the fastest response and it buys time: less flow means less blood lost while the real repair assembles."
+      },
+      "duration": 6,
+      "highlight": [
+        "femoral-artery"
+      ],
+      "diagram": [
+        "spasm"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "plug",
+      "label": {
+        "en": "Platelet plug"
+      },
+      "narration": {
+        "en": "Platelets circulating freely meet the torn wall and find collagen that is normally hidden under intact endothelium. They transform: spiked and sticky, they anchor to the collagen, held there by von Willebrand factor. Each adhering platelet dumps granule contents — ADP recruits more platelets, serotonin sustains the vasoconstriction. The growing plug can seal a small nick by itself; it is a temporary patch, like a wooden plug in a holed hull."
+      },
+      "duration": 7,
+      "highlight": [
+        "great-saphenous-vein"
+      ],
+      "diagram": [
+        "plug"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "extrinsic",
+      "label": {
+        "en": "Extrinsic pathway"
+      },
+      "narration": {
+        "en": "The durable repair is coagulation, and it starts from outside the vessel. Crushed cells expose tissue factor, which partners with factor VII to activate factor X. This extrinsic route is fast — seconds — because the trigger comes pre-packaged in the damaged tissue. It is the pathway the prothrombin time (PT/INR) test probes."
+      },
+      "duration": 5,
+      "highlight": [
+        "radial-artery"
+      ],
+      "diagram": [
+        "extrinsic"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "intrinsic",
+      "label": {
+        "en": "Intrinsic pathway"
+      },
+      "narration": {
+        "en": "A second, slower start happens inside the bloodstream itself: factor XII switches on when blood contacts the exposed collagen wall, then activates XI and IX in a chain. The intrinsic (contact) pathway takes minutes and matters for clot growth inside the vessel — it is the one the aPTT test watches. Both routes converge on the same factor X."
+      },
+      "duration": 5,
+      "highlight": [],
+      "diagram": [
+        "intrinsic"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "common",
+      "label": {
+        "en": "Common pathway"
+      },
+      "narration": {
+        "en": "Activated factor X assembles prothrombinase — with calcium and activated factor V — on the platelet surface. Prothrombinase converts prothrombin (factor II) into thrombin. The factors assembled here depend on vitamin K, which is why warfarin and rat poisons that block vitamin K thin the blood. Note the design: every enzyme circulates inactive, so clots only form where the injury concentrates them."
+      },
+      "duration": 6,
+      "highlight": [
+        "aorta"
+      ],
+      "diagram": [
+        "common"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "fibrin",
+      "label": {
+        "en": "The fibrin mesh"
+      },
+      "narration": {
+        "en": "Thrombin is the master switch: it clips fibrinogen into fibrin strands that spontaneously polymerize, and thrombin also activates factor XIII, which cross-links the strands into a tough mesh. Platelets and red cells get trapped in the net. The clot contracts — squeezing out serum — pulling the wound edges together like tightening shoelaces. Watch the graph: fibrin overtakes the plug as the dominant seal."
+      },
+      "duration": 7,
+      "highlight": [
+        "aorta"
+      ],
+      "diagram": [
+        "fibrin"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "fibrinolysis",
+      "label": {
+        "en": "Fibrinolysis"
+      },
+      "narration": {
+        "en": "A clot that never dissolves is as dangerous as one that never forms. As the vessel heals, tissue plasminogen activator converts the entrapped plasminogen into plasmin, an enzyme that digests fibrin thread by thread. Bradykinin released in the process restores vasodilation. This is the step clot-buster drugs (tPA) accelerate in stroke and heart attack — and the reason antithrombin, heparin and protein C exist as brakes on the whole cascade."
+      },
+      "duration": 7,
+      "highlight": [],
+      "diagram": [
+        "fibrinolysis"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    }
+  ],
+  "formulas": [
+    {
+      "id": "inr",
+      "expr": {
+        "en": "INR = \\left(\\frac{PT_{test}}{PT_{normal}}\\right)^{ISI}"
+      },
+      "note": {
+        "en": "How warfarin dosing is standardized worldwide: the patient's prothrombin time is normalized against the lab's reference sample. Therapeutic range for most indications ≈ 2.0–3.0."
+      },
+      "vars": [
+        {
+          "k": "INR",
+          "v": {
+            "en": "international normalized ratio (unitless)"
+          }
+        },
+        {
+          "k": "PT",
+          "v": {
+            "en": "prothrombin time — seconds for the extrinsic path to make fibrin"
+          }
+        },
+        {
+          "k": "ISI",
+          "v": {
+            "en": "sensitivity index of the thromboplastin reagent (1.0–2.0)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "INR",
+        "inputs": {
+          "PT": 16.0,
+          "PTn": 12.0,
+          "ISI": 1.1
+        },
+        "expr": "pow(PT / PTn, ISI)",
+        "normal": [
+          0.8,
+          1.2
+        ],
+        "digits": 2,
+        "unit": "ratio"
+      }
+    },
+    {
+      "id": "bleed-rate",
+      "expr": {
+        "en": "V_{loss} = \\frac{\\Delta P\\,\\pi\\,r^4}{8\\,\\eta\\,L} \\times t"
+      },
+      "note": {
+        "en": "Poiseuille again — blood lost through a wound grows with the FOURTH power of the opening. Double the cut width and you lose sixteen times faster, which is why an arterial laceration is a surgical emergency while a capillary nick stops on its own."
+      },
+      "vars": [
+        {
+          "k": "V",
+          "v": {
+            "en": "volume of blood lost"
+          }
+        },
+        {
+          "k": "ΔP",
+          "v": {
+            "en": "driving pressure across the wound (mean arterial, ~93 mmHg)"
+          }
+        },
+        {
+          "k": "r",
+          "v": {
+            "en": "radius of the opening"
+          }
+        },
+        {
+          "k": "η",
+          "v": {
+            "en": "blood viscosity (~3.5× water)"
+          }
+        },
+        {
+          "k": "t",
+          "v": {
+            "en": "time bleeding continues"
+          }
+        }
+      ],
+      "calc": {
+        "result": "V_loss",
+        "inputs": {
+          "dP": 93.0,
+          "r": 0.4,
+          "eta": 0.035,
+          "t": 1.0
+        },
+        "expr": "dP * 1333 * 3.14159 * pow(r / 10, 4) / (8 * eta * 1) * t * 60 / 1000",
+        "unit": "mL",
+        "digits": 1
+      }
+    },
+    {
+      "id": "plug-build",
+      "expr": {
+        "en": "vWF + collagen \\Rightarrow \\text{platelet plug}"
+      },
+      "note": {
+        "en": "The plug recipe: von Willebrand factor glues platelets to exposed collagen, ADP recruits their neighbours, and the plug grows until the leak is covered. In von Willebrand disease (the most common inherited bleeding disorder) exactly this step fails."
+      },
+      "vars": [
+        {
+          "k": "vWF",
+          "v": {
+            "en": "von Willebrand factor — the carrier glue made by endothelium"
+          }
+        },
+        {
+          "k": "collagen",
+          "v": {
+            "en": "sub-endothelial fibres only exposed after injury"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cascade-core",
+      "expr": {
+        "en": "II \\to II_a,\\; I \\to I_a \\Rightarrow \\text{clot}"
+      },
+      "note": {
+        "en": "The cascade in two moves: factor Xa turns prothrombin (II) into thrombin (IIa); thrombin turns fibrinogen (I) into fibrin (Ia), which XIIIa cross-links. Every other factor exists to decide WHEN and WHERE these two reactions fire."
+      },
+      "vars": [
+        {
+          "k": "II",
+          "v": {
+            "en": "prothrombin — the inactive thrombin precursor"
+          }
+        },
+        {
+          "k": "I",
+          "v": {
+            "en": "fibrinogen — the soluble strand precursor"
+          }
+        },
+        {
+          "k": "II_a, I_a",
+          "v": {
+            "en": "the active forms (thrombin, fibrin)"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thrombocytopenia",
+      "label": {
+        "en": "Thrombocytopenia — 40k"
+      },
+      "values": {
+        "platelets": 40,
+        "injury-mm": 2
+      },
+      "question": {
+        "en": "Platelets at 40 k/µL. After a 2-mm cut…"
+      },
+      "options": {
+        "en": [
+          "The plug grows too slowly — oozing, petechiae, gum bleeding",
+          "Clotting is instant",
+          "Nothing changes above 20k",
+          "Fibrinolysis fails first"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Below ~50 k the primary plug cannot be built fast enough. Classic picture: superficial ooze and petechiae rather than deep haematomas (which are factor failures)."
+      },
+      "structure": "aorta"
+    },
+    {
+      "id": "big-injury",
+      "label": {
+        "en": "Deep laceration — 5 mm"
+      },
+      "values": {
+        "platelets": 250,
+        "injury-mm": 5
+      },
+      "question": {
+        "en": "A 5-mm laceration with normal platelets needs…"
+      },
+      "options": {
+        "en": [
+          "Plug plus a solid fibrin mesh — and probably a suture",
+          "Platelets alone",
+          "Vasoconstriction alone",
+          "Nothing"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Large wounds outrun a platelet plug's hydraulic sealing power; the fibrin cascade must weld the mesh — and compressive/surgical haemostasis beats both."
+      },
+      "structure": "aorta"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "The three steps of hemostasis in order are…"
+      },
+      "options": {
+        "en": [
+          "Vascular spasm → platelet plug → coagulation",
+          "Coagulation → spasm → plug",
+          "Plug → fibrinolysis → spasm",
+          "Bleeding → clotting → bleeding"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Spasm buys seconds, the plug buys minutes, fibrin makes it permanent — and fibrinolysis eventually removes it all."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "Which vitamin do the liver's clotting-factor carboxylations require?"
+      },
+      "options": {
+        "en": [
+          "Vitamin C",
+          "Vitamin K",
+          "Vitamin B12",
+          "Folate"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Vitamin K γ-carboxylates factors II, VII, IX, X (and proteins C/S). Warfarin blocks the recycling of K — the INR follows within days."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "Plug first, weave second: primary hemostasis and coagulation are different failure modes.",
+      "Platelet number × vessel health = primary plug quality.",
+      "Every clot carries the seed of its own removal — plasminogen activation is part of the design."
+    ]
+  }
+}

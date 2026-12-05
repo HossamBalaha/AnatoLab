@@ -1,0 +1,490 @@
+{
+ "topic": "capillary-starling-edema",
+ "title": {
+  "en": "Starling Forces — the Capillary as a Filter"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "vascular-map",
+ "summary": {
+  "en": "Every capillary hangs between four pressures: hydrostatic push falls ~35 to ~15 mmHg along its length, plasma oncotic pull (~25 mmHg) answers, with interstitial pressure and interstitial protein opposing. Net filtration is a near-balance the lymphatics mop up — and when any single force breaks, the same equation produces the edema of heart failure, nephrotic syndrome, cirrhosis, burns or blocked lymphatics."
+ },
+ "objectives": {
+  "en": [
+   "Name the four Starling forces and quote typical values at both ends of a systemic capillary.",
+   "Compute net filtration with Jv = LpS[(Pc − Pi) − σ(πp − πi)] and interpret the σ term.",
+   "Map four edema mechanisms onto the single Starling force each one breaks."
+  ]
+ },
+ "params": [
+  {
+   "id": "capillary-pressure",
+   "label": {
+    "en": "Mean capillary pressure"
+   },
+   "unit": "mmHg",
+   "min": 10,
+   "max": 50,
+   "step": 0.5,
+   "default": 25,
+   "normal": [
+    20,
+    30
+   ]
+  },
+  {
+   "id": "plasma-oncotic",
+   "label": {
+    "en": "Plasma oncotic pressure"
+   },
+   "unit": "mmHg",
+   "min": 10,
+   "max": 30,
+   "step": 0.5,
+   "default": 25,
+   "normal": [
+    22,
+    28
+   ]
+  },
+  {
+   "id": "interstitial-pressure",
+   "label": {
+    "en": "Interstitial pressure"
+   },
+   "unit": "mmHg",
+   "min": -10,
+   "max": 5,
+   "step": 0.5,
+   "default": -3,
+   "normal": [
+    -5,
+    0
+   ]
+  },
+  {
+   "id": "reflection-coefficient",
+   "label": {
+    "en": "Reflection coefficient (σ)"
+   },
+   "unit": "ratio",
+   "min": 0.6,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.9,
+   "normal": [
+    0.8,
+    1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "exchange-unit",
+   "label": {
+    "en": "The exchange unit"
+   },
+   "narration": {
+    "en": "Beyond the arteriole the wall thins to a single endothelial cell — the true capillary, ~8 µm across, just wide enough for a red cell to squeeze through. Nothing is actively pumped here: fluid crosses by bulk flow down the Starling gradients through clefts between cells, while solutes cross by diffusion down their own concentration gradients. This lab is the first: the fluid ledger."
+   },
+   "duration": 5,
+   "highlight": [
+    "capillaries",
+    "arterioles"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1.2
+  },
+  {
+   "id": "arterial-end",
+   "label": {
+    "en": "The arterial end — filtration"
+   },
+   "narration": {
+    "en": "Where the capillary leaves the arteriole, hydrostatic pressure still runs ~30-35 mmHg. That push outweighs the plasma proteins' oncotic pull, and fluid filters OUT into the interstitium — water and small solutes sail through the clefts, but albumin mostly stays behind, held back by the wall. This is the delivery side of the capillary: nutrients ride the bulk flow into the neighborhood of every cell."
+   },
+   "duration": 5,
+   "highlight": [
+    "capillaries",
+    "arterioles"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1.5
+  },
+  {
+   "id": "venous-end",
+   "label": {
+    "en": "The venous end — reabsorption"
+   },
+   "narration": {
+    "en": "By the venous end, friction along ~1 mm of tube has bled the pressure down to ~15 mmHg. Now the oncotic pull of plasma proteins — concentrated by the fluid already filtered out — wins, and fluid is drawn back IN. Classic physiology: filter out at 35, reclaim at 15, break even in between. The measured reality is slightly humbler — most beds end as small net filters, and the lymphatics quietly close the account."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "capillaries",
+    "venules"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1.1
+  },
+  {
+   "id": "interstitial-forces",
+   "label": {
+    "en": "The other side of the wall"
+   },
+   "narration": {
+    "en": "Two lesser-known forces live in the interstitium. Interstitial hydrostatic pressure Pi averages about −3 mmHg — the gel matrix is under slight suction, which actually FAVORS filtration. And interstitial proteins exert their own oncotic pull, πi ≈ 5 mmHg, dragging fluid out with them. Together with the plasma forces they complete the right-hand side of Starling's ledger. Loose subcutaneous tissue — where edema pits first — is where these numbers are easiest to feel."
+   },
+   "duration": 5,
+   "highlight": [
+    "capillaries",
+    "skin"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "starling-equation",
+   "label": {
+    "en": "The Starling equation"
+   },
+   "narration": {
+    "en": "The whole ledger in one line: Jv = LpS[(Pc − Pi) − σ(πp − πi)]. Jv is net fluid flux; LpS is hydraulic conductance × surface area — how leaky and how large the bed is; σ is the reflection coefficient, the wall's protein-tightness (brain ≈ 1, liver sinusoids ≈ 0 — which is why albumin cannot hold fluid inside a liver sinusoid). Push term minus pull term: whatever is left over is filtration. Move the sliders and watch the balance tip."
+   },
+   "duration": 7,
+   "highlight": [
+    "capillaries"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "lymphatic-safety-valve",
+   "label": {
+    "en": "The lymphatic safety valve"
+   },
+   "narration": {
+    "en": "Filtration slightly beats reabsorption in most beds — by roughly 2-4 L/day across the whole body. The lymphatics return exactly that, sweeping interstitial fluid through lymph nodes and pouring it back into the blood at the subclavian veins. They run with enormous reserve: lymph flow can rise tenfold before the interstitium visibly swells. That reserve, plus rising Pi and protein wash-down, are the interstitial safety factors — edema needs roughly +15 mmHg of excess filtration pressure before it shows."
+   },
+   "duration": 6.5,
+   "highlight": [
+    "lymphatic-vessels",
+    "lymph-nodes",
+    "thoracic-duct"
+   ],
+   "diagram": [],
+   "flow": "filtrate",
+   "flowRate": 1.2
+  },
+  {
+   "id": "edema-mechanisms",
+   "label": {
+    "en": "Four ways to swell"
+   },
+   "narration": {
+    "en": "Every clinical edema is one broken force. Heart failure: venous congestion backs pressure up into the capillaries — Pc climbs, dependent legs swell. Nephrotic syndrome or cirrhosis: albumin is lost in urine or unmade by a failing liver — πp falls, edema goes generalized. Burns and inflammation: the wall itself opens — Lp rises and σ drops, protein escapes and drags water with it. Lymphatic blockage — filariasis, node dissection, malignant invasion — leaves a normal Jv with nowhere to go: the safety valve itself fails. Read which force broke, and you have named the disease."
+   },
+   "duration": 7.5,
+   "highlight": [
+    "heart",
+    "liver",
+    "kidney",
+    "lymph-nodes",
+    "skin"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "starling-equation",
+   "expr": {
+    "en": "J_v = L_p S [(P_c - P_i) - \\sigma(\\pi_p - \\pi_i)]"
+   },
+   "note": {
+    "en": "The capillary's fluid ledger: push (Pc − Pi) against pull (σ·Δπ), scaled by the bed's leakiness LpS. A healthy bed runs near zero — a small net filtration that the lymphatics reclaim. Push any term out of band and the same equation gives you the patient's edema."
+   },
+   "vars": [
+    {
+     "k": "J_v",
+     "v": {
+      "en": "net transcapillary fluid flux (mL/min)"
+     }
+    },
+    {
+     "k": "L_p S",
+     "v": {
+      "en": "hydraulic conductance × surface area of the bed"
+     }
+    },
+    {
+     "k": "P_c",
+     "v": {
+      "en": "capillary hydrostatic pressure (~35 mmHg arterial end → ~15 venous)"
+     }
+    },
+    {
+     "k": "P_i",
+     "v": {
+      "en": "interstitial hydrostatic pressure (~ −3 mmHg)"
+     }
+    },
+    {
+     "k": "σ",
+     "v": {
+      "en": "reflection coefficient for protein (0-1)"
+     }
+    },
+    {
+     "k": "π_p",
+     "v": {
+      "en": "plasma oncotic pressure (~25 mmHg, albumin ~75% of it)"
+     }
+    },
+    {
+     "k": "π_i",
+     "v": {
+      "en": "interstitial oncotic pressure (~5 mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Jv",
+    "inputs": {
+     "Pc": "@capillary-pressure",
+     "Pi": "@interstitial-pressure",
+     "SIG": "@reflection-coefficient",
+     "PIP": "@plasma-oncotic",
+     "PII": 5,
+     "LPS": 0.035
+    },
+    "expr": "LPS * ((Pc - Pi) - SIG * (PIP - PII))",
+    "unit": "mL/min",
+    "normal": [
+     0,
+     0.5
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "net-filtration-pressure",
+   "expr": {
+    "en": "NFP = (P_c - P_i) - \\sigma(\\pi_p - \\pi_i) \\approx 28 - 18 = +10\\ \\text{mmHg}"
+   },
+   "note": {
+    "en": "The push term minus the pull term. At the arterial end it runs strongly positive (+10 to +20 mmHg — fluid filters out); at the venous end it nears or crosses zero — fluid returns. Multiply by LpS and you have Jv, the star of this lab."
+   },
+   "vars": [
+    {
+     "k": "NFP",
+     "v": {
+      "en": "net filtration pressure (mmHg)"
+     }
+    },
+    {
+     "k": "P_c",
+     "v": {
+      "en": "capillary hydrostatic pressure — falls 35 → 15 mmHg along the bed"
+     }
+    },
+    {
+     "k": "P_i",
+     "v": {
+      "en": "interstitial hydrostatic pressure (~ −3 mmHg)"
+     }
+    },
+    {
+     "k": "σ(π_p - π_i)",
+     "v": {
+      "en": "effective oncotic pull (healthy ≈ 18 mmHg with σ 0.9)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "reflection-coefficient",
+   "expr": {
+    "en": "\\sigma \\to 1: \\text{protein-tight} \\quad \\sigma \\to 0: \\text{protein-open}"
+   },
+   "note": {
+    "en": "σ scales how much of the oncotic term the wall can actually use. Brain and glomerular capillaries sit near 1 — albumin is fully reflected and oncotic pull works at full strength. Liver sinusoids sit near 0 — protein passes freely, so oncotic pressure cannot hold fluid there at all. Burns and histamine pull σ down toward the slider's floor: protein escapes, drags water with it, and blisters follow."
+   },
+   "vars": [
+    {
+     "k": "σ",
+     "v": {
+      "en": "reflection coefficient — 1 = albumin fully reflected, 0 = freely passed"
+     }
+    },
+    {
+     "k": "σ(π_p - π_i)",
+     "v": {
+      "en": "effective oncotic brake — only as strong as the wall is tight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "edema-threshold",
+   "expr": {
+    "en": "P_i \\uparrow + \\underbrace{10\\times \\text{lymph}}_{\\text{flow reserve}} + \\pi_i \\downarrow \\;\\approx\\; 15\\text{–}17\\ \\text{mmHg}"
+   },
+   "note": {
+    "en": "Guyton's safety factors: before edema becomes visible, the interstitium absorbs roughly 15-17 mmHg of excess filtration pressure — the gel is stiff at low volumes (Pi rises fast), lymph flow can increase up to tenfold, and interstitial protein washes down. That is why healthy ankles survive a salty dinner, and a failing right heart — its buffer already spent — does not."
+   },
+   "vars": [
+    {
+     "k": "P_i",
+     "v": {
+      "en": "interstitial hydrostatic pressure — rises first as the gel hydrates"
+     }
+    },
+    {
+     "k": "lymph",
+     "v": {
+      "en": "lymph flow — can rise ~10-fold, the edema safety valve"
+     }
+    },
+    {
+     "k": "π_i",
+     "v": {
+      "en": "interstitial oncotic pressure — washes down as filtered water dilutes interstitial protein"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "right-heart-failure",
+   "label": {
+    "en": "Right heart failure — Pc 40"
+   },
+   "values": {
+    "capillary-pressure": 40,
+    "plasma-oncotic": 25,
+    "interstitial-pressure": -3,
+    "reflection-coefficient": 0.9
+   },
+   "question": {
+    "en": "Right ventricular failure congests the systemic veins and mean capillary pressure climbs to 40 mmHg. Net filtration will…"
+   },
+   "options": {
+    "en": [
+     "Jump ~2.5-fold — beyond what even a tenfold lymph reserve can reclaim, so dependent tissue pits",
+     "Fall, because higher venous pressure improves reabsorption at the venous end",
+     "Stay balanced — the equation self-corrects automatically",
+     "Rise only in the pulmonary capillaries"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At Pc 40 mmHg the net driving force is (40 − (−3)) − 0.9(25 − 5) ≈ 25 mmHg — about two and a half times the healthy ~10 — and Jv outruns both the lymphatic reserve and the interstitial buffer. Edema appears first where gravity adds its column: the ankles of an ambulant patient, the sacrum of a bed-bound one. Left-heart failure is the version that floods the lungs instead."
+   },
+   "structure": "heart"
+  },
+  {
+   "id": "nephrotic-syndrome",
+   "label": {
+    "en": "Nephrotic — πp 12"
+   },
+   "values": {
+    "capillary-pressure": 25,
+    "plasma-oncotic": 12,
+    "interstitial-pressure": -3,
+    "reflection-coefficient": 0.9
+   },
+   "question": {
+    "en": "A glomerular protein leak drops plasma albumin and πp to 12 mmHg. Fluid now…"
+   },
+   "options": {
+    "en": [
+     "Filters out along nearly the whole capillary — loose periorbital tissue shows it first after a night flat",
+     "Stays put — σ holds all protein back regardless of plasma levels",
+     "Moves into cells, since osmosis crosses cell membranes too",
+     "Only collects in the pleural space"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The oncotic brake weakens: net force ≈ 28 − 0.9(12 − 5) ≈ 21.7 mmHg, so filtration wins along almost the entire capillary. Edema is generalized but reads loudest where connective tissue is loose and gravity is momentarily absent — periorbital puffiness on waking, dependent ankles by afternoon. Treat the kidney's protein leak and the forces re-balance; the kidney is both the cause and the cure."
+   },
+   "structure": "kidney"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Which Starling force pulls fluid INTO the capillary?"
+   },
+   "options": {
+    "en": [
+     "Plasma oncotic pressure (πp)",
+     "Capillary hydrostatic pressure (Pc)",
+     "Interstitial oncotic pressure (πi)",
+     "Arterial systolic pressure"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Only πp pulls inward — plasma proteins excluded from the interstitium draw water back. Pc pushes out, πi pulls out, and the negative interstitial pressure (suction in the gel) also favors outward filtration."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Burns and acute inflammation produce edema mainly by…"
+   },
+   "options": {
+    "en": [
+     "Opening the barrier — Lp rises, σ falls, protein escapes and drags water with it",
+     "Raising capillary pressure alone",
+     "Losing albumin through the glomerulus",
+     "Blocking the lymphatics"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The wall is the casualty: reflection collapses and conductance jumps, so the oncotic brake σ(πp − πi) shrinks while interstitial protein (πi) climbs — a double push outward. The blister is the extreme case: the filter has become a sieve."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "The lymphatics normally return roughly…"
+   },
+   "options": {
+    "en": [
+     "2-4 L/day, with ~10-fold reserve before edema shows",
+     "All filtered fluid — venous reabsorption is complete",
+     "Only gut-derived fat",
+     "Nothing until edema forms"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Filtration beats reabsorption by about 2-4 L/day; lymph carries exactly that back to the venous system. Lose the reserve — filariasis, node dissection, malignant blockage — and even a normal Jv swells the limb: lymphedema."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Four pressures, not one, decide fluid's address: Pc, Pi, πp and πi — push against pull, scaled by σ and LpS.",
+   "Health is a near-balance: a small net filtration, reclaimed by a lymphatic system running with 10-fold reserve.",
+   "Every edema is one broken force — ↑Pc (heart failure), ↓πp (nephrotic, cirrhosis), ↑permeability (burns, σ falls), or blocked lymph."
+  ]
+ }
+}

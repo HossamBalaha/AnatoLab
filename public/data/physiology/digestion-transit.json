@@ -1,0 +1,445 @@
+{
+  "topic": "digestion-transit",
+  "title": {
+    "en": "Digestion — Transit and Stations"
+  },
+  "system": "digestive",
+  "modes": [
+    "narrated",
+    "flow3d",
+    "diagram"
+  ],
+  "diagram": "digestion-path-diagram",
+  "summary": {
+    "en": "One meal, one tube, nine meters. Chyme particles ride the 3D gut while the graph tracks each compartment. Stomach empties exponentially, the small bowel absorbs, the colon reclaims water — set meal size and fiber and watch the transit curves answer."
+  },
+  "objectives": {
+    "en": [
+      "Order the alimentary canal's stations and each one's motor signature.",
+      "Explain how meal size and fibre content set gastric emptying and transit.",
+      "Match each digestive secretion to its stimulus and its target nutrient."
+    ]
+  },
+  "params": [
+    {
+      "id": "meal-grams",
+      "label": {
+        "en": "Meal size"
+      },
+      "unit": "g",
+      "min": 100,
+      "max": 1200,
+      "step": 50,
+      "default": 500,
+      "normal": [
+        300,
+        800
+      ]
+    },
+    {
+      "id": "fiber",
+      "label": {
+        "en": "Fiber content"
+      },
+      "unit": "×",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.4,
+      "normal": [
+        0.3,
+        0.7
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "mouth",
+      "label": {
+        "en": "Mouth — the headwaters"
+      },
+      "narration": {
+        "en": "Mechanical work first: teeth mill the meal, and salivary amylase starts on starch while you are still chewing. The bolus is lubricated into a swallowable package. Cephalic reflexes have already started the stomach — the gut is a feedforward pipeline, not a batch reactor."
+      },
+      "duration": 5,
+      "highlight": [
+        "tongue",
+        "teeth",
+        "salivary-glands"
+      ],
+      "diagram": [
+        "mouth"
+      ],
+      "flow": "chyme",
+      "flowRate": 0.25
+    },
+    {
+      "id": "stomach",
+      "label": {
+        "en": "Stomach — the batch reactor"
+      },
+      "narration": {
+        "en": "HCl at pH 2, pepsin cutting protein, and three layers of muscle milling it into chyme. Emptying is exponential — roughly half the meal is gone in 60-90 min. Fat slows the pylorus via CCK; fiber does too. On the graph watch the stomach curve decay."
+      },
+      "duration": 6,
+      "highlight": [
+        "stomach"
+      ],
+      "diagram": [
+        "stomach"
+      ],
+      "flow": "chyme",
+      "flowRate": 0.5
+    },
+    {
+      "id": "duodenum",
+      "label": {
+        "en": "Duodenum — the mixing junction"
+      },
+      "narration": {
+        "en": "Chyme meets bile and pancreatic juice here: lipids emulsified, pH neutralized, enzymes finishing every class of macromolecule. The ampulla of Vater is the manifold where three systems meet — the classic anatomy landmark and the classic ERCP target."
+      },
+      "duration": 5,
+      "highlight": [
+        "duodenum",
+        "liver",
+        "gallbladder",
+        "pancreas"
+      ],
+      "diagram": [
+        "duodenum"
+      ],
+      "flow": "chyme",
+      "flowRate": 0.7
+    },
+    {
+      "id": "jejunum",
+      "label": {
+        "en": "Jejunum — the absorption floor"
+      },
+      "narration": {
+        "en": "Most absorption happens across the first half of the small bowel: sugars and amino acids ride SGLT1/peptide transporters with Na+, fats reassemble as chylomicrons into lacteals. The brush border and folds multiply surface area ~600×. This is the bioreactor's product stream."
+      },
+      "duration": 5,
+      "highlight": [
+        "small-intestine"
+      ],
+      "diagram": [
+        "jejunum",
+        "absorb"
+      ],
+      "flow": "chyme",
+      "flowRate": 0.8
+    },
+    {
+      "id": "ileum",
+      "label": {
+        "en": "Ileum — the salvage yard"
+      },
+      "narration": {
+        "en": "The ileum's special jobs: B12-intrinsic-factor uptake (the only place in the gut) and bile salt recycling back to the liver. The ileocecal valve meters entry into the colon and prevents backflow — a one-way valve in a low-pressure system."
+      },
+      "duration": 4.5,
+      "highlight": [
+        "small-intestine"
+      ],
+      "diagram": [
+        "ileum"
+      ],
+      "flow": "chyme",
+      "flowRate": 0.7
+    },
+    {
+      "id": "colon",
+      "label": {
+        "en": "Colon — the water plant"
+      },
+      "narration": {
+        "en": "9 L of fluid entered the gut today; the colon returns all but ~100 mL. Sodium is pumped out against a gradient, water follows, and the microbiome ferments the leftovers into short-chain fatty acids — the gut's own bioreactor output. Fiber holds water and speeds transit; the dial in the lab shows it."
+      },
+      "duration": 6,
+      "highlight": [
+        "large-intestine"
+      ],
+      "diagram": [
+        "colon"
+      ],
+      "flow": "chyme",
+      "flowRate": 0.5
+    },
+    {
+      "id": "excretion",
+      "label": {
+        "en": "Rectum — the endpoint"
+      },
+      "narration": {
+        "en": "The rectum stores; stretch receptors report; the internal sphincter (smooth, involuntary) relaxes while the external sphincter (somatic) holds the gate — until it decides otherwise. Transit time end to end: 12-48 h. Every station you stepped through is a standard exam question and each one is a different engineering unit operation."
+      },
+      "duration": 5,
+      "highlight": [
+        "rectum",
+        "appendix"
+      ],
+      "diagram": [
+        "colon"
+      ],
+      "flow": "chyme",
+      "flowRate": 0.3
+    }
+  ],
+  "formulas": [
+    {
+      "id": "gastric-emptying",
+      "expr": {
+        "en": "\\frac{dV}{dt} = −k\\,V"
+      },
+      "note": {
+        "en": "Exponential emptying: k rises with fiber, falls with fat (CCK holds the pyloric gate)."
+      },
+      "vars": [
+        {
+          "k": "V",
+          "v": {
+            "en": "stomach content remaining"
+          }
+        },
+        {
+          "k": "t",
+          "v": {
+            "en": "time"
+          }
+        },
+        {
+          "k": "k",
+          "v": {
+            "en": "emptying rate constant (~0.3–0.5/h)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "absorption",
+      "expr": {
+        "en": "A(t) = D × (1 − e^{−k_a t})"
+      },
+      "note": {
+        "en": "First-order absorption — the same curve pharmacokinetics rides."
+      },
+      "vars": [
+        {
+          "k": "A(t)",
+          "v": {
+            "en": "absorbed fraction"
+          }
+        },
+        {
+          "k": "D",
+          "v": {
+            "en": "ingested dose"
+          }
+        },
+        {
+          "k": "k_a",
+          "v": {
+            "en": "absorption rate constant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atwater",
+      "expr": {
+        "en": "E = 4\\,m_{carb} + 4\\,m_{protein} + 9\\,m_{fat}"
+      },
+      "note": {
+        "en": "Atwater factors, kcal per gram — fat carries more than double the energy density of carbohydrate."
+      },
+      "vars": [
+        {
+          "k": "E",
+          "v": {
+            "en": "metabolizable energy (kcal)"
+          }
+        },
+        {
+          "k": "m",
+          "v": {
+            "en": "mass of each macronutrient (g)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "E",
+        "inputs": {
+          "m": "@meal-grams"
+        },
+        "expr": "m * 5.5",
+        "unit": "kcal (mixed meal est.)",
+        "digits": 0
+      }
+    },
+    {
+      "id": "residence-time",
+      "expr": {
+        "en": "MRT = \\frac{1}{k}"
+      },
+      "note": {
+        "en": "For exponential emptying, the mean residence time is the reciprocal of the rate constant. Gastric k ≈ 0.4/h means an average ~2.5 h stomach stay — why meal composition (fat slows k) matters more than size for how long you stay full."
+      },
+      "vars": [
+        {
+          "k": "MRT",
+          "v": {
+            "en": "mean residence time (h)"
+          }
+        },
+        {
+          "k": "k",
+          "v": {
+            "en": "first-order emptying constant (per hour)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bioavailability",
+      "expr": {
+        "en": "F = \\frac{AUC_{oral}}{AUC_{IV}}"
+      },
+      "note": {
+        "en": "Bioavailability: the fraction of an oral dose that actually reaches systemic blood, measured by comparing exposure areas under the curve. First-pass liver metabolism is the main subtractor — the reason some drugs go under the tongue or by needle."
+      },
+      "vars": [
+        {
+          "k": "F",
+          "v": {
+            "en": "bioavailability (0–1)"
+          }
+        },
+        {
+          "k": "AUC",
+          "v": {
+            "en": "plasma concentration × time exposure"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "feast",
+      "label": {
+        "en": "Banquet — 1000 g, low fibre"
+      },
+      "values": {
+        "meal-grams": 1000,
+        "fiber": 0.2
+      },
+      "question": {
+        "en": "A 1-kg, low-fibre feast leaves the stomach…"
+      },
+      "options": {
+        "en": [
+          "Slowly — emptying is volume- and fat-sensitive, ~4 h for this one",
+          "Instantly",
+          "In 10 minutes",
+          "Not at all — it refluxes"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The stomach meters its output to the duodenum's processing capacity: big fatty meals empty slowly (k ≈ 0.005/min). Overfilling outruns the meter — that full feeling."
+      },
+      "structure": "stomach"
+    },
+    {
+      "id": "fiber",
+      "label": {
+        "en": "High-fibre meal"
+      },
+      "values": {
+        "meal-grams": 400,
+        "fiber": 0.9
+      },
+      "question": {
+        "en": "The same meal with high fibre changes transit by…"
+      },
+      "options": {
+        "en": [
+          "Faster gastric emptying and quicker, bulkier colonic transit",
+          "Complete stasis",
+          "Slower everything",
+          "Nothing — fibre is inert"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Fibre adds osmotically held water and bulk: the stomach releases it readily and the colon moves a bigger, softer load. This is the mechanical half of fibre's story."
+      },
+      "structure": "small-intestine"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "Absorbed fat reaches the blood stream by first entering…"
+      },
+      "options": {
+        "en": [
+          "Blood capillaries directly",
+          "Lacteals of the lymphatic system",
+          "The portal vein",
+          "Bile ducts"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Re-chylomicroned fats take the lymphatic lacteal route, bypassing the liver's first pass — unlike sugars and amino acids, which ride the portal vein."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "Secretin release is triggered by acid and causes the pancreas to secrete…"
+      },
+      "options": {
+        "en": [
+          "Bicarbonate-rich juice",
+          "Enzyme-rich juice",
+          "Bile",
+          "Gastrin"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Acid in the duodenum → secretin → alkaline bicarbonate to neutralize it. CCK is the enzyme+gallbladder arm, triggered by fat and protein."
+      }
+    },
+    {
+      "id": "sc-s3",
+      "question": {
+        "en": "The colon's biggest job is…"
+      },
+      "options": {
+        "en": [
+          "Enzymatic digestion",
+          "Reabsorbing ~90% of the water reaching it",
+          "Secreting bile",
+          "Making vitamin C"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "About 1.5 L enters the colon daily and ~100–150 mL leaves as faeces. Its flora also synthesise vitamin K and some B vitamins along the way."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "Transit is a relay of controlled gates, not a slide.",
+      "The duodenum calls the shots: hormones meter what the stomach may deliver next.",
+      "Surface area is the gut's superpower — villi, microvilli, and a 9-metre runway."
+    ]
+  }
+}

@@ -1,0 +1,642 @@
+{
+ "topic": "blood-oxygen-content",
+ "title": {
+  "en": "Oxygen Content & Delivery — The Fick Perspective"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "heart-flow-diagram",
+ "summary": {
+  "en": "Blood carries almost all of its oxygen on haemoglobin: every gram of Hb binds 1.34 mL of O2. This lab computes arterial oxygen content and whole-body delivery, then shows how anaemia, hypoxaemia and low output each starve tissue by a different route — and how the Fick equation turns a sample of mixed venous blood into a cardiac output measurement."
+ },
+ "objectives": {
+  "en": [
+   "Compute arterial and venous oxygen content from Hb, saturation and PaO2.",
+   "Separate the three causes of reduced delivery: anaemia, hypoxaemia, low flow.",
+   "Use the Fick principle to derive cardiac output from oxygen consumption."
+  ]
+ },
+ "params": [
+  {
+   "id": "hb",
+   "label": {
+    "en": "Haemoglobin"
+   },
+   "unit": "g/dL",
+   "min": 6,
+   "max": 18,
+   "step": 0.1,
+   "default": 14.5,
+   "normal": [
+    12,
+    17
+   ]
+  },
+  {
+   "id": "sao2",
+   "label": {
+    "en": "Arterial saturation"
+   },
+   "unit": "%",
+   "min": 50,
+   "max": 100,
+   "step": 1,
+   "default": 98,
+   "normal": [
+    95,
+    100
+   ]
+  },
+  {
+   "id": "pao2",
+   "label": {
+    "en": "PaO2"
+   },
+   "unit": "mmHg",
+   "min": 25,
+   "max": 120,
+   "step": 1,
+   "default": 95,
+   "normal": [
+    80,
+    100
+   ]
+  },
+  {
+   "id": "co",
+   "label": {
+    "en": "Cardiac output"
+   },
+   "unit": "L/min",
+   "min": 1.5,
+   "max": 10,
+   "step": 0.1,
+   "default": 5,
+   "normal": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "vo2",
+   "label": {
+    "en": "Oxygen consumption"
+   },
+   "unit": "mL/min",
+   "min": 100,
+   "max": 3500,
+   "step": 10,
+   "default": 250,
+   "normal": [
+    200,
+    350
+   ]
+  },
+  {
+   "id": "svo2",
+   "label": {
+    "en": "Mixed venous saturation"
+   },
+   "unit": "%",
+   "min": 20,
+   "max": 90,
+   "step": 1,
+   "default": 75,
+   "normal": [
+    60,
+    80
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "ride",
+   "label": {
+    "en": "Riding the red cell"
+   },
+   "narration": {
+    "en": "Oxygen enters blood in two compartments: a vanishingly small amount dissolved in plasma (0.003 mL per dL per mmHg) and the overwhelming majority bound to haemoglobin. Each haemoglobin molecule is a four-seat taxi: fully loaded at an alveolar PO2 near 100 mmHg, still 75% full at resting tissue PO2 near 40 mmHg. The saturation curve's flat top means breathing harder barely adds oxygen; its steep middle means a small tissue PO2 drop unloads a lot."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes",
+    "hemoglobin",
+    "alveoli"
+   ],
+   "diagram": [
+    "heart-flow-diagram"
+   ],
+   "flow": "pulmonary",
+   "flowRate": 0.8
+  },
+  {
+   "id": "content",
+   "label": {
+    "en": "Arterial content"
+   },
+   "narration": {
+    "en": "Arterial oxygen content is the sum: 1.34 times haemoglobin times saturation, plus the dissolved fraction. At Hb 14.5 and 98% saturation that is about 19.4 mL per dL of blood — a value worth committing to memory. Notice the asymmetry: halving haemoglobin halves content exactly, but doubling PaO2 above 100 adds almost nothing, because the curve is already flat. Anaemia and hypoxaemia are not interchangeable problems."
+   },
+   "duration": 6,
+   "highlight": [
+    "hemoglobin",
+    "erythrocytes"
+   ],
+   "diagram": [
+    "heart-flow-diagram"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.6
+  },
+  {
+   "id": "delivery",
+   "label": {
+    "en": "Delivery = content x flow"
+   },
+   "narration": {
+    "en": "Oxygen delivery is arterial content times cardiac output: roughly 970 mL per minute at rest — nearly four times what resting tissue consumes. This 4:1 safety ratio is the DO2 reserve, and it is exactly why a healthy heart tolerates anaemia better than it tolerates ischaemia. When delivery falls below roughly 500 mL/min the consumption becomes supply-dependent and lactate rises regardless of what the mitochondria want."
+   },
+   "duration": 6,
+   "highlight": [
+    "aorta",
+    "left-ventricle"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "extraction",
+   "label": {
+    "en": "Extraction and the venous mirror"
+   },
+   "narration": {
+    "en": "Mixed venous saturation is the receipt the tissues hand back: 75% in health means the body extracted 25% of what was delivered. Septic shock shunts blood past capillary beds and paradoxically RAISES venous saturation while cells starve; heart failure lowers cardiac output so extraction must rise and SvO2 falls. One number, two completely different stories — which is why intensive care monitors it continuously."
+   },
+   "duration": 6,
+   "highlight": [
+    "capillaries",
+    "venules"
+   ],
+   "diagram": [],
+   "flow": "venous-to-heart",
+   "flowRate": 0.5
+  },
+  {
+   "id": "fick",
+   "label": {
+    "en": "The Fick masterstroke"
+   },
+   "narration": {
+    "en": "Adolph Fick's insight: whatever oxygen the lungs put into the blood must equal what the tissues took out. Measure consumption (from a metabolic cart or predicted table), sample arterial and mixed venous blood, and cardiac output is forced: VO2 divided by the arteriovenous difference. The principle powers the exercise-physiology VO2max test and remains the gold standard that thermodilution catheters are calibrated against."
+   },
+   "duration": 7,
+   "highlight": [
+    "right-atrium",
+    "left-ventricle"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 0.9
+  },
+  {
+   "id": "reserve",
+   "label": {
+    "en": "Clinical synthesis"
+   },
+   "narration": {
+    "en": "Run the three failure modes: anaemia cuts content with saturation unchanged; lung disease cuts saturation with Hb normal (unless chronic hypoxia has raised Hb — the polycythaemia compensation); heart failure cuts flow with content normal. The Fick equation is indifferent: it sees only their product. Therapy, however, is not indifferent — transfuse the first, oxygen the second, support the pump for the third."
+   },
+   "duration": 6,
+   "highlight": [
+    "lungs",
+    "myocardium"
+   ],
+   "diagram": [],
+   "flow": "pulmonary",
+   "flowRate": 0.7
+  }
+ ],
+ "formulas": [
+  {
+   "id": "cao2",
+   "expr": {
+    "en": "C_{aO_2} = 1.34 \\times [Hb] \\times S_{aO_2} + 0.003 \\times P_{aO_2}"
+   },
+   "note": {
+    "en": "Arterial oxygen content — about 19.4 mL/dL in health. Haemoglobin does 98% of the work."
+   },
+   "vars": [
+    {
+     "k": "CaO2",
+     "v": {
+      "en": "arterial O2 content (mL/dL)"
+     }
+    },
+    {
+     "k": "Hb",
+     "v": {
+      "en": "haemoglobin (g/dL)"
+     }
+    },
+    {
+     "k": "SaO2",
+     "v": {
+      "en": "fractional saturation (0-1)"
+     }
+    },
+    {
+     "k": "PaO2",
+     "v": {
+      "en": "dissolved O2 driver (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "cao2",
+    "inputs": {
+     "hb": "@hb",
+     "sao2": "@sao2",
+     "pao2": "@pao2"
+    },
+    "expr": "1.34 * hb * (sao2 / 100) + 0.003 * pao2",
+    "unit": "mL/dL",
+    "digits": 1,
+    "normal": [
+     16,
+     20
+    ]
+   }
+  },
+  {
+   "id": "cvo2",
+   "expr": {
+    "en": "C_{vO_2} = 1.34 \\times [Hb] \\times S_{vO_2} + 0.003 \\times P_{vO_2}"
+   },
+   "note": {
+    "en": "Mixed venous content — the return receipt. Extraction fraction = (CaO2 - CvO2) / CaO2."
+   },
+   "vars": [
+    {
+     "k": "CvO2",
+     "v": {
+      "en": "venous O2 content (mL/dL)"
+     }
+    },
+    {
+     "k": "SvO2",
+     "v": {
+      "en": "mixed venous saturation (%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "cvo2",
+    "inputs": {
+     "hb": "@hb",
+     "svo2": "@svo2"
+    },
+    "expr": "1.34 * hb * (svo2 / 100) + 0.003 * 40",
+    "unit": "mL/dL",
+    "digits": 1,
+    "normal": [
+     12,
+     16
+    ]
+   }
+  },
+  {
+   "id": "do2",
+   "expr": {
+    "en": "DO_2 = C_{aO_2} \\times CO \\times 10"
+   },
+   "note": {
+    "en": "Global delivery ~970 mL/min at rest — the 4:1 supply:consumption safety ratio."
+   },
+   "vars": [
+    {
+     "k": "DO2",
+     "v": {
+      "en": "delivered O2 (mL/min)"
+     }
+    },
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "do2",
+    "inputs": {
+     "hb": "@hb",
+     "sao2": "@sao2",
+     "pao2": "@pao2",
+     "co": "@co",
+     "cao2": "1.34 * hb * (sao2 / 100) + 0.003 * pao2"
+    },
+    "expr": "cao2 * co * 10",
+    "unit": "mL/min",
+    "digits": 0,
+    "normal": [
+     800,
+     1200
+    ]
+   }
+  },
+  {
+   "id": "vo2eq",
+   "expr": {
+    "en": "VO_2 = CO \\times (C_{aO_2} - C_{vO_2}) \\times 10"
+   },
+   "note": {
+    "en": "The Fick equation for consumption — and, rearranged, CO = VO2 / (CaO2 - CvO2)."
+   },
+   "vars": [
+    {
+     "k": "VO2",
+     "v": {
+      "en": "oxygen consumption (mL/min)"
+     }
+    },
+    {
+     "k": "CaO2 - CvO2",
+     "v": {
+      "en": "arteriovenous difference"
+     }
+    }
+   ],
+   "calc": {
+    "result": "vo2",
+    "inputs": {
+     "hb": "@hb",
+     "sao2": "@sao2",
+     "pao2": "@pao2",
+     "svo2": "@svo2",
+     "co": "@co",
+     "cao2": "1.34 * hb * (sao2 / 100) + 0.003 * pao2",
+     "cvo2": "1.34 * hb * (svo2 / 100) + 0.003 * 40"
+    },
+    "expr": "co * (cao2 - cvo2) * 10",
+    "unit": "mL/min",
+    "digits": 0,
+    "normal": [
+     200,
+     350
+    ]
+   }
+  },
+  {
+   "id": "extraction",
+   "expr": {
+    "en": "Extraction ratio = (CaO2 - CvO2) / CaO2"
+   },
+   "note": {
+    "en": "Rest extracts ~25%; exercising muscle reaches 75-80%. Sepsis extracts poorly despite need."
+   },
+   "vars": [
+    {
+     "k": "Extraction",
+     "v": {
+      "en": "fraction of delivered O2 consumed (0-1)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "extraction",
+    "inputs": {
+     "hb": "@hb",
+     "sao2": "@sao2",
+     "pao2": "@pao2",
+     "svo2": "@svo2",
+     "cao2": "1.34 * hb * (sao2 / 100) + 0.003 * pao2",
+     "cvo2": "1.34 * hb * (svo2 / 100) + 0.003 * 40"
+    },
+    "expr": "(cao2 - cvo2) / cao2",
+    "unit": "fraction",
+    "digits": 2,
+    "normal": [
+     0.2,
+     0.35
+    ]
+   }
+  },
+  {
+   "id": "fick-co",
+   "expr": {
+    "en": "CO = VO2 / (CaO2 - CvO2)"
+   },
+   "note": {
+    "en": "The Fick cardiac output: measure VO2 and both contents, and flow is trapped by arithmetic."
+   },
+   "vars": [
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "VO2",
+     "v": {
+      "en": "measured consumption (mL/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "coFick",
+    "inputs": {
+     "vo2": "@vo2",
+     "hb": "@hb",
+     "sao2": "@sao2",
+     "svo2": "@svo2"
+    },
+    "expr": "vo2 / ((1.34 * hb * (sao2 - svo2) / 100) * 10)",
+    "unit": "L/min",
+    "digits": 2,
+    "normal": [
+     4,
+     8
+    ]
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "anemia-run",
+   "label": {
+    "en": "Set Hb to 7 g/dL with saturations and output normal. What ha"
+   },
+   "values": {
+    "hb": 7,
+    "sao2": 98,
+    "pao2": 95,
+    "co": 5,
+    "vo2": 250,
+    "svo2": 75
+   },
+   "question": {
+    "en": "Set Hb to 7 g/dL with saturations and output normal. What happens to delivery?"
+   },
+   "options": {
+    "en": [
+     "Falls by about half — content itself halved",
+     "Unchanged — saturation is normal",
+     "Falls 10% — the dissolved fraction is small",
+     "Rises — the heart compensates immediately"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Content scales linearly with haemoglobin: at Hb 7, CaO2 drops from ~19 to ~9.4 mL/dL and delivery follows from ~970 to ~470 mL/min. Saturation can be 100% and the blood still carries half the oxygen — the pulse oximeter's blind spot."
+   },
+   "structure": "hemoglobin"
+  },
+  {
+   "id": "sepsis-run",
+   "label": {
+    "en": "A septic patient has CO 8 L/min, SaO2 97%, SvO2 82%. What do"
+   },
+   "values": {
+    "hb": 13,
+    "sao2": 97,
+    "pao2": 88,
+    "co": 8,
+    "vo2": 250,
+    "svo2": 82
+   },
+   "question": {
+    "en": "A septic patient has CO 8 L/min, SaO2 97%, SvO2 82%. What does the high venous saturation mean?"
+   },
+   "options": {
+    "en": [
+     "Blood is shunting past usable capillary beds — extraction failure",
+     "Oxygen consumption has doubled",
+     "The patient is hypoxaemic",
+     "Haemoglobin has risen"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "High flow with high venous saturation and a normal arterial content means little oxygen left the blood: pericellular shunting and mitochondrial failure. The extraction ratio collapses while cells starve — the classic septic profile."
+   },
+   "structure": "capillaries"
+  },
+  {
+   "id": "co-run",
+   "label": {
+    "en": "Hypovolaemia drops cardiac output to 2.5 L/min with normal c"
+   },
+   "values": {
+    "hb": 14.5,
+    "sao2": 98,
+    "pao2": 95,
+    "co": 2.5,
+    "vo2": 250,
+    "svo2": 50
+   },
+   "question": {
+    "en": "Hypovolaemia drops cardiac output to 2.5 L/min with normal content. What must extraction do to hold VO2 at 250 mL/min?"
+   },
+   "options": {
+    "en": [
+     "Rise to roughly 50% — venous saturation must fall",
+     "Stay at 25% — content is normal",
+     "Fall — less blood means less extraction",
+     "Nothing; VO2 will simply fall"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "With delivery halved to ~480 mL/min, holding 250 mL/min of consumption demands extraction above 50% — mixed venous saturation falls toward 45%. The falling SvO2 is the physiological signature of low-flow shock."
+   },
+   "structure": "right-atrium"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "bc-1",
+   "question": {
+    "en": "Why does doubling PaO2 from 100 to 200 mmHg add so little oxygen content?"
+   },
+   "options": {
+    "en": [
+     "The saturation curve's flat top means Hb is already ~98-100% loaded",
+     "Dissolved oxygen is actively excreted",
+     "Haemoglobin denatures above 150 mmHg",
+     "The lung cannot physically transfer more"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Above a PO2 of about 100 mmHg the dissociation curve is nearly horizontal: the four binding sites are essentially saturated, so extra pressure only adds the trivial dissolved fraction (0.003 mL/dL per mmHg). Content follows Hb and saturation, not PaO2, once saturation is full."
+   }
+  },
+  {
+   "id": "bc-2",
+   "question": {
+    "en": "A patient has SaO2 99% but is pale, weak and dizzy. What is the most likely deficit?"
+   },
+   "options": {
+    "en": [
+     "Anaemia — low haemoglobin with full saturation",
+     "Carbon monoxide poisoning",
+     "Right-to-left shunt",
+     "Methaemoglobinaemia"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The pulse oximeter reports saturation of AVAILABLE haemoglobin. If Hb is 6 g/dL, saturation can be 99% while content is a third of normal. Always pair the oximeter with a haemoglobin value — content is what tissues receive."
+   }
+  },
+  {
+   "id": "bc-3",
+   "question": {
+    "en": "In the Fick equation CO = VO2 / (CaO2 - CvO2), what does a widened arteriovenous difference usually indicate?"
+   },
+   "options": {
+    "en": [
+     "Low cardiac output forcing higher extraction",
+     "High cardiac output",
+     "Anaemia alone",
+     "Left-to-right shunt"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Tissues can only take more from each litre if each litre delivers less than they need — the body compensates for low flow by extracting more deeply, widening the AV difference. High output narrows it (as in sepsis)."
+   }
+  },
+  {
+   "id": "bc-4",
+   "question": {
+    "en": "Why does chronic hypoxaemia (altitude, lung disease) raise haematocrit?"
+   },
+   "options": {
+    "en": [
+     "EPO from renal hypoxia drives erythropoiesis to restore content",
+     "Plasma volume falls only",
+     "White cells proliferate",
+     "The spleen stores fewer cells"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Renal interstitial fibroblasts sense hypoxia and secrete erythropoietin, expanding red-cell mass. This is compensation of content for saturation — the mirror image of anaemia, and why high-altitude natives can match sea-level oxygen content."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Oxygen rides haemoglobin: content = 1.34 x Hb x SaO2 (plus a whisker dissolved).",
+   "Delivery is content x flow — anaemia, hypoxaemia and pump failure starve tissue by different doors.",
+   "The Fick principle ties consumption, contents and flow into one equation — and cardiac output falls out of it."
+  ]
+ }
+}

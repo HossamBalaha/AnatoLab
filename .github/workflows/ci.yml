@@ -1,0 +1,69 @@
+# CI for pull requests — the same quality gate the deploy runs, but on
+# every PR to main, so a red check surfaces in the PR instead of on the
+# push that merges it.
+#
+#   verify — typecheck, eslint, the content-contract validation, the i18n
+#            key audit and the full vitest suite
+#   build  — the production build (the PR pipeline proves the bundle builds
+#            before anything can merge)
+#
+# Pushes to main run the same checks inside the deploy workflow
+# (.github/workflows/deploy.yml), which then publishes the site to GitHub
+# Pages when everything is green.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Lint, Typecheck & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Content contracts + i18n key audit
+        run: |
+          npm run validate:content
+          node tools/check-i18n-keys.mjs
+
+      - name: Unit + contract tests
+        run: npm test
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the static site
+        run: npm run build

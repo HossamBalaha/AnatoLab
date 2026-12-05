@@ -1,0 +1,867 @@
+{
+ "topic": "pain-gate-control",
+ "title": {
+  "en": "Pain Gate — Modulating the Signal"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "pain-gate",
+ "summary": {
+  "en": "Pain is not a straight wire from skin to brain — it passes a gate in the dorsal horn where touch, emotion and the brain's own opioids can shut it. Slide C-fiber traffic, Aβ rubbing, descending inhibition and attention, and watch the T cell's verdict flip from silence to aching. First pain, second pain, and every pill in the medicine cabinet, explained by one circuit."
+ },
+ "objectives": {
+  "en": [
+   "Trace nociceptive input from C and Aδ fibers to the dorsal horn gate.",
+   "Explain how Aβ input and descending control close the gate.",
+   "Predict how attention, TENS and opioids change perceived pain."
+  ]
+ },
+ "params": [
+  {
+   "id": "c-fiber-rate",
+   "label": {
+    "en": "C-fiber firing"
+   },
+   "unit": "Hz",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "default": 20,
+   "normal": [
+    5,
+    25
+   ]
+  },
+  {
+   "id": "abeta-rate",
+   "label": {
+    "en": "Aβ fiber firing"
+   },
+   "unit": "Hz",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 25,
+   "normal": [
+    10,
+    60
+   ]
+  },
+  {
+   "id": "descending-inhibition",
+   "label": {
+    "en": "Descending inhibition"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.4
+   ]
+  },
+  {
+   "id": "attention",
+   "label": {
+    "en": "Attention to pain"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.3,
+   "normal": [
+    0.1,
+    0.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "two-pains",
+   "label": {
+    "en": "First pain, second pain"
+   },
+   "narration": {
+    "en": "Step on a Lego barefoot and you feel two separate events. Myelinated Aδ fibers, conducting at 12-30 m/s, deliver the sharp, bright first pain in under a tenth of a second. Then, a lazy second later, the unmyelinated C fibers arrive at 0.5-2 m/s with the dull, aching, sickening second pain. Same injury, two axons, two clocks — watch both lines on the diagram race for the dorsal horn."
+   },
+   "duration": 6,
+   "highlight": [
+    "spinal-cord"
+   ],
+   "diagram": [
+    "adelta-fiber",
+    "c-fiber"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.5
+  },
+  {
+   "id": "dorsal-horn-gate",
+   "label": {
+    "en": "The gate in lamina II"
+   },
+   "narration": {
+    "en": "Both fiber families synapse on transmission cells — the T cells — deep in the dorsal horn. Between them and the incoming terminals sits the substantia gelatinosa, a layer of inhibitory interneurons that IS the gate. When these interneurons fire, they presynaptically inhibit the C-fiber terminal: gate closed, signal muffled. When they fall silent under a C-fiber barrage, the T cell roars: gate open. Pain is not a copy of the stimulus — it is the gate's verdict on it."
+   },
+   "duration": 6,
+   "highlight": [
+    "spinal-cord"
+   ],
+   "diagram": [
+    "gate",
+    "t-cell"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "close-the-gate",
+   "label": {
+    "en": "Rub it better"
+   },
+   "narration": {
+    "en": "Now rub the bump. Large Aβ mechanoreceptor fibers — 35-75 m/s, thickly myelinated, built for touch — pour into the same spinal segment and excite the inhibitory interneurons, slamming the gate on the C-fiber terminal. This is why you shake a slammed finger, why massage works, why a mother's rub beats a lecture. A TENS unit at 50-150 Hz is nothing more than an Aβ amplifier: electricity doing what rubbing does."
+   },
+   "duration": 6,
+   "highlight": [
+    "spinal-cord"
+   ],
+   "diagram": [
+    "abeta-fiber",
+    "gate-closes"
+   ],
+   "flow": "impulse",
+   "flowRate": 2
+  },
+  {
+   "id": "descending-brake",
+   "label": {
+    "en": "The brain's own brake"
+   },
+   "narration": {
+    "en": "The gate also has a top-down controller. Neurons in the periaqueductal gray — the gray matter wrapped around the cerebral aqueduct in the midbrain — fire down through serotonergic nuclei of the medulla to the dorsal horn. This is the descending analgesia system, the brain's own morphine line. Soldiers who ignore wounds and athletes who finish on broken bones are running this circuit on endogenous opioids — stress pays the prescription."
+   },
+   "duration": 6,
+   "highlight": [
+    "midbrain",
+    "medulla-oblongata"
+   ],
+   "diagram": [
+    "pag",
+    "descending-control"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "enkephalin-lock",
+   "label": {
+    "en": "Enkephalin at the synapse"
+   },
+   "narration": {
+    "en": "At the dorsal horn, the descending fibers and the inhibitory interneurons release enkephalins and endorphins — endogenous opioids that bind μ-receptors on the C-fiber terminal and on the T cell itself. Presynaptically they choke off calcium entry, so less substance P and glutamate is released; postsynaptically they open potassium channels and hyperpolarize the T cell. Morphine and fentanyl simply borrow this key. Naloxone steals it back — and the pain returns in a heartbeat."
+   },
+   "duration": 6,
+   "highlight": [
+    "spinal-cord"
+   ],
+   "diagram": [
+    "enkephalin",
+    "t-cell"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "pain-becomes-perception",
+   "label": {
+    "en": "Where pain becomes conscious"
+   },
+   "narration": {
+    "en": "If the T cell fires past threshold, the signal climbs the spinothalamic tract to the ventral posterolateral nucleus of the thalamus, then fans out to the primary somatosensory cortex — where and how much — and to the limbic system and cingulate cortex — how much it matters. Attention is not a footnote here: monitor the pain and cortical amplification turns up the volume; distract yourself and it fades. That is why dentists chat, and why the same wound hurts more at 2 a.m. in a silent house."
+   },
+   "duration": 6,
+   "highlight": [
+    "thalamus",
+    "somatosensory-cortex",
+    "limbic-system"
+   ],
+   "diagram": [
+    "pain-perception"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "clinical-lever",
+   "label": {
+    "en": "Working the levers"
+   },
+   "narration": {
+    "en": "Put the circuit together and chronic pain is often a gate stuck open: sensitized C fibers, weak descending inhibition, attention amplifying everything. The levers follow the anatomy — rub, move, vibrate, TENS (Aβ input), distraction, sleep and cognitive therapy (attention), opioids, serotonin-norepinephrine drugs and placebos (descending control). The gate theory's lesson: pain is modulated, not just transmitted. Saying it is in your head is physiologically true and medically useless."
+   },
+   "duration": 6,
+   "highlight": [
+    "spinal-cord"
+   ],
+   "diagram": [
+    "gate",
+    "gate-closes"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "gate-balance",
+   "expr": {
+    "en": "B = (C + 8·Att) − (0.5·Aβ + 10·D)"
+   },
+   "note": {
+    "en": "A working model of Melzack and Wall's gate: C-fiber traffic and attention push the gate open; Aβ touch input and descending inhibition push it closed. Positive B means the gate is open and the T cell is free to fire."
+   },
+   "vars": [
+    {
+     "k": "B",
+     "v": {
+      "en": "gate balance (positive = open)"
+     }
+    },
+    {
+     "k": "C",
+     "v": {
+      "en": "C-fiber firing rate (Hz)"
+     }
+    },
+    {
+     "k": "Aβ",
+     "v": {
+      "en": "Aβ touch fiber firing rate (Hz)"
+     }
+    },
+    {
+     "k": "D",
+     "v": {
+      "en": "descending inhibition multiplier"
+     }
+    },
+    {
+     "k": "Att",
+     "v": {
+      "en": "attention multiplier (0-1)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "B",
+    "inputs": {
+     "C": "@c-fiber-rate",
+     "Ab": "@abeta-rate",
+     "D": "@descending-inhibition",
+     "Att": "@attention"
+    },
+    "expr": "C + 8*Att - 0.5*Ab - 10*D",
+    "unit": "gate units",
+    "normal": [
+     -8,
+     5
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "t-cell-firing",
+   "expr": {
+    "en": "F_T = 1.2 × max(0, B)"
+   },
+   "note": {
+    "en": "The T cell converts the gate balance into a firing rate: below zero the gate is shut and the cell is silent; above zero each gate unit is roughly one spike per second. Sustained firing above ~8 Hz is what the thalamus reads as pain."
+   },
+   "vars": [
+    {
+     "k": "F_T",
+     "v": {
+      "en": "T-cell firing rate (Hz)"
+     }
+    },
+    {
+     "k": "B",
+     "v": {
+      "en": "gate balance from the gate equation"
+     }
+    }
+   ],
+   "calc": {
+    "result": "F_T",
+    "inputs": {
+     "C": "@c-fiber-rate",
+     "Ab": "@abeta-rate",
+     "D": "@descending-inhibition",
+     "Att": "@attention"
+    },
+    "expr": "1.2 * max(0, C + 8*Att - 0.5*Ab - 10*D)",
+    "unit": "Hz",
+    "normal": [
+     0,
+     4
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "conduction-velocity",
+   "expr": {
+    "en": "v \\approx 6 \\times d"
+   },
+   "note": {
+    "en": "Hursh's rule: myelinated axons conduct at about six times their diameter in micrometres. An Aβ fiber at 12 µm runs at ~70 m/s; a 2 µm Aδ at ~12-30 m/s. Unmyelinated C fibers ignore the rule and crawl at 0.5-2 m/s no matter their size Units: m/s per micrometre of myelinated fiber diameter."
+   },
+   "vars": [
+    {
+     "k": "v",
+     "v": {
+      "en": "conduction velocity (m/s)"
+     }
+    },
+    {
+     "k": "d",
+     "v": {
+      "en": "axon diameter (µm)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arrival-lag",
+   "expr": {
+    "en": "Δt = L × (1÷v_C − 1÷v_δ)"
+   },
+   "note": {
+    "en": "The gap between first and second pain is pure arithmetic: over a one-metre limb, the Aδ signal at 20 m/s arrives in 50 ms while the C signal at 1.2 m/s needs ~830 ms. The nearly one-second delay you feel is the diameter difference made audible."
+   },
+   "vars": [
+    {
+     "k": "Δt",
+     "v": {
+      "en": "arrival lag between first and second pain (ms)"
+     }
+    },
+    {
+     "k": "L",
+     "v": {
+      "en": "path length from foot to spinal cord (m)"
+     }
+    },
+    {
+     "k": "v_C",
+     "v": {
+      "en": "C-fiber velocity (~0.5-2 m/s)"
+     }
+    },
+    {
+     "k": "v_δ",
+     "v": {
+      "en": "Aδ fiber velocity (~12-30 m/s)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "lag",
+    "inputs": {
+     "L": 1,
+     "vC": 1.2,
+     "Vd": 20
+    },
+    "expr": "1000 * L * (1 / vC - 1 / Vd)",
+    "unit": "ms",
+    "normal": [
+     400,
+     1100
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "stevens-power-law",
+   "expr": {
+    "en": "\\psi = k \\times \\varphi^{n}\\ (n \\leq 3.5)"
+   },
+   "note": {
+    "en": "Stevens' power law maps stimulus to sensation. Most senses compress (brightness n ≈ 0.33), but pain magnifies: electric shock pain grows with an exponent near 3.5, and heat pain near 1.0-1.8. Pain is the sense built to exaggerate — doubling the insult can more than double the hurt."
+   },
+   "vars": [
+    {
+     "k": "ψ",
+     "v": {
+      "en": "perceived pain magnitude"
+     }
+    },
+    {
+     "k": "k",
+     "v": {
+      "en": "scale constant"
+     }
+    },
+    {
+     "k": "φ",
+     "v": {
+      "en": "stimulus intensity (C-fiber Hz as proxy)"
+     }
+    },
+    {
+     "k": "n",
+     "v": {
+      "en": "exponent (0.6 warmth, 3.5 shock)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "psi",
+    "inputs": {
+     "C": "@c-fiber-rate"
+    },
+    "expr": "pow(C, 0.85)",
+    "unit": "× threshold",
+    "digits": 1
+   }
+  },
+  {
+   "id": "windup-gain",
+   "expr": {
+    "en": "G_w = 1 + C ÷ 40"
+   },
+   "note": {
+    "en": "Repetitive C-fiber firing at 2 Hz and above drives NMDA-dependent windup: the dorsal horn neuron's response grows with each successive stimulus. A 20 Hz barrage roughly gains half again in amplitude — one mechanism behind central sensitization and chronic pain."
+   },
+   "vars": [
+    {
+     "k": "G_w",
+     "v": {
+      "en": "windup gain multiplier"
+     }
+    },
+    {
+     "k": "C",
+     "v": {
+      "en": "repetitive C-fiber firing rate (Hz)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Gw",
+    "inputs": {
+     "C": "@c-fiber-rate"
+    },
+    "expr": "1 + C / 40",
+    "unit": "×",
+    "normal": [
+     1,
+     1.6
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "abeta-share",
+   "expr": {
+    "en": "R = Aβ ÷ (Aβ + C)"
+   },
+   "note": {
+    "en": "The touch share of the dorsal horn's input mix. Above ~0.5 the segment is touch-dominant and the gate leans closed — the mathematical version of rubbing it better. Below 0.5 nociception owns the neighborhood."
+   },
+   "vars": [
+    {
+     "k": "R",
+     "v": {
+      "en": "Aβ fraction of afferent input"
+     }
+    },
+    {
+     "k": "Aβ",
+     "v": {
+      "en": "touch fiber firing (Hz)"
+     }
+    },
+    {
+     "k": "C",
+     "v": {
+      "en": "C-fiber firing (Hz)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "R",
+    "inputs": {
+     "Ab": "@abeta-rate",
+     "C": "@c-fiber-rate"
+    },
+    "expr": "Ab / (Ab + C)",
+    "unit": "fraction",
+    "normal": [
+     0.4,
+     0.9
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "gate-close-need",
+   "expr": {
+    "en": "A\\beta_{\\text{needed}} = 2 \\times (C + 8\\,A_{tt} - 10\\,D)"
+   },
+   "note": {
+    "en": "How much Aβ firing it takes to shut the gate against the current C-fiber traffic: twice the unopposed nociceptive drive, after credit for attention and descending inhibition. This is the dosing logic of a TENS unit — enough touch to close the gate, not so much that sensation is drowned."
+   },
+   "vars": [
+    {
+     "k": "Aβ_needed",
+     "v": {
+      "en": "Aβ rate required to close the gate (Hz)"
+     }
+    },
+    {
+     "k": "C",
+     "v": {
+      "en": "C-fiber firing (Hz)"
+     }
+    },
+    {
+     "k": "Att",
+     "v": {
+      "en": "attention multiplier"
+     }
+    },
+    {
+     "k": "D",
+     "v": {
+      "en": "descending inhibition multiplier"
+     }
+    }
+   ],
+   "calc": {
+    "result": "AbNeed",
+    "inputs": {
+     "C": "@c-fiber-rate",
+     "Ab": "@abeta-rate",
+     "D": "@descending-inhibition",
+     "Att": "@attention"
+    },
+    "expr": "max(0, 2 * (C + 8*Att - 10*D))",
+    "unit": "Hz",
+    "digits": 0
+   }
+  },
+  {
+   "id": "analgesia-efficacy",
+   "expr": {
+    "en": "E = E_{\\max} \\times \\frac{D}{D + ED_{50}}"
+   },
+   "note": {
+    "en": "The Hill equation of the descending system: analgesic effect saturates as descending drive climbs. With ED50 at half-maximal drive, doubling the drive no longer doubles the relief — the curve flattens, exactly like the dose-response of morphine on the PAG."
+   },
+   "vars": [
+    {
+     "k": "E",
+     "v": {
+      "en": "analgesic effect (% of maximum)"
+     }
+    },
+    {
+     "k": "E_max",
+     "v": {
+      "en": "maximum achievable analgesia (100%)"
+     }
+    },
+    {
+     "k": "D",
+     "v": {
+      "en": "descending drive (relative units)"
+     }
+    },
+    {
+     "k": "ED₅₀",
+     "v": {
+      "en": "drive giving half-maximal effect (~0.5 here)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "E",
+    "inputs": {
+     "D": "@descending-inhibition"
+    },
+    "expr": "100 * D / (D + 0.5)",
+    "unit": "%",
+    "normal": [
+     60,
+     100
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "perceived-pain",
+   "expr": {
+    "en": "P = F_T × (1 + 1.2·Att)"
+   },
+   "note": {
+    "en": "What reaches consciousness is the gate's output multiplied by cortical attention: at full attention the perceived volume nearly doubles. This is the physiological basis of distraction therapy, and of why pain ratings track anxiety almost as faithfully as tissue damage."
+   },
+   "vars": [
+    {
+     "k": "P",
+     "v": {
+      "en": "perceived pain (arbitrary units)"
+     }
+    },
+    {
+     "k": "F_T",
+     "v": {
+      "en": "T-cell firing rate (Hz)"
+     }
+    },
+    {
+     "k": "Att",
+     "v": {
+      "en": "attention multiplier (0-1)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "P",
+    "inputs": {
+     "C": "@c-fiber-rate",
+     "Ab": "@abeta-rate",
+     "D": "@descending-inhibition",
+     "Att": "@attention"
+    },
+    "expr": "1.2 * max(0, C + 8*Att - 0.5*Ab - 10*D) * (1 + 1.2*Att)",
+    "unit": "pain units",
+    "normal": [
+     0,
+     6
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "diameter-ladder",
+   "expr": {
+    "en": "d_{A\\beta} \\approx 35\\text{--}75 > d_{A\\delta} \\approx 12\\text{--}30 > d_{C} \\approx 0.5\\text{--}2"
+   },
+   "note": {
+    "en": "The diameter-speed ladder of cutaneous nerve: thick and myelinated touch fibers report in tens of milliseconds, thin Aδ delivers sharp warning in ~100 ms, and slim unmyelinated C fibers bring the slow ache a full second later. Every first-and-second-pain experiment is this ladder in action Units: fiber diameters in micrometres; the C-fiber band is its conduction velocity in m/s."
+   },
+   "vars": [
+    {
+     "k": "Aβ",
+     "v": {
+      "en": "touch fiber velocity (35-75 m/s)"
+     }
+    },
+    {
+     "k": "Aδ",
+     "v": {
+      "en": "fast pain fiber velocity (12-30 m/s)"
+     }
+    },
+    {
+     "k": "C",
+     "v": {
+      "en": "slow pain fiber velocity (0.5-2 m/s)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "rub-the-bump",
+   "label": {
+    "en": "Rub the bump — Aβ flood"
+   },
+   "values": {
+    "c-fiber-rate": 25,
+    "abeta-rate": 100,
+    "descending-inhibition": 1,
+    "attention": 0.15
+   },
+   "question": {
+    "en": "You smack your elbow on a doorframe and immediately grab and rub it hard. What does the dorsal horn experience?"
+   },
+   "options": {
+    "en": [
+     "A touch-dominant segment: Aβ input closes the gate and the ache fades within seconds",
+     "Rubbing adds C-fiber traffic and the pain doubles",
+     "Nothing changes — the gate ignores mechanoreceptor input",
+     "The C fibers convert into Aβ fibers"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Rubbing fires thick myelinated Aβ fibers into the same segment, exciting the inhibitory interneurons of the substantia gelatinosa. Their presynaptic inhibition chokes the C-fiber terminal — gate balance plunges below zero and the T cell goes quiet. Melzack and Wall's 1965 prediction, confirmed every time you shake a stubbed toe."
+   },
+   "structure": "spinal-cord"
+  },
+  {
+   "id": "tens-unit",
+   "label": {
+    "en": "TENS on a sore knee"
+   },
+   "values": {
+    "c-fiber-rate": 30,
+    "abeta-rate": 80,
+    "descending-inhibition": 1.2,
+    "attention": 0.3
+   },
+   "question": {
+    "en": "A physio straps an 80 Hz TENS unit over your sore knee and turns it on. Within minutes the ache is…"
+   },
+   "options": {
+    "en": [
+     "Markedly quieter — high-frequency Aβ stimulation closes the segmental gate",
+     "Unchanged, because electricity cannot reach the spinal cord",
+     "Worse — TENS excites C fibers directly",
+     "Gone permanently after one session"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Conventional high-frequency TENS rides large-diameter Aβ afferents into lamina II, closing the gate on nociceptive traffic for as long as the current runs — segmental analgesia, no receptors, no drugs. Low-frequency TENS additionally recruits the descending opioid system, which is why naloxone can reverse part of its effect."
+   },
+   "structure": "spinal-cord"
+  },
+  {
+   "id": "night-anxiety",
+   "label": {
+    "en": "2 a.m. — silent house, anxious mind"
+   },
+   "values": {
+    "c-fiber-rate": 15,
+    "abeta-rate": 5,
+    "descending-inhibition": 0.3,
+    "attention": 0.9
+   },
+   "question": {
+    "en": "The same minor back irritation that you ignored all day now feels overwhelming. What changed in the model?"
+   },
+   "options": {
+    "en": [
+     "Attention maxed and descending inhibition dipped — the same C-fiber input now hits an open gate",
+     "The C fibers grew new endings overnight",
+     "Aβ fibers stop conducting at night",
+     "The gate moves to the cortex at night"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Nothing in the tissue changed; everything in the modulation did. Attention multiplies the gate's output at the cortex, and both sleep loss and anxiety damp the PAG-to-dorsal-horn brake. Chronic pain clinics exploit this: sleep, graded activity and cognitive restructuring are descending-control therapy in disguise."
+   },
+   "structure": "thalamus"
+  },
+  {
+   "id": "morphine-pag",
+   "label": {
+    "en": "IV morphine after surgery"
+   },
+   "values": {
+    "c-fiber-rate": 25,
+    "abeta-rate": 10,
+    "descending-inhibition": 2,
+    "attention": 0.4
+   },
+   "question": {
+    "en": "Post-op, the nurse gives IV morphine. The C fibers keep firing at 25 Hz. Perceived pain…"
+   },
+   "options": {
+    "en": [
+     "Falls hard — morphine unlocks the PAG-descending-enkephalin brake at the dorsal horn",
+     "Is unchanged because morphine works only in the brain",
+     "Worsens — opioids excite the T cell",
+     "Disappears because the C fibers stop firing"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Opioids act at both ends of the descending line: μ-receptors in the periaqueductal gray disinhibit the raphe output, and enkephalin receptors in the dorsal horn suppress transmitter release and hyperpolarize the T cell. The peripheral nociceptor keeps firing into a closed gate — the signal is stopped at the door, not at the source."
+   },
+   "structure": "midbrain"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "The gate of the gate-control theory physically sits where?"
+   },
+   "options": {
+    "en": [
+     "Substantia gelatinosa (lamina II) of the dorsal horn",
+     "Ventral posterolateral nucleus of the thalamus",
+     "Periaqueductal gray of the midbrain",
+     "Primary somatosensory cortex"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The gate is the inhibitory interneuron population of the substantia gelatinosa in the dorsal horn — lamina II of the spinal gray. Everything upstream (PAG, thalamus, cortex) modulates it, but the verdict on nociceptive traffic is spinal."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Which input closes the gate on C-fiber transmission?"
+   },
+   "options": {
+    "en": [
+     "Large-diameter Aβ mechanoreceptor fibers",
+     "A faster C-fiber firing rate",
+     "Substance P release from the C-fiber terminal",
+     "Slowing Aδ conduction velocity"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Aβ touch fibers excite the inhibitory interneurons that presynaptically suppress C-fiber terminals — the mechanism behind rubbing, massage, vibration and TENS. More C-fiber firing or substance P does the opposite: it opens the gate and sensitizes the T cell."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "The descending analgesia pathway begins in the periaqueductal gray and relays through the…"
+   },
+   "options": {
+    "en": [
+     "serotonergic raphe nuclei of the medulla to the dorsal horn",
+     "cerebellar vermis to the muscle spindle",
+     "hippocampus to the entorhinal cortex",
+     "sympathetic chain to the skin"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "PAG neurons activate medullary serotonin (and noradrenergic locus coeruleus) neurons that project to the dorsal horn, releasing serotonin, norepinephrine and enkephalins. Opioid analgesia, placebo analgesia and stress-induced analgesia all ride this rail — and naloxone can block all three."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Pain is a gate verdict, not a wire: Aβ closes, C opens, attention amplifies.",
+   "First pain is Aδ at 20 m/s; second pain is C at 1 m/s — the delay is anatomy.",
+   "The brain owns a morphine line: PAG to raphe to enkephalin at the dorsal horn."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "14.1",
+  "topic": "Sensory Perception — Nociception and Pain Modulation"
+ }
+}

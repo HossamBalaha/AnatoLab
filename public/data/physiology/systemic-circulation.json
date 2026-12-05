@@ -1,0 +1,566 @@
+{
+ "topic": "systemic-circulation",
+ "title": {
+  "en": "One Loop, Two Circuits"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "flow3d",
+  "diagram",
+  "lab"
+ ],
+ "diagram": "heart-flow-diagram",
+ "summary": {
+  "en": "Follow a single red blood cell through the full double circuit: body to right heart, pumped to the lungs, back to the left heart, and out to the body again. Particles ride the real 3D vessels — blue while deoxygenated, flipping red in the lungs."
+ },
+ "objectives": {
+  "en": [
+   "Trace one drop of blood through both circuits and name every chamber and valve in order.",
+   "Explain why the pressure ladder drops steepest across the arterioles.",
+   "Use the Fick principle to derive cardiac output from oxygen consumption."
+  ]
+ },
+ "params": [
+  {
+   "id": "flow-speed",
+   "label": {
+    "en": "Flow speed"
+   },
+   "unit": "×",
+   "min": 0.3,
+   "max": 2.5,
+   "step": 0.1,
+   "default": 1
+  },
+  {
+   "id": "svr",
+   "label": {
+    "en": "Vascular resistance"
+   },
+   "unit": "×",
+   "min": 0.4,
+   "max": 2.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "co",
+   "label": {
+    "en": "Cardiac output"
+   },
+   "unit": "L/min",
+   "min": 2,
+   "max": 10,
+   "step": 0.1,
+   "default": 5,
+   "normal": [
+    4,
+    8
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "body-return",
+   "label": {
+    "en": "Body → veins"
+   },
+   "narration": {
+    "en": "Our cell just dropped its oxygen in a calf muscle capillary. Venous valves and the muscle pump squeeze it centrally: leg veins → femoral → IVC, arm veins → cephalic/subclavian → SVC. Pressure here is nearly zero — the return system runs on volume, not pressure. Watch the blue particles converge on the right atrium."
+   },
+   "duration": 6,
+   "highlight": [
+    "inferior-vena-cava",
+    "superior-vena-cava",
+    "great-saphenous-vein",
+    "femoral-vein"
+   ],
+   "diagram": [
+    "body",
+    "svc-in"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 1
+  },
+  {
+   "id": "ra-fill",
+   "label": {
+    "en": "Right atrium"
+   },
+   "narration": {
+    "en": "The right atrium is the low-pressure receiving lobby. It fills passively, then gives a final 20% ‘a-kick’ contraction just before the ventricle takes over. Its wall is thin — it never needs to generate pressure, only to pass blood downhill into the right ventricle."
+   },
+   "duration": 4,
+   "highlight": [
+    "right-atrium"
+   ],
+   "diagram": [
+    "ra"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 1
+  },
+  {
+   "id": "rv-pump",
+   "label": {
+    "en": "Right ventricle → lungs"
+   },
+   "narration": {
+    "en": "The right ventricle squeezes blood through the pulmonary valve into the pulmonary trunk — the only artery in the body carrying deoxygenated blood. This circuit is short and low-resistance, so the RV wall is a third as thick as the left. It is a flow pump, not a pressure pump."
+   },
+   "duration": 5,
+   "highlight": [
+    "right-ventricle",
+    "pulmonary-valve",
+    "pulmonary-trunk"
+   ],
+   "diagram": [
+    "rv",
+    "pa-out"
+   ],
+   "flow": "pulmonary",
+   "flowRate": 1
+  },
+  {
+   "id": "lungs-gas",
+   "label": {
+    "en": "Alveolar gas exchange"
+   },
+   "narration": {
+    "en": "At the alveolar capillary sheet — barely a micrometre thick — the cell unloads CO2 and grabs O2 down their partial-pressure gradients. Total transit time is ~0.75 s across ~3 alveoli. The particle turns red here: this is the only place in the loop where venous blood becomes arterial."
+   },
+   "duration": 5,
+   "highlight": [
+    "lungs"
+   ],
+   "diagram": [
+    "lungs-gas"
+   ],
+   "flow": "pulmonary",
+   "flowRate": 0.8
+  },
+  {
+   "id": "la-fill",
+   "label": {
+    "en": "Left atrium"
+   },
+   "narration": {
+    "en": "Four pulmonary veins deliver the freshly oxygenated blood to the left atrium — the only veins in the body carrying red blood. The left atrium tops up the left ventricle, and its contraction contributes the last fine-tuning of preload."
+   },
+   "duration": 4,
+   "highlight": [
+    "left-atrium"
+   ],
+   "diagram": [
+    "pv-in",
+    "la"
+   ],
+   "flow": "pulmonary",
+   "flowRate": 0.8
+  },
+  {
+   "id": "lv-pump",
+   "label": {
+    "en": "Left ventricle → aorta"
+   },
+   "narration": {
+    "en": "The left ventricle is the pressure engine. Its helical myocardium wrings ~70 mL out per beat against the whole systemic vascular resistance, opening the aortic valve. Everything downstream — coronaries included — is fed by this stroke. This is where the pulse you palpate is born."
+   },
+   "duration": 5,
+   "highlight": [
+    "left-ventricle",
+    "aortic-valve",
+    "aorta"
+   ],
+   "diagram": [
+    "lv",
+    "aorta-out"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.2
+  },
+  {
+   "id": "body-delivery",
+   "label": {
+    "en": "Body delivery"
+   },
+   "narration": {
+    "en": "The aorta branches: carotids to brain, subclavians to arms, renal arteries to kidneys, femorals to legs. Arterioles — the resistance taps — decide where the flow goes. The cell will pick a bed, trade its oxygen, and the loop starts again. Both circuits beat as ONE muscle — the right pumps exactly what the left returns, beat for beat."
+   },
+   "duration": 6,
+   "highlight": [
+    "aorta",
+    "common-carotid-artery",
+    "femoral-artery",
+    "radial-artery"
+   ],
+   "diagram": [
+    "body"
+   ],
+   "flow": "systemic",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "cardiac-output",
+   "expr": {
+    "en": "CO = HR \\times SV"
+   },
+   "note": {
+    "en": "≈ 5 L/min at rest. Both circuits carry the same CO — the outputs match, beat for beat."
+   },
+   "vars": [
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "HR",
+     "v": {
+      "en": "heart rate (~72/min at rest)"
+     }
+    },
+    {
+     "k": "SV",
+     "v": {
+      "en": "stroke volume (~70 mL)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stroke-volume",
+   "expr": {
+    "en": "SV = EDV − ESV"
+   },
+   "note": {
+    "en": "~70 mL per ventricle per beat — the filling minus the leftover."
+   },
+   "vars": [
+    {
+     "k": "SV",
+     "v": {
+      "en": "stroke volume"
+     }
+    },
+    {
+     "k": "EDV",
+     "v": {
+      "en": "end-diastolic volume — filled size (~120 mL)"
+     }
+    },
+    {
+     "k": "ESV",
+     "v": {
+      "en": "end-systolic volume — after ejection (~50 mL)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mean-arterial-pressure",
+   "expr": {
+    "en": "MAP \\approx DBP + \\frac{SBP - DBP}{3}"
+   },
+   "note": {
+    "en": "≈ 93 mmHg at 120/80 — the nearly steady pressure the organs actually see."
+   },
+   "vars": [
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure (~93 mmHg)"
+     }
+    },
+    {
+     "k": "SBP",
+     "v": {
+      "en": "systolic blood pressure (120 mmHg)"
+     }
+    },
+    {
+     "k": "DBP",
+     "v": {
+      "en": "diastolic blood pressure (80 mmHg)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pulse-pressure",
+   "expr": {
+    "en": "PP = SBP − DBP"
+   },
+   "note": {
+    "en": "≈ 40 mmHg at rest — the pulse wave the aorta launches with every beat."
+   },
+   "vars": [
+    {
+     "k": "PP",
+     "v": {
+      "en": "pulse pressure (~40 mmHg)"
+     }
+    },
+    {
+     "k": "SBP",
+     "v": {
+      "en": "systolic pressure"
+     }
+    },
+    {
+     "k": "DBP",
+     "v": {
+      "en": "diastolic pressure"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fick",
+   "expr": {
+    "en": "VO_2 = CO \\times (C_{aO_2} - C_{vO_2})"
+   },
+   "note": {
+    "en": "The Fick principle: cardiac output measured from oxygen uptake (~250 mL/min at rest)."
+   },
+   "vars": [
+    {
+     "k": "VO_2",
+     "v": {
+      "en": "oxygen consumption (~250 mL/min at rest)"
+     }
+    },
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output"
+     }
+    },
+    {
+     "k": "C_aO_2",
+     "v": {
+      "en": "arterial O2 content (~20 mL/dL)"
+     }
+    },
+    {
+     "k": "C_vO_2",
+     "v": {
+      "en": "mixed venous O2 content (~15 mL/dL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VO2",
+    "inputs": {
+     "CO": "@co",
+     "Ca": 20,
+     "Cv": 15
+    },
+    "expr": "CO * 10 * (Ca - Cv)",
+    "unit": "mL O₂/min",
+    "normal": [
+     200,
+     300
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "reynolds",
+   "expr": {
+    "en": "Re = \\frac{\\rho\\,v\\,D}{\\eta}"
+   },
+   "note": {
+    "en": "Flow turns turbulent when inertial forces beat viscous ones (Re > ~2000 in a tube). The narrowed valve of aortic stenosis raises velocity, pushes Re over the edge — and the turbulence IS the murmur your stethoscope hears."
+   },
+   "vars": [
+    {
+     "k": "Re",
+     "v": {
+      "en": "Reynolds number (dimensionless)"
+     }
+    },
+    {
+     "k": "ρ",
+     "v": {
+      "en": "blood density ~1060 kg/m³"
+     }
+    },
+    {
+     "k": "v",
+     "v": {
+      "en": "flow velocity (m/s)"
+     }
+    },
+    {
+     "k": "D",
+     "v": {
+      "en": "vessel diameter"
+     }
+    },
+    {
+     "k": "η",
+     "v": {
+      "en": "blood viscosity"
+     }
+    }
+   ]
+  },
+  {
+   "id": "transit-time",
+   "expr": {
+    "en": "t_{cap} = \\frac{V_{cap}}{Q_{cap}} \\approx 1{-}3\\,s"
+   },
+   "note": {
+    "en": "Blood spends only a second or two in a capillary — enough time for O2 and CO2 to equilibrate (exchange finishes in ~0.25 s), which is why the lungs can tolerate a 0.75 s transit with margin to spare."
+   },
+   "vars": [
+    {
+     "k": "t_cap",
+     "v": {
+      "en": "capillary transit time"
+     }
+    },
+    {
+     "k": "V_cap",
+     "v": {
+      "en": "capillary volume"
+     }
+    },
+    {
+     "k": "Q_cap",
+     "v": {
+      "en": "capillary flow"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "high-svr",
+   "label": {
+    "en": "Atherosclerosis — SVR 2.2×"
+   },
+   "values": {
+    "svr": 2.2,
+    "co": 5,
+    "flow-speed": 1
+   },
+   "question": {
+    "en": "With resistance vessels narrowed, the pressure ladder's biggest change appears where?"
+   },
+   "options": {
+    "en": [
+     "The drop across the arterioles deepens — capillary pressure is protected",
+     "Capillary pressure rises to aortic levels",
+     "Venous pressure climbs above the atrium",
+     "Nothing moves"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Arterioles are the throttle of the circuit. More tone means a deeper pre-capillary drop, which shields the thin capillary walls from high pressure while arterial pressure rises."
+   },
+   "structure": "aorta"
+  },
+  {
+   "id": "high-output",
+   "label": {
+    "en": "Exercise — CO 9 L/min"
+   },
+   "values": {
+    "svr": 0.75,
+    "co": 9,
+    "flow-speed": 1.8
+   },
+   "question": {
+    "en": "Cardiac output nearly doubles with only mild dilation. Aortic pressure…"
+   },
+   "options": {
+    "en": [
+     "Rises modestly — muscle beds dilate to absorb the extra flow",
+     "Falls to zero",
+     "Doubles exactly",
+     "Is unmeasurable"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The extra flow mostly disappears into wide-open muscle capillary beds (SVR down), so aortic pressure rises only slightly — but flow velocity and tissue perfusion surge."
+   },
+   "structure": "aorta"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Oxygen is carried to the tissues mostly…"
+   },
+   "options": {
+    "en": [
+     "Dissolved free in plasma",
+     "Bound to hemoglobin",
+     "Inside platelets",
+     "As bicarbonate"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "About 98% of transported oxygen rides on hemoglobin; the dissolved fraction is what the partial pressure measures."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Fluid leaves the capillary at the arteriolar end and returns at the venular end because…"
+   },
+   "options": {
+    "en": [
+     "Hydrostatic pressure dominates at the start, plasma proteins pull it back at the end",
+     "The capillary pumps it",
+     "Gravity reverses inside the capillary",
+     "Cells drink the fluid"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Net filtration pressure (hydrostatic minus colloid osmotic) flips along the capillary: outward early, inward late. The lymphatics mop up the ~10% that never returns."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Which three arteries branch off the aortic arch?"
+   },
+   "options": {
+    "en": [
+     "Carotids and vertebrals",
+     "Brachiocephalic, left common carotid, left subclavian",
+     "Coronaries only",
+     "Celiac, mesenteric, renal"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Arch order: brachiocephalic trunk (right arm + head), left common carotid, left subclavian. The coronary arteries leave just above the aortic valve."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "One loop, two circuits in series: the right heart feeds the lungs, the left feeds everything else.",
+   "Arterioles hold the keys — a handful of micrometres of smooth muscle sets both flow and pressure.",
+   "Capillaries are built for exchange, not pressure: slow, thin, and enormous in total surface."
+  ]
+ }
+}

@@ -1,0 +1,912 @@
+{
+ "topic": "exercise-integration",
+ "title": {
+  "en": "Exercise Integration — Every System at Full Throttle"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "heart-flow-diagram",
+ "summary": {
+  "en": "The hardest thing a body does is steady work: within seconds of the first stride, vagal brakes lift, the muscle pump doubles venous return, and cardiac output climbs five-fold along Fick's line while systolic pressure rises only modestly. Run the bench from anticipatory tachycardia through steady state to VO2max — HRmax, Karvonen zones, a-v widening, lactate threshold, sweat versus muscle for every liter of blood — and price the oxygen debt left at the end."
+ },
+ "objectives": {
+  "en": [
+   "Sequence the anticipatory, steady-state and maximal responses of HR, CO and MAP.",
+   "Apply Fick and the Karvonen formula to VO2max and training zones.",
+   "Explain thermal competition, cardiac drift and EPOC as limits of sustained work."
+  ]
+ },
+ "params": [
+  {
+   "id": "age",
+   "label": {
+    "en": "Age"
+   },
+   "unit": "years",
+   "min": 15,
+   "max": 85,
+   "step": 1,
+   "default": 25,
+   "normal": [
+    18,
+    70
+   ]
+  },
+  {
+   "id": "intensity",
+   "label": {
+    "en": "Exercise intensity"
+   },
+   "unit": "%VO2max",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 60,
+   "normal": [
+    40,
+    80
+   ]
+  },
+  {
+   "id": "stroke-volume",
+   "label": {
+    "en": "Stroke volume"
+   },
+   "unit": "mL",
+   "min": 40,
+   "max": 160,
+   "step": 5,
+   "default": 75,
+   "normal": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "fitness",
+   "label": {
+    "en": "Aerobic fitness (VO2max)"
+   },
+   "unit": "mL/kg/min",
+   "min": 15,
+   "max": 75,
+   "step": 1,
+   "default": 42,
+   "normal": [
+    35,
+    50
+   ]
+  },
+  {
+   "id": "venous-return",
+   "label": {
+    "en": "Muscle pump return"
+   },
+   "unit": "×",
+   "min": 1,
+   "max": 2.5,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "sweat-rate",
+   "label": {
+    "en": "Sweat rate"
+   },
+   "unit": "L/h",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 0.5,
+   "normal": [
+    0.3,
+    1.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "anticipatory",
+   "label": {
+    "en": "Before the first stride"
+   },
+   "narration": {
+    "en": "Standing on the start line, heart already climbing: central command from motor cortex and hypothalamus drives a sympathetic surge while the vagus withdraws — and vagal withdrawal alone lifts rate 10-20 bpm before any metabolite exists. Venoconstriction empties the splanchnic reservoir toward the chest, the bronchi dilate, the liver begins releasing glucose. The body is not reacting to exercise; it is predicting it. This anticipatory response is why a race start feels like an emergency and why a warm-up protects the untrained heart from a cold, catecholamine-spiked first minute."
+   },
+   "duration": 7,
+   "highlight": [
+    "hypothalamus",
+    "medulla-oblongata",
+    "sa-node",
+    "myocardium"
+   ],
+   "diagram": [
+    "ra",
+    "svc-in"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "steady-state",
+   "label": {
+    "en": "Steady state: the Fick climb"
+   },
+   "narration": {
+    "en": "Once the run settles, oxygen demand and delivery lock into a linear engagement: VO2 sets the cardiac output the heart must supply, CO = HR × SV. Rate climbs toward its steady value; stroke volume rises about 20-30% as the muscle pump and deep inspirations squeeze venous blood back and Starling's law stretches the ventricle to meet it. In the untrained, SV plateaus by half-maximal effort and the rest of the story is heart rate; the trained ventricle keeps filling larger. Systolic pressure climbs toward 160-180; diastolic barely moves — kilograms of dilating muscle vasculature offset the rising flow. A widened pulse pressure on a treadmill is normal; a falling systolic is not."
+   },
+   "duration": 9,
+   "highlight": [
+    "left-ventricle",
+    "capillaries",
+    "arterioles",
+    "quadriceps-femoris",
+    "femoral-vein"
+   ],
+   "diagram": [
+    "lv",
+    "body"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.4
+  },
+  {
+   "id": "fick-ceiling",
+   "label": {
+    "en": "The Fick ceiling: VO2max"
+   },
+   "narration": {
+    "en": "Aerobic capacity is one equation: VO2 = CO × (CaO2 − CvO2). Working muscle strips arterial blood from ~20 to as low as ~5 mL O2 per deciliter — the a-v difference nearly quadruples — while cardiac output quadruples too. VO2max arrives when both terms max out: extraction is near-complete in the active beds and heart rate hits its age-fixed ceiling near 220 minus age (±10-15 bpm). What training buys is stroke volume — a bigger, slower, fuller pump — and muscle capillary-mitochondrial density; the HR ceiling barely moves. Untrained CO tops out near 20 L/min; elite endurance hearts reach 35-40."
+   },
+   "duration": 8,
+   "highlight": [
+    "left-ventricle",
+    "erythrocytes",
+    "hemoglobin",
+    "capillaries"
+   ],
+   "diagram": [
+    "lv",
+    "lungs-gas"
+   ],
+   "flow": "pulmonary",
+   "flowRate": 1.2
+  },
+  {
+   "id": "fuel-and-rer",
+   "label": {
+    "en": "Fuel mix and the respiratory exchange ratio"
+   },
+   "narration": {
+    "en": "At rest on a mixed diet the respiratory exchange ratio sits near 0.8 — fat and carbohydrate burned together (fat's RER is 0.7, carbohydrate's 1.0). As intensity climbs the crossover laws bite: carbohydrate's share rises because it is the only fuel fast enough for high flux, and RER marches toward 1.0. Above the lactate threshold — roughly 55-80% of VO2max, higher with training — accumulating hydrogen ions are buffered by bicarbonate, releasing extra CO2: RER exceeds 1.0, ventilation explodes out of proportion to workload, and the run is now on a timer. Fat burns in a carbohydrate flame, and the flame is finite."
+   },
+   "duration": 8,
+   "highlight": [
+    "liver",
+    "adipose-tissue",
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "body"
+   ],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "thermal-competition",
+   "label": {
+    "en": "Sweat versus muscle: the blood budget"
+   },
+   "narration": {
+    "en": "Working muscle converts only about a quarter of its energy into force; the other 75-80% is heat, so a hard hour cooks up a 600-plus-kcal furnace. The skin asks for liters of blood to sweat it away — up to 1-2 L/hour of sweat in the heat-acclimatized — and now three demands compete: muscle, skin, and the pressure the brain insists on defending. As sweat draws down plasma volume, filling pressure falls, stroke volume drifts down, and heart rate creeps up at the same pace — cardiac drift, the signature of the dehydrating athlete. Lose 2% of body mass in water and measurable performance falls; the lab's dehydration and heat calculators price exactly this trade."
+   },
+   "duration": 9,
+   "highlight": [
+    "sweat-glands",
+    "skin",
+    "arterioles",
+    "capillaries"
+   ],
+   "diagram": [
+    "body"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.1
+  },
+  {
+   "id": "maximal-and-after",
+   "label": {
+    "en": "Maximal effort and the oxygen debt"
+   },
+   "narration": {
+    "en": "At the finish line the arithmetic closes: HRmax near 220 minus age, CO at 4-7 times rest, extraction near maximal — and then the repayment begins. EPOC, the excess post-exercise oxygen consumption, funds phosphocreatine resynthesis, lactate conversion back to glucose in the liver (the Cori cycle), glycogen and myoglobin reloading, catecholamine and temperature decay: several percent of the session's oxygen cost, paid back over minutes to hours. Fitness shows in the recovery slope — heart rate falling more than 12 bpm in the first minute is a healthy autonomic signature; a sluggish fall flags deconditioning or risk. Training zones are written from the same numbers: Karvonen's heart rate reserve puts the workouts on this bench's calculators."
+   },
+   "duration": 8,
+   "highlight": [
+    "sa-node",
+    "myocardium",
+    "left-ventricle",
+    "lungs",
+    "alveoli"
+   ],
+   "diagram": [
+    "ra",
+    "rv",
+    "la",
+    "lv"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "fick",
+   "expr": {
+    "en": "VO2 = CO × (CaO2 − CvO2)"
+   },
+   "note": {
+    "en": "Fick's principle is the master equation of exercise: oxygen used equals blood delivered times oxygen extracted. The calculator runs it at the ceiling — HRmax × SV × a maximal 14 mL/dL extraction — giving a VO2max of roughly 2-3.5 L/min in the untrained. Rearranged (CO = VO2 ÷ a-v diff) it explains why output must rise four-fold."
+   },
+   "vars": [
+    {
+     "k": "VO2",
+     "v": {
+      "en": "oxygen consumption (mL/min)"
+     }
+    },
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "CaO2 − CvO2",
+     "v": {
+      "en": "arteriovenous O2 difference (mL/dL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "vo2maxL",
+    "inputs": {
+     "HR": "220 - A",
+     "A": "@age",
+     "SV": "@stroke-volume",
+     "avo2": 14
+    },
+    "expr": "HR * SV / 1000 * avo2 * 10",
+    "unit": "mL/min",
+    "normal": [
+     1500,
+     3500
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "hrmax",
+   "expr": {
+    "en": "HR_{\\max} \\approx 220 - \\text{age}"
+   },
+   "note": {
+    "en": "The classic bedside estimate of the maximal heart rate — wildly convenient, roughly honest, scattered by 10-15 bpm between individuals. The AV node's ceiling (about 220 per minute in the young) is the hard wall; training raises stroke volume, never the ceiling Units: scatter of ±10–15 bpm around the estimate."
+   },
+   "vars": [
+    {
+     "k": "HRmax",
+     "v": {
+      "en": "maximal heart rate (bpm)"
+     }
+    },
+    {
+     "k": "age",
+     "v": {
+      "en": "age in years"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hrmax",
+    "inputs": {
+     "A": "@age"
+    },
+    "expr": "220 - A",
+    "unit": "bpm",
+    "normal": [
+     150,
+     200
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "co-model",
+   "expr": {
+    "en": "CO = HR \\times SV;\\quad HR \\approx 65 + 1.3 \\times I"
+   },
+   "note": {
+    "en": "The exercise engine: heart rate climbs almost linearly with relative intensity from about 65 at rest to near 195 at 100%, while the muscle pump (venous-return slider) augments stroke volume through Starling's law. Moderate work lands near 10-12 L/min — already double resting output I is the exercise intensity index."
+   },
+   "vars": [
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "intensity",
+     "v": {
+      "en": "workload as % of VO2max"
+     }
+    },
+    {
+     "k": "SV",
+     "v": {
+      "en": "effective stroke volume (mL), pump-augmented"
+     }
+    }
+   ],
+   "calc": {
+    "result": "co",
+    "inputs": {
+     "HR": "65 + 1.3 * I",
+     "I": "@intensity",
+     "SV": "@stroke-volume",
+     "V": "@venous-return"
+    },
+    "expr": "HR * SV * (0.8 + 0.2 * V) / 1000",
+    "unit": "L/min",
+    "normal": [
+     4,
+     25
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "av-o2-widening",
+   "expr": {
+    "en": "C_{aO_2} - C_{vO_2} \\approx 4.5 + 0.1 \\times I"
+   },
+   "note": {
+    "en": "Extraction widens from 4-5 mL/dL at rest toward 14-15 at maximum — working muscle pulls oxygen out of arterial blood until the venous return runs nearly desaturated from the active beds. Together with the four-fold output rise, that is a 15-20× rise in whole-body VO2 from couch to sprint Units: the a–v oxygen difference is in mL/dL; I is the intensity index."
+   },
+   "vars": [
+    {
+     "k": "a-v diff",
+     "v": {
+      "en": "arterial minus venous O2 content (mL/dL)"
+     }
+    },
+    {
+     "k": "intensity",
+     "v": {
+      "en": "% of VO2max"
+     }
+    }
+   ],
+   "calc": {
+    "result": "avDiff",
+    "inputs": {
+     "I": "@intensity"
+    },
+    "expr": "4.5 + 0.1 * I",
+    "unit": "mL/dL",
+    "normal": [
+     4,
+     15
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "cardiac-reserve",
+   "expr": {
+    "en": "\\text{reserve} = CO_{\\max} - CO_{\\text{rest}} \\approx 4\\text{--}5 \\times CO_{\\text{rest}}"
+   },
+   "note": {
+    "en": "The heart keeps ~15 L/min in the bank. The reserve calculator prices it from your sliders: same HRmax, but a trained stroke volume of 120 mL nearly doubles the ceiling — the entire central adaptation of endurance training in one subtraction."
+   },
+   "vars": [
+    {
+     "k": "COmax",
+     "v": {
+      "en": "maximal cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "COrest",
+     "v": {
+      "en": "resting cardiac output (~5 L/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "reserve",
+    "inputs": {
+     "COMAX": "(220 - A) * SV / 1000",
+     "A": "@age",
+     "SV": "@stroke-volume",
+     "COREST": 5
+    },
+    "expr": "COMAX - COREST",
+    "unit": "L/min",
+    "normal": [
+     8,
+     20
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "karvonen",
+   "expr": {
+    "en": "THR = (HRmax − HRrest) × intensity + HRrest"
+   },
+   "note": {
+    "en": "Karvonen's heart rate reserve: training zones defined against the distance from resting rate to maximal, not from zero — a 60% reserve workout for a 25-year-old with a 62 bpm resting rate lands near 142 bpm. The formula behind every fitness-bike display ever made."
+   },
+   "vars": [
+    {
+     "k": "THR",
+     "v": {
+      "en": "target heart rate (bpm)"
+     }
+    },
+    {
+     "k": "HRrest",
+     "v": {
+      "en": "resting heart rate (bpm)"
+     }
+    },
+    {
+     "k": "intensity",
+     "v": {
+      "en": "training intensity as a fraction (0-1)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "target",
+    "inputs": {
+     "HRmax": "220 - A",
+     "A": "@age",
+     "HRrest": 62,
+     "P": "I / 100",
+     "I": "@intensity"
+    },
+    "expr": "(HRmax - HRrest) * P + HRrest",
+    "unit": "bpm",
+    "normal": [
+     60,
+     190
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "vo2max-estimate",
+   "expr": {
+    "en": "VO_{2\\max} \\approx 15.3 \\times \\frac{HR_{\\max}}{HR_{\\text{rest}}}"
+   },
+   "note": {
+    "en": "A bedside fitness estimate from nothing but two heart rates: the ratio of maximal to resting rate predicts aerobic index within the honesty limits of a submaximal shortcut (rest 62, max 195 → about 48 mL/kg/min). Real VO2max needs a metabolic cart; this gets you the neighborhood."
+   },
+   "vars": [
+    {
+     "k": "VO2max",
+     "v": {
+      "en": "maximal oxygen uptake per kg (mL/kg/min)"
+     }
+    },
+    {
+     "k": "15.3",
+     "v": {
+      "en": "empirical constant of the Uth-Sørensen estimate"
+     }
+    }
+   ],
+   "calc": {
+    "result": "vo2maxEst",
+    "inputs": {
+     "HRmax": "220 - A",
+     "A": "@age",
+     "HRrest": 62
+    },
+    "expr": "15.3 * HRmax / HRrest",
+    "unit": "mL/kg/min",
+    "normal": [
+     30,
+     60
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "lactate-threshold",
+   "expr": {
+    "en": "LT \\approx \\left( 0.55 + 0.007 \\times (F - 35) \\right) \\times VO_{2\\max}"
+   },
+   "note": {
+    "en": "The sustainable-work ceiling: untrained runners cross their lactate threshold near 55-60% of VO2max; elites push it to 75-85%. Threshold is what a marathon is run at — which is why performance tracks LT at least as closely as VO2max itself, and why tempo runs train exactly this variable F is the fitness index."
+   },
+   "vars": [
+    {
+     "k": "LT",
+     "v": {
+      "en": "lactate threshold as fraction of VO2max"
+     }
+    },
+    {
+     "k": "fitness",
+     "v": {
+      "en": "VO2max (mL/kg/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "lt",
+    "inputs": {
+     "F": "@fitness"
+    },
+    "expr": "0.55 + 0.007 * (F - 35)",
+    "unit": "fraction",
+    "normal": [
+     0.55,
+     0.8
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "systolic-response",
+   "expr": {
+    "en": "exercise SBP ≈ 110 + 0.7 × intensity"
+   },
+   "note": {
+    "en": "Systolic pressure climbs with workload toward 160-180 at maximum while diastolic holds flat or dips — muscle bed vasodilation halves resistance as output triples. A systolic that fails to rise, or falls, during increasing work is a red flag for obstruction or ischemia; a rise past 200-220 is abnormal hypertension of effort."
+   },
+   "vars": [
+    {
+     "k": "SBP",
+     "v": {
+      "en": "systolic blood pressure (mmHg)"
+     }
+    },
+    {
+     "k": "intensity",
+     "v": {
+      "en": "% of VO2max"
+     }
+    }
+   ],
+   "calc": {
+    "result": "sbp",
+    "inputs": {
+     "I": "@intensity"
+    },
+    "expr": "110 + 0.7 * I",
+    "unit": "mmHg",
+    "normal": [
+     100,
+     180
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "dehydration-model",
+   "expr": {
+    "en": "\\% m_{\\text{loss}} = \\frac{R_{\\text{sweat}} \\times t}{m} \\times 100"
+   },
+   "note": {
+    "en": "Sweat pricing: at 0.8 L/h over a 90-minute session a 70-kg athlete loses over 1.5% of body mass — the edge of the performance cliff. Each liter of sweat is plasma volume the heart no longer receives; the calculator converts liters into the percentage the trainer shouts about Units: sweat rate in L/h and time in hours against a 70 kg reference mass."
+   },
+   "vars": [
+    {
+     "k": "sweat rate",
+     "v": {
+      "en": "liters of sweat per hour (L/h)"
+     }
+    },
+    {
+     "k": "body-mass loss",
+     "v": {
+      "en": "dehydration as % of body mass"
+     }
+    }
+   ],
+   "calc": {
+    "result": "dehydration",
+    "inputs": {
+     "R": "@sweat-rate",
+     "T": 1.5
+    },
+    "expr": "R * T / 70 * 100",
+    "unit": "% mass",
+    "normal": [
+     0,
+     1.5
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "heat-load",
+   "expr": {
+    "en": "H \\approx 0.78 \\times M"
+   },
+   "note": {
+    "en": "Muscle is a 20-25% efficient engine: at 60% intensity the metabolic furnace burns roughly 600 kcal/h and dumps three-quarters of it as heat — 470 kcal every hour that sweat must carry away. Without evaporation, core temperature would climb about a degree every 10-15 minutes at that rate Units: heat produced in kcal/h against the metabolic rate M."
+   },
+   "vars": [
+    {
+     "k": "heat",
+     "v": {
+      "en": "waste heat production (kcal/h)"
+     }
+    },
+    {
+     "k": "metabolic rate",
+     "v": {
+      "en": "whole-body energy expenditure (kcal/h)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "heat",
+    "inputs": {
+     "M": "300 + 5 * I",
+     "I": "@intensity"
+    },
+    "expr": "M * 0.78",
+    "unit": "kcal/h",
+    "normal": [
+     400,
+     900
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "rer-shift",
+   "expr": {
+    "en": "RER: 0.8 rest → 1.0 near-max CHO → >1.0 buffering CO2"
+   },
+   "note": {
+    "en": "The respiratory exchange ratio reports the fuel mix: 0.7 pure fat, 1.0 pure carbohydrate. Above the lactate threshold, bicarbonate buffers hydrogen ions and the extra CO2 pushes RER past 1.0 — the moment when breathlessness outruns the legs, and the signature that the run is now anaerobically taxed."
+   },
+   "vars": [
+    {
+     "k": "RER",
+     "v": {
+      "en": "VCO2 ÷ VO2 at the mouth"
+     }
+    },
+    {
+     "k": "crossover",
+     "v": {
+      "en": "rising carbohydrate share as intensity rises"
+     }
+    }
+   ]
+  },
+  {
+   "id": "starling-venous-return",
+   "expr": {
+    "en": "\\text{muscle pump} + \\text{venoconstriction} + \\text{respiratory pump} \\Rightarrow VR = CO"
+   },
+   "note": {
+    "en": "The ventricle is a follower: rhythmic muscle contraction squeezes the deep veins (one-way valves prevent backflow), sympathetic venoconstriction empties the splanchnic reservoir, and negative intrathoracic pressure on each breath sucks blood centrally — preload rises and Starling's law meets it with a bigger stroke. Guyton's equality holds: on average, venous return must equal cardiac output."
+   },
+   "vars": [
+    {
+     "k": "muscle pump",
+     "v": {
+      "en": "rhythmic venous compression by working muscle"
+     }
+    },
+    {
+     "k": "Starling's law",
+     "v": {
+      "en": "filling pressure → stroke volume"
+     }
+    }
+   ]
+  },
+  {
+   "id": "epoc",
+   "expr": {
+    "en": "EPOC \\approx 0.05 \\times VO_{2\\,\\text{session}}"
+   },
+   "note": {
+    "en": "The old oxygen debt, renamed: excess post-exercise oxygen consumption pays for phosphocreatine resynthesis, lactate-to-glucose conversion by the liver (Cori cycle), glycogen and myoglobin stores, and the slow decay of catecholamines and temperature. Heavier and more intermittent work leaves a bigger tab — the modest afterburn that is real, but never a substitute for the workout itself Units: EPOC is several percent of the session's oxygen cost and lasts hours."
+   },
+   "vars": [
+    {
+     "k": "EPOC",
+     "v": {
+      "en": "excess post-exercise oxygen consumption"
+     }
+    },
+    {
+     "k": "Cori cycle",
+     "v": {
+      "en": "hepatic reconversion of lactate to glucose"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "trained-vs-untrained",
+   "label": {
+    "en": "Same heart rate, different athletes"
+   },
+   "values": {
+    "stroke-volume": 115,
+    "fitness": 55,
+    "intensity": 70,
+    "age": 25,
+    "venous-return": 1.8,
+    "sweat-rate": 1
+   },
+   "question": {
+    "en": "Two 25-year-olds run at 160 bpm: one trained (SV 115), one not (SV 75). The trained runner's advantage is…"
+   },
+   "options": {
+    "en": [
+     "A bigger stroke volume — more output and VO2 at the identical heart rate",
+     "A higher maximal heart rate",
+     "Higher resting heart rate to grow from",
+     "Better lung diffusion than the untrained heart allows"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "HRmax is set by age, not training — both ceiling near 195. The trained ventricle fills bigger (eccentric hypertrophy, larger end-diastolic volume, denser muscle capillaries), so at 160 bpm it moves ~18 L/min against the beginner's ~12, and its Fick ceiling sits far higher. Training buys volume per beat, never more beats. The lactate threshold calculator shows the second edge: 55 fitness puts the sustainable pace near 68% of VO2max."
+   },
+   "structure": "left-ventricle"
+  },
+  {
+   "id": "hot-half-marathon",
+   "label": {
+    "en": "Hot half-marathon — sweat 2.5 L/h"
+   },
+   "values": {
+    "sweat-rate": 2.5,
+    "intensity": 80,
+    "age": 30,
+    "stroke-volume": 85,
+    "fitness": 45,
+    "venous-return": 1.6
+   },
+   "question": {
+    "en": "By mile 10 in the heat, the runner's heart rate has climbed 12 bpm at the same pace. Why?"
+   },
+   "options": {
+    "en": [
+     "Cardiac drift — sweat-driven plasma loss cuts filling pressure, so rate rises to defend output",
+     "The heart became stronger during the race",
+     "Maximal heart rate rises in the heat",
+     "The muscle pump failed from fatigue"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 2.5 L/h the dehydration calculator reaches 5% of body mass over 90 minutes — liters of plasma gone from the vascular tree. Stroke volume drifts down with filling, and the baroreflex answers with rate: cardiac drift, the heat athlete's tax. Meanwhile skin and muscle compete for every liter of blood the heart can spare — competition that ends either at the finish line or at collapse, whichever comes first."
+   },
+   "structure": "sweat-glands"
+  },
+  {
+   "id": "older-athlete-run",
+   "label": {
+    "en": "The 65-year-old on the treadmill"
+   },
+   "values": {
+    "age": 65,
+    "intensity": 60,
+    "stroke-volume": 90,
+    "fitness": 38,
+    "venous-return": 1.4,
+    "sweat-rate": 0.6
+   },
+   "question": {
+    "en": "A healthy 65-year-old trains by heart rate. What changes on the bench?"
+   },
+   "options": {
+    "en": [
+     "HRmax falls to ~155, so his 60% Karvonen zone sits near 122 bpm",
+     "His maximal heart rate rises with age",
+     "Stroke volume cannot rise in older athletes",
+     "Sweating capacity is irrelevant after 60"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The age slider rewrites every number: HRmax 155, cardiac reserve thinner (the calculator reads ~9 L/min at SV 90), and the Karvonen zone that was 142 bpm at 25 becomes ~122 — the same relative training load at a slower drumbeat. Stroke volume and capillary density remain trainable at any age; what does not recover is the ceiling. Warm up longer: the older heart tolerates cold catecholamine surges less well."
+   },
+   "structure": "sa-node"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "ex-sc1",
+   "question": {
+    "en": "Why does diastolic pressure stay nearly flat while cardiac output triples in dynamic exercise?"
+   },
+   "options": {
+    "en": [
+     "Massive arteriolar vasodilation in working muscle halves total peripheral resistance",
+     "The aorta stiffens and absorbs the pressure",
+     "Diastole lengthens as the heart slows",
+     "Blood volume falls instantly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "MAP = CO × TPR, and both terms move: output triples but the resistance of kilograms of dilating muscle falls by roughly half. Pressure rises 15-20 mmHg — systolic more than diastolic, widening pulse pressure. Were resistance fixed, MAP would exceed 250 mmHg; exercise is a vasodilation story as much as a cardiac one."
+   }
+  },
+  {
+   "id": "ex-sc2",
+   "question": {
+    "en": "In the Fick equation, the two levers of VO2max are…"
+   },
+   "options": {
+    "en": [
+     "Maximal cardiac output and maximal a-v oxygen extraction",
+     "Lung volume and breathing rate",
+     "Resting heart rate and blood pressure",
+     "Hematocrit and sweat rate"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "VO2max = COmax × (CaO2 − CvO2)max. In healthy people at sea level the lungs saturate arterial blood fully, so the levers are the heart's maximal output and the muscle's ability to strip oxygen — extraction reaching 14-15 mL/dL. Training moves both; altitude and anemia move the content term; heart disease moves the pump."
+   }
+  },
+  {
+   "id": "ex-sc3",
+   "question": {
+    "en": "EPOC exists because exercise leaves the body with debts to repay. Which is NOT one of them?"
+   },
+   "options": {
+    "en": [
+     "Replacing the ATP spent during the workout's first seconds only",
+     "Resynthesizing phosphocreatine and reloading myoglobin",
+     "Converting accumulated lactate back to glucose in the liver",
+     "Dissipating retained heat and clearing catecholamines"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The trick option is 'first seconds only' — every system ran the session, not just the starter's burst. EPOC restocks phosphocreatine and myoglobin, pays the Cori cycle to rebuild glucose from lactate, reloads glycogen, and unwinds the thermal and catecholamine surges: oxygen consumption stays elevated for minutes to hours, several percent of the session's total cost."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Exercise is Fick in motion: output rises four-fold while extraction nearly quadruples — VO2 up 15-20×.",
+   "Systolic pressure climbs, diastolic holds — working-muscle vasodilation offsets the flow.",
+   "Heat and dehydration tax filling pressure (cardiac drift); training zones come from Karvonen's reserve, HRmax from age."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "20.4 + 22.6 + 24.6",
+  "topic": "Homeostatic Regulation of the Vascular System; Modifications in Respiratory Functions; Energy and Heat Balance"
+ }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AnatoLab — 3D Anatomy & Physiology Lab</title>
+    <script>
+      /* GitHub Pages SPA fallback: hash routing means everything lives at ./,
+         so send unknown paths back to the app root and mirror the path. */
+      (function () {
+        var path = location.pathname.replace(/\/[^/]*\.?[^\w.-]*$/, '')
+        var base = path.replace(/\/$/, '')
+        location.replace(base + '/#' + (location.hash || '#/'))
+      })()
+    </script>
+    <meta http-equiv="refresh" content="0;url=/" />
+  </head>
+  <body>
+    <p>
+      Redirecting to
+      <a href="/">AnatoLab</a>…
+    </p>
+  </body>
+</html>

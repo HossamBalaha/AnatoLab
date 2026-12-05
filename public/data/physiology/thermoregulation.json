@@ -1,0 +1,470 @@
+{
+  "topic": "thermoregulation",
+  "title": {
+    "en": "Thermoregulation: Holding the 37° Line"
+  },
+  "system": "integumentary",
+  "modes": [
+    "narrated",
+    "diagram",
+    "lab"
+  ],
+  "diagram": "skin-layers",
+  "summary": {
+    "en": "A thermostat in the hypothalamus balances heat production against heat loss across the skin. Shivering and metabolism make heat; radiation, conduction, convection and sweat evaporation shed it; and skin blood flow is the radiator valve between the two. Walk the loop that holds core temperature within a fraction of a degree — and see what changes when the set point itself moves, as in fever."
+  },
+  "objectives": {
+    "en": [
+      "Write the body's heat balance equation and name each channel.",
+      "Predict core temperature under exercise, dehydration and cold exposure.",
+      "Locate the thermostat and explain the effector reflexes it commands."
+    ]
+  },
+  "params": [
+    {
+      "id": "metabolic",
+      "label": {
+        "en": "Metabolic heat"
+      },
+      "unit": "×",
+      "min": 0.6,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1,
+      "normal": [
+        0.8,
+        1.2
+      ]
+    },
+    {
+      "id": "env-temp",
+      "label": {
+        "en": "Ambient temperature"
+      },
+      "unit": "°C",
+      "min": 5,
+      "max": 45,
+      "step": 1,
+      "default": 22,
+      "normal": [
+        18,
+        25
+      ]
+    },
+    {
+      "id": "sweat",
+      "label": {
+        "en": "Sweat capacity"
+      },
+      "unit": "×",
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "default": 1,
+      "normal": [
+        0.8,
+        1.2
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "set-point",
+      "label": {
+        "en": "The 37° set point"
+      },
+      "narration": {
+        "en": "Thermoreceptors in the skin and preoptic hypothalamus feed a comparator in the brain. The set point sits near 37 °C, and the body defends it within about half a degree. Everything downstream — sweat, shiver, flushing — is error-correction against this single reference."
+      },
+      "duration": 5,
+      "highlight": [
+        "hypothalamus"
+      ],
+      "diagram": [
+        "skin"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "heat-production",
+      "label": {
+        "en": "Heat production"
+      },
+      "narration": {
+        "en": "The liver and heart never stop burning fuel — basal metabolism is a furnace of roughly a 100-watt bulb at rest. Muscle raises the output on demand: shivering can multiply heat production several-fold within seconds. In the cold, thyroid hormone adjusts the baseline over days; in the moment, it is muscle that matters."
+      },
+      "duration": 5,
+      "highlight": [
+        "liver",
+        "skin"
+      ],
+      "diagram": [
+        "skin"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "heat-loss",
+      "label": {
+        "en": "Four ways out"
+      },
+      "narration": {
+        "en": "Heat leaves by radiation (infrared to the environment), conduction (direct contact), convection (air moving past the skin) and evaporation (sweat turning to vapour — about 580 kcal per litre). In hot weather evaporation becomes the only route left, which is why humidity, not just temperature, decides how dangerous a heat wave is."
+      },
+      "duration": 6,
+      "highlight": [
+        "sweat-glands",
+        "skin"
+      ],
+      "diagram": [
+        "sweat-glands"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "vasomotor-valve",
+      "label": {
+        "en": "The vasomotor valve"
+      },
+      "narration": {
+        "en": "Skin blood flow is the adjustable radiator: from near zero in cold defense (conserving the core) up to several litres per minute in heat defense. Deep arteriovenous anastomoses in the hands and feet short-circuit blood to the surface, and countercurrent exchange runs warm arteries against cool veins. The eccrine sweat glands and the dermal plexus do the plumbing."
+      },
+      "duration": 5,
+      "highlight": [
+        "skin"
+      ],
+      "diagram": [
+        "skin"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "effectors",
+      "label": {
+        "en": "Sweat or shiver"
+      },
+      "narration": {
+        "en": "Below the set point: cutaneous vessels constrict and skeletal muscles fire in asynchronous bursts — shivering, the fastest generator we own. Above it: eccrine glands flood the surface and vasodilation carries the heat out. Both commands come from the hypothalamus through the autonomic nervous system."
+      },
+      "duration": 5,
+      "highlight": [
+        "sweat-glands",
+        "hypothalamus"
+      ],
+      "diagram": [
+        "sweat-glands"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "fever-vs-hyperthermia",
+      "label": {
+        "en": "Fever ≠ hyperthermia"
+      },
+      "narration": {
+        "en": "In fever, pyrogens drive prostaglandin E2, which raises the set point itself: the patient feels cold and shivers to reach a new, higher target. Antipyretics block the PGE2 path. In hyperthermia the set point is unchanged — heat simply arrives faster than it leaves. Same number on the thermometer, completely different physiology, and only one of them responds to a cooling blanket."
+      },
+      "duration": 6,
+      "highlight": [
+        "hypothalamus",
+        "skin"
+      ],
+      "diagram": [
+        "skin"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    }
+  ],
+  "formulas": [
+    {
+      "id": "heat-balance",
+      "expr": {
+        "en": "S = M − W − E − R − C − K"
+      },
+      "note": {
+        "en": "The human heat balance: storage = metabolism − work − evaporation − radiation − convection − conduction. S = 0 is thermal comfort."
+      },
+      "vars": [
+        {
+          "k": "S",
+          "v": {
+            "en": "body heat storage — the balance kept at zero"
+          }
+        },
+        {
+          "k": "M",
+          "v": {
+            "en": "metabolic heat production"
+          }
+        },
+        {
+          "k": "W",
+          "v": {
+            "en": "external work done"
+          }
+        },
+        {
+          "k": "E",
+          "v": {
+            "en": "evaporation — sweat + respiration"
+          }
+        },
+        {
+          "k": "R",
+          "v": {
+            "en": "radiation"
+          }
+        },
+        {
+          "k": "C",
+          "v": {
+            "en": "convection"
+          }
+        },
+        {
+          "k": "K",
+          "v": {
+            "en": "conduction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermal-mass",
+      "expr": {
+        "en": "Q = m × c × ΔT"
+      },
+      "note": {
+        "en": "About 60 kcal to warm a 70-kg body by 1 °C — which is why sweating and fluid loss dominate the physiology of fever."
+      },
+      "vars": [
+        {
+          "k": "Q",
+          "v": {
+            "en": "heat energy (J)"
+          }
+        },
+        {
+          "k": "m",
+          "v": {
+            "en": "body mass (kg)"
+          }
+        },
+        {
+          "k": "c",
+          "v": {
+            "en": "specific heat of tissue ≈ 3.5 kJ/kg·°C"
+          }
+        },
+        {
+          "k": "ΔT",
+          "v": {
+            "en": "temperature change"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaporation",
+      "expr": {
+        "en": "E_{max} = \\dot{m}_{sweat} \\times h_{fg}"
+      },
+      "note": {
+        "en": "Each gram of sweat that evaporates carries away ~2.4 kJ. In dry heat it is the only channel that can exceed metabolic production — up to 1–1.5 L/h of sweat, dumping ~10× resting heat. Humidity strangles this route, which is why wet-bulb temperature is the killer metric."
+      },
+      "vars": [
+        {
+          "k": "E_max",
+          "v": {
+            "en": "evaporative heat loss (W)"
+          }
+        },
+        {
+          "k": "ṁ_sweat",
+          "v": {
+            "en": "sweat rate (g/s)"
+          }
+        },
+        {
+          "k": "h_fg",
+          "v": {
+            "en": "latent heat of vaporization ≈ 2.43 kJ/g"
+          }
+        }
+      ],
+      "calc": {
+        "result": "E_max",
+        "inputs": {
+          "m": "30*S",
+          "S": "@sweat"
+        },
+        "expr": "m * 2426 / 3600",
+        "unit": "W of cooling",
+        "digits": 0
+      }
+    },
+    {
+      "id": "newton-cooling",
+      "expr": {
+        "en": "\\frac{dT}{dt} = -k\\,(T - T_{env})"
+      },
+      "note": {
+        "en": "A warm body in a cooler environment loses temperature in proportion to the gap — Newton's law of cooling. The body's countermove is to keep raising M and E until S returns to zero; fail that and core temperature drifts exponentially toward the environment."
+      },
+      "vars": [
+        {
+          "k": "T",
+          "v": {
+            "en": "core temperature"
+          }
+        },
+        {
+          "k": "T_env",
+          "v": {
+            "en": "environment temperature"
+          }
+        },
+        {
+          "k": "k",
+          "v": {
+            "en": "thermal time constant (1/s)"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "exercise-heat",
+      "label": {
+        "en": "Hard exercise — 2.2× metabolism"
+      },
+      "values": {
+        "metabolic": 2.2,
+        "env-temp": 28,
+        "sweat": 1
+      },
+      "question": {
+        "en": "Exercise multiplies heat production. Without sweating, core would rocket; with it…"
+      },
+      "options": {
+        "en": [
+          "Evaporation carries the extra load and core stabilizes a degree or two high",
+          "Core rises until exercise stops — no defence exists",
+          "Core falls",
+          "Only shivering can help"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Sweat evaporation is the only channel that can dump megajoules in heat: ~2.4 kJ per gram. A couple of litres per hour matches heavy exercise — as long as fluid and salt last."
+      },
+      "structure": "skin"
+    },
+    {
+      "id": "heat-wave-dehydrated",
+      "label": {
+        "en": "Heat wave + dehydration"
+      },
+      "values": {
+        "metabolic": 1,
+        "env-temp": 40,
+        "sweat": 0.3
+      },
+      "question": {
+        "en": "40 °C day with sweat output crippled by dehydration. Core temperature…"
+      },
+      "options": {
+        "en": [
+          "Climbs unchecked — heat stroke territory above 40 °C",
+          "Is defended by radiation alone",
+          "Falls slightly",
+          "Equals ambient exactly"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "When the environment is hotter than skin, radiation REVERSES into heat gain and evaporation is the only outlet. No sweat, no exit: core rises toward collapse. Wet-towel cooling and IV fluids are the fix."
+      },
+      "structure": "sweat-glands"
+    },
+    {
+      "id": "cold-water",
+      "label": {
+        "en": "Cold water — 10 °C"
+      },
+      "values": {
+        "metabolic": 1,
+        "env-temp": 10,
+        "sweat": 0.2
+      },
+      "question": {
+        "en": "Immersed in 10 °C water. What saves the core?"
+      },
+      "options": {
+        "en": [
+          "Vasoconstriction + shivering — but water's conductivity outpaces them",
+          "Sweating in reverse",
+          "Nothing — core follows water within minutes",
+          "Brown fat only"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Cutaneous vasoconstriction is instant; shivering multiplies production up to fivefold. But water conducts heat ~25× better than air — the defences buy minutes, not hours. This is hypothermia's arithmetic."
+      },
+      "structure": "skin"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "The body's thermoregulatory control centre sits in the…"
+      },
+      "options": {
+        "en": [
+          "Hypothalamus",
+          "Medulla",
+          "Cerebellum",
+          "Skin"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The hypothalamus is the thermostat: it reads core (and skin) temperature and drives sweating, shivering and vasomotor tone."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "Which heat-loss channel dominates in a hot dry room at rest?"
+      },
+      "options": {
+        "en": [
+          "Radiation",
+          "Conduction",
+          "Evaporation of sweat",
+          "Convection"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Above skin temperature the gradient reverses; evaporation becomes the only net-loss channel. That's why humidity — not just temperature — decides misery."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "Core temperature is a balance sheet: production minus loss, defended at ~37 °C.",
+      "Evaporation is the only channel with unlimited ceiling — and it bills water and salt.",
+      "Water beats air at stealing heat by two orders of magnitude: respect immersion."
+    ]
+  }
+}

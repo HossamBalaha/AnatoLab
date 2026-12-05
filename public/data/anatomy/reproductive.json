@@ -1,0 +1,2889 @@
+{
+  "system": "reproductive",
+  "structures": [
+    {
+      "id": "testes",
+      "name": {
+        "en": "Testes"
+      },
+      "latin": {
+        "en": "Testes"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The paired male gonads held in the scrotum outside the body cavity. They produce sperm at a cooler temperature and testosterone under pituitary control."
+      },
+      "function": {
+        "en": "Each testis is both a sperm factory and an endocrine gland. Seminiferous tubules house the germ-cell lineage nurtured by Sertoli cells, producing sperm continuously from puberty onward, while interstitial Leydig cells between the tubules secrete the testosterone that drives reproductive anatomy, libido, muscle and bone. The scrotal location holds the gonads a few degrees below core temperature, a requirement for spermatogenesis. Hormone output sits under pituitary control: LH directs the Leydig cells and FSH the Sertoli cells."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "An ovoid gonad of 4-5 cm wrapped in a fibrous capsule, the tunica albuginea, which dips inward as septa dividing roughly 250 lobules; each lobule holds seminiferous tubules converging on the rete testis and then efferent ductules toward the epididymis."
+          },
+          {
+            "k": "Histology",
+            "v": "Seminiferous tubules with Sertoli cells forming the blood-testis barrier and nursing spermatogenic cells in staged waves; Leydig cells in the interstitium carry out testosterone synthesis; the roughly two-month spermatogenic cycle runs asynchronously along each tubule."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Testicular arteries arise from the abdominal aorta, remembering the gonad's high embryologic origin; venous return forms the pampiniform plexus, whose counter-current exchange cools arterial blood — the built-in heat exchanger of fertility."
+          },
+          {
+            "k": "Relations",
+            "v": "Hang in the scrotum with the left usually lower, covered by the tunica vaginalis, a peritoneal remnant; the epididymis hugs the posterolateral surface, and gonadal lymph drains to para-aortic nodes while scrotal skin drains to inguinal nodes — a distinction that matters in cancer."
+          },
+          {
+            "k": "Hormones",
+            "v": "Testosterone from Leydig cells under LH stimulation; inhibin B and anti-Mullerian hormone from Sertoli cells under FSH; intratesticular testosterone runs many times the serum level — the concentration spermatogenesis requires."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Testicular cancer spreads to para-aortic nodes, while scrotal-skin cancer drains to inguinal nodes — never mix the two drainage maps.",
+          "Varicocele, a dilation of the pampiniform plexus, is commoner on the left and is the most cited correctable cause of male subfertility.",
+          "The pampiniform counter-current exchanger is a textbook biothermal design; scrotal-cooling strategies for fertility borrow its logic."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "male",
+        "gonad",
+        "spermatogenesis",
+        "testosterone"
+      ],
+      "relatedIds": [
+        "epididymis",
+        "vas-deferens",
+        "prostate",
+        "pituitary"
+      ],
+      "diagram": "reproductive-male",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "epididymis",
+      "name": {
+        "en": "Epididymis"
+      },
+      "latin": {
+        "en": "Epididymis"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "A tightly coiled six-meter duct along the back of each testis. Sperm mature, gain motility and are stored here between the testis and the vas deferens."
+      },
+      "function": {
+        "en": "The epididymis is where sperm finish becoming functional cells. Immature, immotile testicular sperm gain motility and fertilizing capacity while being propelled slowly along its coiled duct — a journey of about two weeks. Its tail stores mature sperm until ejaculation. The organ's segmented physiology — absorption, secretion, then storage — makes it a classic example of functional zonation along a tube."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "The head receives about a dozen efferent ductules from the testis, the body runs along the posterolateral testis, and the tail stores sperm before continuing as the vas deferens; uncoiled, the duct measures about six meters packed into a few centimeters."
+          },
+          {
+            "k": "Histology",
+            "v": "Pseudostratified columnar epithelium with principal cells bearing long stereocilia — static microvilli — that absorb fluid and secrete glycoproteins; basal stem cells maintain the lining, and the peritubular smooth muscle thickens toward the tail to power ejaculation."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Branches of the testicular artery anastomose freely with the deferential artery from the vesical supply — dual inflow that makes isolated infarction rare; veins join the pampiniform plexus."
+          },
+          {
+            "k": "Relations",
+            "v": "Applied to the posterolateral testis with the head most superior; on examination the testis and epididymis remain separable — the feature distinguishing epididymitis from testicular torsion, in which the two fuse into one tender mass."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Epididymitis with fever and gradual onset versus torsion with sudden severe pain and a high-riding testis — the time-critical differential of the acute scrotum.",
+          "The Prehn sign, pain relief with testicular elevation, supports epididymitis but is unreliable — color Doppler ultrasound is the decisive test.",
+          "Vasectomy ties the duct at the scrotal level; sperm keep forming but are resorbed — functional anatomy in the service of contraception."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "male",
+        "sperm-maturation",
+        "storage",
+        "duct-system"
+      ],
+      "relatedIds": [
+        "testes",
+        "vas-deferens",
+        "prostate"
+      ],
+      "diagram": "reproductive-male",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "vas-deferens",
+      "name": {
+        "en": "Vas deferens (ductus deferens)"
+      },
+      "latin": {
+        "en": "Ductus deferens"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The muscular duct that lifts sperm from the epididymis through the inguinal canal to the prostate. Its wall is so thick with muscle it feels like wire under the scrotal skin."
+      },
+      "function": {
+        "en": "The vas deferens is the high-pressure transport line of the male tract. Peristaltic contractions of its thick, three-layered muscle shoot sperm from the epididymal tail through the inguinal canal, across the pelvic brim and behind the bladder, where each duct joins its seminal vesicle to form the ejaculatory duct. Unlike the epididymis it adds little storage; its job is rapid, forceful conveyance at the moment of ejaculation."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Scrotal, inguinal and pelvic segments ending in a widened, diverticula-rich ampulla; the terminal ejaculatory duct forms where it joins the seminal vesicle duct and then pierces the prostate to open on the colliculus seminalis of the prostatic urethra."
+          },
+          {
+            "k": "Histology",
+            "v": "A narrow stellate lumen lined by pseudostratified columnar epithelium with stereocilia; the defining feature is a muscularis of inner longitudinal, middle circular and outer longitudinal layers — the thickest muscle-to-lumen ratio in the body, built for peristalsis."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The artery to the vas — the deferential artery — from the vesical branches of the internal iliac artery travels in the spermatic cord alongside the duct and also feeds part of the epididymis."
+          },
+          {
+            "k": "Relations",
+            "v": "Lies posteriorly in the spermatic cord; in the pelvis it hooks over the ureter — remember that the water passes under the bridge — then runs between bladder and seminal vesicle toward the prostate."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Vasectomy divides the vas in the scrotal segment, where the palpable cord makes the target easy to find under local anesthesia.",
+          "The vas crossing over the ureter at the pelvic brim is a landmarks favorite — the sequence is rehearsed before every pelvic and cystoscopic procedure.",
+          "Microsurgical vasovasostomy success depends on the interval since division and on back-pressure changes in the epididymis — microsurgery meeting duct biology."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "male",
+        "duct",
+        "peristalsis",
+        "ejaculation"
+      ],
+      "relatedIds": [
+        "epididymis",
+        "testes",
+        "prostate",
+        "penis"
+      ],
+      "diagram": "reproductive-male",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "prostate",
+      "name": {
+        "en": "Prostate"
+      },
+      "latin": {
+        "en": "Prostata"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "A walnut-sized gland wrapped around the male urethra below the bladder. Its secretion energizes and protects sperm — and its growth troubles aging men."
+      },
+      "function": {
+        "en": "The prostate encircles the first stretch of the male urethra and adds about a fifth of semen volume. Its secretion is rich in citrate, zinc and enzymes, including prostate-specific antigen, a liquefying protease that frees sperm from the coagulated ejaculate. The gland sits at the bladder neck where the ejaculatory ducts enter, so enlargement — nearly universal with age — constricts urinary flow. Here structure explains symptoms better than in almost any other organ."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Peripheral, central, transitional and anterior fibromuscular zones by the McNeal model; the transitional zone around the proximal urethra enlarges in benign hyperplasia, while the peripheral zone — most of the gland's mass — is the usual home of carcinoma; that zonal split is core clinical anatomy."
+          },
+          {
+            "k": "Histology",
+            "v": "Tubuloacinar glands embedded in a fibromuscular stroma and lined by secretory columnar cells; protein concretions (corpora amylacea) accumulate with age; benign hyperplasia is stromal and epithelial overgrowth that compresses the urethra into a slit."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Inferior vesical, internal pudendal and middle rectal arteries; the venous plexus connects with the vertebral venous plexus — the anatomic route behind prostate cancer's predilection for the spine."
+          },
+          {
+            "k": "Relations",
+            "v": "Below the bladder neck and above the pelvic floor, in front of the rectum and separated from it by Denonvilliers fascia — the window for digital examination — with the prostatic urethra running through it."
+          },
+          {
+            "k": "Secretions",
+            "v": "About 0.5-2 mL per ejaculate of milky, slightly alkaline fluid that buffers vaginal acidity: PSA to liquefy the semen coagulum, citrate as sperm fuel, zinc with antibacterial action, acid phosphatase and prostaglandins."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "PSA screening is sensitive but not specific — the value and the controversy both stem from PSA's release by any prostate disruption, benign or malignant.",
+          "Digital rectal examination palpates the posterior lobe through the rectum; a hard nodule prompts magnetic resonance imaging and targeted biopsy.",
+          "Transurethral resection and laser vaporization apply energy-based tissue removal at millimeter scale — urologic bioengineering in daily practice."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "male",
+        "gland",
+        "bph",
+        "psa"
+      ],
+      "relatedIds": [
+        "vas-deferens",
+        "rectum",
+        "testes",
+        "penis"
+      ],
+      "diagram": "reproductive-male",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "penis",
+      "name": {
+        "en": "Penis"
+      },
+      "latin": {
+        "en": "Penis"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The male organ of urination and copulation: three columns of erectile tissue sheathed in fascia and skin. Trapped blood inflow against a tough capsule produces erection."
+      },
+      "function": {
+        "en": "The penis contains three parallel cylinders of spongy erectile tissue — the paired corpora cavernosa and the ventral corpus spongiosum that surrounds the urethra and swells as the glans. Sexual stimulation triggers parasympathetic nitric-oxide release, relaxing arterial smooth muscle so the cavernosa fill and expand against the tunica albuginea, which in turn compresses the draining veins — a hydraulic valve mechanism. At climax, sympathetic reflexes run the urethra in reverse for ejaculation, a direction change coordinated with bladder-neck closure."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "A root — the bulb of the corpus spongiosum and the two crura anchored to the pubic arch — and a body of paired corpora cavernosa with the spongiosum between them, ending in the glans; Buck fascia, Colles fascia and the dartos muscle organize the coverings."
+          },
+          {
+            "k": "Histology",
+            "v": "Erectile tissue is a lattice of smooth-muscle-lined sinusoids within the tunica albuginea; cavernosal arteries give helicine branches feeding the spaces, and erection is sinusoidal relaxation plus arterial inflow on a nitric-oxide-cyclic-GMP axis — the pharmacologic target of an entire drug class."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The internal pudendal artery via cavernosal, dorsal and bulbar branches; venous drainage that closes against the tunica sustains erection; penile skin and glans lymph drain to inguinal nodes — the staging pathway."
+          },
+          {
+            "k": "Relations",
+            "v": "Suspended by the suspensory ligament from the pubis, with its root fixed to the perineal membrane; the spongy urethral course makes straddle injuries crush the bulb against the pubic arch."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Phosphodiesterase-5 inhibitors prolong the cyclic-GMP signal of the nitric-oxide pathway — the clearest case of physiology turned blockbuster pharmacology.",
+          "Priapism — erection beyond four hours — is a compartment syndrome of the corpora; emergency drainage preserves the tissue.",
+          "Malleable and inflatable penile prostheses are the bioengineering endpoint for refractory erectile dysfunction — implanted hydraulic devices."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "male",
+        "erectile-tissue",
+        "hydraulics",
+        "copulation"
+      ],
+      "relatedIds": [
+        "prostate",
+        "vas-deferens",
+        "skin"
+      ],
+      "diagram": "reproductive-male",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "ovaries",
+      "name": {
+        "en": "Ovaries"
+      },
+      "latin": {
+        "en": "Ovaria"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The paired female gonads held on either side of the uterus. Each cycle they mature and release an egg, and their estrogen and progesterone drive the menstrual cycle."
+      },
+      "function": {
+        "en": "Each ovary carries its lifetime supply of follicles from before birth, and from puberty a cohort is recruited every cycle while usually only one reaches ovulation. The burst follicle transforms into a corpus luteum that secretes progesterone to prepare the endometrium; without pregnancy the luteum regresses and a new cycle begins. Ovarian estrogen and progesterone shape the endometrium, cervical mucus, breast tissue and bone through reproductive life, then decline at menopause."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "A cortex holding follicles at every stage — primordial, growing, Graafian, then corpus luteum or atresia — around a vascular medulla; the surface is a single layer of mesothelium, and the organ hangs by the ovarian and suspensory ligaments with the mesovarium to the broad ligament."
+          },
+          {
+            "k": "Histology",
+            "v": "Oocytes rest in prophase I from fetal life and complete meiosis only at fertilization; granulosa cells nurse the follicle and aromatize androgen into estrogen while theca cells supply the androgen; luteinized cells of the corpus luteum make progesterone."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Ovarian arteries from the abdominal aorta, matching the testis, anastomose with the uterine artery in the mesovarium; the right ovarian vein drains to the inferior vena cava and the left to the left renal vein — an asymmetry behind varicocele patterns."
+          },
+          {
+            "k": "Relations",
+            "v": "Lies in the ovarian fossa against the pelvic wall beside and behind the uterus; the ureter, iliac vessels and appendix are neighbors, which is why right-sided ovarian pain can mimic appendicitis."
+          },
+          {
+            "k": "Hormones",
+            "v": "Estradiol in the follicular phase to proliferate the endometrium; progesterone in the luteal phase to make it secretory; inhibin and activin tuning FSH; and relaxin in pregnancy — all locked in a feedback loop with pituitary FSH and LH that defines the cycle."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Mittelschmerz — mid-cycle pain at ovulation — is a benign but commonly examined timing clue.",
+          "Ovarian cancer is insidious; CA-125 and imaging screening lack sensitivity, which motivates liquid-biopsy and biosensor research.",
+          "The hypothalamic-pituitary-ovarian axis is the reference closed-loop system of reproductive endocrinology, and IVF protocols are applied control of that loop."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "female",
+        "gonad",
+        "ovulation",
+        "hormones"
+      ],
+      "relatedIds": [
+        "fallopian-tubes",
+        "uterus",
+        "pituitary",
+        "adrenal-glands"
+      ],
+      "diagram": "reproductive-female",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "fallopian-tubes",
+      "name": {
+        "en": "Fallopian (uterine) tubes"
+      },
+      "latin": {
+        "en": "Tubae uterinae"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The two muscular tubes that catch the released egg, carry it toward the uterus and host fertilization in the ampulla. Cilia and peristalsis drive the journey."
+      },
+      "function": {
+        "en": "The uterine tubes are the meeting place of egg and sperm. Their fimbriated funnel sweeps over the ovary at ovulation, and beating cilia plus muscular contractions carry the egg toward the uterus while sperm swim upstream. Fertilization normally occurs in the ampulla, and the early embryo develops during a transit of three to four days before implanting in the endometrium. Because the tube opens freely into the peritoneal cavity, it is also the route along which infections ascend and ectopic pregnancies lodge."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "The infundibulum with its fimbriae at the ovarian end, the wide ampulla where fertilization usually occurs, the narrow isthmus, and the intramural segment piercing the uterine wall; about 10 cm long, the tube rides in the upper edge of the broad ligament (mesosalpinx)."
+          },
+          {
+            "k": "Histology",
+            "v": "Mucosa thrown into branching folds lined by ciliated columnar cells for transport and peg cells for secretion and nutrition; a muscularis of inner circular and outer longitudinal smooth muscle thickens toward the isthmus, and the highly folded ampulla is the ectopic site of choice."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Tubal branches of the uterine artery medially and the ovarian artery laterally form a longitudinal anastomosis along the mesosalpinx, making the tube robust to segmental ischemia and amenable to surgical reanastomosis."
+          },
+          {
+            "k": "Relations",
+            "v": "Open to the peritoneal cavity at the ovarian end — the only direct outside-to-peritoneum route in the female body; on the right it lies near the appendix, an anatomy behind a classic diagnostic confusion."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A positive pregnancy test with unilateral pain and no intrauterine sac on ultrasound means ectopic pregnancy until proven otherwise — rupture bleeds into the peritoneum.",
+          "Tubal-factor infertility after pelvic infection explains a large share of IVF referrals; hysterosalpingography maps the lumen.",
+          "Salpingectomy lowers ovarian cancer risk — emerging evidence that many of these cancers originate in the fimbria, reshaping preventive surgery."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "female",
+        "fertilization",
+        "cilia",
+        "ectopic"
+      ],
+      "relatedIds": [
+        "ovaries",
+        "uterus",
+        "appendix"
+      ],
+      "diagram": "reproductive-female",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "uterus",
+      "name": {
+        "en": "Uterus"
+      },
+      "latin": {
+        "en": "Uterus"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The muscular womb between bladder and rectum, normally anteverted and anteflexed. Its endometrium cycles with hormones to receive and nurture an embryo."
+      },
+      "function": {
+        "en": "The uterus is built to gestate. Its thick myometrium of interlacing smooth muscle expands through pregnancy and contracts in organized waves at labor; its mucosa, the endometrium, proliferates under estrogen and converts to secretory tissue under progesterone each cycle, then sheds as menstruation when implantation does not occur. Position matters: the anteverted, anteflexed posture over the bladder is normal, and the cervix anchors the organ into the vagina while ligaments hold its axis."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Fundus above the tubal entrances, body with the uterine cavity, isthmus and cervix with its canal and internal plus external os; wall layers of endometrium, myometrium and perimetrium; the broad, round, cardinal and uterosacral ligaments hold its position."
+          },
+          {
+            "k": "Histology",
+            "v": "Endometrium of simple columnar epithelium and tubular glands cycling through proliferative, secretory and menstrual phases, with spiral arteries that respond to hormone withdrawal; the myometrium's crossing muscle bundles act as living ligatures at delivery."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The uterine artery from the internal iliac crosses the ureter — the water under the bridge — before entering at the cervix, then anastomoses with the ovarian artery along the fundus; this is the pelvic hemostasis landmark of hysterectomy and postpartum hemorrhage control."
+          },
+          {
+            "k": "Relations",
+            "v": "Bladder in front with the vesicouterine pouch between, rectum behind with the rectouterine pouch (of Douglas) — the gravity-dependent peritoneal space; the ureters pass about 2 cm lateral to the cervical os."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The uterine artery crossing the ureter is the most quoted pelvic-surgery mnemonic because ureteric injury is the feared complication.",
+          "Endometriosis — endometrial-like tissue outside the cavity — causes cyclical pain and infertility; laparoscopy remains the diagnostic standard.",
+          "Cardiotocography pairs uterine contraction sensing with fetal heart-rate monitoring — obstetric biosensing deployed at population scale."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "female",
+        "gestation",
+        "endometrium",
+        "menstruation"
+      ],
+      "relatedIds": [
+        "fallopian-tubes",
+        "ovaries",
+        "vagina",
+        "rectum"
+      ],
+      "diagram": "reproductive-female",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "vagina",
+      "name": {
+        "en": "Vagina"
+      },
+      "latin": {
+        "en": "Vagina"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The muscular birth canal and outflow of the uterus, running from the cervix to the vestibule. Its wall is distensible, self-lubricating and guarded by an acidic microbiome."
+      },
+      "function": {
+        "en": "The vagina serves as the birth canal, the outflow tract for menstruation and the female organ of copulation. Its smooth-muscle and elastic walls distend manyfold — the design requirement of childbirth — while rugae let it collapse at rest. Glycogen shed by its epithelium feeds lactobacilli that produce lactic acid, keeping the pH low as a chemical defense. The posterior fornix, deepest of the vault's recesses, sits millimeters from the rectouterine pouch — anatomy exploited daily in examination and imaging."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "A fibromuscular canal of about 7-9 cm angled posteriorly; the vault around the protruding cervix forms anterior, posterior and lateral fornices, with the posterior fornix abutting the pouch of Douglas; the urethra opens just anterior to the vestibular opening."
+          },
+          {
+            "k": "Histology",
+            "v": "Non-keratinized stratified squamous epithelium rich in estrogen-dependent glycogen and lacking glands — lubrication is plasma transudate plus secretions of the greater vestibular (Bartholin) glands; smooth muscle and elastic tissue form the wall beneath."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Vaginal arteries from the uterine and internal iliac branches form an axial anastomosis along the lateral walls; venous plexuses drain to the internal iliac, and lymph from the upper vagina runs to pelvic nodes while the lower vagina drains to inguinal nodes."
+          },
+          {
+            "k": "Relations",
+            "v": "Bladder and urethra in front — the vulnerable neighbor in pelvic surgery and prolapse — and rectum behind; the levator ani and pelvic floor support the vault, and their weakening produces prolapse."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Transvaginal ultrasound reaches the peritoneal cavity through the posterior fornix — a natural-orifice route long before NOTES surgery became a term.",
+          "Vaginal pH testing separates bacterial vaginosis, which raises pH, from normal flora or candidiasis — point-of-care chemistry on a single strip.",
+          "Pelvic-floor biomechanics, stress-incontinence modeling and pessary design are classical rehabilitation-engineering territory rooted in this organ's support anatomy."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "female",
+        "birth-canal",
+        "microbiome",
+        "pelvic-floor"
+      ],
+      "relatedIds": [
+        "uterus",
+        "rectum",
+        "lymph-nodes"
+      ],
+      "diagram": "reproductive-female",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "vulva",
+      "name": {
+        "en": "Vulva"
+      },
+      "latin": {
+        "en": "Pudendum femininum"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The vulva is the ensemble of the external female genitalia. It comprises the mons pubis, the labia majora and minora, and the clitoris. Between the labia minora lies the vestibule, carrying the urethral and vaginal openings together with the Bartholin and Skene gland ducts."
+      },
+      "function": {
+        "en": "The vulva protects the internal reproductive tract: the padded mons pubis and labia majora cushion the delicate vestibule and shield it from trauma and pathogens. Rich somatic innervation makes it one of the body's chief sensory surfaces, and the clitoris exists purely for sensation, carrying some of the densest nerve endings in the body. The vestibule routes urine from the urethral opening and menstrual flow from the vagina, and it forms the entrance of the birth canal that the fetus passes through during delivery. Bartholin and Skene glands moisten the entrance during sexual arousal, adding lubricating mucus to the vaginal transudate."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Mons pubis over the pubic symphysis; labia majora bearing hair, sweat and sebaceous glands; hairless labia minora flanking the vestibule; the clitoris with glans, body and paired crura; and the vestibule holding the external urethral meatus, the vaginal introitus and the ducts of the greater vestibular (Bartholin) and paraurethral (Skene) glands."
+          },
+          {
+            "k": "Histology",
+            "v": "Keratinized skin with hair follicles covers the mons and labia majora; the labia minora and vestibule carry thin, non-keratinized stratified squamous epithelium. Erectile vascular sinusoids fill the clitoris and the vestibular bulbs, and dense somatic sensory endings supply the whole region."
+          },
+          {
+            "k": "Blood supply",
+            "v": "External pudendal branches of the femoral artery feed the anterior vulva and the internal pudendal artery supplies the posterior part; veins follow the pudendal drainage to the internal iliac. Sensation travels via the ilioinguinal, genitofemoral and pudendal nerves, which is why a pudendal block anesthetizes the perineum for delivery."
+          },
+          {
+            "k": "Lymphatics",
+            "v": "Superficial inguinal nodes drain most of the vulva, so vulvar carcinoma presents first with inguinal lymphadenopathy; the clitoris also drains to deep inguinal and internal iliac nodes, and posterior structures share rectal lymphatic pathways."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A tender fluctuant mass at the posterior vestibule is a Bartholin duct abscess; definitive treatment is marsupialization, suturing the cyst wall open to the vestibular skin edge, because simple incision and drainage recurs often, and masses in women over 40 warrant biopsy to exclude carcinoma.",
+          "Vulvar lichen sclerosus paints ivory-white, paper-thin skin with figure-of-eight scarring around the introitus; topical clobetasol is first-line therapy, and any thickened or ulcerated plaque must be biopsied because longstanding disease carries a real risk of squamous cell carcinoma.",
+          "Vulvodynia is vulvar pain lasting at least 3 months without an identifiable cause; when the pain is triggered by touch at the vestibule it is called vestibulodynia, and the cotton-swab test maps the exact tender spots around the openings once infection, dermatitis and neoplasia are excluded."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "female",
+        "external-genitalia",
+        "vestibule",
+        "sensation"
+      ],
+      "relatedIds": [
+        "vagina",
+        "bartholin-glands",
+        "urethra",
+        "skin"
+      ],
+      "diagram": "reproductive-female",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "seminal-vesicles",
+      "name": {
+        "en": "Seminal vesicles"
+      },
+      "latin": {
+        "en": "Vesiculae seminales"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The coiled glands behind the bladder that make most of the volume of semen — a sugar-rich, prostaglandin-laden medium for sperm."
+      },
+      "function": {
+        "en": "Despite the name, the seminal vesicles do not store sperm (that is the epididymis) — they manufacture semen’s bulk. Their secretions are 60-70% of ejaculate volume: fructose to fuel sperm motility, prostaglandins that thin the cervical mucus and help sperm traverse the female tract, alkaline buffers against vaginal acidity, and semenogelin, the clotting protein that briefly gels the ejaculate. They contract sympathetically at emission, adding their fluid to the vas deferens stream just before ejaculation."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Structure",
+            "v": "A 5 cm tube coiled into a lobulated sac behind the bladder base; its duct joins the vas deferens to form the ejaculatory duct entering the prostatic urethra."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic T10-L2 via the hypogastric plexus — the anatomic reason spinal-cord injuries above T10 cause anejaculation and why electroejaculation works."
+          },
+          {
+            "k": "Histology",
+            "v": "A pseudostratified columnar epithelium thrown into elaborate folds — secretory surface area in a small package; PSA-negative, distinguishing them from prostate."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Seminal-vesicle invasion by prostate cancer (seen on multiparametric MRI) upstages disease and changes treatment decisions.",
+          "Absence of the seminal vesicle with azoospermia and low-volume acidic ejaculate suggests congenital absence of the vas (CFTR mutation, cystic fibrosis).",
+          "Hematospermia is usually benign, but persistent blood warrants imaging to exclude vesicle and prostate pathology."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "male",
+        "gland",
+        "semen",
+        "fructose"
+      ],
+      "relatedIds": [
+        "vas-deferens",
+        "prostate",
+        "testes",
+        "epididymis"
+      ],
+      "diagram": "reproductive-male",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 26–27"
+      }
+    },
+    {
+      "id": "mammary-glands",
+      "name": {
+        "en": "Mammary glands"
+      },
+      "latin": {
+        "en": "Glandulae mammariae"
+      },
+      "region": "chest",
+      "layer": 1,
+      "paired": true,
+      "summary": {
+        "en": "The modified apocrine glands of the breast — 15-20 lobes built to make and deliver milk."
+      },
+      "function": {
+        "en": "Each mammary gland is 15-20 lobes of alveolar clusters draped over the pectoral fascia, converging on lactiferous ducts that open at the nipple; the suspensory ligaments of Cooper tether it to the skin. Prolactin drives alveolar milk synthesis while oxytocin drives the milk-ejection (let-down) reflex; the areolar Montgomery glands lubricate the nipple for feeding. Lobules and ducts sit in a stromal and adipose matrix whose lymph drains chiefly to the axillary nodes."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Architecture",
+            "v": "15-20 lobes, alveoli, lactiferous ducts and sinuses."
+          },
+          {
+            "k": "Hormones",
+            "v": "Prolactin makes milk; oxytocin ejects it."
+          },
+          {
+            "k": "Lymphatics",
+            "v": "75% drains to axillary nodes — the sentinel-node basin."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Breast cancer spreads first to the axillary nodes; sentinel-node biopsy has largely replaced full dissection for staging, sparing the arm lymphoedema.",
+          "Breast cancer drains first to axillary nodes: peau d'orange is dermal lymphatic blockage, and sentinel-node mapping with technetium and blue dye stages the axilla while sparing the lymphedema of full dissection.",
+          "HER2 overexpression drives 15-20 percent of breast cancers; trastuzumab blocks the receptor but stresses cardiomyocytes, so echo surveillance accompanies therapy - an exam-favorite pairing of efficacy and toxicity."
+        ]
+      },
+      "tags": [
+        "lactation",
+        "breast",
+        "apocrine"
+      ],
+      "relatedIds": [
+        "sweat-glands",
+        "ovaries",
+        "lymph-nodes"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "endometrium",
+      "name": {
+        "en": "Endometrium"
+      },
+      "latin": {
+        "en": "Endometrium"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The hormone-responsive inner uterine lining — rebuilt every cycle for implantation."
+      },
+      "function": {
+        "en": "The endometrium is a mucosa of simple columnar epithelium and lamina propria with tubular glands, in two strata: the functionalis (shed at menstruation) and the basalis (the regenerative base). Oestrogen drives the proliferative phase rebuilding it after shedding; progesterone converts it to secretory — saw-toothed glands, spiral arteries, oedema — ready for a blastocyst. If hCG does not rescue the corpus luteum, progesterone withdrawal breaks down the spiral arteries and the functionalis is shed."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Two strata",
+            "v": "Functionalis (shed monthly) over basalis (the stem layer)."
+          },
+          {
+            "k": "Cycle phases",
+            "v": "Proliferative (oestrogen) then secretory (progesterone)."
+          },
+          {
+            "k": "Spiral arteries",
+            "v": "Progesterone-withdrawal vasospasm sheds the functionalis."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Endometrial carcinoma presents as postmenopausal bleeding — stage for stage among the most curable cancers because it announces itself early.",
+          "Postmenopausal bleeding is endometrial cancer until proven otherwise; the type 1, estrogen-driven tumor of the overweight, nulliparous, diabetic woman behaves well, while serous carcinoma spreads early with p53 mutations.",
+          "Endometriosis is functional endometrium outside the uterus: cyclic pelvic pain, deep dyspareunia, and dysmenorrhea, with chocolate cysts (endometriomas) on ultrasound and tender rectovaginal nodules on exam."
+        ]
+      },
+      "tags": [
+        "uterus",
+        "menstrual-cycle",
+        "implantation"
+      ],
+      "relatedIds": [
+        "uterus",
+        "myometrium",
+        "ovaries"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "myometrium",
+      "name": {
+        "en": "Myometrium"
+      },
+      "latin": {
+        "en": "Myometrium"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The thick smooth-muscle wall of the uterus — the engine of labour."
+      },
+      "function": {
+        "en": "The myometrium is three interlacing layers of smooth muscle (the thickest in the middle, where vessels run), normally quiescent under progesterone but in late pregnancy becoming the most excitable muscle in the body. Oxytocin and prostaglandins ignite rhythmic contractions that efface and dilate the cervix and drive the fetus down; after delivery, its contraction clamps the spiral arteries — the myometrium is the living ligature of the placental bed."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Layers",
+            "v": "Three interlacing smooth-muscle strata, middle richest in vessels."
+          },
+          {
+            "k": "Pregnancy",
+            "v": "Oestrogen up-regulates gap junctions; progesterone withdrawal unleashes labour."
+          },
+          {
+            "k": "Haemostasis",
+            "v": "Postpartum contraction is the uterus's own tourniquet."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Postpartum haemorrhage is usually myometrial atony: the living ligature fails, and bimanual compression plus oxytocics are the first response."
+        ]
+      },
+      "tags": [
+        "uterus",
+        "smooth-muscle",
+        "labour"
+      ],
+      "relatedIds": [
+        "uterus",
+        "endometrium"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "cervix-structure",
+      "name": {
+        "en": "Cervix"
+      },
+      "latin": {
+        "en": "Cervix uteri"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The fibromuscular neck of the uterus — gatekeeper of the birth canal."
+      },
+      "function": {
+        "en": "The cervix is the lower, cylindrical uterine segment: mostly collagen and smooth muscle rather than the corpus's muscle mass, capped by the ectocervix's stratified squamous epithelium meeting the endocervical columnar epithelium at the transformation zone. Its mucus is a functional valve — thick and hostile at low oestrogen, thin and sperm-permeable at the preovulatory peak; in labour, prostaglandin-driven collagen remodelling lets it efface and dilate. The transformation zone is where HPV-induced dysplasia arises."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Composition",
+            "v": "Collagen-dominant with smooth muscle — built to remodel, not just contract."
+          },
+          {
+            "k": "Mucus cycle",
+            "v": "Hostile to sperm except at the oestrogen peak; a natural contraceptive logic."
+          },
+          {
+            "k": "Transformation zone",
+            "v": "Squamocolumnar junction — the screening target of the Pap smear."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cervical cytology samples the transformation zone: HPV vaccination plus screening makes cervical cancer the most preventable common cancer.",
+          "The squamocolumnar junction of the cervix is HPV's transformation zone, where types 16 and 18 integrate; the Pap smear samples it, and vaccination against those types is why cervical cancer is a vanishing disease."
+        ]
+      },
+      "tags": [
+        "uterus",
+        "transformation-zone",
+        "screening"
+      ],
+      "relatedIds": [
+        "uterus",
+        "vagina",
+        "endometrium"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "ovarian-follicle",
+      "name": {
+        "en": "Ovarian follicles"
+      },
+      "latin": {
+        "en": "Folliculi ovarici"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The oocyte-and-nurse-cell units of the ovary, of which one dominates each cycle."
+      },
+      "function": {
+        "en": "Each follicle is an oocyte wrapped in granulosa cells (plus theca cells outside the basement membrane) in staged development: primordial, primary, secondary and — dominant each cycle — the Graafian follicle with its antrum of follicular fluid. Granulosa cells aromatise theca-derived androgen to oestradiol (the two-cell theory), and LH surge rupture releases the oocyte with its cumulus at ovulation. A woman spends down her follicle endowment; none are made after birth."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Stages",
+            "v": "Primordial, primary, secondary, antral (Graafian); one dominant per cycle."
+          },
+          {
+            "k": "Two-cell theory",
+            "v": "Theca makes androgen; granulosa aromatises it to oestradiol."
+          },
+          {
+            "k": "Endowment",
+            "v": "All follicles are present at birth — recruitment only, no renewal."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Polycystic ovary syndrome stalls follicles at the antral stage: accumulated 2-9 mm follicles ring the ovarian stroma on ultrasound like a string of pearls."
+        ]
+      },
+      "tags": [
+        "ovaries",
+        "folliculogenesis",
+        "hormones"
+      ],
+      "relatedIds": [
+        "ovaries",
+        "corpus-luteum",
+        "fallopian-tubes"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "ovaries",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "corpus-luteum",
+      "name": {
+        "en": "Corpus luteum"
+      },
+      "latin": {
+        "en": "Corpus luteum"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The yellow endocrine body left by the ruptured follicle — progesterone's source."
+      },
+      "function": {
+        "en": "The corpus luteum is the luteinised granulosa and theca cells of the post-ovulatory follicle, a transient endocrine gland whose progesterone (plus oestradiol and inhibin A) holds the endometrium in its secretory, implantation-ready phase. Luteinising hormone sustains it for fourteen days unless embryonic hCG — structurally an LH mimic — rescues it into the corpus luteum of pregnancy, which dominates steroidogenesis until the placenta takes over at 8-10 weeks."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Identity",
+            "v": "Luteinised follicular cells — a transient gland, not a scar."
+          },
+          {
+            "k": "Product",
+            "v": "Progesterone plus oestradiol and inhibin A."
+          },
+          {
+            "k": "Rescue",
+            "v": "hCG mimics LH to sustain it in early pregnancy until placental takeover."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A persistent corpus luteum cyst can bleed or twist; conversely, luteal-phase deficiency — inadequate progesterone — is an occasional cause of early recurrent miscarriage.",
+          "The corpus luteum lives on LH for 10-14 days until placental hCG rescues it; a luteal cyst rupture or hemorrhage in early pregnancy mimics ectopic pregnancy with acute pelvic pain and a positive test."
+        ]
+      },
+      "tags": [
+        "ovaries",
+        "progesterone",
+        "luteal-phase"
+      ],
+      "relatedIds": [
+        "ovarian-follicle",
+        "endometrium",
+        "pituitary"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "ovaries",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "fimbriae",
+      "name": {
+        "en": "Fimbriae"
+      },
+      "latin": {
+        "en": "Fimbriae tubae"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The fringed fingers of the uterine tube's distal end that sweep the ovulated oocyte inward."
+      },
+      "function": {
+        "en": "The fimbriae are the ciliated, finger-like projections at the infundibular end of the uterine tube, lying close to (not attached to) the ovary. At ovulation, smooth-muscle contractions bring the fimbriae into brief contact with the ovarian surface while their cilia and the tube's peristalsis sweep the oocyte-cumulus complex into the ampulla, where fertilisation typically occurs within 12-24 hours. It is a capture mechanism of remarkable efficiency — and the reason ectopic pregnancies implant in the tube."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Capture",
+            "v": "Ciliary current plus muscular sweeping draws the oocyte in at ovulation."
+          },
+          {
+            "k": "Not attached",
+            "v": "The tube opens freely into the peritoneal cavity — the female's one internal opening."
+          },
+          {
+            "k": "Fertilisation site",
+            "v": "The ampulla, just inside the fimbriae, is where sperm meet oocyte."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Chlamydial scarring of the fimbriae impairs capture and clearance: the same inflammation that invites tubal ectopic pregnancy can push the tube open to ascending pelvic infection.",
+          "Fimbriae sweep the oocyte into the tube but do not seal it to the ovary, so the ampulla is the ectopic pregnancy site - rupture at 6-8 weeks bleeds into the rectouterine pouch after salpingitis, IUD use, or tubal surgery."
+        ]
+      },
+      "tags": [
+        "fallopian-tubes",
+        "ovulation",
+        "cilia"
+      ],
+      "relatedIds": [
+        "fallopian-tubes",
+        "ovaries",
+        "ovarian-follicle"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "fallopian-tubes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "seminiferous-tubules",
+      "name": {
+        "en": "Seminiferous tubules"
+      },
+      "latin": {
+        "en": "Tubuli seminiferi"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The coiled sperm factories of the testis — 500 metres of production line per testis."
+      },
+      "function": {
+        "en": "Seminiferous tubules are the testis's functional bulk: about 250 metres of coiled duct per gram, the walls lined by Sertoli cells cradling developing spermatogenic cells in the blood-testis barrier's shelter. Spermatogonia at the basement membrane divide meiotically toward the lumen, releasing spermatids that are matured in the epididymis; the whole pipeline takes about 64 days plus 12 in transit. Leydig cells in the interstitium between tubules supply the testosterone that fuels it."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Scale",
+            "v": "About 500 m of tubule per testis, coiled into lobules."
+          },
+          {
+            "k": "Pipeline",
+            "v": "Spermatogonium to spermatozoon: ~64 days, then epididymal transit."
+          },
+          {
+            "k": "Barrier",
+            "v": "Sertoli tight junctions seal the blood-testis barrier, hiding post-meiotic antigens."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The blood-testis barrier explains why vasectomy can trigger anti-sperm antibodies: surgically spilled sperm antigens meet an immune system that never learned them."
+        ]
+      },
+      "tags": [
+        "testes",
+        "spermatogenesis",
+        "histology"
+      ],
+      "relatedIds": [
+        "testes",
+        "sertoli-cells",
+        "leydig-cells"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "testes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "sertoli-cells",
+      "name": {
+        "en": "Sertoli cells"
+      },
+      "latin": {
+        "en": "Cellulae Sertoli"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The nurse cells of the tubule — feeding sperm, building barriers, secreting hormones."
+      },
+      "function": {
+        "en": "Sertoli cells are the tall, ramifying support cells between which spermatogenic cells develop. Their tight junctions form the blood-testis barrier; they concentrate testosterone (via androgen-binding protein), nourish developing cells with lactate, phagocytose residual bodies, and secrete inhibin B (feeding back on FSH), anti-Mullerian hormone in the fetus, and the tubular fluid that flushes sperm toward the epididymis. FSH is their master signal."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Nurse functions",
+            "v": "Nutrition, waste removal, structural support for developing gametes."
+          },
+          {
+            "k": "Secretions",
+            "v": "Androgen-binding protein, inhibin B, AMH, tubular fluid."
+          },
+          {
+            "k": "Barrier",
+            "v": "Tight junctions — the blood-testis barrier is Sertoli-made."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Sertoli-cell-only syndrome (del Castillo) wipes the germ line but leaves the nurses: azoospermia with normal testosterone and small soft testes.",
+          "Sertoli cells make anti-Mullerian hormone and the blood-testis barrier; in androgen insensitivity syndrome a 46,XY patient has testes with Sertoli cells but blind androgen receptors, presenting with amenorrhea, a blind-ending vagina, and scanty pubic hair."
+        ]
+      },
+      "tags": [
+        "testes",
+        "spermatogenesis",
+        "barrier"
+      ],
+      "relatedIds": [
+        "seminiferous-tubules",
+        "leydig-cells"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "testes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "leydig-cells",
+      "name": {
+        "en": "Leydig cells"
+      },
+      "latin": {
+        "en": "Cellulae Leydig"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The testosterone factories between the tubules — the testis's endocrine compartment."
+      },
+      "function": {
+        "en": "Leydig cells lie in the interstitial tissue between seminiferous tubules, crystalloid inclusions marking their lipid-rich cytoplasm. Luteinising hormone from the pituitary drives their cholesterol-to-testosterone conversion, which then acts locally on Sertoli cells and spermatogenesis and systemically on muscle, bone marrow, brain and the epididymis. They constitute about 20% of interstitial volume and their product defines male secondary sexual development from week 8 of fetal life."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Position",
+            "v": "Interstitial, between tubules — never inside them."
+          },
+          {
+            "k": "Drive",
+            "v": "LH receptor — the pituitary's direct handle on testosterone."
+          },
+          {
+            "k": "Fetal role",
+            "v": "Week-8 testosterone virilises the fetus; it is the switch of sex differentiation."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Leydig-cell tumours secrete androgen (or oestrogen) autonomously: precocious puberty in boys, feminisation in either sex, with gonadotrophins suppressed.",
+          "Leydig cell tumors secrete estradiol as often as testosterone: gynecomastia and infertility in the adult, or precocious puberty in the boy, with about 10 percent of adult tumors proving malignant."
+        ]
+      },
+      "tags": [
+        "testes",
+        "testosterone",
+        "hormones"
+      ],
+      "relatedIds": [
+        "seminiferous-tubules",
+        "sertoli-cells",
+        "pituitary"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "partOf": "testes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "bulbourethral-glands",
+      "name": {
+        "en": "Bulbourethral glands"
+      },
+      "latin": {
+        "en": "Glandulae bulbourethrales"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Cowper's glands — the mucus forerunners of ejaculation, neutralising urethral acid."
+      },
+      "function": {
+        "en": "The bulbourethral (Cowper's glands are pea-sized glands at the membranous urethra, their ducts opening into the spongy urethra. On arousal they secrete a clear, alkaline, mucin-rich fluid that flushes acidic urine residue from the urethra and pre-lubricates the passage ahead of semen; it is the component of pre-ejaculate. Their alkalinity buys the sperm a safe first corridor through the acidic urethra and into the vagina."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Timing",
+            "v": "Secrete at arousal, before ejaculation — the advance party."
+          },
+          {
+            "k": "Product",
+            "v": "Alkaline mucus: neutralises urethral acid, lubricates."
+          },
+          {
+            "k": "Ducts",
+            "v": "Open into the proximal spongy urethra."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pre-ejaculate can carry viable sperm — the physiological basis of withdrawal's contraceptive failure; Cowper's secretion itself is not sperm-free in practice."
+        ]
+      },
+      "tags": [
+        "reproductive",
+        "accessory-glands",
+        "semen"
+      ],
+      "relatedIds": [
+        "prostate",
+        "vas-deferens"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 27 — The Reproductive System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "spermatogonia",
+      "name": {
+        "en": "Spermatogonia"
+      },
+      "latin": {
+        "en": "Spermatogonia"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The diploid stem cells hugging the seminiferous tubule wall — the seed stock that renews itself for a lifetime and launches every sperm."
+      },
+      "function": {
+        "en": "Spermatogonia sit in the basal compartment of the seminiferous tubules, against the basement membrane — the only sperm-lineage cells outside the blood-testis barrier. Two types matter: type A cells renew the stem pool, a fertility reserve that keeps producing across decades, while type B cells commit — they divide once more and cross the barrier as primary spermatocytes, entering meiosis. FSH drives Sertoli cells to nurture the production line, and testosterone supplies the permissive hormone bath. The system's resilience is remarkable: spermatogenesis runs from puberty into old age, hundreds of millions of sperm a day, because the stem pool never empties — the mirror image of the female's finite oocyte endowment set down before birth."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Types",
+            "v": "Type A dark (long-term reserve), type A pale (renewing), and type B (committed, destined for meiosis)."
+          },
+          {
+            "k": "Location",
+            "v": "Basal compartment of the seminiferous tubules, on the basement membrane, outside the blood-testis barrier."
+          },
+          {
+            "k": "Hormonal control",
+            "v": "FSH acts through Sertoli cells; LH-driven testosterone is the local permissive signal; both follow pulsatile GnRH from the hypothalamus."
+          },
+          {
+            "k": "Cycle math",
+            "v": "About 64-74 days from committed spermatogonium to mature spermatozoon; the adult testis makes on the order of a hundred million sperm a day."
+          },
+          {
+            "k": "Contrast with oogenesis",
+            "v": "Male stem cells renew for life; female oogonia stop dividing before birth — the fundamental asymmetry of gamete production."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Spermatogenesis & the Testicular Axis (the hypothalamic-pituitary-gonadal loop that runs this factory)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Chemotherapy and radiation strike dividing cells first — spermatogonia are wiped out early, so sperm banking before treatment is standard oncology practice.",
+          "Sertoli-cell-only syndrome — tubules lined with Sertoli cells but no spermatogonia — causes azoospermia with preserved testosterone.",
+          "Because the cycle takes about ten weeks, semen analysis after illness or treatment needs a 2-3 month wait before it reflects recovery."
+        ]
+      },
+      "tags": [
+        "testes",
+        "spermatogenesis",
+        "stem-cells"
+      ],
+      "relatedIds": [
+        "seminiferous-tubules",
+        "sertoli-cells",
+        "spermatozoon",
+        "blood-testis-barrier"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.1",
+        "topic": "Anatomy and Physiology of the Male Reproductive System"
+      },
+      "partOf": "testes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "spermatozoon",
+      "name": {
+        "en": "Spermatozoon"
+      },
+      "latin": {
+        "en": "Spermatozoon"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The tiniest human cell — a DNA-packed head with an enzyme drill, a mitochondrial engine, and a self-propelling tail."
+      },
+      "function": {
+        "en": "A mature sperm is a stripped-down delivery vehicle. The head packs 23 chromosomes in protamine-wrapped chromatin and carries the acrosome, a cap of enzymes — hyaluronidase and acrosin — used to drill through the cumulus and zona pellucida. The midpiece is a spiral of mitochondria generating ATP for the tail, and the principal piece carries the flagellum with its 9+2 microtubule axoneme whose dynein arms walk to make the beat. Nearly all cytoplasm was shed during spermiogenesis, leaving a cell vastly smaller than the oocyte it fertilizes. Motility matures during epididymal transit, and a final activation — capacitation in the female tract, with cholesterol stripping and hyperactivated beating — is required before the acrosome reaction can succeed."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Regions",
+            "v": "Head (nucleus + acrosome), neck, midpiece (mitochondrial sheath), principal piece and end piece of the tail."
+          },
+          {
+            "k": "Dimensions",
+            "v": "About 60 micrometers long; the head is roughly 5 by 3 micrometers — a volume a tiny fraction of the oocyte's."
+          },
+          {
+            "k": "Motor",
+            "v": "The 9+2 axoneme with dynein arms; ATP from midpiece mitochondria fuels the whip."
+          },
+          {
+            "k": "Maturation steps",
+            "v": "Spermiogenesis strips cytoplasm; epididymal transit grants motility; capacitation in the female tract unlocks the acrosome reaction."
+          },
+          {
+            "k": "Numbers",
+            "v": "An ejaculate carries tens of millions of sperm per milliliter; only a few hundred reach the fallopian tube, and one fertilizes."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Spermatogenesis & the Testicular Axis (from stem cell to capacitated gamete)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Semen analysis reads this anatomy directly: count, motility (tail function) and morphology (head shape) each map to a different failure point.",
+          "Kartagener syndrome paralyzes the dynein machinery — immotile sperm and situs inversus share one gene.",
+          "After vasectomy, sperm antibodies form against surface antigens — one reason reversals succeed surgically but not always immunologically."
+        ]
+      },
+      "tags": [
+        "sperm",
+        "fertilization",
+        "gametes"
+      ],
+      "relatedIds": [
+        "spermatogonia",
+        "epididymis",
+        "seminiferous-tubules",
+        "zona-pellucida"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.1",
+        "topic": "Anatomy and Physiology of the Male Reproductive System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "blood-testis-barrier",
+      "name": {
+        "en": "Blood-testis barrier"
+      },
+      "latin": {
+        "en": "Barria haemato-testicularis"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The Sertoli-cell tight junctions that seal the tubule's inner chamber — an immune firewall protecting haploid cells the body has never met."
+      },
+      "function": {
+        "en": "Spermatogenesis creates cells with brand-new surface antigens after meiosis — molecules the immune system never saw during fetal tolerance education. The blood-testis barrier stops self-attack from ever being triggered: adjacent Sertoli cells form occluding tight junctions that divide each seminiferous tubule into a basal compartment (spermatogonia, early spermatocytes) and an adluminal compartment (meiotic cells onward), sealing the inner sanctum away from blood and interstitial fluid. Sertoli cells then act as nurses and customs agents, transporting nutrients in and escorting sperm out. Its impermeability cuts both ways: it hides developing gametes from immune surveillance, but when damage — mumps orchitis, trauma, vasectomy — spills antigen, the resulting anti-sperm autoimmunity can be permanent."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Components",
+            "v": "Sertoli tight junctions at the core, backed by peritubular myoid cells and the basement membrane — a composite barrier."
+          },
+          {
+            "k": "Compartments",
+            "v": "Basal (spermatogonia, early spermatocytes) and adluminal (meiosis onward); cells cross as Sertoli junctions open and reseal around them."
+          },
+          {
+            "k": "Function",
+            "v": "Blocks antibodies and immune cells from reaching immunogenic haploid gametes; maintains the androgen-rich, nutritive adluminal milieu."
+          },
+          {
+            "k": "Physiology",
+            "v": "Also limits drug diffusion — germ-cell nutrition relies on Sertoli carrier systems rather than free access."
+          },
+          {
+            "k": "Comparable barriers",
+            "v": "Functionally like the blood-brain and blood-thymic barriers — immune-privileged sites behind tight-junction walls."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Spermatogenesis & the Testicular Axis (the niche Sertoli cells build behind the barrier)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "After vasectomy, sperm antigens leak from the severed duct in up to two-thirds of men — anti-sperm antibodies are the immunological footprint.",
+          "Mumps orchitis after puberty destroys tubules and can breach the barrier — a recognized cause of infertility and testicular atrophy.",
+          "Transit-amplifying spermatogonia sit outside the barrier, which is why alkylating chemotherapy still sterilizes despite the wall."
+        ]
+      },
+      "tags": [
+        "testes",
+        "immunology",
+        "sertoli"
+      ],
+      "relatedIds": [
+        "sertoli-cells",
+        "seminiferous-tubules",
+        "spermatogonia"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.1",
+        "topic": "Anatomy and Physiology of the Male Reproductive System"
+      },
+      "partOf": "testes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "perimetrium",
+      "name": {
+        "en": "Perimetrium"
+      },
+      "latin": {
+        "en": "Perimetrium"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The serous outer coat of the uterus — a smooth peritoneal visor that lets the womb glide in the pelvis."
+      },
+      "function": {
+        "en": "The perimetrium is the outermost of the uterus's three coats — a slip of visceral peritoneum draping the fundus and body, absent over the cervix and lower anterior wall where the bladder sits and the organ becomes adventitial. Like all serous membranes it is mesothelium over a thin connective layer, and its film of serous fluid lets the uterus — which grows from about 60 grams to a kilogram in pregnancy — expand and shift without friction against bowel and bladder. It is also a surgical map: the peritoneal folds around it, from the broad ligament to the vesicouterine and rectouterine pouches, are the landmarks of pelvic surgery, and tumor staging follows its involvement precisely."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Coverage",
+            "v": "Covers fundus and most of the body front and back; the cervix and the anterior wall below the vesicouterine pouch are subperitoneal instead."
+          },
+          {
+            "k": "Wall context",
+            "v": "Perimetrium (serosa) over myometrium over endometrium — the three-layered sandwich of the uterine wall."
+          },
+          {
+            "k": "Pouches",
+            "v": "The vesicouterine pouch in front and the rectouterine pouch of Douglas behind — the deepest point of the peritoneal cavity."
+          },
+          {
+            "k": "Surgical role",
+            "v": "The broad ligament fold carries the uterine vessels with the ureters passing beneath — the water-under-the-bridge of hysterectomy."
+          },
+          {
+            "k": "Mobility",
+            "v": "A serous surface, not a fusion: the anteverted uterus moves as bladder and rectum fill, and the gravid uterus grows without friction."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Endometrial cancer breaching the perimetrium defines stage II disease — the coat is a staging boundary, so its invasion is measured deliberately.",
+          "The rectouterine pouch collects blood and fluid — the first place imaging looks for hemoperitoneum in a suspected ectopic pregnancy."
+        ]
+      },
+      "tags": [
+        "uterus",
+        "peritoneum",
+        "pelvis"
+      ],
+      "relatedIds": [
+        "uterus",
+        "myometrium",
+        "endometrium"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "granulosa-cells",
+      "name": {
+        "en": "Granulosa cells"
+      },
+      "latin": {
+        "en": "Cellulae granulosae"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The follicle's nurse cells around the oocyte — they make estrogen, feed the egg, and convert into the corpus luteum."
+      },
+      "function": {
+        "en": "Granulosa cells surround the oocyte inside the follicle's basement membrane and run the ovarian cycle's estrogen economy: their aromatase converts androstenedione handed over from the theca cells into estradiol — the two-cell cooperation that powers follicular growth, endometrial proliferation and the LH surge. The cells nearest the oocyte win the nurturing role, becoming the cumulus oophorus and corona radiata, in constant gap-junction conversation with the egg to keep meiosis arrested until the surge. Granulosa cells also secrete anti-müllerian hormone, the clinical readout of the follicle pool, and inhibin B for FSH feedback; at ovulation they luteinize wholesale into the corpus luteum's progesterone factories."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Inside the follicle's basement membrane around the oocyte; theca cells lie outside — the two-cell steroid partnership."
+          },
+          {
+            "k": "Steroid biochemistry",
+            "v": "LH drives theca androgen output; FSH drives granulosa aromatase; together the product is estradiol."
+          },
+          {
+            "k": "Oocyte coupling",
+            "v": "Gap junctions and paracrine signals run both ways — the oocyte conducts its own granulosa orchestra."
+          },
+          {
+            "k": "Products",
+            "v": "Estradiol, inhibin B and anti-müllerian hormone; after the LH surge, progesterone as luteal cells."
+          },
+          {
+            "k": "Fates",
+            "v": "Cumulus cells stay with the ovulated oocyte as the corona radiata; the rest luteinize into the corpus luteum."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "The 28-Day Hormone Loop (follicular phase estrogen and the LH surge); Pregnancy Endocrinology (luteal rescue by hCG)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "AMH, secreted by granulosa cells, is the clinical barometer of ovarian reserve — a blood test that reads the remaining follicle pool.",
+          "Granulosa cell tumors secrete estradiol — presenting with precocious puberty in girls or postmenopausal bleeding in older women.",
+          "Letrozole and clomiphene exploit granulosa FSH sensitivity: blocking estrogen feedback raises FSH and recruits more follicles."
+        ]
+      },
+      "tags": [
+        "ovaries",
+        "follicle",
+        "estrogen"
+      ],
+      "relatedIds": [
+        "ovarian-follicle",
+        "theca-cells",
+        "corpus-luteum",
+        "zona-pellucida"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "ovaries",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "theca-cells",
+      "name": {
+        "en": "Theca cells"
+      },
+      "latin": {
+        "en": "Cellulae thecales"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The follicle's outer androgen factory — LH-driven cells that supply the raw material granulosa cells turn into estrogen."
+      },
+      "function": {
+        "en": "Theca cells form the fibrocellular coat outside the follicle's basement membrane, recruited from ovarian stroma as the follicle grows. Their defining job is raw-material supply: luteinizing hormone switches on their cholesterol-cleavage machinery and they pump androstenedione into the follicle, which granulosa cells — with their FSH-driven aromatase — convert to estradiol. This two-cell, two-gonadotropin system is the engine of follicular-phase estrogen. Theca cells persist into the corpus luteum as theca-lutein cells, supplying androgens for luteal estrogen synthesis, and their stromal cousins keep working after menopause, still producing androgens under high LH — the reason the ovary remains an endocrine organ even after its follicles are gone."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Layers",
+            "v": "Theca interna (steroidogenic, LH-receptor-rich) inside, theca externa (contractile support) outside."
+          },
+          {
+            "k": "Two-cell model",
+            "v": "Theca makes androgens under LH; granulosa aromatizes them under FSH; the product is estradiol."
+          },
+          {
+            "k": "Receptors",
+            "v": "LH receptors, not FSH — granulosa cells acquire LH receptors only at the dominant-follicle stage."
+          },
+          {
+            "k": "Fate",
+            "v": "Luteinize after ovulation into theca-lutein cells; their androgens fuel luteal estradiol synthesis."
+          },
+          {
+            "k": "After menopause",
+            "v": "Stromal and theca-like cells keep making androgens under high LH — the postmenopausal ovary is an androgen gland, not a dead one."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "PCOS is functionally theca-cell disease: excess LH drive makes androgens faster than granulosa aromatase can use them.",
+          "hCG stimulation of theca-lutein cells explains the theca-lutein cysts and hyperstimulation of molar pregnancy."
+        ]
+      },
+      "tags": [
+        "ovaries",
+        "follicle",
+        "androgens"
+      ],
+      "relatedIds": [
+        "granulosa-cells",
+        "ovarian-follicle",
+        "corpus-luteum"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "ovaries",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "zona-pellucida",
+      "name": {
+        "en": "Zona pellucida"
+      },
+      "latin": {
+        "en": "Zona pellucida"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The oocyte's transparent glycoprotein coat — sperm receptor, species lock, and the post-fertilization block that keeps embryos single."
+      },
+      "function": {
+        "en": "The zona pellucida is a shell of glycoprotein — ZP1 through ZP4 — that the growing oocyte secretes around itself. Sperm must first bind it, a recognition step centered on the ZP2 and ZP3 glycoproteins, which triggers the acrosome reaction that lets the sperm drill through. The moment one sperm fuses with the oolemma, the zona transforms: cortical granules release their enzymes, ZP2 is cleaved, and the coat hardens — the zona reaction that blocks every other sperm, enforcing the one-sperm-one-egg rule and with it the species-typical chromosome number. Days later the blastocyst must hatch out of that same shell before it can implant, making the zona both the gatekeeper of fertilization and the first hurdle of implantation."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Composition",
+            "v": "Glycoproteins ZP1-ZP4 polymerized into a filamentous matrix; acellular, transparent, roughly 15 micrometers thick."
+          },
+          {
+            "k": "Sperm binding",
+            "v": "Capacitated sperm bind the zona before the acrosome reaction — the essential recognition step, centered on ZP2/ZP3."
+          },
+          {
+            "k": "Zona reaction",
+            "v": "Cortical granule exocytosis after fertilization hardens the coat by cleaving ZP2 — the definitive block to polyspermy."
+          },
+          {
+            "k": "Developmental timing",
+            "v": "It wraps the oocyte through ovulation, fertilization and early cleavage; the blastocyst hatches around day 5-6 to implant."
+          },
+          {
+            "k": "Species barrier",
+            "v": "Binding is species-restricted — the zona is where cross-species fertilization fails."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "ICSI bypasses the zona's selectivity entirely — the sperm is injected straight through the coat into the oocyte.",
+          "Zona hardening with age and culture is a reason embryos may fail to hatch; assisted hatching thins the coat in selected IVF cases.",
+          "Failure of the zona reaction risks polyspermy and triploidy — one recognized route to early miscarriage and molar change."
+        ]
+      },
+      "tags": [
+        "oocyte",
+        "fertilization",
+        "gametes"
+      ],
+      "relatedIds": [
+        "granulosa-cells",
+        "ovarian-follicle",
+        "spermatozoon"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "ovaries",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "corpus-albicans",
+      "name": {
+        "en": "Corpus albicans"
+      },
+      "latin": {
+        "en": "Corpus albicans"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The white scar a spent corpus luteum leaves behind — connective tissue where a hormone factory stood."
+      },
+      "function": {
+        "en": "When the corpus luteum of a non-pregnant cycle regresses, roughly ten days to two weeks after ovulation, its steroidogenic cells die, hormone output collapses, and macrophages and fibroblasts move in to replace the golden factory with hyalinized connective tissue — the corpus albicans, or white body. Over weeks to months the scar contracts and melts back into the ovarian stroma; years of cycles litter the cortex with them. Its existence is the ovary's bookkeeping: every corpus albicans marks one ovulation that did not become a pregnancy. In pregnancy the story is deferred — hCG rescues the corpus luteum through the first trimester — but the ending is the same, and regression leaves the same pale scar."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Timeline",
+            "v": "Luteolysis begins about 10-14 days after ovulation without hCG; the albicans forms over weeks and fades over months."
+          },
+          {
+            "k": "Histology",
+            "v": "Collapsed, acellular hyaline connective tissue with scattered macrophages — white on the cut surface, hence the name."
+          },
+          {
+            "k": "Hormonal meaning",
+            "v": "Its formation is progesterone withdrawal — the trigger for menstruation and the reset of a new follicular phase."
+          },
+          {
+            "k": "Fate",
+            "v": "Progressively resorbed into the stroma; an aging ovary carries many pale scars, one per ovulation that did not implant."
+          },
+          {
+            "k": "In pregnancy",
+            "v": "hCG sustains the corpus luteum until the placenta takes over progesterone at 8-10 weeks; regression to albicans follows later."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A persistent corpus luteum cyst can bleed or twist in early pregnancy — the classic complex adnexal mass with acute pelvic pain.",
+          "A short luteal phase — early regression, early progesterone fall — shortens cycles and is treated with luteal support in fertility care."
+        ]
+      },
+      "tags": [
+        "ovaries",
+        "luteal-phase",
+        "histology"
+      ],
+      "relatedIds": [
+        "corpus-luteum",
+        "ovarian-follicle",
+        "endometrium"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "ovaries",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "placenta",
+      "name": {
+        "en": "Placenta"
+      },
+      "latin": {
+        "en": "Placenta"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The fetus's lungs, gut and kidneys combined — a disc of maternal and fetal tissue that feeds, oxygenates and hormonally programs pregnancy."
+      },
+      "function": {
+        "en": "The placenta is a fetomaternal organ: fetal chorionic villi — trees of fetal capillaries wrapped in thin trophoblast — bathe in lakes of maternal blood in the decidua, and the resulting surface, on the order of ten square meters at term, exchanges oxygen, carbon dioxide, glucose, amino acids and waste across a membrane only a few micrometers thick. It is also a major endocrine gland: the syncytiotrophoblast makes hCG to rescue the corpus luteum, human placental lactogen to impose insulin resistance that diverts glucose to the fetus, and the progesterone and estrogen that maintain the pregnancy. And it is a deliberately imperfect barrier — it blocks most maternal proteins while passing IgG, and it can be crossed by viruses, alcohol and many drugs, which is teratology's gateway."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Structure",
+            "v": "A disc of about 500 g at term; fetal side chorionic plate with cord insertion, maternal side cotyledons against the decidua basalis."
+          },
+          {
+            "k": "Villous tree",
+            "v": "Stem villi branch into intermediate and terminal villi; fetal capillaries inside, maternal blood swirling outside in the intervillous space."
+          },
+          {
+            "k": "Circulation",
+            "v": "Remodeled spiral arteries pour 500 mL per minute or more of maternal blood into the intervillous space at term — about a tenth of cardiac output."
+          },
+          {
+            "k": "Endocrine output",
+            "v": "hCG, human placental lactogen, progesterone and estriol — the placenta runs the pregnancy from 8-10 weeks on."
+          },
+          {
+            "k": "Barrier properties",
+            "v": "Blocks most proteins and cells; passes IgG, glucose, alcohol, many viruses and drugs — the teratology gateway."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Pregnancy Endocrinology — hCG to Placental Takeover (the hormone handover, week by week)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Preeclampsia is placental disease: failed spiral-artery remodeling leaves a hypoxic placenta that releases vasoconstrictors — cure means delivery.",
+          "Placenta previa covering the cervix and placental abruption separating early are the two great causes of third-trimester bleeding.",
+          "Maternal IgG transfer protects the newborn for months — the reason pertussis vaccination in the third trimester immunizes the baby."
+        ]
+      },
+      "tags": [
+        "pregnancy",
+        "fetus",
+        "exchange"
+      ],
+      "relatedIds": [
+        "umbilical-cord",
+        "spiral-arteries",
+        "endometrium",
+        "corpus-luteum"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "28.2-28.4",
+        "topic": "Fetal Development and Maternal Changes During Pregnancy"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "umbilical-cord",
+      "name": {
+        "en": "Umbilical cord"
+      },
+      "latin": {
+        "en": "Funiculus umbilicalis"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The fetus's lifeline — two arteries and one vein, jacketed in Wharton jelly and spiraled to survive the tugs of a kicking occupant."
+      },
+      "function": {
+        "en": "The umbilical cord is the 1-2 cm thick, 50-60 cm long cable connecting fetal abdomen to placenta, carrying exactly three vessels: two umbilical arteries carrying deoxygenated fetal blood to the placenta — the body's only arteries with deoxygenated blood — and one umbilical vein returning oxygenated blood. The vessels are embedded in Wharton jelly, a mucoid connective tissue that prevents kinking and compression as the fetus somersaults; a spiraled course gives the cord built-in slack. Blood flow at term is on the order of hundreds of milliliters per minute — a large share of fetal cardiac output — and the whole system closes at birth: the arteries constrict, the vein empties, and the adult body keeps the record as ligaments — the round ligament of the liver and the medial umbilical ligaments."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Vessels",
+            "v": "Two umbilical arteries from the internal iliacs, one umbilical vein — the right vein regresses early, leaving the normal two-to-one arrangement."
+          },
+          {
+            "k": "Wharton jelly",
+            "v": "Mucoid connective tissue rich in hyaluronic acid that cushions the vessels against compression and torsion."
+          },
+          {
+            "k": "Length and coiling",
+            "v": "Typically 50-60 cm with a spiral course; the coiling index is a sonographic marker of fetal well-being."
+          },
+          {
+            "k": "Flow",
+            "v": "Umbilical flow takes a large share of fetal cardiac output; the vein feeds the ductus venosus and the portal system."
+          },
+          {
+            "k": "Fetal remnants",
+            "v": "Vein to ligamentum teres, arteries to medial umbilical ligaments — the adult abdominal wall maps the fetal circulation."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A two-vessel cord — single umbilical artery — occurs in about 1% of births and warrants growth and anomaly surveillance, though most babies are normal.",
+          "Nuchal cord wraps the neck in a quarter of deliveries; true knots and tight entanglement can interrupt flow.",
+          "Cord blood left in the placenta is a rich source of hematopoietic stem cells, collected and banked for transplant medicine."
+        ]
+      },
+      "tags": [
+        "pregnancy",
+        "fetus",
+        "circulation"
+      ],
+      "relatedIds": [
+        "placenta",
+        "uterus",
+        "red-bone-marrow"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "28.2-28.4",
+        "topic": "Fetal Development and Maternal Changes During Pregnancy"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "cervical-mucus",
+      "name": {
+        "en": "Cervical mucus"
+      },
+      "latin": {
+        "en": "Mucus cervicalis"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The cervix's hormone-controlled gatekeeper — a plug that seals the womb, thins to a sperm superhighway at ovulation, and marks the fertile days."
+      },
+      "function": {
+        "en": "The endocervical crypts secrete mucus whose biophysics the ovaries remote-control. Under estrogen in the late follicular phase it turns profuse, watery and alkaline, its mucin network aligned into channels that filter and actively guide capacitated sperm into the uterus; dried on a slide it crystallizes into ferns. Under progesterone — luteal phase and pregnancy alike — it turns scant, thick and acidic, a dense plug that blocks sperm and microbes, guarding the ascending tract that must stay sterile. One secretion is thus fertility-awareness medicine in miniature: women read its stretch and clarity to time intercourse, and clinicians read the pregnancy plug and its loss — the show — as signs of the state of the cervix."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Source",
+            "v": "Endocervical crypts; tens of milligrams a day at mid-cycle versus a trickle in the luteal phase."
+          },
+          {
+            "k": "Estrogen state",
+            "v": "Watery, stretchy, alkaline; ferning when dried; maximally receptive in the days just before ovulation."
+          },
+          {
+            "k": "Progesterone state",
+            "v": "Thick, cellular, acidic and impenetrable — the gestational mucus plug forms within days of conception."
+          },
+          {
+            "k": "Sperm handling",
+            "v": "Filters abnormal sperm, stores and releases the fit ones over 24-72 hours; sperm survive up to five days in fertile-type mucus."
+          },
+          {
+            "k": "Contraception angle",
+            "v": "Progestin methods hold the mucus in the hostile state — one of their main mechanisms of action."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Fertility-awareness methods time intercourse by mucus stretch and clarity — the egg-white days mark the fertile window.",
+          "Expulsion of the mucus plug — the bloody show — heralds labor within days.",
+          "The postcoital test of mucus-sperm interaction once anchored infertility work-ups; progestin contraceptives exploit the same interface by design."
+        ]
+      },
+      "tags": [
+        "cervix",
+        "fertility",
+        "mucus"
+      ],
+      "relatedIds": [
+        "cervix-structure",
+        "uterus",
+        "endometrium"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2/28.4",
+        "topic": "The Female Reproductive Cycle and Maternal Changes"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "spiral-arteries",
+      "name": {
+        "en": "Spiral arteries"
+      },
+      "latin": {
+        "en": "Arteriae spirales"
+      },
+      "region": "pelvis",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The endometrium's coiled feeder vessels — grown each cycle, shed at menstruation, and remodeled into the placenta's supply lines in pregnancy."
+      },
+      "function": {
+        "en": "Spiral arteries are the coiled terminal branches of the uterine artery that vascularize the functional layer of the endometrium. Rising estrogen grows them longer and more twisted with each proliferative phase; after ovulation, progesterone dilates them further, and the whole bed waits engorged for an implanting embryo. When the corpus luteum fails, these vessels constrict rhythmically and then break down — the ischemic sloughing of the functional layer is menstruation, which is why menstrual bleeding is, at bottom, spiral-artery bleeding. In pregnancy their story turns remarkable: invading trophoblast strips out their muscle and endothelium, converting them into low-resistance, high-flow channels that cannot constrict — the supply line of the term placenta. When that remodeling fails, preeclampsia follows."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Anatomy",
+            "v": "Uterine to arcuate to radial arteries, then straight vessels to the basal layer and spiral arteries to the functional layer."
+          },
+          {
+            "k": "Cycle behavior",
+            "v": "Estrogen lengthens and coils them; progesterone dilates them; luteal withdrawal brings vasoconstriction, ischemia and shedding."
+          },
+          {
+            "k": "Menstruation",
+            "v": "A day or more of prostaglandin-driven vasospasm precedes slough — the body clamps the vessels before opening them."
+          },
+          {
+            "k": "Trophoblast remodeling",
+            "v": "Endovascular trophoblast replaces the vessel wall in waves across the early second trimester, making them inelastic low-resistance channels."
+          },
+          {
+            "k": "Failure mode",
+            "v": "Shallow invasion leaves high-resistance vessels; the hypoxic placenta releases antiangiogenic factors — the pathophysiology of preeclampsia and growth restriction."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "The 28-Day Hormone Loop (why the lining and its vessels build and fall); Pregnancy Endocrinology (the placental takeover)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Uterine artery Doppler at 20-24 weeks reads remodeling quality — high resistance predicts preeclampsia and fetal growth restriction.",
+          "Heavy menstrual bleeding is often spiral-vessel dysregulation — tranexamic acid and hormonal treatments target exactly this vasculature.",
+          "Retained placental fragments keep spiral vessels open — the postpartum hemorrhage mechanism that uterotonics and evacuation address."
+        ]
+      },
+      "tags": [
+        "uterus",
+        "menstruation",
+        "pregnancy"
+      ],
+      "relatedIds": [
+        "endometrium",
+        "placenta",
+        "uterus"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2/28.4",
+        "topic": "The Female Reproductive Cycle and Maternal Changes"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "scrotum",
+      "name": {
+        "en": "Scrotum"
+      },
+      "latin": {
+        "en": "Scrotum"
+      },
+      "region": "pelvis",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The skin-lined pouch slung outside the pelvis to hold the testes two to four degrees below core temperature - a muscular thermostat that lifts or lowers its cargo on demand."
+      },
+      "function": {
+        "en": "Sperm production fails at core body heat, so the scrotum hangs the testes outside the abdominopelvic cavity in a pouch that keeps them near 34-35 degrees C. Dartos smooth muscle in the skin wrinkles the wall to shrink its surface in the cold; the cremaster muscle hauls the testes toward the warm abdomen - the same reflex the clinician strokes to test the L1-L2 segments. A midline septum splits the pouch into two compartments, so disease of one testis rarely crosses to the other. Its thin skin and dependent position make it an honest window: swellings here announce themselves early."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Inferior to the penis and anterior to the perineum, suspended outside the abdominal wall; the median raphe marks its embryonic fusion line."
+          },
+          {
+            "k": "Structure",
+            "v": "Skin, dartos muscle, external spermatic fascia, cremaster muscle, internal spermatic fascia and tunica vaginalis - the abdominal wall's layers carried down with the descending testis."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Anterior scrotal branches of the external pudendal artery and posterior scrotal branches of the internal pudendal artery."
+          },
+          {
+            "k": "Innervation",
+            "v": "Anteriorly the ilioinguinal and genitofemoral nerves; posteriorly the pudendal nerve's scrotal branches; the cremasteric reflex arcs through L1-L2."
+          },
+          {
+            "k": "Thermoregulation",
+            "v": "Countercurrent cooling by the pampiniform plexus plus the lifting muscles hold the testes 2-4 degrees below the 37-degree core."
+          },
+          {
+            "k": "Development",
+            "v": "Derived from the labioscrotal swellings, which fuse under testosterone in the male and remain separate as the labia majora in the female."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The left testis normally hangs lower - asymmetry alone is not disease; a suddenly high-riding, tender testis is torsion until proven otherwise."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "spermatogenesis-axis - why temperature control matters for gamete production; thermoregulation - the body's heat-exchange design principles."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Testicular torsion twists the cord inside the scrotum: sudden severe pain, a high-lying transverse testis and vomiting - salvage is a race against a roughly 6-hour ischemic window.",
+          "Cryptorchidism leaves a testis undescended in the abdomen or groin, raising infertility and tumor risk - repair is planned in infancy.",
+          "Scrotal skin drains to inguinal lymph nodes while the testis drains to para-aortic nodes - the same lump spreads differently depending on its layer of origin."
+        ]
+      },
+      "tags": [
+        "male",
+        "reproductive",
+        "external-genitalia",
+        "thermoregulation"
+      ],
+      "relatedIds": [
+        "testes",
+        "spermatic-cord",
+        "epididymis",
+        "vas-deferens"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.1",
+        "topic": "Anatomy and Physiology of the Male Reproductive System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "spermatic-cord",
+      "name": {
+        "en": "Spermatic cord"
+      },
+      "latin": {
+        "en": "Funiculus spermaticus"
+      },
+      "region": "pelvis",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The multicore cable suspending each testis - vas deferens, testicular artery and the heat-exchanging pampiniform plexus, sheathed in the abdominal wall's layers through the inguinal canal."
+      },
+      "function": {
+        "en": "The spermatic cord is the testis's lifeline and its suspension. Through it travel the ductus deferens, three arteries, a venous plexus, lymphatics and autonomic nerves, all wrapped in coverings borrowed from each abdominal wall layer the testis passed through during fetal descent. The pampiniform plexus is the engineering marvel: cool venous blood winding around the warm arterial inflow pre-cools it before it reaches the testis. Because the cord traverses the inguinal canal, it is also the path hernias follow - and the structure a surgeon must recognize and preserve when repairing them."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "From the deep inguinal ring, obliquely through the inguinal canal, down to the scrotum; its relation to the inferior epigastric vessels divides indirect from direct inguinal hernias."
+          },
+          {
+            "k": "Contents",
+            "v": "Ductus deferens with its artery, testicular artery from the aorta, cremasteric artery, pampiniform venous plexus, lymphatics, autonomic fibers and the genital branch of the genitofemoral nerve."
+          },
+          {
+            "k": "Coverings",
+            "v": "Internal spermatic fascia from transversalis fascia, cremasteric fascia from internal oblique, and external spermatic fascia from the external oblique aponeurosis."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Testicular artery arising from the aorta near L2, cremasteric artery from the inferior epigastric, and the deferential artery from vesical branches."
+          },
+          {
+            "k": "Lymphatic drainage",
+            "v": "Testicular lymph follows the testicular vessels to para-aortic nodes, while scrotal skin drains to the superficial inguinal group."
+          },
+          {
+            "k": "Development",
+            "v": "Forms as the gubernaculum draws the testis through the canal; the tunica vaginalis is the detached remnant of the processus vaginalis."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The cord is not just the vas: vasectomy divides one content while leaving the rest - which is why the testis keeps its blood supply and sensation."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "spermatogenesis-axis - endocrine control of the testis traveling these same vessels; thermoregulation - countercurrent exchange design."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Varicocele - varicose pampiniform veins, commoner on the left where the vein drains into the left renal vein - feels like a 'bag of worms' and can dent sperm quality.",
+          "Indirect inguinal hernia follows the canal through the deep ring alongside the cord, often exploiting a persistent processus vaginalis.",
+          "Cord torsion strangles the testis; manual detorsion in the 'open-book' direction may buy time before definitive surgery."
+        ]
+      },
+      "tags": [
+        "male",
+        "reproductive",
+        "inguinal-canal",
+        "cord",
+        "thermoregulation"
+      ],
+      "relatedIds": [
+        "vas-deferens",
+        "testes",
+        "scrotum",
+        "epididymis"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.1",
+        "topic": "Anatomy and Physiology of the Male Reproductive System"
+      },
+      "partOf": "vas-deferens",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "ejaculatory-duct",
+      "name": {
+        "en": "Ejaculatory duct"
+      },
+      "latin": {
+        "en": "Ductus ejaculatorius"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The short paired duct where each vas deferens merges with its seminal vesicle - the final common pathway delivering sperm and seminal fluid into the prostatic urethra."
+      },
+      "function": {
+        "en": "At ejaculation, peristaltic waves drive sperm-rich fluid from each ductus deferens while the seminal vesicles add the fructose-laden bulk of semen; the ejaculatory duct is where the two streams merge. Barely two centimetres long, each duct pierces the prostate's posterior substance and opens onto the seminal colliculus beside the prostatic utricle - a junction so close to the urethral lumen that the final semen is mixed in the urethra itself. Block these slender ducts and sperm never leave the body: one of the few causes of infertility that is purely plumbing."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Within the posterior prostate, flanking the midline prostatic utricle on the seminal colliculus (verumontanum) of the prostatic urethra."
+          },
+          {
+            "k": "Structure",
+            "v": "Formed by union of the ampulla of the ductus deferens with the duct of the seminal vesicle; each duct is about 2 cm long."
+          },
+          {
+            "k": "Histology",
+            "v": "Lined by simple columnar epithelium with a thin muscular coat that contracts during emission."
+          },
+          {
+            "k": "Physiology",
+            "v": "Sympathetic emission driven from T10-L2 delivers sperm plus seminal vesicle fluid - roughly 60-70% of ejaculate volume - before the prostate adds its 20-30%."
+          },
+          {
+            "k": "Development",
+            "v": "Mesonephric (wolffian) duct derivative, testosterone-dependent, shared with the epididymis and ductus deferens."
+          },
+          {
+            "k": "Imaging",
+            "v": "Transrectal ultrasound plus semen volume and fructose content are the clinical clues to obstruction."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Most of the ejaculate is made by the seminal vesicles and prostate - the sperm fraction is only a few percent of the volume."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "spermatogenesis-axis - the hormonal pipeline that fills these ducts."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Ejaculatory duct obstruction presents as infertility with azoospermia, low semen volume and acidic pH - congenital cysts or post-infectious strictures are the usual causes.",
+          "Midline prostatic (Mullerian) cysts can compress both ducts, silencing sperm delivery while libido and erections stay normal.",
+          "Because emission is sympathetic, men after retroperitoneal lymph node dissection or with diabetic autonomic neuropathy may report dry orgasm."
+        ]
+      },
+      "tags": [
+        "male",
+        "reproductive",
+        "duct",
+        "ejaculation"
+      ],
+      "relatedIds": [
+        "vas-deferens",
+        "seminal-vesicles",
+        "prostate",
+        "prostatic-urethra"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.1",
+        "topic": "Anatomy and Physiology of the Male Reproductive System"
+      },
+      "partOf": "vas-deferens",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "prostatic-urethra",
+      "name": {
+        "en": "Prostatic urethra"
+      },
+      "latin": {
+        "en": "Urethra masculina, pars prostatica"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The widest, most distensible stretch of the male urethra, running about three centimetres through the prostate, its floor studded with the ducts that pour the fluid fraction of semen."
+      },
+      "function": {
+        "en": "The prostatic urethra is shared plumbing: it carries urine in quiet hours and semen at climax. Embedded in glandular tissue, its fortunes follow the prostate's - benign enlargement of the transition zone squeezes it into a slit and obstructs urinary flow in older men, while prostatitis and prostate cancer announce themselves through the same passage. Its posterior wall carries the urethral crest and the seminal colliculus, where the ejaculatory ducts empty; that single junction makes it the crossroads of the urinary and reproductive tracts."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "From the bladder neck through the prostate to the external urethral sphincter - about 3 cm of the male urethra's 18-20 cm total."
+          },
+          {
+            "k": "Structure",
+            "v": "The posterior wall bears the urethral crest, its summit the seminal colliculus (verumontanum) with the ejaculatory duct openings, flanked by prostatic sinuses draining roughly 20-30 prostatic ducts."
+          },
+          {
+            "k": "Histology",
+            "v": "Transitional (urothelial) epithelium continuous with the bladder, ringed by prostatic glandular acini."
+          },
+          {
+            "k": "Zones",
+            "v": "The transition zone around this segment is where benign prostatic hyperplasia grows; the peripheral zone behind it is cancer's favorite - the zone a digital rectal exam palpates."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Inferior vesical and middle rectal branches of the internal iliac artery."
+          },
+          {
+            "k": "Embryology",
+            "v": "Endodermal channel of the urogenital sinus; the prostate itself buds from this segment."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The prostatic segment is not the longest part - the spongy urethra is - but it is where the aging gland narrows the catheter's path."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "micturition-control - bladder outlet resistance changes from prostatic growth; spermatogenesis-axis - the gland's androgen-dependent secretions."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Benign prostatic hyperplasia compresses this segment: hesitancy, weak stream, frequency and retention - the obstruction that alpha-blockers relax and surgeons ream out (TURP).",
+          "The catheter's resistance through the prostatic bend warns the inserter: force here creates false passages.",
+          "Prostatitis refers pain to the perineum and rectum via pelvic splanchnic nerves, with an exquisitely tender prostate on examination."
+        ]
+      },
+      "tags": [
+        "male",
+        "reproductive",
+        "urethra",
+        "prostate",
+        "urinary"
+      ],
+      "relatedIds": [
+        "prostate",
+        "ejaculatory-duct",
+        "seminal-vesicles",
+        "bulbourethral-glands",
+        "vas-deferens"
+      ],
+      "diagram": "reproductive-male",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.1",
+        "topic": "Anatomy and Physiology of the Male Reproductive System"
+      },
+      "partOf": "prostate",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "broad-ligament",
+      "name": {
+        "en": "Broad ligament"
+      },
+      "latin": {
+        "en": "Ligamentum latum uteri"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The broad peritoneal sheet draping each side of the uterus like a mesentery - carrying the tubes, ovaries and uterine vessels in its folds, with the ureter slipping beneath its base."
+      },
+      "function": {
+        "en": "The broad ligament is the uterus's hammock and vascular sleeve. A double layer of peritoneum reflected from the uterine surface to the pelvic side wall, it divides top-to-bottom into mesosalpinx around the tube, mesovarium attaching the ovary and the broad mesometrium over the body. The uterine arteries and veins cross its base, and the ureter passes beneath the artery there - 'water under the bridge', the most quoted warning in pelvic surgery. Unlike the cardinal ligament at its base, this peritoneal sheet is not the main mechanical support; its job is enclosure, glide and conduit."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Transverse peritoneal fold from the lateral uterine margin to the pelvic side wall on each side, with the uterine tube along its top edge."
+          },
+          {
+            "k": "Parts",
+            "v": "Mesometrium over the uterine body, mesosalpinx around the tube, and mesovarium attaching the ovary; the suspensory ligament of the ovary carries the ovarian vessels across its upper border."
+          },
+          {
+            "k": "Contents",
+            "v": "Uterine artery and veins, the round ligament in the anterior leaf, ovarian vessels in the suspensory ligament, lymphatics and nerves - and the ureter crossing beneath the uterine artery at the base."
+          },
+          {
+            "k": "Surgical anatomy",
+            "v": "The ureter-under-artery crossing makes this the classic site of ureteric injury during hysterectomy - identify and palpate before clamping."
+          },
+          {
+            "k": "Development",
+            "v": "Formed as the Mullerian ducts drag peritoneum with them while they descend and fuse; mesonephric remnants (epoophoron) persist in the mesosalpinx."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "It is peritoneum, not a fibrous rope: the uterus's true load-bearing support is the cardinal and uterosacral ligaments at the cervix."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "ovarian-cycle - the vessels and hormones trafficking through this fold; pregnancy-hcg - how its vessels adapt as the uterus grows."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The ureter beneath the uterical artery is the most injured structure in pelvic surgery - 'water under the bridge' is drilled into every gynecology trainee.",
+          "Ovarian or tubal torsion twists within the ligament's folds - sudden unilateral pain with an adnexal mass is the presentation.",
+          "Endometriosis implants on the posterior leaf and uterosacral ligaments, causing cyclical pain and dyspareunia."
+        ]
+      },
+      "tags": [
+        "female",
+        "reproductive",
+        "peritoneum",
+        "ligament",
+        "pelvis"
+      ],
+      "relatedIds": [
+        "uterus",
+        "fallopian-tubes",
+        "ovaries",
+        "round-ligament-of-uterus",
+        "rectouterine-pouch",
+        "cervix-structure"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "rectouterine-pouch",
+      "name": {
+        "en": "Rectouterine pouch"
+      },
+      "latin": {
+        "en": "Excavatio rectouterina"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The deepest dip of the female peritoneal cavity, between uterus and rectum - the pool where pelvic blood, pus and free fluid gather first, a whisper away from the posterior vaginal wall."
+      },
+      "function": {
+        "en": "Peritoneal fluid obeys gravity, and in the upright woman the rectouterine pouch is where it lands. That makes the pouch of Douglas both a diagnostic reservoir and a therapeutic target: blood from a ruptured ectopic pregnancy, pus from pelvic infection, malignant ascites and endometriotic deposits all collect in this reachable hollow. Only the posterior vaginal fornix and a thin peritoneal layer separate it from the vagina, so a needle, an ultrasound probe or an examining finger can interrogate it directly. Its male counterpart is the rectovesical pouch between bladder and rectum."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Between the posterior uterine wall (and upper vagina) in front and the rectum behind - the lowest point of the peritoneal cavity when upright."
+          },
+          {
+            "k": "Structure",
+            "v": "Bounded above where peritoneum glides from uterus onto rectum; the posterior vaginal fornix lies immediately in front of and below it."
+          },
+          {
+            "k": "Clinical access",
+            "v": "Culdocentesis through the posterior fornix, transvaginal ultrasound and the rectovaginal examination all sample this space directly."
+          },
+          {
+            "k": "Physiology",
+            "v": "Peritoneal fluid circulates upward to be absorbed at the diaphragm, so free cells and fluid settle here first and deposits seed the pouch."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Neighboring uterine and middle rectal vessels; the pouch itself is a fluid space, not a vascular organ."
+          },
+          {
+            "k": "Development",
+            "v": "Created by peritoneal fusion between rectum and Mullerian tract; its depth varies with uterine position."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Men have no rectouterine pouch - the rectovesical pouch is the male equivalent, so male pelvic fluid collects in front of the rectum instead."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "pregnancy-hcg - the ectopic rupture that fills this pouch with blood is its most dramatic pathophysiology."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A ruptured ectopic pregnancy bleeds into this pouch: positive pregnancy test, shoulder-tip referred pain and culdocentesis yielding non-clotting blood.",
+          "Pelvic inflammatory disease can seed a tubo-ovarian or pouch abscess - lower abdominal pain and fever with a tender mass felt behind the cervix.",
+          "Ovarian cancer deposits seed the pouch; a rectovaginal exam for nodularity belongs to staging."
+        ]
+      },
+      "tags": [
+        "female",
+        "reproductive",
+        "peritoneum",
+        "pelvis",
+        "pouch"
+      ],
+      "relatedIds": [
+        "uterus",
+        "vagina",
+        "broad-ligament",
+        "cervix-structure",
+        "fallopian-tubes"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "bartholin-glands",
+      "name": {
+        "en": "Bartholin glands (greater vestibular glands)"
+      },
+      "latin": {
+        "en": "Glandulae vestibulares majores"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Two pea-sized mucus glands hidden at the back corners of the vaginal opening - switching on with arousal to slick the entrance, and famous for the cysts that swell when a duct blocks."
+      },
+      "function": {
+        "en": "The greater vestibular glands sit deep in the perineum at the 4 and 8 o'clock positions of the vulvar vestibule, each draining by a slender duct that opens beside the hymenal ring. During sexual arousal they secrete lubricating mucus that supplements the plasma transudate produced by the vaginal walls themselves - arousal's built-in lubrication is mostly wall-derived, with the glands adding glide at the doorway. They are the female homologues of the male bulbourethral glands, sharing both embryology and the misfortune of blocking after infection."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Posterolateral vaginal vestibule, deep to the labia minora and bulbospongiosus muscle, on either side of the vaginal orifice."
+          },
+          {
+            "k": "Structure",
+            "v": "Rounded glands of roughly 0.5-1 cm with slender ducts that open at about the 4 and 8 o'clock positions relative to the hymen."
+          },
+          {
+            "k": "Histology",
+            "v": "Simple columnar mucus-secreting epithelium arranged in acini - pure mucous glands."
+          },
+          {
+            "k": "Blood supply and innervation",
+            "v": "Internal pudendal arterial branches and the pudendal nerve's perineal branches, shared with the rest of the perineum."
+          },
+          {
+            "k": "Development",
+            "v": "Vestibular (urogenital sinus territory) origin; homologous to the male bulbourethral glands."
+          },
+          {
+            "k": "Physiology",
+            "v": "Secretion is arousal-triggered and hormonally conditioned; at rest the glands contribute little, so dryness is not automatically gland failure."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Vaginal lubrication comes mostly from the vaginal walls' transudate - these glands polish the entrance, not the whole canal."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "ovarian-cycle - the hormonal milieu that conditions the vulvovaginal epithelium."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A blocked Bartholin duct balloons into a cyst; infected (often by gonorrhea or chlamydia) it becomes an exquisitely tender abscess - marsupialization unroofs it.",
+          "Recurrent cysts or a firm nodule in a woman over 40 warrants biopsy: rare Bartholin carcinoma masquerades as 'just another cyst'.",
+          "The abscess points into the vestibule - the incision should be on the inner mucosal side so the new opening drains outward."
+        ]
+      },
+      "tags": [
+        "female",
+        "reproductive",
+        "glands",
+        "vulva",
+        "lubrication"
+      ],
+      "relatedIds": [
+        "vagina",
+        "bulbourethral-glands",
+        "ovaries"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "cervical-os",
+      "name": {
+        "en": "Cervical os"
+      },
+      "latin": {
+        "en": "Ostium uteri"
+      },
+      "region": "pelvis",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The mouth of the womb - a round pinhole in those who haven't given birth, a sideways slit after vaginal delivery, and the doorway labor must stretch to a full ten centimetres."
+      },
+      "function": {
+        "en": "The cervix is the uterus's gatekeeper and the os is its mouth. The small external os opens into the vagina; the internal os guards the endometrial cavity above; between them runs the endocervical canal, roughly three centimetres of mucus-secreting crypts. That mucus is endocrine-tuned: estrogen makes it thin and stretchy so sperm can swim at mid-cycle, progesterone thickens it into the plug that seals a pregnancy. In labor the os is the progress bar - effacement shortens the cervix and dilation opens the os to a full ten centimetres before pushing begins."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "The external os sits at the apex of the vaginal fornix where the cervix projects into the vagina; the internal os marks the junction with the uterine body."
+          },
+          {
+            "k": "Structure",
+            "v": "Endocervical canal about 3 cm long between the two ostia, lined by mucus-secreting crypts and clefts."
+          },
+          {
+            "k": "Histology",
+            "v": "Mucus-secreting simple columnar epithelium inside meets the stratified squamous ectocervix at the transformation zone - the cells a Pap smear samples."
+          },
+          {
+            "k": "Physiology",
+            "v": "Cyclical mucus: thin, stretchy, sperm-friendly near ovulation; a thick progesterone-driven plug in pregnancy; the 'bloody show' is the plug releasing before labor."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Cervical branches of the uterine arteries, arising from the internal iliac arteries."
+          },
+          {
+            "k": "Parity signs",
+            "v": "The nulliparous os is a small circular dimple; after vaginal delivery it becomes a transverse slit - a classic speculum finding."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "'Closed os' in pregnancy means guarded by mucus and circular muscle, not bolted shut; and dilation is measured as the os opening in centimetres, not the head's width."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "ovarian-cycle - the estrogen-progesterone switch that runs the mucus; pregnancy-hcg - cervical change as an early pregnancy sign."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pap screening samples the transformation zone, where HPV drives dysplasia toward cervical carcinoma - vaccination plus screening is the prevention pair.",
+          "Cervical incompetence opens the os painlessly in mid-pregnancy; a cerclage suture cinches it until term.",
+          "Full dilation at 10 cm marks the start of pushing; failure to progress reopens decisions about instrumental or cesarean delivery."
+        ]
+      },
+      "tags": [
+        "female",
+        "reproductive",
+        "cervix",
+        "labor",
+        "mucus"
+      ],
+      "relatedIds": [
+        "cervix-structure",
+        "cervical-mucus",
+        "uterus",
+        "vagina",
+        "endometrium"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "round-ligament-of-uterus",
+      "name": {
+        "en": "Round ligament of uterus"
+      },
+      "latin": {
+        "en": "Ligamentum teres uteri"
+      },
+      "region": "pelvis",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The cord tethering each uterine corner forward, running through the inguinal canal to end in the labia - keeping the womb tilted over the bladder and aching as it stretches in pregnancy."
+      },
+      "function": {
+        "en": "The round ligaments are the uterus's forward guys-wires. From each cornu they arch across the pelvis, hook through the deep inguinal ring and traverse the canal - the same route the spermatic cord takes in the male - before fanning out into the labia majora and mons pubis. Their smooth-muscle pull maintains the uterus's anteverted, anteflexed posture over the bladder. In pregnancy they stretch with the growing fundus, and their sudden tugs with movement are the sharp groin pains of the second trimester. They descend from the gubernaculum, the fetal cord that in males hauls the testes down."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "From the uterine cornu through the anterior leaf of the broad ligament, across the pelvic brim, through the inguinal canal, to the labium majus and subcutaneous mons pubis."
+          },
+          {
+            "k": "Structure",
+            "v": "Fibromuscular cord 10-12 cm long - smooth muscle and connective tissue - traveling with the genital branch of the genitofemoral nerve."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Anastomotic twigs of the uterine and inferior epigastric arteries."
+          },
+          {
+            "k": "Innervation",
+            "v": "The genital branch of the genitofemoral nerve runs with it, so round-ligament pain is sharp and referred along the groin."
+          },
+          {
+            "k": "Development",
+            "v": "Distal gubernaculum in females - the proximal part becomes the ovarian ligament; a persistent processus vaginalis alongside leaves the canal of Nuck."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The round ligament maintains anteversion - the uterus's true support is the cardinal and uterosacral ligaments at the cervix, whose failure causes prolapse."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "pregnancy-hcg - the stretching uterine geometry that provokes its pain; ovarian-cycle - cyclic awareness at ovulation (mittelschmerz is tubal, not round-ligament)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Round ligament pain strikes in the second trimester as sudden bilateral groin tugs on movement - frightening but benign, easing with rest and position change.",
+          "A canal of Nuck cyst or round-ligament varicosity in pregnancy mimics an inguinal hernia - ultrasound separates fluid, veins and bowel.",
+          "Endometriosis can implant along the ligament, seeding cyclical groin pain that worsens premenstrually."
+        ]
+      },
+      "tags": [
+        "female",
+        "reproductive",
+        "ligament",
+        "uterus",
+        "pelvis"
+      ],
+      "relatedIds": [
+        "uterus",
+        "broad-ligament",
+        "cervix-structure",
+        "spermatic-cord"
+      ],
+      "diagram": "reproductive-female",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "27.2",
+        "topic": "Anatomy and Physiology of the Female Reproductive System"
+      },
+      "partOf": "uterus",
+      "reviewStatus": "generated"
+    }
+  ]
+}

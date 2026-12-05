@@ -1,0 +1,73 @@
+{
+  "name": "AnatoLab \u2014 3D Anatomy & Physiology Lab",
+  "short_name": "AnatoLab",
+  "description": "Open 3D atlas of the human body for bioengineering students: explore systems, take quizzes, run physiology labs. 100% original, code-built content.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#0e8f86",
+  "orientation": "any",
+  "categories": [
+    "education",
+    "medical",
+    "science"
+  ],
+  "icons": [
+    {
+      "src": "./assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/brand/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "3D Atlas",
+      "short_name": "Atlas",
+      "description": "Open the whole-body 3D atlas",
+      "url": "./index.html#/atlas/body"
+    },
+    {
+      "name": "Physiology Lab",
+      "short_name": "Labs",
+      "description": "Run an interactive physiology lab",
+      "url": "./index.html#/physiology"
+    },
+    {
+      "name": "Quiz Center",
+      "short_name": "Quiz",
+      "description": "Test yourself in four modes",
+      "url": "./index.html#/quiz"
+    },
+    {
+      "name": "Flashcards due",
+      "short_name": "Cards",
+      "description": "Continue your spaced-repetition deck",
+      "url": "./index.html#/quiz"
+    }
+  ]
+}

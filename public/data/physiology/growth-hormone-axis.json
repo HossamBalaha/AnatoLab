@@ -1,0 +1,799 @@
+{
+ "topic": "growth-hormone-axis",
+ "title": {
+  "en": "The GH–IGF-1 Axis — Growth on a Timer"
+ },
+ "system": "endocrine",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "endocrine-axis-diagram",
+ "summary": {
+  "en": "Growth hormone is the pituitary's biggest product, yet it pulses: silent for hours, then a night-time surge in deep sleep that delivers most of the day's dose. The liver converts that pulsing signal into IGF-1, a slow, smooth messenger that actually grows cartilage. Drive the sliders through deficiency, gigantism and acromegaly, and see why one blood test (IGF-1) replaces chasing a pulsatile hormone."
+ },
+ "objectives": {
+  "en": [
+   "Map the GHRH / somatostatin control of GH pulsatility and its night peaks.",
+   "Separate GH's direct lipolytic and anti-insulin actions from IGF-1 mediated growth.",
+   "Interpret IGF-1 SD scores and stimulation tests in short stature and acromegaly."
+  ]
+ },
+ "params": [
+  {
+   "id": "gh-pulse-amplitude",
+   "label": {
+    "en": "GH pulse amplitude"
+   },
+   "unit": "×",
+   "min": 0.1,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.4
+   ]
+  },
+  {
+   "id": "pulse-frequency",
+   "label": {
+    "en": "Pulses per day"
+   },
+   "unit": "/day",
+   "min": 4,
+   "max": 15,
+   "step": 1,
+   "default": 8,
+   "normal": [
+    5,
+    12
+   ]
+  },
+  {
+   "id": "igf1-production",
+   "label": {
+    "en": "Hepatic IGF-1 output"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "age-years",
+   "label": {
+    "en": "Age"
+   },
+   "unit": "years",
+   "min": 5,
+   "max": 80,
+   "step": 1,
+   "default": 12,
+   "normal": [
+    6,
+    19
+   ]
+  },
+  {
+   "id": "stimulus-strength",
+   "label": {
+    "en": "Stimulus (sleep/exercise/ghrelin)"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "hypothalamic-helm",
+   "label": {
+    "en": "Two hypothalamic hands on one tiller"
+   },
+   "narration": {
+    "en": "Somatotrophs in the anterior pituitary answer two masters from the hypothalamus: growth hormone-releasing hormone (GHRH) from arcuate neurons pushes secretion; somatostatin (growth hormone-inhibiting hormone) from periventricular neurons clamps it. Above both sits the physiology of demand — deep sleep, exercise, fasting, amino acids and ghrelin from an empty stomach all tilt the balance toward release, while glucose and free fatty acids tilt it away. GH is the most abundant anterior pituitary hormone and the only one with no dedicated final gland: its executor is the liver."
+   },
+   "duration": 8,
+   "highlight": [
+    "hypothalamic-nuclei",
+    "anterior-pituitary",
+    "hypophyseal-portal-system"
+   ],
+   "diagram": [
+    "hypothalamus",
+    "pituitary"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.6
+  },
+  {
+   "id": "pulsatility",
+   "label": {
+    "en": "Night pulses, silent days"
+   },
+   "narration": {
+    "en": "GH is not a baseline hormone — it is delivered in discrete pulses every few hours, and the largest ride the first episode of slow-wave sleep. In children the nocturnal surge carries most of the daily output, which is the physiologic root of the old advice that children grow at night. The hormone itself vanishes from blood within roughly 20 minutes; only its binding-protein-escorted product, IGF-1, endures for hours. Pulsing is not waste — continuous exposure downregulates receptors, which is why acromegaly is diagnosed by failure to suppress, and replacement therapy is a daily injection."
+   },
+   "duration": 7,
+   "highlight": [
+    "anterior-pituitary"
+   ],
+   "diagram": [
+    "pituitary"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.6
+  },
+  {
+   "id": "liver-executor",
+   "label": {
+    "en": "The liver translates: IGF-1"
+   },
+   "narration": {
+    "en": "GH docks on hepatic GH receptors (JAK2/STAT5 signalling) and orders the synthesis of insulin-like growth factors — IGF-1 chief among them. IGF-1 is the growth effector: it drives chondrocyte proliferation in the growth plate, amino-acid uptake into muscle, and protein synthesis while blocking apoptosis. It also completes both feedback loops — suppressing the somatotroph directly and provoking somatostatin in the hypothalamus. Because its half-life is measured in half-days (riding IGFBP-3), IGF-1 smooths the GH pulses into a level any single blood sample can read: the integrated 24-hour report card of the axis."
+   },
+   "duration": 8,
+   "highlight": [
+    "liver",
+    "growth-plate",
+    "hypophyseal-portal-system"
+   ],
+   "diagram": [
+    "feedback"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.8
+  },
+  {
+   "id": "direct-actions",
+   "label": {
+    "en": "What GH does without IGF-1"
+   },
+   "narration": {
+    "en": "Minutes to hours, before IGF-1 exists in new quantity, GH acts directly: it is powerfully lipolytic (hormone-sensitive lipase in adipose tissue — IGF-1 is not), nitrogen-retaining (muscle takes up amino acids), and diabetogenic — it opposes insulin at post-receptor level, raising blood glucose and insulin demand. The split explains acromegaly's metabolic fingerprints: a leaner surface with diabetes underneath. Fast GH: fat burning, sugar rising. Slow GH via IGF-1: bone and muscle growing. One hormone, two timescales."
+   },
+   "duration": 7,
+   "highlight": [
+    "adipose-tissue",
+    "pancreatic-beta-cells",
+    "liver"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "excess-states",
+   "label": {
+    "en": "One adenoma, two phenotypes"
+   },
+   "narration": {
+    "en": "More than 95% of GH excess is a somatotroph pituitary adenoma. Before epiphyseal fusion the plates obey: gigantism, heights past 2.3 metres, the tallest humans on record. After fusion the same hormone can only widen — jaw prognathism, brow and hand overgrowth, macroglossia, sleep apnea, hypertension, colonic polyps, and diabetes from that direct anti-insulin action. Diagnosis: IGF-1 several-fold above the age-normal ceiling, then a 75-gram glucose load that fails to suppress GH below 1 µg/L (it may even paradoxically rise). Somatostatin analogs, dopamine agonists, or surgery."
+   },
+   "duration": 8,
+   "highlight": [
+    "anterior-pituitary",
+    "growth-plate",
+    "femur"
+   ],
+   "diagram": [
+    "pituitary"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "deficiency-testing",
+   "label": {
+    "en": "Proving absence — the stimulation test"
+   },
+   "narration": {
+    "en": "Random GH is useless (it may be zero in a healthy person between pulses), so deficiency must be provoked: insulin-induced hypoglycemia (the gold standard), arginine, glucagon, clonidine or GHRH. A peak below roughly 10 µg/L in children to two adequate stimuli — below 3-5 µg/L in adults — defines deficiency. The fingerprint on the bench: height velocity collapsing off the growth curve, bone age delayed 2+ years, truncal fat rising, lipids souring. Replacement is daily subcutaneous recombinant GH, dosed by weight, monitored by IGF-1 — the axis rebuilt in one number."
+   },
+   "duration": 8,
+   "highlight": [
+    "anterior-pituitary",
+    "pituitary"
+   ],
+   "diagram": [
+    "feedback"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  }
+ ],
+ "formulas": [
+  {
+   "id": "igf1-sd",
+   "expr": {
+    "en": "SD_{\\text{IGF-1}} = \\frac{IGF\\text{-}1_{\\text{patient}} - \\mu_{\\text{age/sex}}}{\\sigma_{\\text{age/sex}}}"
+   },
+   "note": {
+    "en": "IGF-1 must be read against age- and sex-normed curves. A z-score beyond +2 flags acromegaly territory (typically 3-10× the upper limit); below −2 supports GH deficiency. One tidy number replaces chasing a pulsatile hormone."
+   },
+   "vars": [
+    {
+     "k": "patient IGF-1",
+     "v": {
+      "en": "measured serum IGF-1 (ng/mL)"
+     }
+    },
+    {
+     "k": "mean",
+     "v": {
+      "en": "age/sex reference mean (ng/mL)"
+     }
+    },
+    {
+     "k": "SD score",
+     "v": {
+      "en": "z-score, standard deviations from the mean"
+     }
+    }
+   ],
+   "calc": {
+    "result": "sdScore",
+    "inputs": {
+     "P": "350 * I * A",
+     "I": "@igf1-production",
+     "A": "@gh-pulse-amplitude",
+     "M": 350,
+     "SD": 100
+    },
+    "expr": "(P - M) / SD",
+    "unit": "SD score",
+    "normal": [
+     -2,
+     2
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "daily-gh-output",
+   "expr": {
+    "en": "GH_{\\text{daily}} \\approx A \\times N_{\\text{pulses}} \\times 0.06"
+   },
+   "note": {
+    "en": "Adults secrete a few tenths of a milligram of GH per day on ~6-10 pulses; adolescents in their growth spurt can double and triple that — the highest output of life. Acromegaly runs the same arithmetic orders of magnitude higher."
+   },
+   "vars": [
+    {
+     "k": "amplitude",
+     "v": {
+      "en": "peak height of each GH pulse (× normal)"
+     }
+    },
+    {
+     "k": "pulses/day",
+     "v": {
+      "en": "secretory episodes per 24 h"
+     }
+    },
+    {
+     "k": "daily GH",
+     "v": {
+      "en": "total mass of GH secreted (mg/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "dailyGH",
+    "inputs": {
+     "A": "@gh-pulse-amplitude",
+     "F": "@pulse-frequency",
+     "S": "@stimulus-strength"
+    },
+    "expr": "0.06 * A * F * S",
+    "unit": "mg/day",
+    "normal": [
+     0.2,
+     1.5
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "night-fraction",
+   "expr": {
+    "en": "GH_{\\text{SWS}} \\approx 0.7 \\times GH_{\\text{daily}}"
+   },
+   "note": {
+    "en": "The hypothalamus gates GH to deep sleep: slow-wave bursts trigger the largest pulses of the 24-hour cycle. Blunted deep sleep in aging and obesity is part of why GH output falls decade by decade."
+   },
+   "vars": [
+    {
+     "k": "slow-wave sleep",
+     "v": {
+      "en": "stage N3, the deepest non-REM phase"
+     }
+    },
+    {
+     "k": "night share",
+     "v": {
+      "en": "fraction of daily GH secreted overnight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "half-life-gap",
+   "expr": {
+    "en": "t_{1/2,\\text{GH}} \\ll t_{1/2,\\text{IGF-1}}"
+   },
+   "note": {
+    "en": "The 30- to 40-fold half-life gap is why IGF-1 is the clinical readout: GH is a whisper between pulses, IGF-1 a standing average. IGFBP-3 and the acid-labile subunit wrap IGF-1 in a ternary complex that both protects and meters it Units: GH t½ ≈ 20 min; IGF-1 (with IGFBP-3) t½ > 12 h."
+   },
+   "vars": [
+    {
+     "k": "t½",
+     "v": {
+      "en": "plasma half-life of the hormone"
+     }
+    },
+    {
+     "k": "IGFBP-3",
+     "v": {
+      "en": "the GH-dependent IGF binding protein"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nitrogen-balance",
+   "expr": {
+    "en": "N balance = intake − (urinary + fecal + cutaneous N)"
+   },
+   "note": {
+    "en": "GH is protein-anabolic: nitrogen retention goes positive as muscle captures amino acids. A growing child on a fixed diet holds +1 to +2 g nitrogen/day; in GH deficiency the same diet drifts negative — protein spent, fat banked."
+   },
+   "vars": [
+    {
+     "k": "N balance",
+     "v": {
+      "en": "grams of nitrogen retained per day"
+     }
+    },
+    {
+     "k": "urinary N",
+     "v": {
+      "en": "mainly urea, the readout of protein breakdown"
+     }
+    }
+   ],
+   "calc": {
+    "result": "nBalance",
+    "inputs": {
+     "intake": 12,
+     "urine": 9.5,
+     "feces": 1.2,
+     "skin": 0.3
+    },
+    "expr": "intake - urine - feces - skin",
+    "unit": "g N/day",
+    "normal": [
+     0,
+     2
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "midparental-height",
+   "expr": {
+    "en": "boys PAH = (father + mother + 13) ÷ 2 · girls − 13"
+   },
+   "note": {
+    "en": "The genetic target: midparental height ± 8-10 cm. A child tracking far below target with delayed bone age is worth investigating; one hugging the family line, however short, is usually family — not disease. (Example computes a boy with a 178 cm father, 165 cm mother.)"
+   },
+   "vars": [
+    {
+     "k": "PAH",
+     "v": {
+      "en": "predicted adult height (cm)"
+     }
+    },
+    {
+     "k": "13 cm",
+     "v": {
+      "en": "the average male-over-female correction"
+     }
+    }
+   ],
+   "calc": {
+    "result": "target",
+    "inputs": {
+     "F": 178,
+     "M": 165
+    },
+    "expr": "(F + M + 13) / 2",
+    "unit": "cm",
+    "normal": [
+     165,
+     190
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "gh-glucose-model",
+   "expr": {
+    "en": "G_{\\text{fasting}} \\approx 5 + 0.6 \\times (A - 1)"
+   },
+   "note": {
+    "en": "Bench model of the diabetogenic effect: chronic GH excess opposes insulin post-receptor, so fasting glucose drifts up — impaired glucose tolerance in up to a third of acromegalics, frank diabetes in many. Pull the amplitude slider to 3 and watch 5 become 6.2."
+   },
+   "vars": [
+    {
+     "k": "amplitude",
+     "v": {
+      "en": "chronic GH excess multiplier"
+     }
+    },
+    {
+     "k": "fasting glucose",
+     "v": {
+      "en": "morning plasma glucose (mmol/L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "glucose",
+    "inputs": {
+     "A": "@gh-pulse-amplitude"
+    },
+    "expr": "5 + 0.6 * (A - 1)",
+    "unit": "mmol/L",
+    "normal": [
+     3.9,
+     5.5
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "glucose-suppression-test",
+   "expr": {
+    "en": "GH_{\\text{post-OGTT}} < 1\\ (\\text{normal});\\quad GH_{\\text{acromegaly}} \\nless 1"
+   },
+   "note": {
+    "en": "Glucose normally throttles GH hard. In acromegaly the somatotroph is autonomous: GH stays above 1 µg/L (often paradoxically rising) after a glucose load. The test turns a pulsatile hormone into a provokable one Units: normal GH suppresses below 1 microgram/L after a 75 g OGTT."
+   },
+   "vars": [
+    {
+     "k": "OGTT",
+     "v": {
+      "en": "75-gram oral glucose tolerance test"
+     }
+    },
+    {
+     "k": "suppression",
+     "v": {
+      "en": "normal post-load fall of GH"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stimulation-thresholds",
+   "expr": {
+    "en": "GH_{\\text{peak}} < 10\\ (\\text{child});\\quad GH_{\\text{peak}} < 3\\text{--}5\\ (\\text{adult})"
+   },
+   "note": {
+    "en": "Because a healthy child's random GH can be unmeasurable, absence must be provoked: insulin hypoglycemia (gold standard), arginine, glucagon or clonidine. Two failed stimuli in a child falling off the growth curve secures the diagnosis Units: stimulated peak in micrograms/L — below these defines deficiency."
+   },
+   "vars": [
+    {
+     "k": "stimulated peak",
+     "v": {
+      "en": "highest GH during a provocation test (µg/L)"
+     }
+    },
+    {
+     "k": "ITT",
+     "v": {
+      "en": "insulin tolerance test, the reference stimulus"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gh-decline-by-age",
+   "expr": {
+    "en": "GH(t) \\approx 0.5 \\times 0.86^{(t - 20)/10}"
+   },
+   "note": {
+    "en": "GH secretion falls roughly 14% per decade after adolescence — deep sleep shortens, pulses flatten. The somatopause: more visceral fat, less lean mass, poorer lipids; the reason GH replacement in deficient adults is real medicine, and why anti-aging dosing remains controversial."
+   },
+   "vars": [
+    {
+     "k": "output",
+     "v": {
+      "en": "daily GH secretion (mg/day)"
+     }
+    },
+    {
+     "k": "0.86",
+     "v": {
+      "en": "per-decade decay factor"
+     }
+    }
+   ],
+   "calc": {
+    "result": "output",
+    "inputs": {
+     "age": "@age-years"
+    },
+    "expr": "0.5 * pow(0.86, (age - 20) / 10)",
+    "unit": "mg/day",
+    "normal": [
+     0.1,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "igf1-feedback-loops",
+   "expr": {
+    "en": "IGF-1 ↓ somatotroph + ↑ somatostatin · GH short-loop on hypothalamus"
+   },
+   "note": {
+    "en": "The axis is a double clutch: IGF-1 feeds back on both the pituitary (less GH) and the hypothalamus (more somatostatin), and GH itself signals the hypothalamus in a short loop — a target-gland hormone produced by a factory (liver) that is not a classic gland at all."
+   },
+   "vars": [
+    {
+     "k": "short loop",
+     "v": {
+      "en": "GH feeding back on its own controller"
+     }
+    },
+    {
+     "k": "somatostatin",
+     "v": {
+      "en": "the hypothalamic GH brake"
+     }
+    }
+   ]
+  },
+  {
+   "id": "igfbp3-carrier",
+   "expr": {
+    "en": "f_{\\text{IGF-1 on IGFBP-3}} > 0.75"
+   },
+   "note": {
+    "en": "IGFBP-3 is itself GH-dependent, so it rises and falls with the axis — a second, slower screening marker in pediatric short stature, and a protective cage that keeps IGF-1 from causing hypoglycemia as it circulates for hours."
+   },
+   "vars": [
+    {
+     "k": "ALS",
+     "v": {
+      "en": "acid-labile subunit of the IGF-1 complex"
+     }
+    },
+    {
+     "k": "ternary complex",
+     "v": {
+      "en": "IGF-1 + IGFBP-3 + ALS in plasma"
+     }
+    }
+   ]
+  },
+  {
+   "id": "height-velocity-rule",
+   "expr": {
+    "en": "v_{\\text{height}} < 4\\text{--}5 \\Rightarrow \\text{investigate}"
+   },
+   "note": {
+    "en": "One height means little; two heights over time are the diagnosis. A child crossing downward through percentile lines with velocity under ~4 cm/year in mid-childhood needs the axis examined — bone age first, then IGF-1 and provocation testing Units: mid-childhood height velocity below 4–5 cm/yr warrants investigation."
+   },
+   "vars": [
+    {
+     "k": "height velocity",
+     "v": {
+      "en": "cm/year between two visits ≥ 6 months apart"
+     }
+    },
+    {
+     "k": "percentile crossing",
+     "v": {
+      "en": "drifting off the family growth channel"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gh-vs-igf1-division",
+   "expr": {
+    "en": "t_{\\text{GH}} \\ll t_{\\text{IGF-1}}"
+   },
+   "note": {
+    "en": "The clean division: GH burns fat and resists insulin directly and quickly; it grows bone slowly, through hepatic IGF-1 and local IGF-1 in the plate itself. Acromegaly shows the direct arm (diabetes, leanness of limbs) alongside the IGF-1 arm (overgrowth of everything membranous) Units: GH acts within minutes (lipolysis, anti-insulin); IGF-1 over days (cartilage growth)."
+   },
+   "vars": [
+    {
+     "k": "direct arm",
+     "v": {
+      "en": "GH receptor actions not mediated by IGF-1"
+     }
+    },
+    {
+     "k": "IGF-1 arm",
+     "v": {
+      "en": "growth of cartilage, muscle and protein synthesis"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "acromegaly-run",
+   "label": {
+    "en": "Jaw and hands growing at 45"
+   },
+   "values": {
+    "gh-pulse-amplitude": 2.8,
+    "pulse-frequency": 10,
+    "igf1-production": 1.4,
+    "age-years": 45,
+    "stimulus-strength": 1
+   },
+   "question": {
+    "en": "A 45-year-old's rings no longer fit; the IGF-1 SD score reads +13. Why is she not taller?"
+   },
+   "options": {
+    "en": [
+     "Her plates fused decades ago — the same excess now widens jaw, hands and feet",
+     "GH stops working on bone after 40",
+     "IGF-1 excess destroys cartilage before it grows",
+     "Acromegaly only affects soft tissue, never bone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Fusion status decides the phenotype. After the epiphyseal lines close, no lengthening is possible — but membranous bone (mandible, brow, hands) responds for life, as does every soft tissue: macroglossia, sleep apnea, hypertension. Add the direct arm and her fasting glucose climbs toward 6 mmol/L. Glucose suppression testing will fail; the adenoma is autonomous."
+   },
+   "structure": "anterior-pituitary"
+  },
+  {
+   "id": "gigantism-run",
+   "label": {
+    "en": "The 12-year-old on the 99.9th percentile"
+   },
+   "values": {
+    "gh-pulse-amplitude": 2.5,
+    "pulse-frequency": 11,
+    "igf1-production": 1.3,
+    "age-years": 12,
+    "stimulus-strength": 1.2
+   },
+   "question": {
+    "en": "The same tumor in a boy of 12 whose plates are wide open. What does the bench predict?"
+   },
+   "options": {
+    "en": [
+     "Gigantism — IGF-1 drives open plates to lengthen long bones relentlessly",
+     "Acromegaly identical to the adult pattern",
+     "Dwarfism from receptor downregulation",
+     "Only soft-tissue growth; bones ignore GH before puberty"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Open plates convert hormone into height: chondrocyte columns proliferate under IGF-1 and the boy tracks off the top of the chart. Untreated, he keeps growing until fusion — the tallest recorded humans had GH excess begun in childhood. The moment his plates close, the same excess begins writing the acromegalic chapter."
+   },
+   "structure": "growth-plate"
+  },
+  {
+   "id": "ghd-run",
+   "label": {
+    "en": "The boy sliding off the curve"
+   },
+   "values": {
+    "gh-pulse-amplitude": 0.25,
+    "pulse-frequency": 6,
+    "igf1-production": 0.55,
+    "age-years": 9,
+    "stimulus-strength": 1
+   },
+   "question": {
+    "en": "A 9-year-old has fallen from the 25th to the 3rd percentile; bone age is delayed 2 years. The next step is…"
+   },
+   "options": {
+    "en": [
+     "IGF-1 level, then GH stimulation testing — random GH is meaningless",
+     "Random growth hormone level at noon",
+     "Immediate high-protein diet only",
+     "Watchful waiting until puberty finishes"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Between pulses GH can read zero in healthy children, so absence must be provoked: two failed stimulation tests (peak < 10 µg/L) with a low IGF-1 for age confirm deficiency. Bone age delay is the tell that separates physiologic delay from true disease — and daily recombinant GH can walk him back up his family channel."
+   },
+   "structure": "pituitary"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "gh-sc1",
+   "question": {
+    "en": "Why is serum IGF-1 the screening test for GH disorders instead of a random GH level?"
+   },
+   "options": {
+    "en": [
+     "IGF-1's long half-life smooths GH's pulses into one readable number",
+     "IGF-1 is easier to measure at the bench",
+     "GH is only present during illness",
+     "IGF-1 rises faster than GH"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "GH flickers — unmeasurable between pulses, enormous in slow-wave sleep — so any single sample is a lottery ticket. IGF-1 rides its binding-protein complex for more than half a day, integrating the previous day's pulses into a stable, age-normed level: one draw, whole-axis output."
+   }
+  },
+  {
+   "id": "gh-sc2",
+   "question": {
+    "en": "Which GH action is direct rather than IGF-1 mediated?"
+   },
+   "options": {
+    "en": [
+     "Lipolysis — hormone-sensitive lipase activation in adipose tissue",
+     "Chondrocyte proliferation at the growth plate",
+     "The pubertal growth spurt",
+     "Sulfate incorporation into cartilage"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Fat is GH-sensitive but IGF-1-insensitive — a direct, fast action. Cartilage growth, the spurt and sulfate uptake are all IGF-1's work, slower and sustained. This split is why acromegaly thins the limbs while overgrowing everything membranous, and why GH therapy reduces fat mass even as it grows lean mass."
+   }
+  },
+  {
+   "id": "gh-sc3",
+   "question": {
+    "en": "How does the glucose load diagnose acromegaly?"
+   },
+   "options": {
+    "en": [
+     "Normal GH suppresses below 1 µg/L; the autonomous adenoma does not",
+     "Acromegalics become hypoglycemic after glucose",
+     "Glucose stimulates GH only in healthy people",
+     "GH suppresses IGF-1 within 2 hours of the load"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Glucose is a physiologic GH brake: healthy somatotrophs fall silent after a 75-gram load. An autonomous adenoma ignores the brake — GH stays above 1 µg/L or even rises paradoxically. The test provokes the pathology into revealing itself, the mirror image of the stimulation tests that provoke absent secretion."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "GH pulses — most of the daily dose rides deep sleep; IGF-1 smooths it into a readable average.",
+   "Direct GH burns fat and opposes insulin; growth itself runs through hepatic and local IGF-1.",
+   "Open plates turn GH excess into gigantism; fused plates turn the same excess into acromegaly."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "17.3 + 17.10",
+  "topic": "The Pituitary Gland and Hypothalamus; Organs with Secondary Endocrine Functions"
+ }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" role="img" aria-labelledby="t d" class="al-diagram">
+<title id="t">Endocrine axes — HPA and HPT loops</title>
+<desc id="d">Endocrine axes — HPA and HPT loops</desc>
+<style>
+  .al-bg { fill: none; }
+  .al-soft { fill: var(--al-diag-soft, #ece7db); }
+  .al-line { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .al-thin { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 3 4; }
+  .al-ink { fill: var(--al-diag-ink, #3a423b); }
+  .al-mut { fill: var(--al-diag-muted, #8b958c); }
+  .al-cap { font: 600 9px var(--font-sans, system-ui); fill: var(--al-diag-muted, #8b958c); letter-spacing: 0.06em; }
+  [data-struct] { fill: var(--al-diag-struct, #cfe8e4); stroke: var(--al-diag-struct-line, #0e8f86); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+  [data-struct]:hover { fill: var(--al-diag-struct-hot, #a8ddd6); }
+  .al-a { fill: var(--al-diag-art, #e2b3ad); stroke: var(--al-diag-art-line, #c25b52); }
+  .al-v { fill: var(--al-diag-ven, #b9c4e4); stroke: var(--al-diag-ven-line, #5a77c9); }
+  .al-bone { fill: var(--al-diag-bone, #f0e9d8); stroke: var(--al-diag-bone-line, #c9bfa5); }
+  .al-mus { fill: var(--al-diag-mus, #e7c1bb); stroke: var(--al-diag-mus-line, #c25b52); }
+  .al-ner { fill: var(--al-diag-ner, #f2e3b8); stroke: var(--al-diag-ner-line, #c1a23a); }
+  .al-org { fill: var(--al-diag-org, #ecd7d2); stroke: var(--al-diag-org-line, #b97a72); }
+  .al-lung { fill: var(--al-diag-lung, #f3d9dd); stroke: var(--al-diag-lung-line, #d69aa4); }
+  .al-liv { fill: var(--al-diag-liv, #d9b8a9); stroke: var(--al-diag-liv-line, #a6765f); }
+  .al-bra { fill: var(--al-diag-bra, #ecd9c9); stroke: var(--al-diag-bra-line, #b98d73); }
+</style>
+<text x="14" y="18" class="al-cap" text-anchor="start">FEEDBACK AXES — CONTROL LOOPS</text><g data-struct="hypothalamus" role="button" aria-label="Hypothalamus — releases CRH / TRH" tabindex="0"><g ><ellipse cx="90" cy="50" rx="34" ry="16" class="" /><text x="70" y="54" class="" text-anchor="start">hypothalamus</text></g></g><g data-struct="pituitary" role="button" aria-label="Pituitary — ACTH / TSH" tabindex="0"><g ><ellipse cx="90" cy="110" rx="30" ry="16" class="" /><text x="74" y="114" class="" text-anchor="start">pituitary</text></g></g><g data-struct="adrenal" role="button" aria-label="Adrenal — cortisol (stress axis)" tabindex="0"><g ><ellipse cx="90" cy="180" rx="30" ry="18" class="" /><text x="78" y="184" class="" text-anchor="start">adrenal</text><text x="66" y="202" class="" text-anchor="start">cortisol</text></g></g><g data-struct="thyroid" role="button" aria-label="Thyroid — T4/T3 sets basal rate" tabindex="0"><g ><ellipse cx="250" cy="180" rx="30" ry="18" class="" /><text x="240" y="184" class="" text-anchor="start">thyroid</text><text x="238" y="202" class="" text-anchor="start">T4/T3</text></g></g><path d="M90 66 L90 94" class="al-thin" /><path d="M84 92 L90 94 L96 92" class="al-thin" /><path d="M90 126 L90 162" class="al-thin" /><path d="M84 160 L90 162 L96 160" class="al-thin" /><path d="M250 126 L250 162" class="al-thin" /><path d="M244 160 L250 162 L256 160" class="al-thin" /><path d="M250 66 L250 94" class="al-thin" /><g data-struct="feedback" role="button" aria-label="Negative feedback — the thermostat logic" tabindex="0"><g ><path d="M118 186 C160 220, 220 220, 262 190" class="al-thin" stroke-dasharray="6 5"/><path d="M256 184 L262 190 L258 197" class="al-thin" /><path d="M64 170 C20 140, 20 70, 66 44" class="al-thin" stroke-dasharray="6 5"/><path d="M58 50 L66 44 L70 53" class="al-thin" /><text x="20" y="240" class="" text-anchor="start">negative feedback: product inhibits the top</text></g></g><text x="320" y="50" class="" text-anchor="start">Bioengineering lens: this is a</text><text x="320" y="68" class="" text-anchor="start">cascaded controller — setpoint</text><text x="320" y="86" class="" text-anchor="start">at the hypothalamus, gain</text><text x="320" y="104" class="" text-anchor="start">at the gland, integrator</text><text x="320" y="122" class="" text-anchor="start">in the blood volume.</text>
+</svg>

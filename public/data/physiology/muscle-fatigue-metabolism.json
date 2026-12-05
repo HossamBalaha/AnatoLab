@@ -1,0 +1,459 @@
+{
+ "topic": "muscle-fatigue-metabolism",
+ "title": {
+  "en": "Muscle Fatigue — the ATP Ledger"
+ },
+ "system": "muscular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "sarcomere-diagram",
+ "summary": {
+  "en": "Muscle runs on a three-tier ATP economy: the phosphagen sprint (~10 s), fast glycolysis on glycogen credit (~1–2 min), and oxidative phosphorylation for hours. Fatigue tracks the ledger — Pi piling up, H⁺ interfering with Ca²⁺ release, ADP slowing cross-bridge cycling — while EPOC repays the oxygen debt and central fatigue and motor-unit rotation set the endurance ceiling."
+ },
+ "objectives": {
+  "en": [
+   "Rank the three ATP supply systems by power, capacity and time to exhaustion.",
+   "Identify the metabolite candidates — Pi, H⁺, ADP — that drive peripheral fatigue.",
+   "Distinguish central from peripheral fatigue, and explain EPOC and motor-unit rotation."
+  ]
+ },
+ "params": [
+  {
+   "id": "contraction-rate",
+   "label": {
+    "en": "Contraction rate"
+   },
+   "unit": "Hz",
+   "min": 1,
+   "max": 60,
+   "step": 1,
+   "default": 30,
+   "normal": [
+    10,
+    30
+   ]
+  },
+  {
+   "id": "atp-demand",
+   "label": {
+    "en": "ATP demand"
+   },
+   "unit": "mmol/kg/min",
+   "min": 10,
+   "max": 150,
+   "step": 5,
+   "default": 90,
+   "normal": [
+    30,
+    120
+   ]
+  },
+  {
+   "id": "cp-stores",
+   "label": {
+    "en": "Creatine phosphate stores"
+   },
+   "unit": "mmol/kg",
+   "min": 2,
+   "max": 30,
+   "step": 1,
+   "default": 17,
+   "normal": [
+    15,
+    20
+   ]
+  },
+  {
+   "id": "oxidative-capacity",
+   "label": {
+    "en": "Oxidative capacity"
+   },
+   "unit": "L O₂/min",
+   "min": 0.5,
+   "max": 6,
+   "step": 0.1,
+   "default": 3,
+   "normal": [
+    2,
+    5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "atp-budget",
+   "label": {
+    "en": "The ATP budget"
+   },
+   "narration": {
+    "en": "Resting muscle holds only ~5 µmol of ATP per gram — enough for barely two seconds of all-out work. The pool survives because it is resynthesised the instant it is spent. Three consumers drain it: the myosin ATPases ripping cross-bridges through the sarcomere, the SERCA pumps hauling Ca²⁺ back into the sarcoplasmic reticulum (~25–30% of the contraction bill — relaxation is not free), and the Na⁺/K⁺ pumps restoring the sarcolemma after every impulse. Fatigue begins as an accounting problem: demand outrunning three supply lines of very different speed."
+   },
+   "duration": 6,
+   "highlight": [
+    "sarcomere",
+    "myosin",
+    "sarcoplasmic-reticulum"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "phosphagen",
+   "label": {
+    "en": "Phosphagen sprint"
+   },
+   "narration": {
+    "en": "The first supply line is a single enzyme. Creatine kinase transfers a phosphate from creatine phosphate straight to ADP — instantly, anaerobically, with no ramp-up lag. CP stores of ~17–20 mmol/kg run several-fold the free ATP pool and fund roughly 10 seconds of maximal effort: a 100-m sprint, a max bench press, the escape burst. CP is not fuel for the long haul; it is the buffer that buys the slower systems time to arrive. The calculator makes the ledger literal — phosphagen time is stores divided by demand."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "creatine-phosphate-system",
+    "sarcomere"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "fast-glycolysis",
+   "label": {
+    "en": "Fast glycolysis"
+   },
+   "narration": {
+    "en": "The second line burns glycogen to lactate at near-maximal rate within seconds — no mitochondria, no oxygen, ~3 ATP per glucose residue sliced from glycogen (2 from free glucose). It alone powers roughly 1–2 minutes of severe effort: the 400-m sprint, the final steep climb. The bill is H⁺. ATP hydrolysis is acid chemistry, and when resynthesis runs anaerobic, protons accumulate faster than buffering can clear them — the burning legs of the middle-distance runner are the ledger showing. Lactate itself is a shuttle fuel, not the poison it was once framed as."
+   },
+   "duration": 6,
+   "highlight": [
+    "type-ii-fibers",
+    "myofibrils"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "fatigue-candidates",
+   "label": {
+    "en": "The fatigue suspects"
+   },
+   "narration": {
+    "en": "What actually stops the machine? The modern lineup is metabolic, not mechanical. Inorganic phosphate — released by every ATP hydrolysis — is the leading suspect: it accumulates in the cytosol and the SR, depresses Ca²⁺ release from the sarcoplasmic reticulum and blunts cross-bridge force. H⁺ (falling pH) competes at the same Ca²⁺-release machinery and desensitises the troponin complex. Accumulated ADP slows cross-bridge detachment — the muscle stiffens and relaxes slowly. Lactate per se is largely acquitted. Peripheral fatigue is chemistry at the SR, not wear."
+   },
+   "duration": 6.5,
+   "highlight": [
+    "sarcoplasmic-reticulum",
+    "sarcolemma",
+    "troponin-complex"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "oxidative-marathon",
+   "label": {
+    "en": "The oxidative tier"
+   },
+   "narration": {
+    "en": "The third line is slow but nearly bottomless: mitochondria oxidising carbohydrate and fat at ~30 ATP per glucose, sustained by cardiovascular delivery. Type I fibers are packed with mitochondria, myoglobin and capillaries for exactly this economy. At moderate demand the phosphagen and glycolytic debts are cleared as fast as they form, pH holds, and work continues for hours — a marathon run at sustainable pace lives almost entirely on this tier. The ceiling is VO₂max, set as much by oxygen delivery as by the muscle's oxidative machinery. Train it, and the whole fatigue ledger moves."
+   },
+   "duration": 6,
+   "highlight": [
+    "type-i-fibers",
+    "soleus",
+    "capillaries"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1.2
+  },
+  {
+   "id": "epoc",
+   "label": {
+    "en": "Oxygen debt — EPOC"
+   },
+   "narration": {
+    "en": "Stop sprinting and you keep breathing hard: excess post-exercise oxygen consumption. The fast component — a few minutes — rebuilds ATP and CP and re-oxygenates myoglobin: the 'alactacid' debt. The slow component — up to an hour after exhaustive work — clears lactate: oxidised in muscle or shipped by the blood to the liver for gluconeogenesis, the Cori cycle, at an ATP price. The old term oxygen debt is really a loan repayment schedule, which is why EPOC can total several litres of extra O₂ after all-out exercise."
+   },
+   "duration": 6,
+   "highlight": [
+    "capillaries",
+    "liver",
+    "erythrocytes"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "central-fatigue",
+   "label": {
+    "en": "Central fatigue & rotation"
+   },
+   "narration": {
+    "en": "Not all fatigue is in the muscle. Central fatigue — a fall in motor drive from cortex and spinal motor neurons, fed by afferent feedback and rising perceived exertion — can cut voluntary activation while the periphery could still fire. The nervous system also manages endurance cheaply: at low force, motor units rotate asynchronously, letting type I fibers take shifts; as force climbs, recruitment adds fast-fatiguing type II units until every unit is on and no rotation is left. That is why a submaximal posture can be held for hours, while 80% of maximal voluntary contraction fails within minutes."
+   },
+   "duration": 6.5,
+   "highlight": [
+    "motor-unit",
+    "muscle-spindle",
+    "type-i-fibers",
+    "type-ii-fibers"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.4
+  }
+ ],
+ "formulas": [
+  {
+   "id": "phosphagen-time",
+   "name": {
+    "en": "Phosphagen exhaustion time"
+   },
+   "expr": {
+    "en": "t_{PCr} = \\frac{[PCr]}{dATP/dt}"
+   },
+   "note": {
+    "en": "Stores over demand. With ~17 mmol/kg of CP and a sprint demand near 100 mmol/kg/min the phosphagen tier funds about 10 s — the classic number. Drag the demand slider and watch the sprint stretch or collapse."
+   },
+   "vars": [
+    {
+     "k": "t_{PCr}",
+     "v": {
+      "en": "time the phosphagen system alone can fund (s)"
+     }
+    },
+    {
+     "k": "[PCr]",
+     "v": {
+      "en": "creatine phosphate store (mmol/kg, ~17–20)"
+     }
+    },
+    {
+     "k": "dATP/dt",
+     "v": {
+      "en": "ATP turnover demand (mmol/kg/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "t_PCr",
+    "inputs": {
+     "CP": "@cp-stores",
+     "DEM": "@atp-demand"
+    },
+    "expr": "60 * CP / DEM",
+    "unit": "s",
+    "normal": [
+     10,
+     20
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "atp-yield",
+   "name": {
+    "en": "ATP yield per glucose"
+   },
+   "expr": {
+    "en": "1\\ glucose \\rightarrow 2\\ ATP_{glycolysis} \\quad vs \\quad \\approx 30\\ ATP_{oxidative}"
+   },
+   "note": {
+    "en": "Speed against capacity: glycolysis pays out in milliseconds but returns ~2 ATP (~3 from glycogen, where the hexokinase step is skipped); mitochondria pay ~30 per glucose but need oxygen and time. Creatine phosphate is the 1:1 bridge between the two worlds."
+   },
+   "vars": [
+    {
+     "k": "ATP_{glycolysis}",
+     "v": {
+      "en": "anaerobic yield per glucose unit (~3 from glycogen)"
+     }
+    },
+    {
+     "k": "ATP_{oxidative}",
+     "v": {
+      "en": "mitochondrial yield per glucose (≈ 30)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oxygen-debt",
+   "name": {
+    "en": "EPOC components"
+   },
+   "expr": {
+    "en": "O_{2\\,debt} = O_{2\\,fast} + O_{2\\,slow}"
+   },
+   "note": {
+    "en": "The fast alactacid component (~2–3.5 L) resynthesises PCr and ATP and reloads myoglobin; the slow lactacid component (up to ~8 L after exhaustive work) pays for lactate oxidation and hepatic gluconeogenesis — the Cori cycle's fee."
+   },
+   "vars": [
+    {
+     "k": "O_{2\\,fast}",
+     "v": {
+      "en": "alactacid debt: PCr, ATP and O₂ store resynthesis (L)"
+     }
+    },
+    {
+     "k": "O_{2\\,slow}",
+     "v": {
+      "en": "lactacid debt: lactate oxidation and gluconeogenesis (L)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fatigue-pi",
+   "name": {
+    "en": "The Pi hypothesis"
+   },
+   "expr": {
+    "en": "ATP \\rightarrow ADP + P_i, \\quad [P_i]\\uparrow \\Rightarrow Ca^{2+}_{release} \\downarrow"
+   },
+   "note": {
+    "en": "Every hydrolysed ATP leaves a phosphate behind. Accumulated Pi depresses SR Ca²⁺ release and cross-bridge force — the leading peripheral candidate. Falling pH and creeping ADP pile on: slower release, slower detachment, slower relaxation."
+   },
+   "vars": [
+    {
+     "k": "P_i",
+     "v": {
+      "en": "inorganic phosphate from ATP hydrolysis"
+     }
+    },
+    {
+     "k": "Ca^{2+}_{release}",
+     "v": {
+      "en": "sarcoplasmic-reticulum calcium release"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "sprint-100m",
+   "label": {
+    "en": "100-m sprint"
+   },
+   "values": {
+    "contraction-rate": 45,
+    "atp-demand": 120,
+    "cp-stores": 17,
+    "oxidative-capacity": 2.5
+   },
+   "question": {
+    "en": "A sprinter explodes from the blocks for ~10 s. Which system supplies nearly all the ATP?"
+   },
+   "options": {
+    "en": [
+     "The phosphagen system — creatine phosphate donates directly to ADP",
+     "Fast glycolysis, already at full flux from step one",
+     "Oxidative phosphorylation, given time to ramp up",
+     "Central fatigue spares ATP use across the race"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The phosphagen tier is the only one with zero lag: creatine kinase converts ADP to ATP in milliseconds. 17 mmol/kg of CP against a ~120 mmol/kg/min demand buys about 8–9 seconds — the calculator says exactly that. Glycolysis ramps within seconds and oxidative metabolism needs minutes; the race is over before either can carry the load."
+   },
+   "structure": "quadriceps-femoris"
+  },
+  {
+   "id": "marathon-pace",
+   "label": {
+    "en": "Marathon at sustainable pace"
+   },
+   "values": {
+    "contraction-rate": 12,
+    "atp-demand": 25,
+    "cp-stores": 17,
+    "oxidative-capacity": 5
+   },
+   "question": {
+    "en": "A marathoner holds a pace costing ~25 mmol/kg/min of ATP for over two hours. What holds fatigue at bay?"
+   },
+   "options": {
+    "en": [
+     "Oxidative supply matches demand — PCr and pH stay near resting levels",
+     "Phosphagen stores, repeatedly rebuilt during each footstrike",
+     "Fast glycolysis alone, buffered by plasma bicarbonate",
+     "Central fatigue is abolished by endurance training"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At ~60–70% of VO₂max the oxidative tier clears ATP turnover and H⁺ as fast as they accumulate: PCr is only mildly depleted, pH barely moves, and the Pi and ADP suspects stay quiet. The real limits become glycogen depletion and central drive — which is why carbohydrate loading and pacing strategy decide marathons, not acidosis."
+   },
+   "structure": "soleus"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-pi",
+   "question": {
+    "en": "Which metabolite is the leading modern suspect in peripheral fatigue during intense contractions?"
+   },
+   "options": {
+    "en": [
+     "Inorganic phosphate (Pi)",
+     "Lactate itself",
+     "Creatine",
+     "Blood glucose"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Pi from ATP hydrolysis accumulates in the SR and cytosol, depressing Ca²⁺ release and cross-bridge force. Lactate — long blamed — is largely a shuttle fuel; the acidosis that accompanies its production matters, the lactate anion far less."
+   }
+  },
+  {
+   "id": "sc-serca",
+   "question": {
+    "en": "Roughly what share of a contraction's ATP bill goes to SERCA pumping Ca²⁺ back into the SR?"
+   },
+   "options": {
+    "en": [
+     "About 25–30%",
+     "About 1%",
+     "About 70%",
+     "Essentially 100%"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "SERCA takes roughly a quarter to a third of the contraction ATP bill — relaxation is not free. That is why calcium handling is part of the fatigue ledger even before the cross-bridges themselves begin to stutter."
+   }
+  },
+  {
+   "id": "sc-rotation",
+   "question": {
+    "en": "Why can a low-force isometric hold last for hours, while 80% of maximal contraction fails within minutes?"
+   },
+   "options": {
+    "en": [
+     "Motor units rotate asynchronously at low force; at high force every unit stays on with no relief",
+     "Low-force holds run exclusively on glycolysis",
+     "High-force holds are limited by lung diffusion capacity",
+     "Central fatigue only exists at low force levels"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Below roughly 15–20% of maximal voluntary contraction, asynchronous motor-unit firing lets type I fibers take shifts. As force climbs, recruitment commits every unit — including fast-fatiguing type II fibers — so the fatigue metabolites pile up with no rotation to distribute them."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Three supply lines, one budget: phosphagen buys ~10 s, glycolysis ~1–2 min, oxidative runs for hours.",
+   "Peripheral fatigue is chemistry at the sarcoplasmic reticulum — Pi, H⁺ and ADP — not lactate, and not wear.",
+   "EPOC is the loan repayment: fast PCr restoration first, then slow lactate clearance through the liver's Cori cycle."
+  ]
+ }
+}

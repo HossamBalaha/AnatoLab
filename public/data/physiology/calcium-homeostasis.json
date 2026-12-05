@@ -1,0 +1,457 @@
+{
+ "topic": "calcium-homeostasis",
+ "title": {
+  "en": "Calcium Homeostasis: The 1 kg Bank"
+ },
+ "system": "skeletal",
+ "modes": [
+  "narrated",
+  "diagram",
+  "lab"
+ ],
+ "diagram": "calcium-loop",
+ "summary": {
+  "en": "Ninety-nine percent of the body's calcium is locked in bone, yet the plasma level is defended within a hair of 8.5–10.5 mg/dL — because calcium gates every excitable cell. Parathyroid hormone is the first responder: it opens the bone vault, reclaims filtered calcium in the kidney, and switches on vitamin D so the gut absorbs more. Calcitonin taps the brakes. Three organs, one ion, one loop."
+ },
+ "objectives": {
+  "en": [
+   "Place PTH and calcitonin as opposing controllers of plasma calcium.",
+   "Distinguish the fast (bone, kidney) and slow (gut, via vitamin D) control arms.",
+   "Interpret hypocalcaemia with intact vs absent PTH response."
+  ]
+ },
+ "params": [
+  {
+   "id": "intake",
+   "label": {
+    "en": "Dietary calcium"
+   },
+   "unit": "×",
+   "min": 0.3,
+   "max": 2.5,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "pth",
+   "label": {
+    "en": "PTH response"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "vitd",
+   "label": {
+    "en": "Vitamin D activation"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "the-pool",
+   "label": {
+    "en": "The 1 kg bank"
+   },
+   "narration": {
+    "en": "The skeleton banks about a kilogram of calcium; the plasma pool is a few grams, held between 8.5 and 10.5 mg/dL. Half of that pool is ionized and biologically active — it gates neurotransmitter release, muscle contraction and clotting. The body treats that number as non-negotiable, and the femur is where the reserve sits."
+   },
+   "duration": 5,
+   "highlight": [
+    "femur",
+    "tibia"
+   ],
+   "diagram": [
+    "bone-vault"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "the-drop",
+   "label": {
+    "en": "The parathyroids notice"
+   },
+   "narration": {
+    "en": "A dip below ~8.5 mg/dL is sensed within seconds by the calcium-sensing receptor on parathyroid chief cells. PTH is released immediately — seconds to minutes — targeting bone, kidney and (indirectly) gut in that order. No other endocrine axis reacts this fast."
+   },
+   "duration": 5,
+   "highlight": [
+    "parathyroid-glands"
+   ],
+   "diagram": [
+    "ca-sensors"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "bone-vault",
+   "label": {
+    "en": "Open the bone vault"
+   },
+   "narration": {
+    "en": "PTH commands osteoclasts to resorb mineralized matrix, releasing calcium and phosphate into blood within minutes and sustaining it for hours. Osteoclasts do not have PTH receptors — osteoblasts do, and they relay the order. Remodeling balance tips until the plasma target is met."
+   },
+   "duration": 5,
+   "highlight": [
+    "femur"
+   ],
+   "diagram": [
+    "bone-vault"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "renal-reclaim",
+   "label": {
+    "en": "Reclaim the filtrate"
+   },
+   "narration": {
+    "en": "Each day the kidney filters roughly 10 g of calcium and reabsorbs more than 98% of it — the bulk in the proximal tubule, the fine tuning in the distal tubule under direct PTH instruction. The reclaimed ion never reaches the bladder while the loop is running properly."
+   },
+   "duration": 5,
+   "highlight": [
+    "kidney"
+   ],
+   "diagram": [
+    "renal-reclaim"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "vitamin-d",
+   "label": {
+    "en": "Switch on vitamin D"
+   },
+   "narration": {
+    "en": "The kidney's 1α-hydroxylase — also under PTH control — converts 25-OH vitamin D into calcitriol, the active hormone. Calcitriol is the third arm of the response: it does nothing for minutes but changes the gut's capacity for days, doubling and tripling dietary calcium uptake when the diet delivers."
+   },
+   "duration": 5,
+   "highlight": [
+    "kidney",
+    "small-intestine"
+   ],
+   "diagram": [
+    "vit-d"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "gut-absorption",
+   "label": {
+    "en": "Gut absorption"
+   },
+   "narration": {
+    "en": "In the duodenum, calcitriol induces TRPV6 channels and calbindin, pulling calcium across the enterocyte against its gradient. Passive paracellular absorption still handles a share — but the regulated, vitamin-D-dependent share is what rescues a low pool when intake is thin."
+   },
+   "duration": 5,
+   "highlight": [
+    "small-intestine"
+   ],
+   "diagram": [
+    "gut-absorb"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "calcitonin-check",
+   "label": {
+    "en": "Calcitonin taps the brakes"
+   },
+   "narration": {
+    "en": "If calcium overshoots, parafollicular C cells of the thyroid secrete calcitonin, which quietly pushes osteoblasts to bank the surplus. In adults calcitonin is a weak player — PTH and vitamin D dominate — but the loop closes: intake, bone, kidney and gut settle back to zero net flux, and the set point holds again."
+   },
+   "duration": 5,
+   "highlight": [
+    "thyroid"
+   ],
+   "diagram": [
+    "calcitonin"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "filtered-calcium",
+   "expr": {
+    "en": "L_{Ca} = GFR \\times P_{Ca}"
+   },
+   "note": {
+    "en": "≈ 10 g/day filtered, > 98% reabsorbed — most of it in the proximal tubule, the last 1% under PTH order. Only the ~60% of plasma calcium that is ionized or complexed (ultrafilterable) crosses the glomerulus."
+   },
+   "vars": [
+    {
+     "k": "L_Ca",
+     "v": {
+      "en": "filtered calcium load (~10 g/day)"
+     }
+    },
+    {
+     "k": "GFR",
+     "v": {
+      "en": "filtration rate"
+     }
+    },
+    {
+     "k": "P_Ca",
+     "v": {
+      "en": "plasma total calcium (~10 mg/dL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "L_Ca",
+    "inputs": {
+     "GFR": "125*I",
+     "I": "@intake",
+     "PCa": 9.4
+    },
+    "expr": "GFR * PCa * 0.6 * 14.4 / 1000",
+    "unit": "g/day filtered",
+    "digits": 1
+   }
+  },
+  {
+   "id": "calcium-balance",
+   "expr": {
+    "en": "Ca_{in} = Ca_{out} + ΔCa_{bone}"
+   },
+   "note": {
+    "en": "Over a day: gut intake = urinary output ± bone. Growing bone banks the surplus; the adult loop nets zero."
+   },
+   "vars": [
+    {
+     "k": "Ca_in",
+     "v": {
+      "en": "absorbed dietary calcium"
+     }
+    },
+    {
+     "k": "Ca_out",
+     "v": {
+      "en": "urinary + fecal losses"
+     }
+    },
+    {
+     "k": "ΔCa_bone",
+     "v": {
+      "en": "net bone reservoir exchange"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mass-balance",
+   "expr": {
+    "en": "Ca_{in} = Ca_{out} + \\Delta Ca_{storage}"
+   },
+   "note": {
+    "en": "Whole-body calcium balance nets to zero in a healthy adult — the ~1000 mg eaten and ~200 mg absorbed (vitamin D permitting) matches what leaves via urine and gut. After menopause the storage term turns negative: same equation, osteoporosis as the answer."
+   },
+   "vars": [
+    {
+     "k": "Ca_in",
+     "v": {
+      "en": "gut absorption (~200 mg/day)"
+     }
+    },
+    {
+     "k": "Ca_out",
+     "v": {
+      "en": "urine + fecal output"
+     }
+    },
+    {
+     "k": "ΔCa_storage",
+     "v": {
+      "en": "net bone deposition or resorption"
+     }
+    }
+   ]
+  },
+  {
+   "id": "reabsorption-fraction",
+   "expr": {
+    "en": "\\%R_{Ca} = \\frac{L_{Ca} - E_{Ca}}{L_{Ca}} \\approx 98\\%"
+   },
+   "note": {
+    "en": "Of the ~10 g of calcium filtered each day the kidney returns over 98% — PTH fine-tunes the final stretch in the distal tubule. That remaining 2% (~200 mg) is the entire renal lever on plasma calcium."
+   },
+   "vars": [
+    {
+     "k": "%R_Ca",
+     "v": {
+      "en": "fraction of filtered Ca²⁺ reabsorbed"
+     }
+    },
+    {
+     "k": "L_Ca",
+     "v": {
+      "en": "filtered load"
+     }
+    },
+    {
+     "k": "E_Ca",
+     "v": {
+      "en": "urinary excretion"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "low-intake",
+   "label": {
+    "en": "Calcium-poor diet"
+   },
+   "values": {
+    "intake": 0.4,
+    "pth": 1,
+    "vitd": 1
+   },
+   "question": {
+    "en": "Dietary calcium drops by half for days. Plasma calcium…"
+   },
+   "options": {
+    "en": [
+     "Stays nearly normal — PTH pulls calcium from bone and reclaims it in the kidney",
+     "Falls to dangerous levels immediately",
+     "Rises",
+     "Is unaffected by diet"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The PTH servo reacts within minutes: osteoclasts release bone mineral and renal reabsorption is maximized. Normal plasma Ca is defended to within a few percent — the flatness is the point."
+   },
+   "structure": "small-intestine"
+  },
+  {
+   "id": "hypopara",
+   "label": {
+    "en": "Hypoparathyroidism — PTH 0"
+   },
+   "values": {
+    "intake": 1,
+    "pth": 0,
+    "vitd": 1
+   },
+   "question": {
+    "en": "The parathyroids are removed surgically. Plasma calcium…"
+   },
+   "options": {
+    "en": [
+     "Drifts down with no rescue — tetany territory",
+     "Is defended by calcitonin instead",
+     "Rises",
+     "Stays perfectly flat"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Without PTH there is no fast arm: bone release stops, renal calcium leaks away, and gut uptake decays as vitamin D activation falls. The result is hypocalcaemia with tingling lips and carpopedal spasm."
+   },
+   "structure": "parathyroid-glands"
+  },
+  {
+   "id": "vitd-deficiency",
+   "label": {
+    "en": "Vitamin D deficiency"
+   },
+   "values": {
+    "intake": 1,
+    "pth": 1,
+    "vitd": 0.2
+   },
+   "question": {
+    "en": "No vitamin D for months. The slow arm fails. What follows?"
+   },
+   "options": {
+    "en": [
+     "Chronic secondary hyperparathyroidism with bone loss — rickets/osteomalacia",
+     "Immediate tetany",
+     "Hypercalcaemia",
+     "Nothing — D is a vitamin in name only"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Gut absorption of calcium depends on activated vitamin D. As it fails, PTH rises chronically to defend plasma calcium — by demineralizing bone. Blood stays normal, skeleton pays the bill."
+   },
+   "structure": "kidney"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Which hormone raises plasma calcium?"
+   },
+   "options": {
+    "en": [
+     "Calcitonin",
+     "Parathyroid hormone (PTH)",
+     "Insulin",
+     "Aldosterone"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "PTH raises calcium by bone resorption, renal retention and vitamin D activation. Calcitonin lowers it — a weak, opposing brake."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "The normal plasma calcium interval is about…"
+   },
+   "options": {
+    "en": [
+     "2–4 mg/dL",
+     "8.5–10.5 mg/dL",
+     "20–24 mg/dL",
+     "0.5–1 mg/dL"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "8.5–10.5 mg/dL (roughly half of it ionized). Outside this window, nerves and muscle misbehave in opposite directions."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Calcium is defended tighter than almost any analyte — nerves demand it.",
+   "PTH is the fast sword; vitamin D is the slow supply line.",
+   "Bone is the calcium bank: chronic withdrawals show up as osteomalacia, not as blood changes."
+  ]
+ }
+}

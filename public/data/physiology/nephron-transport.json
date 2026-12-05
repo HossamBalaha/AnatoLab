@@ -1,0 +1,520 @@
+{
+  "topic": "nephron-transport",
+  "title": {
+    "en": "Nephron Transport — Filtrate to Urine"
+  },
+  "system": "urinary",
+  "modes": [
+    "narrated",
+    "flow3d",
+    "diagram",
+    "lab"
+  ],
+  "diagram": "nephron-flow",
+  "summary": {
+    "en": "Ride the filtrate from glomerulus to collecting duct. Gold particles trace the tubule in 3D while the diagram tracks each segment. ADH and aldosterone tune the final volume — the nephron filters 180 L and returns 178.5 of them."
+  },
+  "objectives": {
+    "en": [
+      "Map each nephron segment to what it reclaims and what it leaves behind.",
+      "Separate the obligatory proximal reclaim from the regulated distal fine-tuning.",
+      "Predict urine volume and concentration from ADH and aldosterone states."
+    ]
+  },
+  "params": [
+    {
+      "id": "adh",
+      "label": {
+        "en": "ADH (vasopressin)"
+      },
+      "unit": "×",
+      "min": 0,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 0.5,
+      "normal": [
+        0.4,
+        1.2
+      ]
+    },
+    {
+      "id": "gfr",
+      "label": {
+        "en": "GFR multiplier"
+      },
+      "unit": "×",
+      "min": 0.4,
+      "max": 1.8,
+      "step": 0.05,
+      "default": 1,
+      "normal": [
+        0.8,
+        1.2
+      ]
+    },
+    {
+      "id": "aldosterone",
+      "label": {
+        "en": "Aldosterone tone"
+      },
+      "unit": "×",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1,
+      "normal": [
+        0.7,
+        1.3
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "glomerulus",
+      "label": {
+        "en": "Glomerulus"
+      },
+      "narration": {
+        "en": "180 L/day pass the filtration barrier: fenestrated endothelium, basement membrane, podocyte slits. Everything smaller than ~albumin crosses freely; cells and protein stay out. What happens downstream is the most aggressive recycling operation in the body."
+      },
+      "duration": 5,
+      "highlight": [
+        "nephron",
+        "kidney"
+      ],
+      "diagram": [
+        "glomerulus"
+      ],
+      "flow": "filtrate",
+      "flowRate": 1
+    },
+    {
+      "id": "pct",
+      "label": {
+        "en": "PCT — bulk reclamation"
+      },
+      "narration": {
+        "en": "The proximal tubule reabsorbs ~65% of everything: all glucose and amino acids (SGLT/AAT co-transport with Na), most bicarbonate, and water following the solutes isosmotically. The brush border multiplies surface area ~20×. PCT is also where secretion of organic anions happens — PAH, penicillin, diuretics ride this bus."
+      },
+      "duration": 6,
+      "highlight": [
+        "nephron"
+      ],
+      "diagram": [
+        "pct"
+      ],
+      "flow": "filtrate",
+      "flowRate": 0.9
+    },
+    {
+      "id": "loop-desc",
+      "label": {
+        "en": "Descending limb"
+      },
+      "narration": {
+        "en": "Water leaves, solute stays: the descending limb is water-permeable and the medulla is hypertonic from the countercurrent multiplier below. Filtrate concentrates from 300 to ~1200 mOsm at the bend. This is the hairpin that makes a concentrated kidney possible."
+      },
+      "duration": 5,
+      "highlight": [
+        "nephron"
+      ],
+      "diagram": [
+        "loop-desc"
+      ],
+      "flow": "filtrate",
+      "flowRate": 0.7
+    },
+    {
+      "id": "loop-asc",
+      "label": {
+        "en": "Ascending limb"
+      },
+      "narration": {
+        "en": "The thick ascending limb pumps Na-K-2Cl out and is IMPERMEABLE to water — the diluting segment. filtrate hypo-osmotics its way back toward 100 mOsm, while the stripped salt builds the medullary gradient for the segment above. Loop diuretics block exactly this NKCC pump."
+      },
+      "duration": 5,
+      "highlight": [
+        "nephron"
+      ],
+      "diagram": [
+        "loop-asc"
+      ],
+      "flow": "filtrate",
+      "flowRate": 0.7
+    },
+    {
+      "id": "dct",
+      "label": {
+        "en": "DCT — fine tuning"
+      },
+      "narration": {
+        "en": "The distal tubule trades the last few percent: thiazides hit the NCC transporter here, and the late DCT runs the calcium rescue via PTH. The macula densa at its start is the sensor of the TGF loop you played in the GFR lab."
+      },
+      "duration": 4.5,
+      "highlight": [
+        "nephron"
+      ],
+      "diagram": [
+        "dct"
+      ],
+      "flow": "filtrate",
+      "flowRate": 0.6
+    },
+    {
+      "id": "cd",
+      "label": {
+        "en": "Collecting duct — ADH decides"
+      },
+      "narration": {
+        "en": "The collecting duct is the final valve. With ADH high, aquaporin-2 channels insert and water follows the medullal gradient — urine concentrates to 1200 mOsm. With ADH low, water stays in the duct and you excrete up to 20 L/day dilute. Slide the ADH dial: this is the last 1.5 L of the 180 L story."
+      },
+      "duration": 6,
+      "highlight": [
+        "nephron"
+      ],
+      "diagram": [
+        "cd"
+      ],
+      "flow": "filtrate",
+      "flowRate": 0.6
+    },
+    {
+      "id": "out",
+      "label": {
+        "en": "To the calyx"
+      },
+      "narration": {
+        "en": "What survives — roughly 1.5 L of water, urea, creatinine, excess K and H+ — exits through the renal pelvis, ureter (three natural constrictions where stones lodge), bladder, and out. Filtration was free; reabsorption was the expensive part. That asymmetry is the kidney."
+      },
+      "duration": 4.5,
+      "highlight": [
+        "ureter",
+        "urinary-bladder",
+        "urethra"
+      ],
+      "diagram": [
+        "out"
+      ],
+      "flow": "filtrate",
+      "flowRate": 0.5
+    }
+  ],
+  "formulas": [
+    {
+      "id": "filtered-load",
+      "expr": {
+        "en": "L_x = GFR × P_x"
+      },
+      "note": {
+        "en": "What the glomerulus hands the tubule — the input to the whole balance sheet."
+      },
+      "vars": [
+        {
+          "k": "L_x",
+          "v": {
+            "en": "filtered load"
+          }
+        },
+        {
+          "k": "GFR",
+          "v": {
+            "en": "filtration rate"
+          }
+        },
+        {
+          "k": "P_x",
+          "v": {
+            "en": "plasma concentration"
+          }
+        }
+      ],
+      "calc": {
+        "result": "L_Na",
+        "inputs": {
+          "GFR": "125*G",
+          "G": "@gfr",
+          "PNa": 140
+        },
+        "expr": "GFR * PNa / 1000",
+        "unit": "mmol/min",
+        "digits": 1
+      }
+    },
+    {
+      "id": "mass-balance",
+      "expr": {
+        "en": "E_x = L_x − R_x + S_x"
+      },
+      "note": {
+        "en": "Excreted = filtered − reabsorbed + secreted: the master equation of renal handling."
+      },
+      "vars": [
+        {
+          "k": "E_x",
+          "v": {
+            "en": "urinary excretion of x"
+          }
+        },
+        {
+          "k": "L_x",
+          "v": {
+            "en": "filtered load"
+          }
+        },
+        {
+          "k": "R_x",
+          "v": {
+            "en": "reabsorption (usually the big term)"
+          }
+        },
+        {
+          "k": "S_x",
+          "v": {
+            "en": "secretion (e.g. penicillin, H+)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "concentration-range",
+      "expr": {
+        "en": "\\frac{U_{osm}}{P_{osm}} ≤ 4"
+      },
+      "note": {
+        "en": "On the ADH dial, urine osmolarity spans 50–1200 mOsm — from waterlogged to four-fold plasma."
+      },
+      "vars": [
+        {
+          "k": "U_osm",
+          "v": {
+            "en": "urine osmolality (mOsm)"
+          }
+        },
+        {
+          "k": "P_osm",
+          "v": {
+            "en": "plasma osmolality (~290 mOsm) — a ratio above 1 means concentrated urine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "urine-osm",
+      "expr": {
+        "en": "U_{osm} \\approx 2\\,([Na^+]_U + [K^+]_U) + [urea]_U"
+      },
+      "note": {
+        "en": "Bedside estimate of urine osmolality: electrolytes count twice (they drag anions along), urea once. With ADH the kidney concentrates to ~1000 mOsm; without it, urine dilutes toward 50 mOsm."
+      },
+      "vars": [
+        {
+          "k": "U_osm",
+          "v": {
+            "en": "urine osmolality (mOsm/kg)"
+          }
+        },
+        {
+          "k": "[Na+]_U",
+          "v": {
+            "en": "urine sodium"
+          }
+        },
+        {
+          "k": "[K+]_U",
+          "v": {
+            "en": "urine potassium"
+          }
+        },
+        {
+          "k": "[urea]_U",
+          "v": {
+            "en": "urine urea"
+          }
+        }
+      ]
+    },
+    {
+      "id": "urine-flow",
+      "expr": {
+        "en": "V_{urine} \\approx GFR - R_{H_2O}(ADH)"
+      },
+      "note": {
+        "en": "Urine flow is the small residue of a huge filtration: everything depends on how much water the collecting duct was told to reclaim."
+      },
+      "vars": [
+        {
+          "k": "V_urine",
+          "v": {
+            "en": "urine flow (mL/min) — normal ≈ 0.5–2"
+          }
+        },
+        {
+          "k": "R_H₂O",
+          "v": {
+            "en": "water reclaimed, mostly collecting duct under ADH"
+          }
+        }
+      ],
+      "calc": {
+        "result": "V",
+        "inputs": {
+          "ADH": "@adh",
+          "G": "@gfr"
+        },
+        "expr": "max(0.1, (2.4 - ADH) * G)",
+        "unit": "mL/min",
+        "normal": [
+          0.5,
+          2
+        ],
+        "digits": 2
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dehydration",
+      "label": {
+        "en": "Dehydration — max ADH + aldosterone"
+      },
+      "values": {
+        "adh": 1.4,
+        "aldosterone": 1.6,
+        "gfr": 1
+      },
+      "question": {
+        "en": "After hours in the sun with both hormone axes active, the urine becomes…"
+      },
+      "options": {
+        "en": [
+          "Scant and concentrated — collecting-duct water reclaim is maximal",
+          "Copious and dilute",
+          "Unchanged",
+          "Protein-rich"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "ADH inserts aquaporins so the collecting duct reclaims water; aldosterone pulls the last sodium out. A few hundred millilitres of concentrated urine per day — the kidney's water-saving mode."
+      },
+      "structure": "nephron"
+    },
+    {
+      "id": "diabetes-insipidus",
+      "label": {
+        "en": "ADH absent — diabetes insipidus"
+      },
+      "values": {
+        "adh": 0,
+        "aldosterone": 1,
+        "gfr": 1
+      },
+      "question": {
+        "en": "With no ADH at all, daily urine output will be…"
+      },
+      "options": {
+        "en": [
+          "Many litres of dilute urine — the duct cannot retain water",
+          "Normal — aldosterone covers for water too",
+          "Near zero",
+          "Dark and concentrated"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Without aquaporins the collecting duct is waterproof to water: up to 15–20 L/day of dilute urine can be lost. Central (no ADH made) or nephrogenic (duct ignores it) — same drowning outcome."
+      },
+      "structure": "nephron"
+    },
+    {
+      "id": "hyperaldosteronism",
+      "label": {
+        "en": "Conn syndrome — aldosterone 2×"
+      },
+      "values": {
+        "adh": 0.8,
+        "aldosterone": 2,
+        "gfr": 1
+      },
+      "question": {
+        "en": "An adrenal adenoma pours out aldosterone. The classic trio is…"
+      },
+      "options": {
+        "en": [
+          "Na⁺ retention, K⁺ wasting, hypertension",
+          "Na⁺ loss, K⁺ retention, hypotension",
+          "Glucose loss, polyuria, thirst",
+          "Proteinuria, oedema, bradycardia"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Aldosterone swaps sodium for potassium and protons at the distal tubule: sodium (and water) retention raises blood pressure while potassium is washed out — hypokalaemia with metabolic alkalosis."
+      },
+      "structure": "nephron"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "What share of filtered sodium does the proximal tubule reclaim, whatever the body's volume status?"
+      },
+      "options": {
+        "en": [
+          "About 10%",
+          "About 35%",
+          "About 65%",
+          "100%"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The PCT is the bulk handler: ~65% of Na⁺ and water, isosmotic and obligatory. Fine tuning happens downstream."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "ADH acts mainly on which segment?"
+      },
+      "options": {
+        "en": [
+          "Proximal tubule",
+          "Thin descending limb",
+          "Collecting duct",
+          "Bowman capsule"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "ADH/V2 receptors insert aquaporin-2 channels in the collecting duct's principal cells — water follows the medullary osmotic gradient out of the urine."
+      }
+    },
+    {
+      "id": "sc-s3",
+      "question": {
+        "en": "Countercurrent multiplication concentrates urine by building what?"
+      },
+      "options": {
+        "en": [
+          "An osmotic gradient from cortex (~300) to medulla (~1200 mOsm)",
+          "A pressure gradient from aorta to vein",
+          "An electrical gradient along the ureter",
+          "A glucose gradient in the pelvis"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The loop of Henle's hairpin + urea recycling stack solutes in the medulla. ADH then lets the collecting duct exploit that gradient — the taller the stack, the more concentrated the urine can get."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "The nephron is a reclaim machine: 180 L filtered, 178.5 L taken back.",
+      "Proximal = bulk and obligatory; distal = small, regulated, and hormonally steered.",
+      "Urine is whatever the collecting duct was told to keep."
+    ]
+  }
+}

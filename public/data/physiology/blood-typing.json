@@ -1,0 +1,926 @@
+{
+ "topic": "blood-typing",
+ "title": {
+  "en": "Blood Typing - Antigens, Antibodies, Crossmatch"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "blood-composition",
+ "summary": {
+  "en": "Your red cells wear antigens; your plasma carries antibodies against the ones you lack - Landsteiner's law. Run forward and reverse typing, learn why type O is the universal red-cell donor while AB is the universal plasma donor, build the compatibility matrix from one rule, and trace Rh sensitisation from a first pregnancy to haemolytic disease of the newborn and its RhIG prevention."
+ },
+ "objectives": {
+  "en": [
+   "State ABO antigens and pre-formed antibodies for each blood type.",
+   "Distinguish forward from reverse typing and major from minor crossmatch.",
+   "Apply RhIG dosing logic and recognise acute versus delayed haemolytic reactions."
+  ]
+ },
+ "params": [
+  {
+   "id": "anti-titer",
+   "label": {
+    "en": "Anti-A antibody titer"
+   },
+   "unit": "titer",
+   "min": 8,
+   "max": 1024,
+   "step": 8,
+   "default": 64,
+   "normal": [
+    8,
+    512
+   ]
+  },
+  {
+   "id": "donor-unit-volume",
+   "label": {
+    "en": "Donor RBC unit volume"
+   },
+   "unit": "mL",
+   "min": 200,
+   "max": 400,
+   "step": 10,
+   "default": 300,
+   "normal": [
+    250,
+    350
+   ]
+  },
+  {
+   "id": "donor-hct",
+   "label": {
+    "en": "Donor unit hematocrit"
+   },
+   "unit": "%",
+   "min": 40,
+   "max": 80,
+   "step": 1,
+   "default": 60,
+   "normal": [
+    55,
+    65
+   ]
+  },
+  {
+   "id": "recipient-mass",
+   "label": {
+    "en": "Recipient body mass"
+   },
+   "unit": "kg",
+   "min": 30,
+   "max": 150,
+   "step": 1,
+   "default": 70,
+   "normal": [
+    50,
+    90
+   ]
+  },
+  {
+   "id": "fetal-rbc-exposure",
+   "label": {
+    "en": "Fetal RBC in maternal blood"
+   },
+   "unit": "mL",
+   "min": 0,
+   "max": 150,
+   "step": 1,
+   "default": 2,
+   "normal": [
+    0,
+    5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "antigens-antibodies",
+   "label": {
+    "en": "Antigens on the cell, antibodies in the plasma"
+   },
+   "narration": {
+    "en": "Red cells wear glycoprotein antigens: the A enzyme caps the H antigen with one sugar, the B enzyme with another. Your plasma carries antibodies against whichever antigen your own cells lack - type A blood runs anti-B, type B runs anti-A, type AB runs neither, and type O runs both. That is Landsteiner's law: self is taught in the bone marrow and never attacked."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes",
+    "plasma"
+   ],
+   "diagram": [
+    "erythrocytes",
+    "plasma"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "forward-reverse",
+   "label": {
+    "en": "Forward and reverse typing"
+   },
+   "narration": {
+    "en": "Forward typing tests the patient's cells with known antisera: agglutination with anti-A means A antigen is present. Reverse typing tests the patient's plasma against known A and B cells and reads the antibodies back. The two must agree; a newborn with immature antibodies or an immunoglobulin-deficient patient shows the discrepancy that sends samples to the reference lab."
+   },
+   "duration": 7,
+   "highlight": [
+    "erythrocytes",
+    "plasma"
+   ],
+   "diagram": [
+    "erythrocytes-2",
+    "erythrocytes-3"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "rh-sensitization",
+   "label": {
+    "en": "Rh and the sensitised mother"
+   },
+   "narration": {
+    "en": "The D antigen dominates Rh: D-positive is about 85 percent of populations. Anti-D is never pre-formed - it arrives after exposure. An Rh-negative mother delivering an Rh-positive baby receives a fetomaternal bleed; untreated, she mounts IgG anti-D, and her NEXT Rh-positive fetus inherits an antibody that crosses the placenta and lyses his red cells. RhIG - passive anti-D given at 28 weeks and within 72 hours of delivery - clears the cells before her immune system ever notices."
+   },
+   "duration": 8,
+   "highlight": [
+    "erythrocytes",
+    "antibodies"
+   ],
+   "diagram": [
+    "erythrocytes",
+    "hemoglobin"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "crossmatch",
+   "label": {
+    "en": "The crossmatch - a dry run in a tube"
+   },
+   "narration": {
+    "en": "The major crossmatch mixes recipient plasma with donor cells - the direction that kills. An immediate spin catches ABO incompatibility in minutes; the antiglobulin (Coombs) phase incubates to catch the IgG antibodies - Rh, Kidd, Kell - that complement-agnostic eyes miss. Type-and-screen covers most elective surgery; massive trauma gets O-negative until the sample arrives."
+   },
+   "duration": 7,
+   "highlight": [
+    "plasma",
+    "erythrocytes"
+   ],
+   "diagram": [
+    "plasma"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "acute-reaction",
+   "label": {
+    "en": "Acute haemolytic reaction"
+   },
+   "narration": {
+    "en": "Twenty to fifty millilitres of wrong blood is enough: recipient IgM meets donor antigen, complement punches holes, and cells lyse inside vessels within minutes. Fever and chills, flank pain, hypotension, dark urine - haemoglobin pouring through the kidney - with DIC and acute kidney injury behind it. Every step of bedside checking exists because this disaster begins with a name band."
+   },
+   "duration": 8,
+   "highlight": [
+    "hemoglobin",
+    "plasma",
+    "kidney"
+   ],
+   "diagram": [
+    "hemoglobin"
+   ],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "delayed-hdn",
+   "label": {
+    "en": "Delayed reactions and the newborn"
+   },
+   "narration": {
+    "en": "Days later - usually three to fourteen - an anamnestic IgG (classic culprit: Kidd) coats the surviving donor cells for splenic clearance: falling haemoglobin, mild jaundice, positive direct Coombs. The newborn runs a parallel story: type-O mothers with IgG anti-A can haemolyse a type-A firstborn (mild, spherocytes, phototherapy), while untreated Rh sensitisation escalates to erythroblastosis fetalis - the disease RhIG abolished."
+   },
+   "duration": 8,
+   "highlight": [
+    "erythrocytes",
+    "spleen"
+   ],
+   "diagram": [
+    "erythrocytes"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.8
+  }
+ ],
+ "formulas": [
+  {
+   "id": "landsteiner-law",
+   "expr": {
+    "en": "\\text{anti-}X \\in \\text{plasma} \\Leftrightarrow X \\notin \\text{own cells}"
+   },
+   "note": {
+    "en": "Landsteiner's law, and the reason ABO is the only system with pre-formed antibodies: bone-marrow education deletes self-reactive clones, and gut-flora antigens that mimic A and B keep the anti- absent-type titers topped up. Everything else in transfusion medicine is commentary."
+   },
+   "vars": [
+    {
+     "k": "A antigen",
+     "v": {
+      "en": "terminal N-acetylgalactosamine on the H backbone"
+     }
+    },
+    {
+     "k": "B antigen",
+     "v": {
+      "en": "terminal galactose on H"
+     }
+    },
+    {
+     "k": "anti-A",
+     "v": {
+      "en": "plasma antibody attacking A antigen"
+     }
+    },
+    {
+     "k": "anti-B",
+     "v": {
+      "en": "plasma antibody attacking B antigen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "abo-plasma-rule",
+   "expr": {
+    "en": "Type O plasma = anti-A + anti-B - Type AB plasma = neither"
+   },
+   "note": {
+    "en": "Invert the donor logic: O red cells are universal because they are naked of antigen, but O plasma is the most aggressive in the bank. AB plasma, free of both antibodies, is the universal plasma donor. Whole blood is neither - it carries both problems at once."
+   },
+   "vars": [
+    {
+     "k": "type O",
+     "v": {
+      "en": "no A or B antigen - both antibodies present"
+     }
+    },
+    {
+     "k": "type AB",
+     "v": {
+      "en": "both antigens - no antibodies"
+     }
+    },
+    {
+     "k": "universal plasma",
+     "v": {
+      "en": "AB - no antibody to attack anyone"
+     }
+    }
+   ]
+  },
+  {
+   "id": "universal-products",
+   "expr": {
+    "en": "\\text{universal RBC donor} = O\\ \\text{negative};\\quad \\text{universal plasma donor} = AB"
+   },
+   "note": {
+    "en": "Two universal donors for two different products, forever confused at exam time. Packed cells carry antigens; plasma carries antibodies. Remember which product you are holding and the rule inverts itself."
+   },
+   "vars": [
+    {
+     "k": "packed RBC",
+     "v": {
+      "en": "antigen-carrying - O negative is universal"
+     }
+    },
+    {
+     "k": "plasma",
+     "v": {
+      "en": "antibody-carrying - AB is universal"
+     }
+    },
+    {
+     "k": "whole blood",
+     "v": {
+      "en": "neither universal - antigen plus antibody together"
+     }
+    }
+   ]
+  },
+  {
+   "id": "punnett-abo",
+   "expr": {
+    "en": "A(O) \\times B(O) \\Rightarrow 1\\colon 1\\colon 1\\colon 1\\ (AB\\colon A\\colon B\\colon O)"
+   },
+   "note": {
+    "en": "A and B are codominant over each other and both dominate O - so a type-A father and type-B mother can produce any of the four types. Surprise type-O children are Mendelian arithmetic, not scandal."
+   },
+   "vars": [
+    {
+     "k": "AO",
+     "v": {
+      "en": "type A parent carrying silent O"
+     }
+    },
+    {
+     "k": "BO",
+     "v": {
+      "en": "type B parent carrying silent O"
+     }
+    },
+    {
+     "k": "25%",
+     "v": {
+      "en": "each of AB, A, B, O offspring"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ABchance",
+    "inputs": {
+     "AO": 1,
+     "AB": 1,
+     "BO": 1,
+     "OO": 1
+    },
+    "expr": "100 * AB / (AO + AB + BO + OO)",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     20,
+     30
+    ]
+   }
+  },
+  {
+   "id": "punnett-rh",
+   "expr": {
+    "en": "Dd x dd: 50 percent Rh-positive - 50 percent Rh-negative"
+   },
+   "note": {
+    "en": "An Rh-positive heterozygous father and Rh-negative mother: every pregnancy a coin flip for the antigen she may eventually meet - which is why RhIG is given to every Rh-negative pregnancy, not just after known exposure."
+   },
+   "vars": [
+    {
+     "k": "Dd",
+     "v": {
+      "en": "heterozygous Rh-positive father"
+     }
+    },
+    {
+     "k": "dd",
+     "v": {
+      "en": "Rh-negative mother"
+     }
+    },
+    {
+     "k": "50/50",
+     "v": {
+      "en": "each fetus's odds"
+     }
+    }
+   ],
+   "calc": {
+    "result": "RhPositive",
+    "inputs": {
+     "Dd": 1,
+     "dd": 1
+    },
+    "expr": "100 * Dd / (Dd + dd)",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     45,
+     55
+    ]
+   }
+  },
+  {
+   "id": "rhig-dosing",
+   "expr": {
+    "en": "1\\ \\text{dose} \\leftrightarrow 30\\ \\text{fetal whole blood} = 15\\ \\text{fetal RBC}"
+   },
+   "note": {
+    "en": "The standard vial mops up a fetomaternal haemorrhage of 15 mL of fetal red cells. When the Kleihauer-Betke or flow cytometry screen shows more, dose by arithmetic: one vial per 15 mL of fetal cells, rounded up - under-dosing risks the sensitisation RhIG exists to prevent Units: one 300 microgram RhIG dose covers 30 mL of whole fetal blood (15 mL fetal RBC)."
+   },
+   "vars": [
+    {
+     "k": "300 ug",
+     "v": {
+      "en": "one standard RhIG vial"
+     }
+    },
+    {
+     "k": "15 mL RBC",
+     "v": {
+      "en": "fetal cells neutralised per vial"
+     }
+    },
+    {
+     "k": "KB test",
+     "v": {
+      "en": "quantifies fetomaternal haemorrhage"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Vials",
+    "inputs": {
+     "F": "@fetal-rbc-exposure"
+    },
+    "expr": "round(F / 15 + 0.49)",
+    "unit": "vials",
+    "digits": 0,
+    "normal": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "hb-rise-per-unit",
+   "expr": {
+    "en": "\\Delta Hb = \\frac{V \\times hct \\times 0.34}{m \\times 0.7}"
+   },
+   "note": {
+    "en": "Each millilitre of red cells carries about 0.34 grams of haemoglobin, and blood volume is roughly 70 mL per kilogram. A 300 mL unit at 60 percent haematocrit should raise a 70-kg patient by about 1.2 g/dL - audit every transfusion against this and expect less when bleeding continues."
+   },
+   "vars": [
+    {
+     "k": "Delta Hb",
+     "v": {
+      "en": "expected haemoglobin rise (g/dL)"
+     }
+    },
+    {
+     "k": "V",
+     "v": {
+      "en": "unit volume (mL)"
+     }
+    },
+    {
+     "k": "hct",
+     "v": {
+      "en": "unit haematocrit fraction"
+     }
+    },
+    {
+     "k": "mass",
+     "v": {
+      "en": "recipient mass (kg)"
+     }
+    },
+    {
+     "k": "0.34",
+     "v": {
+      "en": "grams of Hb per mL of red cells"
+     }
+    }
+   ],
+   "calc": {
+    "result": "HbRise",
+    "inputs": {
+     "V": "@donor-unit-volume",
+     "H": "@donor-hct",
+     "M": "@recipient-mass"
+    },
+    "expr": "V * H / 100 * 0.34 / (M * 0.7)",
+    "unit": "g/dL",
+    "digits": 1,
+    "normal": [
+     0.8,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "blood-volume-kg",
+   "expr": {
+    "en": "V_{\\text{blood}} \\approx 70 \\times m"
+   },
+   "note": {
+    "en": "The five-litre figure of textbook fame is exactly this at seventy kilograms. Roughly 55 percent is plasma, 45 percent cells - the haematocrit - which is how the body keeps its transfusion arithmetic straight Units: ≈ 70 mL per kilogram of body mass."
+   },
+   "vars": [
+    {
+     "k": "BV",
+     "v": {
+      "en": "estimated blood volume (mL)"
+     }
+    },
+    {
+     "k": "70 mL/kg",
+     "v": {
+      "en": "adult rule of thumb"
+     }
+    },
+    {
+     "k": "mass",
+     "v": {
+      "en": "body mass (kg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Volume",
+    "inputs": {
+     "M": "@recipient-mass"
+    },
+    "expr": "M * 70",
+    "unit": "mL",
+    "digits": 0,
+    "normal": [
+     4500,
+     5500
+    ]
+   }
+  },
+  {
+   "id": "bilirubin-load",
+   "expr": {
+    "en": "\\text{bilirubin} \\approx 0.034 \\times \\text{hemoglobin}"
+   },
+   "note": {
+    "en": "Why haemolysis floods the conjugating machinery: one fully lysed unit - about 60 grams of haemoglobin - dumps roughly two grams of bilirubin. A newborn's immature glucuronyl transferase chokes on far less, which is why haemolytic disease presents as jaundice first Units: 1 g hemoglobin degraded yields about 34 mg bilirubin."
+   },
+   "vars": [
+    {
+     "k": "34 mg",
+     "v": {
+      "en": "bilirubin per gram of haemoglobin"
+     }
+    },
+    {
+     "k": "unit lysed",
+     "v": {
+      "en": "~60 g Hb - about 2 g bilirubin"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Bilirubin",
+    "inputs": {
+     "HbG": 60
+    },
+    "expr": "34 * HbG",
+    "unit": "mg",
+    "digits": 0,
+    "normal": [
+     1800,
+     2400
+    ]
+   }
+  },
+  {
+   "id": "acute-vs-delayed",
+   "expr": {
+    "en": "\\text{acute} = IgM + \\text{intravascular};\\quad \\text{delayed} = IgG + \\text{extravascular}"
+   },
+   "note": {
+    "en": "Two clocks, two compartments. Pre-formed IgM fixes complement and lyses cells in the bloodstream immediately; an anamnestic IgG merely coats cells for splenic pickup days later. Timing tells you the class before the lab does Units: acute within minutes, delayed over days 3–14."
+   },
+   "vars": [
+    {
+     "k": "acute",
+     "v": {
+      "en": "IgM + complement - intravascular"
+     }
+    },
+    {
+     "k": "delayed",
+     "v": {
+      "en": "IgG-coated cells cleared by the spleen"
+     }
+    },
+    {
+     "k": "day 3-14",
+     "v": {
+      "en": "the delayed window"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hdn-abo",
+   "expr": {
+    "en": "\\text{ABO HDN}\\colon O_{\\text{mother}} + A_{\\text{newborn}} \\Rightarrow \\text{IgG anti-}A"
+   },
+   "note": {
+    "en": "The common haemolytic disease of the newborn, and the reason ABO incompatibility is checked on cord blood: about one in five type-O mothers carries IgG-class anti-A that crosses the placenta. Fortunately it is usually mild - spherocytes, early phototherapy, rarely exchange."
+   },
+   "vars": [
+    {
+     "k": "IgG anti-A",
+     "v": {
+      "en": "the minority of type-O anti-A that is IgG"
+     }
+    },
+    {
+     "k": "spherocytes",
+     "v": {
+      "en": "the smear finding"
+     }
+    },
+    {
+     "k": "phototherapy",
+     "v": {
+      "en": "usual treatment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hdn-rh",
+   "expr": {
+    "en": "\\text{Rh HDN}\\colon \\text{sensitised mother} \\Rightarrow \\text{anti-}D\\ \\text{IgG} \\Rightarrow \\text{fetal anaemia}"
+   },
+   "note": {
+    "en": "The disease RhIG erased wherever it is used: first pregnancy sensitises silently, and the second Rh-positive fetus inherits an IgG that lyses his cells in utero - anaemia, extramedullary erythropoiesis (nucleated red cells - erythroblastosis), and in the worst cases hydrops fetalis."
+   },
+   "vars": [
+    {
+     "k": "anti-D IgG",
+     "v": {
+      "en": "maternal antibody crossing the placenta"
+     }
+    },
+    {
+     "k": "erythroblastosis",
+     "v": {
+      "en": "nucleated RBCs in fetal blood"
+     }
+    },
+    {
+     "k": "hydrops",
+     "v": {
+      "en": "aneurysmal oedema of severe anaemia"
+     }
+    }
+   ]
+  },
+  {
+   "id": "matrix-single-rule",
+   "expr": {
+    "en": "\\text{safe} \\Leftrightarrow \\text{donor antigens} \\cap \\text{recipient antibodies} = \\emptyset"
+   },
+   "note": {
+    "en": "The whole matrix from one rule. Type A recipient (anti-B) plus type O cells: no B antigen on O cells - compatible. Type O recipient (anti-A and anti-B) plus type A cells: anti-A meets A - agglutination. Generate every cell in the grid by asking that one question."
+   },
+   "vars": [
+    {
+     "k": "recipient plasma",
+     "v": {
+      "en": "the antibody side of the tube"
+     }
+    },
+    {
+     "k": "donor cell",
+     "v": {
+      "en": "the antigen side"
+     }
+    },
+    {
+     "k": "agglutination",
+     "v": {
+      "en": "incompatibility made visible"
+     }
+    }
+   ]
+  },
+  {
+   "id": "coombs-ahg",
+   "expr": {
+    "en": "\\text{AHG} + \\text{IgG-coated cells} \\Rightarrow \\text{visible clumps}"
+   },
+   "note": {
+    "en": "The antiglobulin reagent is a bridge: anti-human globulin grabs the IgG stuck on red cells and drags them together so the eye can see what the tube hid. Direct Coombs tests the patient's own coated cells; indirect Coombs screens plasma for antibodies before they meet a donor."
+   },
+   "vars": [
+    {
+     "k": "AHG",
+     "v": {
+      "en": "anti-human globulin reagent"
+     }
+    },
+    {
+     "k": "direct",
+     "v": {
+      "en": "cells already coated in the patient"
+     }
+    },
+    {
+     "k": "indirect",
+     "v": {
+      "en": "screening plasma against panel cells"
+     }
+    }
+   ]
+  },
+  {
+   "id": "population-frequencies",
+   "expr": {
+    "en": "O \\approx 45\\%,\\ A \\approx 41\\%,\\ B \\approx 10\\%,\\ AB \\approx 4\\%,\\ Rh^{+} \\approx 85\\%"
+   },
+   "note": {
+    "en": "The epidemiology behind inventory: O-negative units - seven percent of donors at most - are the universal product every trauma bay wants first, which is exactly why they run out first."
+   },
+   "vars": [
+    {
+     "k": "O",
+     "v": {
+      "en": "~45 percent of the US population"
+     }
+    },
+    {
+     "k": "Rh-positive",
+     "v": {
+      "en": "~85 percent"
+     }
+    },
+    {
+     "k": "O negative",
+     "v": {
+      "en": "~7 percent - universal and scarce"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Sum",
+    "inputs": {
+     "O": 45,
+     "A": 41,
+     "B": 10,
+     "Ab": 4
+    },
+    "expr": "O + A + B + Ab",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     100,
+     100
+    ]
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "abo-mismatch",
+   "label": {
+    "en": "The wrong unit on the hook"
+   },
+   "values": {
+    "anti-titer": 256,
+    "donor-unit-volume": 300,
+    "donor-hct": 60,
+    "recipient-mass": 70,
+    "fetal-rbc-exposure": 2
+   },
+   "question": {
+    "en": "A type-O patient is mistakenly transfused with type-A packed red cells. Within minutes: fever, flank pain, dark urine. What is happening, and through which antibody class?"
+   },
+   "options": {
+    "en": [
+     "Pre-formed IgM anti-A is fixing complement and lysing donor cells intravascularly - haemoglobinemia, DIC risk, kidney injury",
+     "IgG anti-D is causing a delayed haemolysis that will peak on day ten",
+     "A mild allergic reaction to plasma proteins - antihistamines and continue",
+     "Nothing - type O accepts red cells from any donor"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "This is transfusion medicine's defining disaster: recipient anti-A meets donor A antigen, IgM activates complement, and cells burst in the vessels. Stop the transfusion, support blood pressure and urine output, and investigate the check-chain. The laboratory will find pink plasma, free haemoglobin, and a positive direct Coombs."
+   },
+   "structure": "erythrocytes"
+  },
+  {
+   "id": "rh-sensitization-dose",
+   "label": {
+    "en": "The forty-millilitre fetomaternal haemorrhage"
+   },
+   "values": {
+    "fetal-rbc-exposure": 40,
+    "anti-titer": 64,
+    "donor-unit-volume": 300,
+    "donor-hct": 60,
+    "recipient-mass": 65
+   },
+   "question": {
+    "en": "An Rh-negative mother delivers an Rh-positive baby; the Kleihauer-Betke screen detects 40 mL of fetal red cells in her circulation. How many 300 microgram RhIG vials does she need?"
+   },
+   "options": {
+    "en": [
+     "One - the standard dose covers any haemorrhage",
+     "Two - double the dose for safety, as is routine",
+     "Three - each vial neutralises 15 mL of fetal cells, and 40 mL needs three",
+     "None - breastfeeding confers natural protection"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "RhIG dosing is arithmetic: 300 micrograms clears 15 mL of fetal red cells, so 40 mL demands ceil(40/15) = 3 vials. Under-dosing leaves antigen behind, and a sensitised mother has no second chance - every future Rh-positive pregnancy attacks. This is why postpartum screening quantifies the haemorrhage rather than assuming the standard dose."
+   },
+   "structure": "antibodies"
+  },
+  {
+   "id": "delayed-reaction",
+   "label": {
+    "en": "Day nine: a falling haemoglobin"
+   },
+   "values": {
+    "anti-titer": 64,
+    "donor-unit-volume": 300,
+    "donor-hct": 60,
+    "recipient-mass": 75,
+    "fetal-rbc-exposure": 2
+   },
+   "question": {
+    "en": "Nine days after transfusion, a patient's haemoglobin has slipped from 9.5 to 7.4 g/dL with mild jaundice; the direct Coombs test is positive. Most likely explanation?"
+   },
+   "options": {
+    "en": [
+     "An acute ABO mismatch that slipped past the bedside checks",
+     "A delayed haemolytic reaction - an anamnestic IgG (classic: Kidd) coating donor cells for splenic clearance",
+     "Iron deficiency anaemia of new onset",
+     "Leukaemia revealed by the transfusion"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The timing is the fingerprint: days three to fourteen, extravascular, Coombs-positive. Her antibody - likely Kidd, notorious for fading below screening levels - resurged on re-exposure. Usually self-limited; report it to the blood bank, because that antibody is now permanent in her record and every future crossmatch must honour it."
+   },
+   "structure": "spleen"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-bt-1",
+   "question": {
+    "en": "A type AB patient's plasma contains which ABO antibodies?"
+   },
+   "options": {
+    "en": [
+     "Anti-A only",
+     "Anti-B only",
+     "Neither anti-A nor anti-B",
+     "Both anti-A and anti-B"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Type AB red cells carry both antigens, so by Landsteiner's law the plasma carries neither antibody - which is precisely why AB is the universal plasma donor: nothing in it attacks anyone."
+   }
+  },
+  {
+   "id": "sc-bt-2",
+   "question": {
+    "en": "Why is type O the universal RED CELL donor?"
+   },
+   "options": {
+    "en": [
+     "O plasma is antibody-free",
+     "O red cells carry no A or B antigen for recipient antibodies to attack",
+     "O cells are physically smaller",
+     "O cells carry extra H antigen that blocks attack"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Type O red cells are antigen-naked: whatever antibodies ride in the recipient's plasma, they find no A or B to hit. The flip side - O plasma carries both antibodies - is why only packed, plasma-poor O cells are universal."
+   }
+  },
+  {
+   "id": "sc-bt-3",
+   "question": {
+    "en": "The MAJOR crossmatch mixes:"
+   },
+   "options": {
+    "en": [
+     "Donor plasma with recipient red cells",
+     "Recipient plasma with donor red cells",
+     "Donor plasma with donor red cells",
+     "Recipient plasma with recipient red cells"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The major crossmatch stages the dangerous direction: the recipient's antibodies against the donor's antigen-bearing cells. The minor crossmatch (donor plasma, recipient cells) screens the smaller, residual plasma volume in the unit."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "You carry antibodies only against the antigens your cells lack - Landsteiner's law builds the whole matrix.",
+   "Packed O red cells are universal for cells; AB plasma is universal for plasma - never mix the logics.",
+   "RhIG is prophylactic passive antibody: 300 micrograms per 15 mL of fetal red cells, at 28 weeks and after delivery."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "18.6",
+  "topic": "Blood Typing"
+ }
+}

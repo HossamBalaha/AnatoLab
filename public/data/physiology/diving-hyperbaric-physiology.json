@@ -1,0 +1,505 @@
+{
+ "topic": "diving-hyperbaric-physiology",
+ "title": {
+  "en": "Diving & Hyperbaric Physiology — Pressure, Boyle, Henry"
+ },
+ "system": "respiratory",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "respiratory-mechanics-diagram",
+ "summary": {
+  "en": "Every 10 metres of seawater adds one atmosphere: at 40 m you breathe air at 5 atm, your lungs hold a fifth of their surface volume, and nitrogen dissolves into your nerves like an anesthetic. This lab runs the gas laws on the whole descent — ambient pressure, Boyle's lung squeeze, Henry's nitrogen load, oxygen toxicity limits — and shows why depth is dosed by tables, not by courage."
+ },
+ "objectives": {
+  "en": [
+   "Compute ambient pressure at any depth and apply Boyle's law to lung volumes.",
+   "Use Henry's law to explain nitrogen narcosis and decompression sickness.",
+   "Apply oxygen toxicity limits (PO2 < 1.4–1.6 atm) to gas-mix choices."
+  ]
+ },
+ "params": [
+  {
+   "id": "depth-m",
+   "label": {
+    "en": "Depth"
+   },
+   "unit": "m",
+   "min": 0,
+   "max": 60,
+   "step": 5,
+   "default": 30,
+   "normal": [
+    0,
+    40
+   ]
+  },
+  {
+   "id": "fio2",
+   "label": {
+    "en": "Breathing gas FiO₂"
+   },
+   "unit": "FiO₂",
+   "min": 0.21,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.21,
+   "normal": [
+    0.21,
+    0.4
+   ]
+  },
+  {
+   "id": "bottom-min",
+   "label": {
+    "en": "Bottom time"
+   },
+   "unit": "min",
+   "min": 0,
+   "max": 90,
+   "step": 5,
+   "default": 25,
+   "normal": [
+    10,
+    40
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "ten-meters",
+   "label": {
+    "en": "One atmosphere per ten metres"
+   },
+   "narration": {
+    "en": "Seawater weighs in at about one atmosphere per 10 metres: 10 m of it presses with the whole weight of the 100 km of air above you at the surface. At 20 m you breathe at 3 atm, at 40 m at 5 atm, at 60 m at 7 — the regulators deliver gas at ambient pressure so the lungs can move, which means every breath at depth packs proportionally more molecules into the same volume. Depth is a dose; the dive tables are its pharmacology."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "lungs",
+    "trachea"
+   ],
+   "diagram": [
+    "air",
+    "inspiration"
+   ],
+   "flow": "air",
+   "flowRate": 0.9
+  },
+  {
+   "id": "boyle-squeeze",
+   "label": {
+    "en": "Boyle's law — the lung squeeze"
+   },
+   "narration": {
+    "en": "Boyle: P₁V₁ = P₂V₂ — halve the distance to the surface and you halve your gas volume. A breath-hold diver's 6 L at the surface becomes 3 L at 10 m and 1.2 L at 40 m, below the residual volume the chest can physically hold — which is precisely where the alveoli rupture if the diver keeps descending. The first rule of scuba is Boyle's law stated as etiquette: never hold your breath, because the regulator supplies volume, and ascent must exhale it continuously."
+   },
+   "duration": 6,
+   "highlight": [
+    "lungs",
+    "diaphragm"
+   ],
+   "diagram": [
+    "inspiration",
+    "expiration"
+   ],
+   "flow": "air",
+   "flowRate": 1.2
+  },
+  {
+   "id": "henry-narcosis",
+   "label": {
+    "en": "Henry's law — nitrogen on the nerves"
+   },
+   "narration": {
+    "en": "Henry: the amount of gas dissolving in tissue is proportional to its partial pressure. On air at 40 m, PN2 climbs to ~4 atm and nitrogen — lipid-soluble, membrane-crossing — anesthetizes exactly like its cousins xenon and nitrous oxide: elation, tunnel vision, numb fingers, judgement gone. 'Martini's law' grades it a martini per 15 m of air. At PO2 1.6+ oxygen itself turns a foe; past PN2 ~4–5, heliox replaces nitrogen with inert, non-narcotic helium."
+   },
+   "duration": 6,
+   "highlight": [
+    "alveoli",
+    "lungs"
+   ],
+   "diagram": [
+    "alveoli",
+    "air"
+   ],
+   "flow": "air",
+   "flowRate": 1
+  },
+  {
+   "id": "oxygen-toxicity",
+   "label": {
+    "en": "The oxygen ceiling"
+   },
+   "narration": {
+    "en": "Oxygen has two ceilings. The CNS ceiling at PO2 1.4–1.6 atm (working dive) risks the grand-mal seizure that is fatal underwater; the pulmonary ceiling at PO2 > 0.5 atm for hours burns the airway — Lorrain-Smith's airway inflammation. Air at 60 m reaches PO2 1.47: the ceiling sets the maximum operating depth of every gas. Nitrox trades oxygen for nitrogen (less DCS load, shallower MOD); pure oxygen rebreathers are capped near 6 m because PO2 1.6 already sits at 6 m."
+   },
+   "duration": 6,
+   "highlight": [
+    "alveoli"
+   ],
+   "diagram": [
+    "alveoli",
+    "air"
+   ],
+   "flow": "air",
+   "flowRate": 0.9
+  },
+  {
+   "id": "dcs-ascent",
+   "label": {
+    "en": "Ascent — the bubble physics"
+   },
+   "narration": {
+    "en": "Henry's law runs backwards on ascent: tissues supersaturate, and nitrogen comes out of solution. Slow tissues (fat, cartilage) with half-times of hours to a day load deep and unload slowly — the dive table's purpose is to keep the tissue-to-ambient gradient below the bubble nucleation threshold. Violate it and silent bubbles form: joint pain ('the bends'), skin itching, and the catastrophic ones — spinal cord and vestibular. Treatment is hyperbaric recompression — re-dissolving the bubbles and squeezing the N2 back out on 100% oxygen."
+   },
+   "duration": 6,
+   "highlight": [
+    "lungs",
+    "pleura"
+   ],
+   "diagram": [
+    "pleural",
+    "expiration"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "gas-strategy",
+   "label": {
+    "en": "Engineering the gas"
+   },
+   "narration": {
+    "en": "Every breathing mixture is a set of trade-offs read off these laws. Air is cheap and narcotic below 30 m. Nitrox 32 raises FiO₂ to 0.32: less nitrogen loading, but its own PO2 ceiling drops the MOD to ~33 m. Heliox (oxygen + helium) abandons narcosis entirely and clears the mind at 60 m and beyond, at the cost of heat loss, voice distortion, and expense. Trimix blends all three for deep work. The physiology of the gas you carry decides the depth you are permitted to reach."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "trachea",
+    "bronchi",
+    "lungs"
+   ],
+   "diagram": [
+    "air"
+   ],
+   "flow": "none",
+   "flowRate": 0.6
+  }
+ ],
+ "formulas": [
+  {
+   "id": "ambient-pressure",
+   "expr": {
+    "en": "P_{amb} = 1 + \\frac{D}{10} \\; atm"
+   },
+   "note": {
+    "en": "Seawater adds one atmosphere per 10 m to the 1 atm of air already overhead: 2 atm at 10 m, 5 atm at 40 m. Every hyperbaric calculation starts here."
+   },
+   "vars": [
+    {
+     "k": "P_amb",
+     "v": {
+      "en": "ambient absolute pressure (atm)"
+     }
+    },
+    {
+     "k": "D",
+     "v": {
+      "en": "depth in metres of seawater"
+     }
+    }
+   ],
+   "calc": {
+    "result": "P_amb",
+    "inputs": {
+     "D": "@depth-m"
+    },
+    "expr": "1 + D / 10",
+    "unit": "atm",
+    "normal": [
+     1,
+     4
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "boyle-lung-volume",
+   "expr": {
+    "en": "V_{depth} = \\frac{V_{surface}}{P_{amb}} = \\frac{V_{0}}{1 + D/10}"
+   },
+   "note": {
+    "en": "Boyle's law on the breath-held chest: a 6 L surface breath shrinks to 3 L at 10 m, 1.5 L at 30 m — below residual volume. The same law in reverse is pulmonary barotrauma: a trapped 1.5 L expanding to 6 L on ascent ruptures alveoli into arterial gas embolism."
+   },
+   "vars": [
+    {
+     "k": "V_depth",
+     "v": {
+      "en": "lung volume at depth (L)"
+     }
+    },
+    {
+     "k": "V₀",
+     "v": {
+      "en": "breath volume at surface (L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "V_depth",
+    "inputs": {
+     "V0": 6,
+     "D": "@depth-m"
+    },
+    "expr": "V0 / (1 + D / 10)",
+    "unit": "L",
+    "normal": [
+     3,
+     6
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "pn2-narcosis",
+   "expr": {
+    "en": "P_{N_2} = (1 - F_{IO_2}) \\times P_{amb}"
+   },
+   "note": {
+    "en": "Henry's law on nitrogen: its dissolved load tracks its partial pressure. Symptoms begin near PN2 ≈ 3.2–4 atm ('one martini per 15 m' of air depth); 5 atm is disabling. Helium's near-zero narcotic potency is why deep gas abandons nitrogen."
+   },
+   "vars": [
+    {
+     "k": "PN2",
+     "v": {
+      "en": "inspired nitrogen partial pressure (atm)"
+     }
+    },
+    {
+     "k": "FiO₂",
+     "v": {
+      "en": "oxygen fraction of the breathing gas"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PN2",
+    "inputs": {
+     "FIO2": "@fio2",
+     "PAMB": "1 + D / 10",
+     "D": "@depth-m"
+    },
+    "expr": "(1 - FIO2) * PAMB",
+    "unit": "atm",
+    "normal": [
+     0.6,
+     3.2
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "po2-toxicity",
+   "expr": {
+    "en": "P_{O_2} = F_{IO_2} \\times P_{amb}"
+   },
+   "note": {
+    "en": "The oxygen ceiling: PO2 ≤ 1.4 atm is the working-diving limit, 1.6 the absolute; above 1.6 the CNS-seizure risk grows steeply. Set PO2 = 1.4 and solve for depth — that is the maximum operating depth of the gas (air ≈ 56 m, EAN32 ≈ 33 m, pure O₂ ≈ 4 m)."
+   },
+   "vars": [
+    {
+     "k": "PO2",
+     "v": {
+      "en": "inspired oxygen partial pressure (atm)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PO2",
+    "inputs": {
+     "FIO2": "@fio2",
+     "PAMB": "1 + D / 10",
+     "D": "@depth-m"
+    },
+    "expr": "FIO2 * PAMB",
+    "unit": "atm",
+    "normal": [
+     0.16,
+     1.4
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "henry-solution",
+   "expr": {
+    "en": "C_{gas} = S_{gas} \\times P_{gas}"
+   },
+   "note": {
+    "en": "Henry's law: dissolved gas concentration = solubility × partial pressure. Tissue compartments load and unload exponentially with half-times from minutes (blood, fast tissues) to hours (fat) — the dive tables are bookkeeping for these curves, keeping the ascent gradient bubble-free."
+   },
+   "vars": [
+    {
+     "k": "C",
+     "v": {
+      "en": "dissolved gas load in the tissue (mL/L)"
+     }
+    },
+    {
+     "k": "S",
+     "v": {
+      "en": "Bunsen solubility of the gas in that tissue"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "breathhold-dive",
+   "label": {
+    "en": "Breath-hold to 30 m"
+   },
+   "values": {
+    "depth-m": 30,
+    "fio2": 0.21,
+    "bottom-min": 1
+   },
+   "question": {
+    "en": "A breath-hold diver takes a full 6 L breath at the surface and descends to 30 m. What has Boyle done to the lungs?"
+   },
+   "options": {
+    "en": [
+     "Compressed them to ~1.5 L — below residual volume; blood shift and alveolar squeeze, barotrauma risk on ascent",
+     "Left them at 6 L — the rib cage protects volume",
+     "Expanded them — pressure fills the chest",
+     "Nothing, because he is not breathing gas from a tank"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 30 m the ambient 4 atm squeezes the gas to 6/4 = 1.5 L — below the ~1.5 L residual volume a chest can hold, so the dive is only survivable by the diving reflex's blood shift into the chest. On scuba the same law is lethal in the ascent direction: a trapped breath expanding 4-fold tears alveoli — pulmonary barotrauma and arterial gas embolism. Hence rule one: breathe continuously, never hold."
+   },
+   "structure": "lungs"
+  },
+  {
+   "id": "deep-air-dive",
+   "label": {
+    "en": "Working dive on air — 50 m"
+   },
+   "values": {
+    "depth-m": 50,
+    "fio2": 0.21,
+    "bottom-min": 20
+   },
+   "question": {
+    "en": "A commercial diver works 20 minutes at 50 m on compressed air. Which threat dominates the physiology?"
+   },
+   "options": {
+    "en": [
+     "Nitrogen narcosis — PN2 ≈ 4.7 atm, judgement and manual skill dissolving like a strong anesthetic",
+     "Oxygen toxicity — PO2 barely 1.05 atm, still under the ceiling",
+     "Nothing — air is safe at all depths",
+     "CO2 retention only, since nitrogen is inert"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 50 m on air, PN2 = 0.79 × 6 = 4.7 atm — deep into the narcotic range where accidents compound; PO2 = 1.05 atm is still under 1.4, and decompression obligation is accumulating meanwhile. This is exactly the depth where occupational codes mandate gas switching: heliox or trimix to buy back a clear head."
+   },
+   "structure": "alveoli"
+  },
+  {
+   "id": "pure-oxygen-rebreather",
+   "label": {
+    "en": "Oxygen rebreather at 20 m"
+   },
+   "values": {
+    "depth-m": 20,
+    "fio2": 1,
+    "bottom-min": 40
+   },
+   "question": {
+    "en": "A closed-circuit rebreather diver runs pure oxygen at 20 m. What is the arithmetic of the risk?"
+   },
+   "options": {
+    "en": [
+     "PO2 = 3 atm — far beyond the 1.6 ceiling: CNS seizure with little warning, fatal underwater",
+     "PO2 = 1 atm — identical to the surface, so it is safe",
+     "Oxygen is inert at depth",
+     "The nitrogen in the loop protects against seizures"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Pure oxygen at 20 m means PO2 = 1 × 3 = 3 atm, roughly twice the absolute 1.6 ceiling: seizure risk climbs steeply within minutes (the Paul Bert effect — retinal and cerebral vasoconstriction, then convulsion). This is why 100% O₂ rebreathers are depth-capped near 6 m, and why military swimmers cross that line only with strict protocols."
+   },
+   "structure": "alveoli"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-h1",
+   "question": {
+    "en": "At what depth does seawater double the ambient pressure to 2 atm?"
+   },
+   "options": {
+    "en": [
+     "10 m — one atmosphere per ten metres of seawater",
+     "30 m",
+     "50 m",
+     "76 m, the height of the mercury column"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "10 m of seawater ≈ 1 atm of hydrostatic pressure added to the 1 atm of air: 2 atm absolute at 10 m, 5 atm at 40 m. Depth in the ocean is pressure in disguise — the reason every hyperbaric formula begins with P = 1 + D/10."
+   }
+  },
+  {
+   "id": "sc-h2",
+   "question": {
+    "en": "Why is nitrogen narcosis described as 'depth drunkenness'?"
+   },
+   "options": {
+    "en": [
+     "High PN2 dissolves in lipid membranes — nitrogen acts like a gaseous anesthetic (its cousins N₂O and xenon are literally anesthetics)",
+     "Nitrogen bubbles mechanically block vessels",
+     "It displaces oxygen from hemoglobin",
+     "It acidifies the CSF"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Henry's law drives nitrogen into lipid-rich membranes at high partial pressure; the Meyer–Overton correlation that makes nitrous oxide and xenon anesthetics makes nitrogen a weak one. Euphoria and impaired judgement begin near PN2 ≈ 4 atm — roughly 30–40 m on air."
+   }
+  },
+  {
+   "id": "sc-h3",
+   "question": {
+    "en": "The maximum operating depth of a breathing gas is set by:"
+   },
+   "options": {
+    "en": [
+     "The PO2 limit — solve FIO2 × (1 + D/10) = 1.4–1.6 atm for D",
+     "The nitrogen content alone",
+     "The tank's physical pressure rating",
+     "The water temperature"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Oxygen is the dose-limiting 'drug': PO2 past 1.4 (working) to 1.6 (absolute) atm risks CNS seizure. That fixes MOD = (1.4/FiO₂ − 1) × 10 m: air ≈ 56 m, EAN32 ≈ 33 m, pure O₂ ≈ 4 m. Nitrogen narcosis sets a softer operational limit on top of the hard oxygen one."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "P = 1 + D/10 atm: depth is dose, and every gas law downstream keys off it.",
+   "Boyle's law kills two ways — the breath-held descent squeeze and the trapped-gas ascent embolism: never hold your breath.",
+   "Narcosis (PN2) and oxygen toxicity (PO2) set the working ceilings that dictate nitrox, heliox and trimix."
+  ]
+ }
+}

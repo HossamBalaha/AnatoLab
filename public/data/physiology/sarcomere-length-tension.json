@@ -1,0 +1,481 @@
+{
+ "topic": "sarcomere-length-tension",
+ "title": {
+  "en": "Sarcomere Length–Tension — the Gordon Curve"
+ },
+ "system": "muscular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "sarcomere-diagram",
+ "summary": {
+  "en": "Striped muscle's force is geometry, not enthusiasm: active tension is set by how much thick and thin filament overlap each sarcomere length allows — the 1966 Gordon–Huxley–Julian curve. Slide the sarcomere from 1.6 to 3.6 µm here, watch overlap and the titin spring fight each other, and meet the plateau every physiology exam is really about."
+ },
+ "objectives": {
+  "en": [
+   "Derive active tension from thick/thin filament overlap at any sarcomere length.",
+   "Locate the plateau (2.0–2.2 µm) and explain why it exists at all.",
+   "Add passive titin tension and read the total curve whole muscles live on."
+  ]
+ },
+ "params": [
+  {
+   "id": "sarcomere-length",
+   "label": {
+    "en": "Sarcomere length"
+   },
+   "unit": "µm",
+   "min": 1.6,
+   "max": 3.6,
+   "step": 0.05,
+   "default": 2.2,
+   "normal": [
+    2,
+    2.6
+   ]
+  },
+  {
+   "id": "activation",
+   "label": {
+    "en": "Ca²⁺ activation"
+   },
+   "unit": "fraction",
+   "min": 0.4,
+   "max": 1,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1
+   ]
+  },
+  {
+   "id": "titin-stiffness",
+   "label": {
+    "en": "Titin stiffness"
+   },
+   "unit": "×",
+   "min": 0.5,
+   "max": 2,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "architecture",
+   "label": {
+    "en": "The ruler inside the muscle"
+   },
+   "narration": {
+    "en": "A sarcomere spans Z-disc to Z-disc. From each Z-disc a thin filament reaches 1.0 µm inward; from the M-line a thick filament reaches out 0.8 µm, with a head-free bare zone of ~0.2 µm at its center. Force needs a myosin head facing actin, so the geometry is arithmetic: at 3.6 µm (2×1.0 + 2×0.8) the tips just touch — zero overlap, zero force. Shorter than that, overlap and tension grow together. This arithmetic is the whole curve."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "sarcomere",
+    "biceps-brachii",
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "z-disc",
+    "actin",
+    "myosin"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "plateau",
+   "label": {
+    "en": "The plateau — 2.0 to 2.2 µm"
+   },
+   "narration": {
+    "en": "Between 2.0 and 2.2 µm every thin filament sits fully against the crossbridge-dense part of the thick filament — maximum crossbridges, maximum force, ~100% activation. The plateau exists because the last 0.2 µm of the thick filament's center is the bare zone: pushing overlap past it recruits no extra heads, so tension simply can't rise further. Plateau width ≈ bare-zone width. Muscles that need maximal force per volume — ventricle, masseter — sit their resting sarcomeres here."
+   },
+   "duration": 5,
+   "highlight": [
+    "sarcomere",
+    "myosin"
+   ],
+   "diagram": [
+    "relaxed"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "descending-limb",
+   "label": {
+    "en": "The descending limb"
+   },
+   "narration": {
+    "en": "Stretch past 2.2 µm and overlap peels off linearly: at 3.0 µm only ~43% of the crossbridge length remains, and tension follows. At 3.6 µm the sarcomere is at null overlap — the classic micrograph with a visible gap between filament tips. Cardiac failure exploits this limb: a dilated ventricle stretches its sarcomeres down the descending limb and the wall thins its force exactly when it most needs it."
+   },
+   "duration": 5,
+   "highlight": [
+    "sarcomere",
+    "actin-myofilaments",
+    "myosin"
+   ],
+   "diagram": [
+    "relaxed",
+    "z-disc"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "ascending-limb",
+   "label": {
+    "en": "The ascending limb"
+   },
+   "narration": {
+    "en": "Below 2.0 µm the thin filaments from opposite Z-discs overlap each other across the M-line, and the thick filaments collide with the Z-disc. Double-overlapped actin competes for the same myosin heads; thin-filament distortion plus thick–Z-disc interference strips force away — at 1.6 µm active tension is down to ~35%. This is the limb skeletal muscles actually occupy at rest in vivo (2.6–2.8 µm), so their operating range rides the top of the curve: shortening toward the plateau, never into the hollow."
+   },
+   "duration": 5,
+   "highlight": [
+    "sarcomere",
+    "actin-myofilaments",
+    "titin"
+   ],
+   "diagram": [
+    "contracted",
+    "actin"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "titin-passive",
+   "label": {
+    "en": "Titin — the series spring"
+   },
+   "narration": {
+    "en": "Titin runs Z-disc to M-line through the thick filament — the third filament. It sets resting sarcomere length, holds the thick filament centered after contraction, and above ~2.4 µm its Ig and PEVK domains unfold: passive tension rises exponentially with stretch. Total muscle force is the SUM: active (overlap) + passive (titin). On the descending limb the two curves fight; at very long lengths passive exceeds active, and stretched muscle resists like a spring — the basis of static stretching."
+   },
+   "duration": 5,
+   "highlight": [
+    "titin",
+    "sarcomere"
+   ],
+   "diagram": [
+    "myosin",
+    "z-disc"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "in-vivo",
+   "label": {
+    "en": "The curve in the intact body"
+   },
+   "narration": {
+    "en": "In vivo the biceps and quadriceps rest at sarcomere 2.6–2.8 µm — BELOW peak length — so that shortening moves them across the plateau rather than off the cliff; the limb's moment arm keeps the operating window on the curve's shoulder. Stretch a psoas or a hamstring sharply, though, and you ride the descending limb at high passive titin tension — that is a pulled muscle, geometry caught red-handed. Whole-muscle force is this sarcomere curve, summed over fibers and scaled by pennation."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "biceps-brachii",
+    "triceps-brachii",
+    "quadriceps-femoris"
+   ],
+   "diagram": [
+    "relaxed",
+    "contracted"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "active-tension",
+   "expr": {
+    "en": "T_{active} = ACT \\times \\max\\left(0,\\, \\min\\left(1,\\, \\frac{3.6 - L}{1.4},\\, 0.35 + 0.65\\,\\frac{L - 1.6}{0.4}\\right)\\right)"
+   },
+   "note": {
+    "en": "The Gordon curve in one expression: linear rise below the plateau, flat top at 2.0–2.2 µm, linear fall to zero at 3.6 µm. The plateau is the bare zone's signature; the ascending limb's fall is thin-filament double overlap."
+   },
+   "vars": [
+    {
+     "k": "T_active",
+     "v": {
+      "en": "active tension (× maximal)"
+     }
+    },
+    {
+     "k": "L",
+     "v": {
+      "en": "sarcomere length (µm)"
+     }
+    },
+    {
+     "k": "ACT",
+     "v": {
+      "en": "calcium activation (0–1)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "T_active",
+    "inputs": {
+     "L": "@sarcomere-length",
+     "ACT": "@activation"
+    },
+    "expr": "ACT * max(0, min(1, min((3.6 - L) / 1.4, 0.35 + 0.65 * (L - 1.6) / 0.4)))",
+    "unit": "×",
+    "normal": [
+     0.7,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "passive-tension",
+   "expr": {
+    "en": "T_{passive} = k_{titin} \\times \\left(e^{2.2\\,(L - 2.4)} - 1\\right),\\; L > 2.4\\,\\mu m"
+   },
+   "note": {
+    "en": "Titin's exponential: negligible on the plateau, rising steeply past ~2.6 µm as Ig/PEVK domains unfold. Stiffer titin isoforms (2×) shift the passive curve left — the molecular basis of stiffer muscles."
+   },
+   "vars": [
+    {
+     "k": "T_passive",
+     "v": {
+      "en": "passive tension (× maximal active)"
+     }
+    },
+    {
+     "k": "k_titin",
+     "v": {
+      "en": "titin stiffness factor"
+     }
+    }
+   ],
+   "calc": {
+    "result": "T_passive",
+    "inputs": {
+     "L": "@sarcomere-length",
+     "STIFF": "@titin-stiffness"
+    },
+    "expr": "STIFF * max(0, exp((L - 2.4) * 2.2) - 1)",
+    "unit": "×",
+    "normal": [
+     0,
+     0.5
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "total-tension",
+   "expr": {
+    "en": "T_{total} = T_{active} + T_{passive}"
+   },
+   "note": {
+    "en": "The curve the myograph actually records: overlap force plus spring force. On the descending limb the titin spring increasingly carries the load; at ~3.4 µm passive exceeds active — the stretched-muscle regime."
+   },
+   "vars": [
+    {
+     "k": "T_total",
+     "v": {
+      "en": "total tension (× maximal active)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "T_total",
+    "inputs": {
+     "L": "@sarcomere-length",
+     "ACT": "@activation",
+     "STIFF": "@titin-stiffness",
+     "TA": "ACT * max(0, min(1, min((3.6 - L) / 1.4, 0.35 + 0.65 * (L - 1.6) / 0.4)))",
+     "TP": "STIFF * max(0, exp((L - 2.4) * 2.2) - 1)"
+    },
+    "expr": "TA + TP",
+    "unit": "×",
+    "normal": [
+     0.7,
+     1.3
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "overlap-geometry",
+   "expr": {
+    "en": "L_{zero} = 2\\,L_{thin} + 2\\,L_{thick} = 2(1.0) + 2(0.8) = 3.6\\,\\mu m"
+   },
+   "note": {
+    "en": "Why the descending limb ends where it does: at 3.6 µm the thin-filament tips exactly reach the thick-filament tips — the null-overlap length. L plateau ≈ 2.0–2.2 µm because beyond it, extra overlap recruits only the head-free bare zone."
+   },
+   "vars": [
+    {
+     "k": "L_thin",
+     "v": {
+      "en": "thin filament length (1.0 µm from Z-disc)"
+     }
+    },
+    {
+     "k": "L_thick",
+     "v": {
+      "en": "thick filament half-extent (0.8 µm from M-line)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "dilated-cardiomyopathy",
+   "label": {
+    "en": "Dilated ventricle — down the descending limb"
+   },
+   "values": {
+    "sarcomere-length": 3.2,
+    "activation": 1,
+    "titin-stiffness": 1
+   },
+   "question": {
+    "en": "A dilated failing ventricle stretches its sarcomeres to ~3.2 µm. What happens to active force?"
+   },
+   "options": {
+    "en": [
+     "It falls to roughly a third of maximal — overlap is peeled away, feeding the failure",
+     "It rises — stretch always strengthens muscle",
+     "It is unchanged — overlap is irrelevant to force",
+     "It doubles — passive titin fully replaces lost crossbridges"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 3.2 µm active tension is ~29% of maximum (the (3.6 − 3.2)/1.4 arithmetic). Starling compensation has been spent, and the stretched wall now thins further — dilated cardiomyopathy is length–tension geometry compounding itself. Reverse remodeling (volume unloading) works precisely by walking sarcomeres back up the curve."
+   },
+   "structure": "sarcomere"
+  },
+  {
+   "id": "operating-point",
+   "label": {
+    "en": "Biceps at in-vivo rest length"
+   },
+   "values": {
+    "sarcomere-length": 2.7,
+    "activation": 1,
+    "titin-stiffness": 1
+   },
+   "question": {
+    "en": "Resting biceps sarcomeres sit near 2.7 µm. Why is operating from the descending-limb shoulder an advantage?"
+   },
+   "options": {
+    "en": [
+     "Shortening moves toward the plateau — force rises as the joint needs it most",
+     "The muscle is strongest at 2.7 µm exactly",
+     "Below 2.7 µm the muscle cannot generate any force",
+     "It avoids the plateau, where force is unstable"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "From 2.7 µm the muscle shortens onto the plateau as the lever arm demands more force mid-flexion — a rising force reserve. If muscles rested AT the plateau, every shortening step would push them down the ascending limb instead, losing force exactly when shortening. Evolution set resting lengths on the shoulder for this reason."
+   },
+   "structure": "biceps-brachii"
+  },
+  {
+   "id": "pulled-hamstring",
+   "label": {
+    "en": "Forced stretch — the passive spring"
+   },
+   "values": {
+    "sarcomere-length": 3.5,
+    "activation": 0.8,
+    "titin-stiffness": 2
+   },
+   "question": {
+    "en": "A sprinter's hamstring is yanked to sarcomere 3.5 µm with stiff titin (2×). What does the graph show?"
+   },
+   "options": {
+    "en": [
+     "Active tension is ~7% while passive titin tension exceeds 6 — the spring dominates and tears",
+     "Total tension collapses to zero — muscles resist nothing when stretched",
+     "Passive tension stays negligible at all lengths",
+     "Active tension exceeds passive at every length above 2.2 µm"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 3.5 µm active is only (3.6 − 3.5)/1.4 ≈ 7%, but stiff titin delivers exp(1.21) − 1 ≈ 2.35 × 2 = 4.7× — nearly all the resistance is the spring, borne by the Z-disc and the M-line. When the spring's tolerance is exceeded, the tear is a pulled hamstring: filament geometry, not 'weak muscle'."
+   },
+   "structure": "sarcomere"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "The plateau of the length–tension curve exists because:"
+   },
+   "options": {
+    "en": [
+     "The thick filament's head-free bare zone cannot add crossbridges past full overlap",
+     "Actin runs out of binding sites",
+     "Calcium release saturates at 2.0 µm",
+     "Titin is fully unfolded there"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Between 2.0 and 2.2 µm thin filaments already cover every myosin head-bearing region; pushing them closer only advances them into the head-free bare zone around the M-line. No new crossbridges, no new force — hence the flat top, and the plateau width ≈ bare zone width."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "At what sarcomere length does active tension reach zero on the descending limb?"
+   },
+   "options": {
+    "en": [
+     "3.6 µm — tips of thin and thick filaments just meet",
+     "2.2 µm — the plateau ends",
+     "1.6 µm — the Z-discs collide",
+     "It never reaches zero"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "3.6 µm = 2 × 1.0 (thin) + 2 × 0.8 (thick): the arithmetic of the filament lengths. Beyond it there is no overlap to recruit and no force to make — the sarcomere's null point."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Passive tension of a resting stretched muscle is carried mostly by:"
+   },
+   "options": {
+    "en": [
+     "Titin — the molecular spring from Z-disc to M-line",
+     "Weakly bound crossbridges still attached",
+     "The sarcoplasmic reticulum membrane",
+     "Collagen of the endomysium alone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Titin's Ig/PEVK domains unfold under stretch to give the exponential passive curve. Extracellular collagen contributes at whole-muscle extremes, but at sarcomere scale the spring is titin — it also centers the thick filament and sets resting length."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Active tension is overlap arithmetic: zero at 3.6 µm, plateau 2.0–2.2 µm, ~35% at 1.6 µm.",
+   "Muscles in vivo rest on the descending-limb shoulder (2.6–2.8 µm) so shortening moves them onto the plateau.",
+   "Total force = overlap + titin spring; at stretch, the spring dominates — and tears."
+  ]
+ }
+}

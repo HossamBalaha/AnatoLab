@@ -1,0 +1,159 @@
+/* ————————————————————————————————————————————————————————————————
+ * AnatoLab docs polish — the docs wear the app's own palettes.
+ *
+ * LIGHT mode  = Clinical, the app's house theme: cool blue-white
+ *   surfaces, a clinical blue primary, slate ink — built for wards,
+ *   projectors and print-adjacent reading.
+ * DARK mode   = Night Lab, the app's dark theme: deep green-black
+ *   surfaces with a teal primary.
+ *
+ * The palette values are copied verbatim from the app's own theme
+ * definitions (src/styles/globals.css) so the docs and the app read
+ * as one product.
+ * ———————————————————————————————————————————————————————————————— */
+
+/* ——— light: the Clinical palette ———————————————————————————— */
+/* (Furo declares its palette at body level, dark as body[data-theme=dark];
+   the same selectors + a later stylesheet = the app's palette wins.) */
+:root,
+html,
+body,
+body[data-theme="light"] {
+  --color-background-primary: #ffffff;      /* surface  */
+  --color-background-secondary: #f2f6fa;    /* bg       */
+  --color-background-hover: #e9eff5;        /* bg-soft  */
+  --color-background-border: #d9e2ea;       /* line     */
+  --color-background-item: #f7fafc;         /* surface-2 */
+
+  --color-foreground-primary: #16222e;      /* ink      */
+  --color-foreground-secondary: #3f5468;    /* ink-soft */
+  --color-foreground-muted: #4d6375;        /* ink-faint */
+
+  --color-brand-primary: #0f6cbd;           /* primary  */
+  --color-brand-content: #0f6cbd;
+  --color-brand-visited: #0b5a9e;
+
+  --color-code-background: #e9eff5;         /* bg-soft  */
+  --color-code-foreground: #16222e;
+
+  --color-admonition-background: #dcebf9;  /* primary-soft */
+  --color-admonition-title: #0f6cbd;
+
+  --color-highlight-background: #f9efd9;   /* amber-soft */
+  --color-highlight-target: #fbe6e2;        /* accent-soft */
+
+  --color-table-header: #f7fafc;
+  --color-table-row: #ffffff;
+
+  --color-sidebar-background: #f2f6fa;
+  --color-sidebar-link-text: #16222e;
+  --color-sidebar-link--active: #0f6cbd;
+  --color-sidebar-item-background--hover: #e9eff5;
+  --color-sidebar-item-expander-background--hover: #e9eff5;
+
+  --color-toc-background: #f2f6fa;
+  --color-toc-title: #4d6375;
+
+  /* the accent — the app's warm coral — for focused hover feedback */
+  --anatolab-accent: #cd4b3d;
+}
+
+/* ——— dark: the Night Lab palette ——————————————————————————— */
+/* Furo reaches dark two ways — the explicit toggle (body[data-theme=dark],
+   inside `@media not print`) and the system preference (body:not([data-
+   theme=light]) inside `@media (prefers-color-scheme: dark)`) — so both
+   blocks carry the same Night Lab palette. */
+@media not print {
+  body[data-theme="dark"] {
+    --color-background-primary: #121917;      /* surface  */
+    --color-background-secondary: #0c1210;   /* bg       */
+    --color-background-hover: #17201d;        /* surface-2 */
+    --color-background-border: #24302b;       /* line     */
+    --color-background-item: #17201d;
+
+    --color-foreground-primary: #e9efe9;     /* ink      */
+    --color-foreground-secondary: #a4b3aa;   /* ink-soft */
+    --color-foreground-muted: #80908a;       /* ink-faint */
+
+    --color-brand-primary: #3fd0be;           /* primary  */
+    --color-brand-content: #3fd0be;
+    --color-brand-visited: #5cdccd;
+
+    --color-code-background: #0c1210;
+    --color-code-foreground: #e9efe9;
+
+    --color-admonition-background: #11332e;   /* primary-soft */
+    --color-admonition-title: #3fd0be;
+
+    --color-highlight-background: #33291a;    /* amber-soft */
+    --color-highlight-target: #39201b;        /* accent-soft */
+
+    --color-table-header: #17201d;
+    --color-table-row: #121917;
+
+    --color-sidebar-background: #0c1210;
+    --color-sidebar-link-text: #e9efe9;
+    --color-sidebar-link--active: #3fd0be;
+    --color-sidebar-item-background--hover: #17201d;
+    --color-sidebar-item-expander-background--hover: #17201d;
+
+    --color-toc-background: #0c1210;
+    --color-toc-title: #80908a;
+
+    --anatolab-accent: #ff8a77;               /* accent   */
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) {
+    --color-background-primary: #121917;
+    --color-background-secondary: #0c1210;
+    --color-background-hover: #17201d;
+    --color-background-border: #24302b;
+    --color-background-item: #17201d;
+
+    --color-foreground-primary: #e9efe9;
+    --color-foreground-secondary: #a4b3aa;
+    --color-foreground-muted: #80908a;
+
+    --color-brand-primary: #3fd0be;
+    --color-brand-content: #3fd0be;
+    --color-brand-visited: #5cdccd;
+
+    --color-code-background: #0c1210;
+    --color-code-foreground: #e9efe9;
+
+    --color-admonition-background: #11332e;
+    --color-admonition-title: #3fd0be;
+
+    --color-highlight-background: #33291a;
+    --color-highlight-target: #39201b;
+
+    --color-table-header: #17201d;
+    --color-table-row: #121917;
+
+    --color-sidebar-background: #0c1210;
+    --color-sidebar-link-text: #e9efe9;
+    --color-sidebar-link--active: #3fd0be;
+    --color-sidebar-item-background--hover: #17201d;
+    --color-sidebar-item-expander-background--hover: #17201d;
+
+    --color-toc-background: #0c1210;
+    --color-toc-title: #80908a;
+
+    --anatolab-accent: #ff8a77;
+  }
+}
+
+/* ——— the app's typographic voice: a touch more weight in the
+ *   headings, tabular numerals where numbers line up ———————————— */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 650;
+}
+.tabular, td, th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* links answer the pointer the way the app's do */
+a:hover {
+  text-decoration-thickness: 2px;
+}

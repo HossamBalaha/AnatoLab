@@ -1,0 +1,800 @@
+{
+ "topic": "glucagon-counterregulation",
+ "title": {
+  "en": "Fasting — The Counter-Regulatory Switch"
+ },
+ "system": "endocrine",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "endocrine-axis-diagram",
+ "summary": {
+  "en": "Skip a meal and the body flips a hormonal switch: insulin steps aside, glucagon takes the microphone, and the liver becomes the sole glucose supplier. Glycogen covers the first night, gluconeogenesis and lipolysis stretch the fast into days, and ketones finally feed the brain itself. Ride the counter-regulatory cascade from dinner to day three — and see what happens when the switch jams in type 1 diabetes."
+ },
+ "objectives": {
+  "en": [
+   "Describe the insulin-glucagon switch and its timing.",
+   "Order the fuel sources: glycogen, gluconeogenesis, lipolysis, ketones.",
+   "Explain glucose sparing and why fasting spares muscle protein."
+  ]
+ },
+ "params": [
+  {
+   "id": "fasting-hours",
+   "label": {
+    "en": "Fasting duration"
+   },
+   "unit": "h",
+   "min": 0,
+   "max": 72,
+   "step": 2,
+   "default": 16,
+   "normal": [
+    10,
+    16
+   ]
+  },
+  {
+   "id": "glycogen-store",
+   "label": {
+    "en": "Liver glycogen"
+   },
+   "unit": "g",
+   "min": 0,
+   "max": 150,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    70,
+    120
+   ]
+  },
+  {
+   "id": "lipolysis-rate",
+   "label": {
+    "en": "Lipolysis rate"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "gluconeogenesis",
+   "label": {
+    "en": "Gluconeogenesis"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "the-switch",
+   "label": {
+    "en": "The insulin:glucagon switch"
+   },
+   "narration": {
+    "en": "Hours after a meal, portal glucose falls and the islet flips: beta cells go quiet — insulin drops five-fold within hours — while alpha cells pour out glucagon. The hepatic portal insulin:glucagon ratio swings from fed ~2-4 to fasted below 1, and the liver, which reads that ratio directly, reverses polarity: glycogen synthesis off, glycogen phosphorylase on, PEPCK genes warming up. One ratio, one organ, the whole metabolic evening."
+   },
+   "duration": 7,
+   "highlight": [
+    "pancreatic-alpha-cells",
+    "pancreatic-beta-cells",
+    "pancreatic-islets"
+   ],
+   "diagram": [
+    "feedback"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.8
+  },
+  {
+   "id": "glycogen-runway",
+   "label": {
+    "en": "Glycogen — the overnight runway"
+   },
+   "narration": {
+    "en": "Liver glycogen — roughly 100 g after dinner — is the first fuel reserve, drained at about 7 g/h against a brain that alone bills 120 g/day: the runway runs out near 12-18 hours. Muscle hoards another ~400 g but lacks glucose-6-phosphatase — muscle glycogen can never leave the muscle as glucose, only as lactate. Epinephrine from the adrenal medulla adds an emergency boost to the same liver enzyme cascade during stress and exercise."
+   },
+   "duration": 7,
+   "highlight": [
+    "adrenal-medulla"
+   ],
+   "diagram": [
+    "feedback"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.8
+  },
+  {
+   "id": "gluconeogenesis",
+   "label": {
+    "en": "Gluconeogenesis — building sugar"
+   },
+   "narration": {
+    "en": "When glycogen runs low, the liver starts synthesizing glucose: lactate arriving from muscle and red cells (the Cori cycle), alanine from muscle proteolysis, glycerol stripped from triglycerides. Cortisol from the adrenal cortex is the slow hand — inducing PEPCK and fructose-1,6-bisphosphatase over hours — while glucagon provides the minute-to-minute push. By day three the kidney contributes up to 40% of new glucose, mostly from glutamine."
+   },
+   "duration": 7,
+   "highlight": [
+    "adrenal-cortex",
+    "zona-fasciculata"
+   ],
+   "diagram": [
+    "adrenal"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.8
+  },
+  {
+   "id": "lipolysis-ketones",
+   "label": {
+    "en": "Lipolysis and the ketone pivot"
+   },
+   "narration": {
+    "en": "Glucagon and epinephrine activate hormone-sensitive lipase in adipose tissue: triglycerides split into free fatty acids and glycerol. FFA flood the liver, enter β-oxidation, and the acetyl-CoA surplus condenses into ketone bodies — acetoacetate and β-hydroxybutyrate — small, water-soluble fuels that cross the blood-brain barrier. Plasma ketones rise from a fed 0.1 mmol/L toward 4-6 mmol/L by day three: fat converted into brain food."
+   },
+   "duration": 7,
+   "highlight": [
+    "adipose-tissue"
+   ],
+   "diagram": [
+    "adrenal"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.8
+  },
+  {
+   "id": "brain-sparing",
+   "label": {
+    "en": "The protein-sparing deal"
+   },
+   "narration": {
+    "en": "The brain cannot burn fatty acids — they do not cross the barrier — so it demands ~120 g of glucose a day, paid early in the fast with muscle protein. Ketones change the contract: by day three they cover about two-thirds of cerebral energy, glucose use falls toward 30-40 g/day, and muscle proteolysis drops from ~75 g/day to 15-20. The trade is elegant — burn fat, spare protein — and thyroid hormone quietly falls too, lowering the whole body's idle to stretch the reserves."
+   },
+   "duration": 7,
+   "highlight": [
+    "thyroid",
+    "adipose-tissue"
+   ],
+   "diagram": [
+    "hypothalamus",
+    "feedback"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.6
+  },
+  {
+   "id": "axis-team",
+   "label": {
+    "en": "The counter-regulatory team"
+   },
+   "narration": {
+    "en": "Hypoglycemia defense is a relay. Glucagon and epinephrine act within minutes — glycogenolysis, lipolysis, and the warning shakiness and sweat. Cortisol and growth hormone join over hours, inducing the gluconeogenic enzymes through the classic axis: hypothalamic CRH drives the anterior pituitary's ACTH, which drives the adrenal cortex. Together they defend the 70-100 mg/dL line — and when insulin therapy or alcohol knocks the relay out, the brain below 50 mg/dL is the casualty."
+   },
+   "duration": 7,
+   "highlight": [
+    "anterior-pituitary",
+    "adrenal-cortex",
+    "adrenal-medulla"
+   ],
+   "diagram": [
+    "hypothalamus",
+    "pituitary",
+    "adrenal",
+    "feedback"
+   ],
+   "flow": "systemic",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "insulin-glucagon-ratio",
+   "expr": {
+    "en": "I:G ≈ 3.5 × e^(−t ÷ 6 h)"
+   },
+   "note": {
+    "en": "The portal molar ratio of insulin to glucagon collapses exponentially as the fast begins: from a fed ~3-4 down through 1 within the first day and toward pure glucagon dominance by day two. The liver reads this ratio like a steering signal — storage above 1, mobilization below."
+   },
+   "vars": [
+    {
+     "k": "I:G",
+     "v": {
+      "en": "portal insulin:glucagon molar ratio"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "hours of fasting"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ratio",
+    "inputs": {
+     "H": "@fasting-hours"
+    },
+    "expr": "3.5 * exp(-H / 6)",
+    "unit": "molar ratio",
+    "normal": [
+     0.2,
+     4
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "glycogen-depletion-time",
+   "expr": {
+    "en": "t_{\\text{dep}} = \\frac{G}{7}"
+   },
+   "note": {
+    "en": "Liver glycogen divided by the roughly 7 g/h the fasting body burns gives the runway: 100 g lasts ~14 hours — why breakfast exists. Low-carb dieters and overnight fasters start the gluconeogenic engine earlier because their tank never filled Units: liver glycogen drains at about 7 g/h feeding the overnight fast."
+   },
+   "vars": [
+    {
+     "k": "t_dep",
+     "v": {
+      "en": "hours of glycogen-supported fasting"
+     }
+    },
+    {
+     "k": "glycogen",
+     "v": {
+      "en": "liver glycogen content (g)"
+     }
+    },
+    {
+     "k": "7 g/h",
+     "v": {
+      "en": "early-fasting glucose consumption"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tdep",
+    "inputs": {
+     "Store": "@glycogen-store"
+    },
+    "expr": "Store / 7",
+    "unit": "h",
+    "normal": [
+     10,
+     20
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "brain-glucose-bill",
+   "expr": {
+    "en": "U_{\\text{brain}} \\approx 120 \\approx 5"
+   },
+   "note": {
+    "en": "The fixed cost that the whole counter-regulatory machinery defends: the brain oxidizes about 120 g of glucose daily — roughly 60% of resting glucose turnover — and red cells, which have no mitochondria, add another ~25 g obligately through glycolysis to lactate Units: the brain's glucose bill ≈ 120 g/day ≈ 5 g/h."
+   },
+   "vars": [
+    {
+     "k": "120 g/day",
+     "v": {
+      "en": "resting brain glucose consumption"
+     }
+    },
+    {
+     "k": "RBC",
+     "v": {
+      "en": "red cell glucose use (~25 g/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "brainG",
+    "inputs": {
+     "Brain": 120,
+     "Hours": 24
+    },
+    "expr": "Brain / Hours",
+    "unit": "g/h",
+    "normal": [
+     4,
+     6
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "glucose-sparing",
+   "expr": {
+    "en": "U_{\\text{brain}}(t) \\approx 120 \\times \\left( 0.30 + 0.7\\,e^{-t/24} \\right)"
+   },
+   "note": {
+    "en": "Ketoadaptation in an equation: as ketones rise, the brain's glucose demand decays toward a floor near 30-40 g/day. That floor is set by the cells that cannot burn ketones at all — the ~25 g/day red cell mandate plus a residue of obligatory cerebral glycolysis."
+   },
+   "vars": [
+    {
+     "k": "brain glucose",
+     "v": {
+      "en": "daily brain glucose use (g)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "days-equivalent of fasting (hours)"
+     }
+    },
+    {
+     "k": "0.30 floor",
+     "v": {
+      "en": "irreducible glucose fraction"
+     }
+    }
+   ],
+   "calc": {
+    "result": "brainGlu",
+    "inputs": {
+     "H": "@fasting-hours"
+    },
+    "expr": "120 * (0.30 + 0.7 * exp(-H / 24))",
+    "unit": "g/day",
+    "normal": [
+     30,
+     120
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "ketone-rise",
+   "expr": {
+    "en": "[KB] = 5 × lipolysis × (1 − e^(−t ÷ 30 h))"
+   },
+   "note": {
+    "en": "Blood ketones follow hepatic β-oxidation with a slow time constant: 0.1 mmol/L fed, ~2 by the end of day one, 4-6 mmol/L by day three — starvation's legal maximum. In diabetic ketoacidosis the same curve runs without insulin's brake and exceeds 20 mmol/L, acidifying the blood itself."
+   },
+   "vars": [
+    {
+     "k": "[KB]",
+     "v": {
+      "en": "plasma ketone bodies (mmol/L)"
+     }
+    },
+    {
+     "k": "lipolysis",
+     "v": {
+      "en": "adipose lipolysis multiplier"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "fasting duration (h)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "kb",
+    "inputs": {
+     "H": "@fasting-hours",
+     "Lp": "@lipolysis-rate"
+    },
+    "expr": "5 * Lp * (1 - exp(-H / 30))",
+    "unit": "mmol/L",
+    "normal": [
+     0,
+     6
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "muscle-proteolysis",
+   "expr": {
+    "en": "P(t) \\approx 75 - 55\\left( 1 - e^{-t/24} \\right)"
+   },
+   "note": {
+    "en": "Early fasting burns muscle: ~75 g of protein per day sacrificed to gluconeogenesis. As ketones arrive the bill falls to 15-20 g/day — the protein-sparing effect, worth roughly a third of a kilogram of muscle every week of extended fast."
+   },
+   "vars": [
+    {
+     "k": "breakdown",
+     "v": {
+      "en": "muscle protein catabolized (g/day)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "fasting duration (h)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "catab",
+    "inputs": {
+     "H": "@fasting-hours"
+    },
+    "expr": "75 - 55 * (1 - exp(-H / 24))",
+    "unit": "g/day",
+    "digits": 0
+   }
+  },
+  {
+   "id": "cori-cycle",
+   "expr": {
+    "en": "2 lactate + 6 ATP → 1 glucose"
+   },
+   "note": {
+    "en": "The Cori cycle: muscle and red cells export lactate, the liver spends six ATP rebuilding one glucose molecule, and the sugar returns to be burned again. It is a metabolic pawn shop — the body pays interest (6 ATP) to keep circulating currency in glucose form."
+   },
+   "vars": [
+    {
+     "k": "lactate",
+     "v": {
+      "en": "anaerobic glycolysis end product"
+     }
+    },
+    {
+     "k": "6 ATP",
+     "v": {
+      "en": "hepatic cost per glucose rebuilt"
+     }
+    }
+   ]
+  },
+  {
+   "id": "glycerol-glucose",
+   "expr": {
+    "en": "G_{\\text{glycerol}} \\approx TG \\times 0.10 \\times 0.98"
+   },
+   "note": {
+    "en": "Fat is mostly unconvertible — acetyl-CoA cannot become glucose in humans — but every triglyceride carries a glycerol backbone (~10% of mass) that can. At a fasting lipolysis of ~150 g TG/day, glycerol yields about 15 g of glucose: the only way fat ever pays the brain's sugar bill directly."
+   },
+   "vars": [
+    {
+     "k": "glycerol",
+     "v": {
+      "en": "three-carbon triglyceride backbone"
+     }
+    },
+    {
+     "k": "TG",
+     "v": {
+      "en": "triglyceride mobilized per day (g)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "glc",
+    "inputs": {
+     "Lp": "@lipolysis-rate",
+     "Tg": "150 * Lp"
+    },
+    "expr": "Tg * 0.1 * 0.98",
+    "unit": "g glucose/day",
+    "normal": [
+     10,
+     20
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "ffa-availability",
+   "expr": {
+    "en": "[FFA] = 0.3 + 1.5 × lipolysis × (1 − e^(−t ÷ 12 h))"
+   },
+   "note": {
+    "en": "Plasma free fatty acids quintuple through a fast: from a fed ~0.3 mmol/L toward 1.5-2.0 mmol/L, saturating albumin's binding sites along the way. Nearly every tissue except brain and red cells happily oxidizes them — the glucose-sparing workforce of the fast."
+   },
+   "vars": [
+    {
+     "k": "[FFA]",
+     "v": {
+      "en": "plasma free fatty acids (mmol/L)"
+     }
+    },
+    {
+     "k": "lipolysis",
+     "v": {
+      "en": "lipolysis multiplier"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ffa",
+    "inputs": {
+     "H": "@fasting-hours",
+     "Lp": "@lipolysis-rate"
+    },
+    "expr": "0.3 + 1.5 * Lp * (1 - exp(-H / 12))",
+    "unit": "mmol/L",
+    "normal": [
+     0.1,
+     2
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "hepatic-output",
+   "expr": {
+    "en": "HGO \\approx 2"
+   },
+   "note": {
+    "en": "The fasting liver exports glucose at roughly 2 mg per kg per minute — about 180-200 g/day for a 70-kg adult — splitting early between glycogenolysis and gluconeogenesis, and by day three running almost entirely on newly made sugar. The tracer-measured rate that keeps plasma at 80-90 mg/dL Units: hepatic glucose output ≈ 2 mg/kg/min."
+   },
+   "vars": [
+    {
+     "k": "HGO",
+     "v": {
+      "en": "hepatic glucose output (g/day)"
+     }
+    },
+    {
+     "k": "2 mg/kg/min",
+     "v": {
+      "en": "fasting glucose production rate"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hgo",
+    "inputs": {
+     "Mass": 70
+    },
+    "expr": "2 * Mass * 1440 / 1000",
+    "unit": "g/day",
+    "normal": [
+     150,
+     220
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "atp-economics",
+   "expr": {
+    "en": "palmitate 106 ATP vs glucose 32 ATP"
+   },
+   "note": {
+    "en": "Molecule for molecule, fat is the wealthy fuel: complete β-oxidation of one palmitate yields about 106 ATP against glucose's 32. The fast runs on fat precisely because adipose triglyceride stores weeks of energy against glycogen's one day — and ketones are how that wealth reaches the brain."
+   },
+   "vars": [
+    {
+     "k": "palmitate",
+     "v": {
+      "en": "C16 fatty acid → ~106 ATP"
+     }
+    },
+    {
+     "k": "glucose",
+     "v": {
+      "en": "C6 sugar → ~32 ATP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "glucose-alanine-cycle",
+   "expr": {
+    "en": "\\text{pyruvate} + NH_2 \\to \\text{alanine} \\to \\text{liver} \\to \\text{glucose}"
+   },
+   "note": {
+    "en": "The glucose-alanine cycle: muscle aminates pyruvate to alanine, ships it to the liver, and receives glucose back. The carbon makes a round trip while the nitrogen is stranded at the liver for urea disposal — fasting's clever bundling of fuel delivery and waste management on one carrier."
+   },
+   "vars": [
+    {
+     "k": "alanine",
+     "v": {
+      "en": "glucogenic amino acid carrier"
+     }
+    },
+    {
+     "k": "NH₂",
+     "v": {
+      "en": "nitrogen riding to the liver"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "overnight-fast",
+   "label": {
+    "en": "The overnight fast"
+   },
+   "values": {
+    "fasting-hours": 16,
+    "glycogen-store": 100,
+    "lipolysis-rate": 1,
+    "gluconeogenesis": 1
+   },
+   "question": {
+    "en": "You wake 16 hours after dinner. What is the metabolic state of the liver?"
+   },
+   "options": {
+    "en": [
+     "Glycogen nearly spent, gluconeogenesis covering half the output, ketones starting to rise",
+     "Glycogen fully replete from muscle stores",
+     "Pure ketone metabolism already",
+     "Glucose production has stopped entirely"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Sixteen hours drains most of the 100 g hepatic runway at ~7 g/h; the insulin:glucagon ratio has fallen below 1 and hepatic output splits between residual glycogenolysis and rising gluconeogenesis. Ketones pass 1 mmol/L — the every-morning state breakfast interrupts. This is why the fasting blood glucose panel is drawn at 8-12 h: after that you measure adaptation, not baseline."
+   },
+   "structure": "pancreatic-alpha-cells"
+  },
+  {
+   "id": "three-day-fast",
+   "label": {
+    "en": "Three-day water fast"
+   },
+   "values": {
+    "fasting-hours": 72,
+    "glycogen-store": 0,
+    "lipolysis-rate": 1.6,
+    "gluconeogenesis": 1.4
+   },
+   "question": {
+    "en": "By 72 hours, with glycogen at zero, what sustains the ~80 mg/dL plasma line?"
+   },
+   "options": {
+    "en": [
+     "Gluconeogenesis from glycerol, alanine and lactate, with ketones covering two-thirds of the brain",
+     "Muscle protein alone, at rising cost",
+     "Nothing — plasma glucose falls below 40 mg/dL",
+     "Glycogenolysis resumes from muscle glycogen"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Glycogen is gone; hepatic output runs on made sugar (~2 mg/kg/min) while ketones reach 4-6 mmol/L and brain glucose demand falls to 30-40 g/day. Muscle proteolysis has dropped from 75 to under 20 g/day — the protein-sparing adaptation. Fat is doing nearly everything; that is the design of the fasting state."
+   },
+   "structure": "pancreatic-islets"
+  },
+  {
+   "id": "marathon-wall",
+   "label": {
+    "en": "Hitting the wall at mile 20"
+   },
+   "values": {
+    "fasting-hours": 4,
+    "glycogen-store": 10,
+    "lipolysis-rate": 1.8,
+    "gluconeogenesis": 0.9
+   },
+   "question": {
+    "en": "A marathoner's liver glycogen hits ~10 g at mile 20. The sudden lead-legged exhaustion is…"
+   },
+   "options": {
+    "en": [
+     "Hepatic output failing — blood glucose dips while working muscle screams for fuel",
+     "Purely muscular fatigue of type I fibers",
+     "Dehydration only",
+     "Ketone poisoning from over-fasting"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The wall is glycogen arithmetic: hepatic stores gone, gluconeogenesis too slow to match ~3-4 g/min carbohydrate oxidation, and blood glucose begins to sag — the brain reports confusion, the legs report emptiness. Carb loading before and gels during exist to move that wall past the finish line; well-trained fat oxidation moves it too."
+   },
+   "structure": "adipose-tissue"
+  },
+  {
+   "id": "dka-trajectory",
+   "label": {
+    "en": "Type 1 — insulin absent"
+   },
+   "values": {
+    "fasting-hours": 24,
+    "lipolysis-rate": 2,
+    "gluconeogenesis": 2,
+    "glycogen-store": 60
+   },
+   "question": {
+    "en": "A type 1 patient with no insulin and unopposed glucagon. Where does the switch break?"
+   },
+   "options": {
+    "en": [
+     "Everything runs at once: glucose pours out while lipolysis floods ketones — hyperglycemia plus ketoacidosis",
+     "The liver stops making glucose entirely",
+     "Only hypoglycemia results",
+     "Lipolysis halts without insulin"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Without insulin's brake the counter-regulatory switch is welded open: gluconeogenesis and glycogenolysis drive glucose past 300-600 mg/dL (spilling into urine, dragging water and potassium), while unrestrained lipolysis accelerates ketogenesis past 20 mmol/L — metabolic acidosis with Kussmaul breathing. The treatment is insulin — the missing half of the switch."
+   },
+   "structure": "pancreatic-beta-cells"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "The resting brain's daily glucose requirement is about…"
+   },
+   "options": {
+    "en": [
+     "12 g",
+     "60 g",
+     "120 g",
+     "400 g"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "About 120 g/day — half of all resting glucose turnover — which is why the entire counter-regulatory cascade exists: nothing else in the body tolerates a glucose outage. In prolonged fasting ketones replace up to two-thirds of this bill."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Which organ cannot release its glycogen as free blood glucose?"
+   },
+   "options": {
+    "en": [
+     "Liver",
+     "Kidney",
+     "Skeletal muscle",
+     "Intestine"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Muscle lacks glucose-6-phosphatase, the enzyme that pops the final phosphate off glucose-6-phosphate for export. Muscle glycogen is muscle fuel only — it leaves the cell as lactate for the liver to rebuild. Hepatic glycogen is the systemic reserve."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "By day three of fasting, most of the brain's extra energy comes from…"
+   },
+   "options": {
+    "en": [
+     "Ketone bodies",
+     "Free fatty acids",
+     "Glycerol",
+     "Lactate"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Ketones — acetoacetate and β-hydroxybutyrate — cross the blood-brain barrier and replace up to two-thirds of cerebral glucose demand. Fatty acids themselves cannot cross; they are the liver's raw material, not the brain's fuel. This is the protein-sparing miracle of the long fast."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Fasting is a hormone switch: the portal insulin:glucagon ratio flips within hours.",
+   "Glycogen is a 12-18 hour runway; gluconeogenesis and ketones stretch the flight to weeks.",
+   "Ketones are the protein-sparing compromise: trade fat for muscle."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "24.2 + 17.9",
+  "topic": "Metabolic States and the Endocrine Pancreas"
+ }
+}

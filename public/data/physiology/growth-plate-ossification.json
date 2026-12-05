@@ -1,0 +1,823 @@
+{
+ "topic": "growth-plate-ossification",
+ "title": {
+  "en": "The Growth Plate — Endochondral Assembly Line"
+ },
+ "system": "skeletal",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "bone-histology",
+ "summary": {
+  "en": "A child's femur lengthens on a cartilage conveyor belt millimetres wide: resting chondrocytes divide in stacked columns, swell five-fold, calcify, die, and are buried by osteoblasts — a new layer of bone on every lap. Walk the five zones, watch the line stall under FGFR3 gain-of-function or vitamin D failure, and learn why a slip, a crush or a Salter-Harris fracture through this strip can reprogram adult height."
+ },
+ "objectives": {
+  "en": [
+   "Name the five zones of the epiphyseal plate and what each contributes.",
+   "Separate longitudinal growth at the plate from appositional growth at the periosteum.",
+   "Predict how rickets, achondroplasia and plate injuries alter adult height."
+  ]
+ },
+ "params": [
+  {
+   "id": "chondrocyte-rate",
+   "label": {
+    "en": "Chondrocyte proliferation"
+   },
+   "unit": "×",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "hypertrophy-size",
+   "label": {
+    "en": "Hypertrophic expansion"
+   },
+   "unit": "×",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "ossification-rate",
+   "label": {
+    "en": "Mineral deposition"
+   },
+   "unit": "×",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "mechanical-load",
+   "label": {
+    "en": "Mechanical loading"
+   },
+   "unit": "×",
+   "min": 0.1,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "id": "remodel-balance",
+   "label": {
+    "en": "Formation ÷ resorption"
+   },
+   "unit": "×",
+   "min": 0.5,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1.1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cartilage-template",
+   "label": {
+    "en": "From cartilage model to bone"
+   },
+   "narration": {
+    "en": "Long bones begin as hyaline cartilage miniatures. In endochondral ossification the cartilage is never turned into bone — it is replaced: chondrocytes calcify and die where bone will go, capillaries and osteoblasts invade, and bone is laid on the cartilage scaffold. A primary ossification center appears in the diaphysis during early fetal life; secondary centers light up in the epiphyses around birth (the distal femur's center is present at term — a forensic marker of maturity). What survives between the centers is a strip of growing cartilage: the epiphyseal plate."
+   },
+   "duration": 8,
+   "highlight": [
+    "femur",
+    "compact-bone",
+    "medullary-cavity"
+   ],
+   "diagram": [
+    "growth-plate"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "five-zones",
+   "label": {
+    "en": "Five zones, one direction"
+   },
+   "narration": {
+    "en": "Read the plate epiphysis-to-diaphysis. Resting (reserve) zone: small chondrocytes anchored in matrix, the stem-cell reserve. Proliferative zone: cells divide into palisaded columns — this is where length is legislated. Hypertrophic zone: cells swell five- to ten-fold, secreting type X collagen — where length is executed (about half of growth). Calcification zone: matrix vesicles and alkaline phosphatase mineralize the walls; the big cells then die on schedule. Ossification zone: capillaries and osteoblasts from the diaphysis bury calcified cartilage cores under osteoid — the primary spongiosa. Bone lengthens as this conveyor advances."
+   },
+   "duration": 9,
+   "highlight": [
+    "growth-plate",
+    "osteoblasts",
+    "spongy-bone"
+   ],
+   "diagram": [
+    "growth-plate",
+    "osteoblasts"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "length-vs-width",
+   "label": {
+    "en": "Length at the plate, width at the periosteum"
+   },
+   "narration": {
+    "en": "Longitudinal growth belongs to the plate; appositional growth belongs to the periosteum. Osteoblasts under the periosteum lay intramembranous bone onto the outer surface while osteoclasts enlarge the medullary cavity from within — the shaft widens and hollows at once. This modeling can continue after the plates fuse, which is why the adult femur still thickens with training, but never lengthens. Periosteum torn in children reforms with remarkable osteogenic enthusiasm: pediatric fractures heal in weeks, sometimes with overgrowth."
+   },
+   "duration": 7,
+   "highlight": [
+    "periosteum",
+    "endosteum",
+    "osteoblasts",
+    "osteoclasts"
+   ],
+   "diagram": [
+    "periosteum",
+    "endosteum"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "fusion-timeline",
+   "label": {
+    "en": "Countdown to fusion"
+   },
+   "narration": {
+    "en": "Growth runs at roughly 5-6 cm/year through mid-childhood, then the pubertal growth spurt — peak height velocity of 8-10 cm/year, earlier in girls — burns the last of the runway. When chondrocyte proliferation stops, osteoblasts invade from both sides and the plate becomes the epiphyseal line: girls' long bones fuse around 13-15, boys' around 15-17, and the medial clavicle — the last plate in the body — closes well into the twenties. Estrogen is the closing hormone in both sexes: without its receptor, plates stay open and bones keep lengthening for decades. Length is finished; remodeling (5-10% of the skeleton replaced yearly) never is."
+   },
+   "duration": 8,
+   "highlight": [
+    "growth-plate",
+    "epiphyseal-line",
+    "femur"
+   ],
+   "diagram": [
+    "epiphyseal-line",
+    "growth-plate"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "plate-pathology",
+   "label": {
+    "en": "When the assembly line breaks"
+   },
+   "narration": {
+    "en": "Achondroplasia: a gain-of-function FGFR3 receptor applies the chondrocyte brake constitutively — the proliferative zone underproduces, limbs stay short (rhizomelia) while the trunk and intramembranous skull width grow on; it is the commonest skeletal dysplasia, autosomal dominant, and 80% of cases are new mutations. Rickets: without vitamin D the calcification zone cannot mineralize — chondrocytes pile up into a wide, frayed, cupped plate and osteoid stays soft, so legs bow under a toddler's weight. SCFE: in early puberty the hypertrophic zone is at its tallest and weakest; in an overweight 12-year-old the femoral head shears posteroinferiorly through it — pin in situ, never force a reduction. Salter-Harris fractures cross the plate itself; injuries that violate the reserve zone (types III-V) risk growth arrest and a crooked adult bone."
+   },
+   "duration": 10,
+   "highlight": [
+    "growth-plate",
+    "femur",
+    "tibia"
+   ],
+   "diagram": [
+    "growth-plate"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "remodeling-balance",
+   "label": {
+    "en": "After the plates close"
+   },
+   "narration": {
+    "en": "Bone mass accumulates until the late twenties — adolescents can bank over 100 g of calcium in a peak year (girls peak near 12.5, boys near 14) — then the ledger flips to maintenance: osteoclast cutting cones and osteoblast refills trading places on the same surface, 5-10% of the skeleton exchanged per year. When formation persistently trails resorption — menopause, steroids, immobility — the account empties at 1-3% per year. The growth plate decides how tall you stand; the remodeling balance decides how long you stand it."
+   },
+   "duration": 7,
+   "highlight": [
+    "osteoclasts",
+    "osteoblasts",
+    "osteocytes",
+    "compact-bone"
+   ],
+   "diagram": [
+    "osteoblasts",
+    "osteoclasts"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  }
+ ],
+ "formulas": [
+  {
+   "id": "growth-velocity",
+   "expr": {
+    "en": "v \\approx 5.5 \\times f_{\\text{proliferation}} \\times f_{\\text{hypertrophy}} \\times f_{\\text{load}}"
+   },
+   "note": {
+    "en": "Mid-childhood growth is 5-6 cm/year; the pubertal spurt doubles it. The bench model multiplies a 5.5 cm/yr baseline by chondrocyte proliferation, hypertrophic expansion, and a mechanical term (0.75 + 0.25 × load) — physiologic loading stimulates the plate, total disuse slows it Units: baseline growth velocity ≈ 5.5 cm/yr."
+   },
+   "vars": [
+    {
+     "k": "height velocity",
+     "v": {
+      "en": "longitudinal growth rate (cm/year)"
+     }
+    },
+    {
+     "k": "proliferation",
+     "v": {
+      "en": "chondrocyte division rate (× normal)"
+     }
+    },
+    {
+     "k": "hypertrophy",
+     "v": {
+      "en": "hypertrophic zone expansion (× normal)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "velocity",
+    "inputs": {
+     "P": "@chondrocyte-rate",
+     "H": "@hypertrophy-size",
+     "L": "@mechanical-load"
+    },
+    "expr": "5.5 * P * H * (0.75 + 0.25 * L)",
+    "unit": "cm/year",
+    "normal": [
+     4,
+     7
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "mm-per-day",
+   "expr": {
+    "en": "v_{\\text{daily}} = \\frac{v}{36.5}"
+   },
+   "note": {
+    "en": "A childhood bone lengthens about 0.15 mm every day — a millimetre a week, invisible to the eye, driven by stacked chondrocyte columns a few cells across. Divide annual velocity by 36.5 to convert cm/year into mm/day at the plate."
+   },
+   "vars": [
+    {
+     "k": "velocity",
+     "v": {
+      "en": "height velocity (cm/year)"
+     }
+    },
+    {
+     "k": "growth per day",
+     "v": {
+      "en": "millimetres of new bone per day"
+     }
+    }
+   ],
+   "calc": {
+    "result": "mmPerDay",
+    "inputs": {
+     "V": "5.5 * P * H * (0.75 + 0.25 * L)",
+     "P": "@chondrocyte-rate",
+     "H": "@hypertrophy-size",
+     "L": "@mechanical-load"
+    },
+    "expr": "V / 36.5",
+    "unit": "mm/day",
+    "normal": [
+     0.08,
+     0.25
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "predicted-height",
+   "expr": {
+    "en": "PAH = \\frac{h_{\\text{current}}}{f_{\\text{mature}}(BA)}"
+   },
+   "note": {
+    "en": "A left-hand X-ray gives skeletal (bone) age; Bayley-Pinneau tables list what percentage of adult height that bone age represents. Divide by that fraction to project adult height — a bone age delayed 2 years still has runway; an advanced one is running out of plate."
+   },
+   "vars": [
+    {
+     "k": "PAH",
+     "v": {
+      "en": "predicted adult height (cm)"
+     }
+    },
+    {
+     "k": "bone age",
+     "v": {
+      "en": "skeletal maturity read from X-ray (years)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fusion-window",
+   "expr": {
+    "en": "BA_{\\text{fusion}}\\colon \\text{girls} \\approx 13\\text{--}15,\\ \\text{boys} \\approx 15\\text{--}17"
+   },
+   "note": {
+    "en": "Estrogen closes plates in both sexes — the aromatase and estrogen-receptor lessons of tall adolescents. Open-plate status is why the same growth-hormone excess that makes a child a giant makes an adult acromegalic Units: bone ages in years; the clavicle fuses into the twenties."
+   },
+   "vars": [
+    {
+     "k": "fusion",
+     "v": {
+      "en": "ossification of the plate into an epiphyseal line"
+     }
+    },
+    {
+     "k": "estrogen",
+     "v": {
+      "en": "the plate-closing hormone in both sexes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cortical-thickness",
+   "expr": {
+    "en": "T_{\\text{cortical}} = r_{\\text{periosteal}} - r_{\\text{endosteal}}"
+   },
+   "note": {
+    "en": "Appositional growth adds bone outside while osteoclasts hollow the medullary cavity inside; the cortex is the difference. A midshaft femur of 12 mm outer and 7 mm inner radius carries a 5 mm cortex — thickened by loading, thinned when resorption wins."
+   },
+   "vars": [
+    {
+     "k": "cortical thickness",
+     "v": {
+      "en": "width of compact bone shell (mm)"
+     }
+    },
+    {
+     "k": "endosteal radius",
+     "v": {
+      "en": "medullary cavity radius (mm)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "cortex",
+    "inputs": {
+     "R": 12,
+     "r": 7
+    },
+    "expr": "R - r",
+    "unit": "mm",
+    "normal": [
+     3,
+     9
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "hueter-volkmann",
+   "expr": {
+    "en": "\\text{compression} \\Rightarrow \\downarrow \\text{growth};\\quad \\text{tension} \\Rightarrow \\uparrow \\text{growth}"
+   },
+   "note": {
+    "en": "The Hueter-Volkmann law: sustained axial compression slows chondrocyte proliferation, reduced load speeds it. It is the biology behind scoliosis bracing (flatten the curve by unloading the concave plate) and adolescent Blount disease (obesity crushes the medial tibial plateau)."
+   },
+   "vars": [
+    {
+     "k": "compression",
+     "v": {
+      "en": "sustained axial load across the plate"
+     }
+    },
+    {
+     "k": "tension",
+     "v": {
+      "en": "unloading or distraction across the plate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "salter-harris-map",
+   "expr": {
+    "en": "SH I plate · II plate+metaphysis · III epiphysis · IV across · V crush"
+   },
+   "note": {
+    "en": "Type II (fracture through the plate bending into metaphyseal corner — the Thurston Holland fragment) is the commonest pattern and usually benign; III and IV cross the joint surface AND the germinal reserve, demanding anatomic alignment; V is a silent crush that announces itself years later as a growth arrest."
+   },
+   "vars": [
+    {
+     "k": "SH type",
+     "v": {
+      "en": "Salter-Harris fracture pattern I-V"
+     }
+    },
+    {
+     "k": "reserve zone",
+     "v": {
+      "en": "germinal chondrocytes whose loss means arrest"
+     }
+    }
+   ]
+  },
+  {
+   "id": "scfe-shear",
+   "expr": {
+    "en": "\\tau_{\\text{SCFE}} = \\frac{F_{\\text{shear}}}{w_{\\text{physis}}}"
+   },
+   "note": {
+    "en": "At peak height velocity the hypertrophic zone is taller and the perichondrial ring looser, so the femoral head slips at exactly the age body mass is climbing fastest. The posteroinferior slip presents as an externally rotated, antalgic adolescent hip — treat with in-situ pinning; forcing the head back shears the vessels."
+   },
+   "vars": [
+    {
+     "k": "shear",
+     "v": {
+      "en": "tangential force across the slanting plate"
+     }
+    },
+    {
+     "k": "slip",
+     "v": {
+      "en": "displacement of the capital femoral epiphysis"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fgfr3-brake",
+   "expr": {
+    "en": "FGFR3 \\uparrow \\Rightarrow \\text{constitutive chondrocyte brake}"
+   },
+   "note": {
+    "en": "Fibroblast growth factor receptor 3 is a growth-inhibiting receptor on proliferating chondrocytes. Achondroplasia's mutation locks it semi-on: proliferation falls, columns shorten, limbs lag far behind a normal trunk — 80% of cases arise as new mutations in older paternal gametes."
+   },
+   "vars": [
+    {
+     "k": "FGFR3",
+     "v": {
+      "en": "receptor that suppresses chondrocyte proliferation"
+     }
+    },
+    {
+     "k": "rhizomelia",
+     "v": {
+      "en": "disproportionate shortening of proximal limbs"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ca-p-product",
+   "expr": {
+    "en": "Ca \\times PO_4 \\gtrsim 30"
+   },
+   "note": {
+    "en": "Rickets is a mineralization failure: when the calcium-phosphorus product falls below roughly 30 mg²/dL², the calcification zone cannot deposit apatite, chondrocytes pile up, and the plate widens into a frayed, cupped metaphysis. Vitamin D therapy restores the product and the line Units: the calcium–phosphate product in (mg/dL)²; mineralization needs ≳ 30+."
+   },
+   "vars": [
+    {
+     "k": "product",
+     "v": {
+      "en": "serum calcium × phosphorus (mg²/dL²)"
+     }
+    },
+    {
+     "k": "apatite",
+     "v": {
+      "en": "calcium phosphate mineral of bone matrix"
+     }
+    }
+   ],
+   "calc": {
+    "result": "caPProduct",
+    "inputs": {
+     "Ca": 9.5,
+     "P": 4.2
+    },
+    "expr": "Ca * P",
+    "unit": "mg²/dL²",
+    "normal": [
+     30,
+     45
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "mineral-accrual",
+   "expr": {
+    "en": "A_{\\text{peak}} \\approx 320 \\times 365 \\times f_{\\text{mineralization}}"
+   },
+   "note": {
+    "en": "Adolescence banks roughly 40% of adult bone mass; at its peak a girl deposits ~320 mg calcium daily (boys peak later, higher) — over 100 g per year. Vitamin D deficiency scales the deposition term down while the growth machine keeps laying osteoid: soft bone, bowed legs."
+   },
+   "vars": [
+    {
+     "k": "accrual",
+     "v": {
+      "en": "calcium deposited into bone (g/year)"
+     }
+    },
+    {
+     "k": "mineralization",
+     "v": {
+      "en": "apatite deposition rate (× normal)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "accrual",
+    "inputs": {
+     "O": "@ossification-rate"
+    },
+    "expr": "320 * 365 / 1000 * O",
+    "unit": "g Ca/yr",
+    "normal": [
+     80,
+     140
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "remodeling-balance",
+   "expr": {
+    "en": "\\frac{\\Delta B}{B} \\approx 0.075 \\times \\left( \\frac{F}{R} - 1 \\right)"
+   },
+   "note": {
+    "en": "The skeleton replaces 5-10% of itself each year. Hold formation equal to resorption and net change is zero; tilt the ratio 10% and the account shifts about 0.75% per year — the slow arithmetic by which menopause and steroids empty the skeleton."
+   },
+   "vars": [
+    {
+     "k": "formation ÷ resorption",
+     "v": {
+      "en": "osteoblast over osteoclast coupling ratio"
+     }
+    },
+    {
+     "k": "annual change",
+     "v": {
+      "en": "net bone mass change per year (%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "annualChange",
+    "inputs": {
+     "B": "@remodel-balance"
+    },
+    "expr": "7.5 * (B - 1)",
+    "unit": "%/yr",
+    "normal": [
+     -0.5,
+     0.5
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "physeal-strength",
+   "expr": {
+    "en": "f_{\\text{childhood fractures across physis}} \\approx 15\\text{--}30\\%"
+   },
+   "note": {
+    "en": "The plate is the weakest link in a child's bone — weaker than ligaments, which is why a sprain-pattern injury in a child deserves an X-ray. Disks and ligaments anchor the plateau; a Salter-Harris I through the weak hypertrophic-calcification junction can be invisible on films but tender on exam."
+   },
+   "vars": [
+    {
+     "k": "physis",
+     "v": {
+      "en": "the cartilage growth plate itself"
+     }
+    },
+    {
+     "k": "hypertrophic junction",
+     "v": {
+      "en": "metaphyseal-side weakness line of the plate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "estrogen-closure",
+   "expr": {
+    "en": "\\text{estrogen} \\Rightarrow \\text{plate fusion}\\ (\\text{both sexes})"
+   },
+   "note": {
+    "en": "Pubertal estrogen, aromatized from androgens, closes plates: tall boys with estrogen-receptor mutations kept growing into adulthood with open plates and osteoporosis. Testosterone grows the spurt; estrogen ends it."
+   },
+   "vars": [
+    {
+     "k": "aromatase",
+     "v": {
+      "en": "enzyme converting androgens to estrogen"
+     }
+    },
+    {
+     "k": "closure",
+     "v": {
+      "en": "replacement of the plate by an epiphyseal line"
+     }
+    }
+   ]
+  },
+  {
+   "id": "epiphyseal-artery",
+   "expr": {
+    "en": "\\text{reserve-zone viability} \\leftarrow \\text{epiphyseal artery}"
+   },
+   "note": {
+    "en": "The germinal chondrocytes are avascular cartilage fed from the epiphyseal side; interrupt that supply — slipped epiphysis, septic hip, osteomyelitis — and the plate dies quietly, presenting years later as a limb-length gap or angular deformity."
+   },
+   "vars": [
+    {
+     "k": "epiphyseal artery",
+     "v": {
+      "en": "vessel feeding the resting zone"
+     }
+    },
+    {
+     "k": "growth arrest",
+     "v": {
+      "en": "premature partial or complete plate closure"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "achondroplasia-run",
+   "label": {
+    "en": "FGFR3 brake — proliferation at 0.3×"
+   },
+   "values": {
+    "chondrocyte-rate": 0.3,
+    "hypertrophy-size": 1,
+    "ossification-rate": 1,
+    "mechanical-load": 1,
+    "remodel-balance": 1
+   },
+   "question": {
+    "en": "A child with achondroplasia: chondrocyte proliferation at 30%. What does the assembly line produce?"
+   },
+   "options": {
+    "en": [
+     "Short limbs with a normal trunk and skull width — about 1.7 cm/yr of leg growth",
+     "Uniform small stature, trunk and limbs equally short",
+     "Gigantism from hypertrophic zone overdrive",
+     "Normal growth; FGFR3 affects only bone density"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The proliferative zone is the specific target: columns shorten, long bones (built almost entirely through endochondral plates) lag, while the trunk and the intramembranous skull width keep their pace — frontal bossing, a normal-sized trunk, rhizomelic limbs. The velocity calculator reads about 1.7 cm/year against a 5.5 baseline."
+   },
+   "structure": "growth-plate"
+  },
+  {
+   "id": "rickets-run",
+   "label": {
+    "en": "Vitamin D deficiency — mineralization at 0.35×"
+   },
+   "values": {
+    "ossification-rate": 0.35,
+    "mechanical-load": 0.9,
+    "chondrocyte-rate": 1.1,
+    "hypertrophy-size": 1.2,
+    "remodel-balance": 0.9
+   },
+   "question": {
+    "en": "A toddler with vitamin D-deficient rickets: mineral deposition at 35%. The growth plate responds by…"
+   },
+   "options": {
+    "en": [
+     "Widening — calcification fails, chondrocytes pile up, metaphyses cup and fray",
+     "Fusing early to protect the skeleton",
+     "Accelerating to compensate for soft bone",
+     "Converting to fibrous tissue immediately"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Proliferation and hypertrophy continue, but the calcification zone cannot mineralize the matrix: cells crowd into a widened, disorganized plate and radiographs show splayed, frayed metaphyses — the rachitic rosary at costochondral junctions. Soft osteoid plus a toddler's weight bows the femurs and tibiae. The calcium × phosphorus product falls below 30."
+   },
+   "structure": "osteoblasts"
+  },
+  {
+   "id": "scfe-run",
+   "label": {
+    "en": "Obese 12-year-old hip pain — hypertrophy 1.4, load 2.6"
+   },
+   "values": {
+    "hypertrophy-size": 1.4,
+    "mechanical-load": 2.6,
+    "chondrocyte-rate": 1,
+    "ossification-rate": 1,
+    "remodel-balance": 1
+   },
+   "question": {
+    "en": "An overweight boy at peak height velocity limps with his hip held in external rotation. What happened at the plate?"
+   },
+   "options": {
+    "en": [
+     "The capital femoral epiphysis sheared through the tall, weak hypertrophic zone",
+     "The reserve zone was crushed — a Salter-Harris V",
+     "The plate fused prematurely under load",
+     "The periosteum tore off the femoral shaft"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At peak growth the hypertrophic zone is tallest and the perichondrial ring weakest — exactly when body mass is climbing fastest. The head slips posteroinferiorly; the leg obliges with external rotation and a limp. Treatment is in-situ pinning: pin it where it lies, because forcing reduction risks the retinacular vessels and avascular necrosis."
+   },
+   "structure": "femur"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "gp-sc1",
+   "question": {
+    "en": "Which zone actually executes most of the increase in cell height — and bone length?"
+   },
+   "options": {
+    "en": [
+     "The hypertrophic zone — cells swell 5-10× and contribute about half of growth",
+     "The resting zone",
+     "The ossification zone",
+     "The periosteum — length comes from width growth"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Column division in the proliferative zone legislates length, but hypertrophy executes roughly half of it: a chondrocyte swelling from ~10 to ~30 µm multiplies column height. That is why SCFE shears through this zone at peak growth — it is the tallest, softest link in the chain."
+   }
+  },
+  {
+   "id": "gp-sc2",
+   "question": {
+    "en": "Why does rickets widen the growth plate instead of slowing it?"
+   },
+   "options": {
+    "en": [
+     "Proliferation continues while calcification fails — cells accumulate unburied",
+     "Chondrocytes divide faster to compensate",
+     "Osteoclasts resorb the metaphysis",
+     "The plate fibroses and swells with collagen"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The conveyor keeps loading while the exit jams: without vitamin D the calcification zone cannot deposit apatite, chondrocytes are not replaced by bone, and the plate thickens with cells that should have been buried. Widened, frayed, cupped metaphyses are the radiographic signature of a stalled exit ramp."
+   }
+  },
+  {
+   "id": "gp-sc3",
+   "question": {
+    "en": "Why can a growth-hormone-secreting tumor make one patient a giant and another acromegalic?"
+   },
+   "options": {
+    "en": [
+     "Plate status: open plates lengthen (gigantism), fused plates only thicken (acromegaly)",
+     "Dose: giants secrete less hormone",
+     "Age of the tumor's mutation",
+     "Sex of the patient"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The hormone is identical; the target is not. Before fusion, GH/IGF-1 drives chondrocyte columns to lengthen long bones — heights past two metres. After fusion the only bones still responding are membranous: the jaw, brow, hands and feet widen, and soft tissues swell. Same adenoma, different phenotype, decided by the epiphyseal line."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Bone lengthens on a cartilage conveyor: resting, proliferative, hypertrophic, calcification, ossification zones in strict order.",
+   "Estrogen closes the plates — boys' long bones fuse 15-17, girls' 13-15, the clavicle last.",
+   "Injuries that violate the germinal reserve zone risk growth arrest; the plate is a child's weakest link."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "6.4",
+  "topic": "Bone Formation and Development"
+ }
+}

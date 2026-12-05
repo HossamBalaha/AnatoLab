@@ -1,0 +1,533 @@
+{
+ "topic": "respiratory-mechanics",
+ "title": {
+  "en": "Respiratory Mechanics — the Bellows"
+ },
+ "system": "respiratory",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "respiratory-mechanics-diagram",
+ "summary": {
+  "en": "The chest is a bellows: the diaphragm is the piston, the pleura is the vacuum seal, and flow follows ΔP/R. Set rate, compliance and airway resistance, and breathe with the model. Emphysema and fibrosis are just numbers on the compliance dial."
+ },
+ "objectives": {
+  "en": [
+   "Explain the pressure changes that move air in and out of the lungs.",
+   "Predict tidal volume from compliance and airway resistance.",
+   "Compute minute ventilation and alveolar ventilation, and say why they differ."
+  ]
+ },
+ "params": [
+  {
+   "id": "rate",
+   "label": {
+    "en": "Respiratory rate"
+   },
+   "unit": "/min",
+   "min": 6,
+   "max": 30,
+   "step": 1,
+   "default": 14,
+   "normal": [
+    12,
+    20
+   ]
+  },
+  {
+   "id": "compliance",
+   "label": {
+    "en": "Compliance"
+   },
+   "unit": "L/cmH2O",
+   "min": 0.02,
+   "max": 0.2,
+   "step": 0.01,
+   "default": 0.1,
+   "normal": [
+    0.08,
+    0.12
+   ]
+  },
+  {
+   "id": "raw",
+   "label": {
+    "en": "Airway resistance"
+   },
+   "unit": "×",
+   "min": 1,
+   "max": 8,
+   "step": 0.5,
+   "default": 2,
+   "normal": [
+    1,
+    2
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "seal",
+   "label": {
+    "en": "The pleural seal"
+   },
+   "narration": {
+    "en": "Between the visceral and parietal pleura there is no air — just a film of liquid holding a negative pressure of −5 cmH2O at rest. The lung is glued to the chest wall by vacuum alone. Pneumothorax is the failure of this seal, and the lung collapses not from push but from its own elastic recoil."
+   },
+   "duration": 6,
+   "highlight": [
+    "pleura",
+    "lungs"
+   ],
+   "diagram": [
+    "pleural"
+   ],
+   "flow": "air",
+   "flowRate": 0.4
+  },
+  {
+   "id": "inspiration",
+   "label": {
+    "en": "Inspiration — active"
+   },
+   "narration": {
+    "en": "The diaphragm flattens and external intercostals lift the ribs: thoracic volume grows, P_pl falls to −8, and the alveolus goes slightly negative versus atmosphere. Air rushes IN down the pressure gradient — flow = ΔP / R. This phase costs work: the muscle is the pump."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "diaphragm",
+    "lungs"
+   ],
+   "diagram": [
+    "inspiration",
+    "diaphragm"
+   ],
+   "flow": "air",
+   "flowRate": 1.4
+  },
+  {
+   "id": "alveolar-exchange",
+   "label": {
+    "en": "At the alveolus"
+   },
+   "narration": {
+    "en": "300 million alveoli put ~70 m2 of membrane within a half-micron of blood. O2 rides its gradient into the capillary; CO2 rides out. Surfactant — dipalmitoyllecithin from type II cells — cuts surface tension so small alveoli do not collapse into big ones. That is Laplace's law doing lung design."
+   },
+   "duration": 5,
+   "highlight": [
+    "alveoli"
+   ],
+   "diagram": [
+    "alveoli"
+   ],
+   "flow": "air",
+   "flowRate": 0.6
+  },
+  {
+   "id": "expiration",
+   "label": {
+    "en": "Expiration — passive"
+   },
+   "narration": {
+    "en": "Quiet breathing out costs nothing: the diaphragm relaxes, the elastic recoil stored during inspiration is released, and P_alv goes positive versus atmosphere. Only forced expiration (exercise, cough, COPD) recruits abdominal muscles. On the graph, note flow and volume are 90° out of phase."
+   },
+   "duration": 5,
+   "highlight": [
+    "diaphragm",
+    "lungs"
+   ],
+   "diagram": [
+    "expiration"
+   ],
+   "flow": "air",
+   "flowRate": 1.1
+  },
+  {
+   "id": "work",
+   "label": {
+    "en": "Pathology on the dials"
+   },
+   "narration": {
+    "en": "Now break the bellows with the sliders: set compliance 0.03 (fibrosis — stiff, high work to inflate) or 0.18 with RAW 6 (emphysema — compliant but obstructed, air trapping, flattened diaphragm). Read how the pressure traces and tidal volume respond. Ventilator weaning is reading exactly these curves."
+   },
+   "duration": 7,
+   "highlight": [
+    "diaphragm",
+    "lungs",
+    "trachea",
+    "bronchi"
+   ],
+   "diagram": [
+    "inspiration",
+    "expiration"
+   ],
+   "flow": "air",
+   "flowRate": 0.8
+  }
+ ],
+ "formulas": [
+  {
+   "id": "airflow",
+   "expr": {
+    "en": "V̇ = \\frac{ΔP}{R_{AW}}"
+   },
+   "note": {
+    "en": "Airflow, like every flow, is an Ohm's-law child — driving pressure over airway resistance."
+   },
+   "vars": [
+    {
+     "k": "V̇",
+     "v": {
+      "en": "airflow (L/s)"
+     }
+    },
+    {
+     "k": "ΔP",
+     "v": {
+      "en": "driving pressure difference"
+     }
+    },
+    {
+     "k": "R_AW",
+     "v": {
+      "en": "airway resistance (cmH2O·s/L)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "compliance",
+   "expr": {
+    "en": "C = \\frac{ΔV}{ΔP}"
+   },
+   "note": {
+    "en": "≈ 0.1 L/cmH₂O for lungs + chest wall together — the stretch the ventilator feels. (Lungs alone: ≈ 0.2; chest wall alone: ≈ 0.2; the series sum the ventilator feels is ≈ 0.1.)"
+   },
+   "vars": [
+    {
+     "k": "C",
+     "v": {
+      "en": "compliance (L/cmH2O) — stretchiness"
+     }
+    },
+    {
+     "k": "ΔV",
+     "v": {
+      "en": "volume change"
+     }
+    },
+    {
+     "k": "ΔP",
+     "v": {
+      "en": "pressure change"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laplace",
+   "expr": {
+    "en": "P = \\frac{2T}{r}"
+   },
+   "note": {
+    "en": "Surfactant cuts T so small alveoli don't empty into big ones — Laplace's law at the alveolus."
+   },
+   "vars": [
+    {
+     "k": "P",
+     "v": {
+      "en": "pressure needed to hold the bubble open"
+     }
+    },
+    {
+     "k": "T",
+     "v": {
+      "en": "surface tension of the liquid film"
+     }
+    },
+    {
+     "k": "r",
+     "v": {
+      "en": "radius — smaller bubbles need MORE pressure"
+     }
+    }
+   ]
+  },
+  {
+   "id": "minute-ventilation",
+   "expr": {
+    "en": "V_E = RR \\times V_T \\approx 6"
+   },
+   "note": {
+    "en": "12 × 500 mL at rest; dead space steals ~150 mL of every breath Units: ≈ 6 L/min of minute ventilation at rest."
+   },
+   "vars": [
+    {
+     "k": "V_E",
+     "v": {
+      "en": "minute ventilation"
+     }
+    },
+    {
+     "k": "RR",
+     "v": {
+      "en": "respiratory rate"
+     }
+    },
+    {
+     "k": "V_T",
+     "v": {
+      "en": "tidal volume (~450 mL)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VE",
+    "inputs": {
+     "RR": "@rate",
+     "VT": 500
+    },
+    "expr": "RR * VT / 1000",
+    "unit": "L/min",
+    "normal": [
+     4,
+     8
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "alveolar-ventilation",
+   "expr": {
+    "en": "V_A = (V_T − V_D) × RR"
+   },
+   "note": {
+    "en": "The part that actually reaches gas exchange — ≈ 4.2 L/min at rest."
+   },
+   "vars": [
+    {
+     "k": "V_A",
+     "v": {
+      "en": "alveolar ventilation — the share that reaches gas-exchange surface"
+     }
+    },
+    {
+     "k": "V_T",
+     "v": {
+      "en": "tidal volume"
+     }
+    },
+    {
+     "k": "V_D",
+     "v": {
+      "en": "dead space (~150 mL: the conducting pipes)"
+     }
+    },
+    {
+     "k": "RR",
+     "v": {
+      "en": "respiratory rate"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VA",
+    "inputs": {
+     "RR": "@rate",
+     "VT": 500,
+     "VD": 150
+    },
+    "expr": "(VT - VD) * RR / 1000",
+    "unit": "L/min",
+    "normal": [
+     3,
+     5.5
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "alveolar-gas",
+   "expr": {
+    "en": "P_{AO_2} = P_{IO_2} - \\frac{P_{aCO_2}}{R}"
+   },
+   "note": {
+    "en": "The alveolar gas equation: alveolar O2 equals inspired O2 minus what CO2 displaces (R ≈ 0.8 is the respiratory exchange ratio). Breathing harder blows off CO2 and raises PAO2 — the logic behind hyperventilation and the A-a gradient test."
+   },
+   "vars": [
+    {
+     "k": "P_AO_2",
+     "v": {
+      "en": "alveolar O2 partial pressure (~100 mmHg)"
+     }
+    },
+    {
+     "k": "P_IO_2",
+     "v": {
+      "en": "inspired O2 (~150 mmHg at sea level)"
+     }
+    },
+    {
+     "k": "P_aCO_2",
+     "v": {
+      "en": "arterial CO2 (~40 mmHg)"
+     }
+    },
+    {
+     "k": "R",
+     "v": {
+      "en": "respiratory exchange ratio ≈ 0.8"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "exercise",
+   "label": {
+    "en": "Exercise — 24 breaths/min"
+   },
+   "values": {
+    "rate": 24,
+    "compliance": 0.1,
+    "raw": 2
+   },
+   "question": {
+    "en": "Breathing rate climbs to 24/min with the same mechanics. Minute ventilation…"
+   },
+   "options": {
+    "en": [
+     "Rises almost proportionally — more cycles of the same volume",
+     "Does not change",
+     "Falls because breathing is tiring",
+     "Depends only on compliance"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "VE = RR × VT: at the same tidal volume, 24 breaths pump ~70% more air per minute than 14. Watch the flow curve's frequency, not its shape."
+   },
+   "structure": "lungs"
+  },
+  {
+   "id": "asthma",
+   "label": {
+    "en": "Asthma — airway resistance 6×"
+   },
+   "values": {
+    "rate": 22,
+    "compliance": 0.1,
+    "raw": 6
+   },
+   "question": {
+    "en": "An asthma attack narrows the airways (RAW 6×). The immediate mechanical result is…"
+   },
+   "options": {
+    "en": [
+     "Flow-limited breathing — smaller effective tidal volume, longer exhalation",
+     "Larger tidal volumes, easier breathing",
+     "No mechanical change, only chemistry",
+     "Complete lung collapse"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Resistance chokes flow, so each breath moves less air and exhalation runs out of time — air trapping and wheeze. Patients breathe faster to compensate for smaller VT."
+   },
+   "structure": "bronchi"
+  },
+  {
+   "id": "fibrosis",
+   "label": {
+    "en": "Fibrosis — compliance 0.03"
+   },
+   "values": {
+    "rate": 18,
+    "compliance": 0.03,
+    "raw": 2
+   },
+   "question": {
+    "en": "Stiff fibrotic lungs (C cut to a third) produce which picture?"
+   },
+   "options": {
+    "en": [
+     "Small tidal volumes with high work of breathing — rapid shallow breathing",
+     "Large slow breaths",
+     "Apnea",
+     "Higher compliance than normal"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "A stiff lung needs more pressure per millilitre: the energetically cheap strategy is small, quick breaths. Note the airway pressure needed for the same volume in the graph."
+   },
+   "structure": "alveoli"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "Quiet expiration at rest is powered by…"
+   },
+   "options": {
+    "en": [
+     "Forced expiratory muscles",
+     "Elastic recoil of lung and chest wall",
+     "The diaphragm pulling up",
+     "Cough receptors"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Inspiration is active (diaphragm descends); quiet expiration is passive — stored elastic recoil does the work. Only forced expiration recruits abdominal and internal intercostal muscles."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Alveolar ventilation with VT 500 mL, dead space 150 mL, 12 breaths/min equals…"
+   },
+   "options": {
+    "en": [
+     "6.0 L/min",
+     "4.2 L/min",
+     "1.8 L/min",
+     "7.5 L/min"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "(500 − 150) × 12 = 4200 mL/min. Only air reaching alveoli exchanges gas — dead-space ventilation is anatomical overhead."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Surfactant does what to alveolar mechanics?"
+   },
+   "options": {
+    "en": [
+     "Lowers surface tension, boosting compliance and keeping small alveoli open",
+     "Raises surface tension for stability",
+     "Seals the pleural space",
+     "Warms the air"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Type II cells secrete surfactant: by Laplace's law (P = 2T/r) small alveoli would otherwise explode their pressure and collapse. Premature babies lack it — neonatal respiratory distress."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Air moves because the thorax makes a pressure gradient, not because air 'wants' to.",
+   "Compliance sets how much volume each cmH₂O buys; resistance sets how fast it arrives.",
+   "Alveolar ventilation — not minute ventilation — is the number the brain actually defends."
+  ]
+ }
+}

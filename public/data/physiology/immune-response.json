@@ -1,0 +1,448 @@
+{
+  "topic": "immune-response",
+  "title": {
+    "en": "From Barrier to Antibody: The Immune Response"
+  },
+  "system": "lymphatic",
+  "modes": [
+    "narrated",
+    "diagram",
+    "lab"
+  ],
+  "diagram": "lymphatic-map",
+  "summary": {
+    "en": "Follow one antigen from the skin barrier to the antibody factory: innate cells respond within minutes, dendritic cells carry the evidence through the lymphatics to a node, and there helper T cells approve the plan while B cells scale into plasma cells. Lymph nodes are the briefing rooms of the immune system — this walkthrough shows why the lymphatic highway and the immune response are the same story."
+  },
+  "objectives": {
+    "en": [
+      "Separate innate immediacy from adaptive specificity and memory.",
+      "Explain clonal expansion as the reason for the primary response's delay.",
+      "Predict how latency changes between first and second exposures."
+    ]
+  },
+  "params": [
+    {
+      "id": "dose",
+      "label": {
+        "en": "Pathogen dose"
+      },
+      "unit": "×",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "id": "innate",
+      "label": {
+        "en": "Innate clearance"
+      },
+      "unit": "×",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1,
+      "normal": [
+        0.8,
+        1.2
+      ]
+    },
+    {
+      "id": "latency",
+      "label": {
+        "en": "Adaptive latency"
+      },
+      "unit": "days",
+      "min": 2,
+      "max": 10,
+      "step": 0.5,
+      "default": 6,
+      "normal": [
+        4,
+        8
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "barrier-defence",
+      "label": {
+        "en": "Barrier defence"
+      },
+      "narration": {
+        "en": "The first line is passive: keratinized skin, mucus, cilia, stomach acid, lysozyme in saliva and tears. Most invaders never get past it. The tonsils stand guard at the pharyngeal entrance, sampling everything that is swallowed or inhaled. Only when the barrier is breached does the cellular immune response begin."
+      },
+      "duration": 5,
+      "highlight": [
+        "skin",
+        "tonsils"
+      ],
+      "diagram": [
+        "lymphatic-vessels"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "innate-cells",
+      "label": {
+        "en": "Innate response — minutes"
+      },
+      "narration": {
+        "en": "Within minutes, neutrophils squeeze through the capillary wall and macrophages that already live in the tissue start engulfing debris. Damaged cells release histamine and cytokines: the local vessels dilate and leak, which is exactly what inflammation looks like from the inside — more blood, more cells, more heat. The innate response is fast but generic; it has no memory."
+      },
+      "duration": 5,
+      "highlight": [
+        "lymph-nodes"
+      ],
+      "diagram": [
+        "lymph-nodes"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "antigen-presentation",
+      "label": {
+        "en": "Dendritic cells report"
+      },
+      "narration": {
+        "en": "Dendritic cells swallow fragments of the invader, drift through lymphatic vessels, and settle in the draining lymph node. There they display the digested peptides on MHC-II molecules, like holding up a sample of evidence. A helper T cell with a matching receptor stops, binds, and checks the co-stimulatory signal — without that second key, no response is launched. The spleen runs the same checkpoint for blood-borne antigens."
+      },
+      "duration": 6,
+      "highlight": [
+        "lymph-nodes",
+        "spleen"
+      ],
+      "diagram": [
+        "thoracic-duct"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "clonal-selection",
+      "label": {
+        "en": "Clonal selection"
+      },
+      "narration": {
+        "en": "The T cell that recognizes the peptide proliferates wildly — one cell becomes an army within days. This is clonal selection: selection first (the receptor had to match), expansion second. T cells were originally educated in the thymus, where any clone that reacts against self is deleted before release; that is why the thymus shrinks after puberty yet its lessons last a lifetime."
+      },
+      "duration": 6,
+      "highlight": [
+        "thymus",
+        "lymph-nodes"
+      ],
+      "diagram": [
+        "thymus"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "b-cell-activation",
+      "label": {
+        "en": "B cells become factories"
+      },
+      "narration": {
+        "en": "A B cell whose surface antibody matches the antigen internalizes it, presents the peptide, and — with helper-T approval — differentiates into plasma cells. Each plasma cell secretes roughly two thousand antibody molecules per second, pouring them into the lymph and blood. The spleen filters and monitors this output for antigens that circulate in the bloodstream."
+      },
+      "duration": 6,
+      "highlight": [
+        "spleen"
+      ],
+      "diagram": [
+        "spleen"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "class-switch-memory",
+      "label": {
+        "en": "Class switch + memory"
+      },
+      "narration": {
+        "en": "Early antibody is IgM — a pentamer, good at complement fixation. As the response matures, class switching rewrites the constant region to IgG without touching the specificity: same lock, a better key handle. Meanwhile a fraction of activated cells steps off the conveyor belt as long-lived memory B and T cells, patrolling quietly for years."
+      },
+      "duration": 5,
+      "highlight": [
+        "lymph-nodes"
+      ],
+      "diagram": [
+        "lymph-nodes"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    },
+    {
+      "id": "secondary-response",
+      "label": {
+        "en": "Secondary response — the point"
+      },
+      "narration": {
+        "en": "On a second encounter, memory cells cut the lag phase from days to hours and titres climb tenfold, IgG-first. The primary response built the library; the secondary response simply reads it. This asymmetry is the entire logic of vaccination: teach the system once with a safe mimic, and it is armed forever after."
+      },
+      "duration": 5,
+      "highlight": [
+        "lymph-nodes",
+        "spleen"
+      ],
+      "diagram": [
+        "lymph-nodes"
+      ],
+      "flow": "none",
+      "flowRate": 1
+    }
+  ],
+  "formulas": [
+    {
+      "id": "lymph-return",
+      "expr": {
+        "en": "Q_{lymph} ≈ 2.5\\,L/day"
+      },
+      "note": {
+        "en": "Total lymph returned to the blood by the thoracic and right lymphatic ducts — no pump: valves, muscle massage and pressure gradients do the work."
+      },
+      "vars": [
+        {
+          "k": "Q_lymph",
+          "v": {
+            "en": "lymph flow — ~2–3 L/day returned to the blood"
+          }
+        },
+        {
+          "k": "L/day",
+          "v": {
+            "en": "litres per day"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r-naught",
+      "expr": {
+        "en": "R_0 = \\beta \\times c \\times D"
+      },
+      "note": {
+        "en": "Epidemiology meets immunology: each infection spawns R0 new ones — transmission probability × contact rate × duration of infectiousness. Immunity cuts the susceptible pool and drags the effective R below 1, which is exactly what herd immunity means."
+      },
+      "vars": [
+        {
+          "k": "R_0",
+          "v": {
+            "en": "basic reproduction number"
+          }
+        },
+        {
+          "k": "β",
+          "v": {
+            "en": "transmission probability per contact"
+          }
+        },
+        {
+          "k": "c",
+          "v": {
+            "en": "contact rate"
+          }
+        },
+        {
+          "k": "D",
+          "v": {
+            "en": "duration of infectiousness"
+          }
+        }
+      ],
+      "calc": {
+        "result": "R0",
+        "inputs": {
+          "beta": 0.05,
+          "c": 10,
+          "D": 4
+        },
+        "expr": "beta * c * D",
+        "unit": "secondary cases",
+        "normal": [
+          0,
+          1
+        ],
+        "digits": 2
+      }
+    },
+    {
+      "id": "clonal-expansion",
+      "expr": {
+        "en": "N_{effector} = N_{naive} \\times 2^{d}"
+      },
+      "note": {
+        "en": "A rare naive lymphocyte that meets its antigen divides 10–17 times in days — one cell becomes an army of thousands. Clonal expansion is why adaptive responses take days but hit precisely; memory cells then shortcut the whole path on re-exposure."
+      },
+      "vars": [
+        {
+          "k": "N_effector",
+          "v": {
+            "en": "effector cell count after expansion"
+          }
+        },
+        {
+          "k": "N_naive",
+          "v": {
+            "en": "starting clone size (1–100 cells)"
+          }
+        },
+        {
+          "k": "d",
+          "v": {
+            "en": "number of divisions (~10–17)"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "primary",
+      "label": {
+        "en": "First exposure — latency 7 d"
+      },
+      "values": {
+        "dose": 1,
+        "innate": 1,
+        "latency": 7
+      },
+      "question": {
+        "en": "First contact with a pathogen. The adaptive response arrives when?"
+      },
+      "options": {
+        "en": [
+          "After ~5–7 days of clonal expansion — pathogen peaks first",
+          "Within minutes",
+          "Never",
+          "Only after antibiotics"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Rare naive B/T cells must find the antigen, proliferate and differentiate — about a week. Innate mechanisms hold the line meanwhile, imperfectly."
+      },
+      "structure": "lymph-nodes"
+    },
+    {
+      "id": "secondary",
+      "label": {
+        "en": "Second exposure — memory"
+      },
+      "values": {
+        "dose": 1,
+        "innate": 1,
+        "latency": 2.5
+      },
+      "question": {
+        "en": "Re-exposure years later with memory cells present. Now…"
+      },
+      "options": {
+        "en": [
+          "Antibody rises within 2–3 days, higher and faster — you barely notice",
+          "The response is slower than the first time",
+          "Nothing happens",
+          "Innate immunity switches off"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Memory cells are pre-expanded and pre-tuned: latency collapses to 2–3 days, titre is 10–100× higher, class-switched IgG. This whole curve is what a vaccine borrows."
+      },
+      "structure": "lymph-nodes"
+    },
+    {
+      "id": "immunocompromised",
+      "label": {
+        "en": "Neutropenia — innate 0.4×"
+      },
+      "values": {
+        "dose": 1.5,
+        "innate": 0.4,
+        "latency": 8
+      },
+      "question": {
+        "en": "Chemotherapy has gutted innate cells too. The early phase shows…"
+      },
+      "options": {
+        "en": [
+          "Uncontrolled early growth — the pathogen wins before adaptive help lands",
+          "Faster clearance",
+          "No difference",
+          "Immediate recovery"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "With weak innate containment the pathogen races ahead during the vulnerable window. Clinically: febrile neutropenia is an emergency precisely because this curve exists."
+      },
+      "structure": "bone-marrow"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "Which cells mature in the thymus?"
+      },
+      "options": {
+        "en": [
+          "B lymphocytes",
+          "T lymphocytes",
+          "Erythrocytes",
+          "Platelets"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "T cells are educated in the thymus (hence T); B cells mature in the bone marrow. Thymosins supervise the boot camp."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "Antibodies are secreted by which differentiated cell?"
+      },
+      "options": {
+        "en": [
+          "Memory B cell",
+          "Plasma cell",
+          "Cytotoxic T cell",
+          "Macrophage"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Activated B cells become antibody factories — plasma cells pumping thousands of molecules per second for their short lives."
+      }
+    },
+    {
+      "id": "sc-s3",
+      "question": {
+        "en": "The spleen's red pulp does what?"
+      },
+      "options": {
+        "en": [
+          "Filters and recycles aged blood cells",
+          "Makes antibodies only",
+          "Stores platelets exclusively",
+          "Produces bile"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Red pulp is a blood filter (aged RBCs culled); white pulp is the lymphoid tissue. Asplenic patients lose the filter — hence vaccinations and fever vigilance."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "Innate is fast and generic; adaptive is slow, specific, and remembers.",
+      "The 5–7 day lag of a primary response is clonal expansion — mathematics, not laziness.",
+      "Vaccination is pre-installing the memory curve."
+    ]
+  }
+}

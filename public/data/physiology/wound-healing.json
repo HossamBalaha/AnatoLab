@@ -1,0 +1,797 @@
+{
+ "topic": "wound-healing",
+ "title": {
+  "en": "Wound Healing — Inflammation to Scar"
+ },
+ "system": "lymphatic",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "clotting-cascade",
+ "summary": {
+  "en": "Cut yourself and a four-act play begins: vessels spasm and platelets plug, neutrophils and macrophages clean the stage, fibroblasts lay collagen over the fibrin scaffold, and months of remodeling trade scar quantity for strength — only about 20% by week three, 80% ever. Set the sliders on depth, inflammation, fibroblasts and oxygen, and watch the timetable sprint or stall."
+ },
+ "objectives": {
+  "en": [
+   "Order the four phases: hemostasis, inflammation, proliferation, remodeling.",
+   "Explain the tensile-strength curve and why scars never match skin.",
+   "Predict how hypoxia, infection and steroids delay each phase."
+  ]
+ },
+ "params": [
+  {
+   "id": "wound-depth",
+   "label": {
+    "en": "Wound depth"
+   },
+   "unit": "mm",
+   "min": 0.2,
+   "max": 6,
+   "step": 0.2,
+   "default": 1.5,
+   "normal": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "id": "inflammatory-load",
+   "label": {
+    "en": "Inflammatory load"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "fibroblast-activity",
+   "label": {
+    "en": "Fibroblast activity"
+   },
+   "unit": "×",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "oxygenation",
+   "label": {
+    "en": "Wound pO₂"
+   },
+   "unit": "mmHg",
+   "min": 10,
+   "max": 90,
+   "step": 5,
+   "default": 40,
+   "normal": [
+    30,
+    60
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "hemostasis-act",
+   "label": {
+    "en": "Act I — hemostasis, in minutes"
+   },
+   "narration": {
+    "en": "Within seconds of the cut, the injured endothelium does the opposite of its day job: it exposes collagen and tissue factor. Platelets adhere through von Willebrand factor, aggregate, and release serotonin and thromboxane — the severed vessel constricts in a spasm while the soft platelet plug forms. Megakaryocytes in the bone marrow stock the cast (a third of the platelet army waits in the spleen); a stable clot needs only 5-15 minutes."
+   },
+   "duration": 6,
+   "highlight": [
+    "bone-marrow",
+    "spleen"
+   ],
+   "diagram": [
+    "spasm",
+    "plug"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "cascade-act",
+   "label": {
+    "en": "Act II — the coagulation cascade"
+   },
+   "narration": {
+    "en": "Tissue factor from the wounded wall activates factor VII — the extrinsic pathway, seconds fast, measured by the prothrombin time. The intrinsic (contact) pathway, followed by the PTT, amplifies through XII and XI to the same junction: factor X. The common path converges on prothrombin → thrombin → fibrin, and factor XIIIa cross-links the fibrin monomers into an insoluble mesh — both the definitive seal and the scaffold every later cell will crawl across."
+   },
+   "duration": 7,
+   "highlight": [
+    "spleen"
+   ],
+   "diagram": [
+    "extrinsic",
+    "intrinsic",
+    "common",
+    "fibrin"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "inflammation-act",
+   "label": {
+    "en": "Act III — inflammation, days 1-7"
+   },
+   "narration": {
+    "en": "Bradykinin and histamine dilate the wound's vessels — rubor, calor, tumor, dolor, functio laesa, the five signs Galen could bill for. Neutrophils arrive within 24 hours and spend three days killing bacteria and dying into pus; macrophages take over days 3-7, swallowing debris and conducting traffic with PDGF, TGF-β and VEGF. Dendritic cells meanwhile ferry antigen to the draining lymph nodes — the bridge from innate cleanup to adaptive immunity."
+   },
+   "duration": 7,
+   "highlight": [
+    "dendritic-cells",
+    "lymph-nodes"
+   ],
+   "diagram": [
+    "fibrinolysis",
+    "plug"
+   ],
+   "flow": "none",
+   "flowRate": 0.6
+  },
+  {
+   "id": "proliferation-act",
+   "label": {
+    "en": "Act IV — proliferation, days 4-21"
+   },
+   "narration": {
+    "en": "On the fibrin scaffold, granulation tissue blooms: fibroblasts migrate in and lay type III collagen; VEGF drives angiogenesis, and the fresh capillary loops give granulation its red, granular, famously fragile look. Lymphatic capillaries regrow to drain the edema. At the surface, keratinocytes leapfrog across the wound, advancing roughly 1 mm per day from each edge — the number that decides whether an open ulcer can close on its own."
+   },
+   "duration": 7,
+   "highlight": [
+    "lymphatic-capillaries"
+   ],
+   "diagram": [
+    "fibrin"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "remodeling-act",
+   "label": {
+    "en": "Act V — remodeling, weeks to a year"
+   },
+   "narration": {
+    "en": "Scar is built, then rebuilt. Fibroblasts and myofibroblasts swap the early type III collagen for tougher type I, cross-linking it into cables; the same cells contract open wounds, dragging edges inward. Blood vessels regress — the scar fades from red to pale. But the chemistry never finishes: tensile strength climbs to roughly 20% of intact skin by three weeks and plateaus near 80% at best. Sutures come out on day 10; strength at day 10 is a fraction of what patients assume."
+   },
+   "duration": 7,
+   "highlight": [
+    "lymphatic-vessels"
+   ],
+   "diagram": [
+    "fibrin"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "modifiers-act",
+   "label": {
+    "en": "When the play stalls"
+   },
+   "narration": {
+    "en": "The classic derangements: hypoxia below ~30 mmHg starves the prolyl hydroxylase that hydroxylates collagen — weak, immature fibers; vitamin C deficiency does the same to sailors. Infection prolongs the neutrophil act, and their proteases digest the new scaffold. Diabetes adds microangiopathy plus glycation; steroids suppress fibroblasts and collagen synthesis; age slows everything. Healing by first intention (a clean approximated edge) versus second (an open gap filling with granulation) is this entire timetable in one clinical glance."
+   },
+   "duration": 7,
+   "highlight": [
+    "t-lymphocytes"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "hemostasis-curve",
+   "expr": {
+    "en": "S(t) = 1 − e^(−t ÷ 4 min)"
+   },
+   "note": {
+    "en": "Clot strength grows exponentially after injury: about half-strength by minute 3, ~85% by minute 8 — matching the 5-15 minutes a stable clot takes to form. Vascular spasm buys the time; the platelet plug is the bridge; fibrin is the weld. Hemophilia or aspirin shifts the time constant right."
+   },
+   "vars": [
+    {
+     "k": "S(t)",
+     "v": {
+      "en": "clot strength (fraction of final)"
+     }
+    },
+    {
+     "k": "t",
+     "v": {
+      "en": "minutes since injury"
+     }
+    }
+   ],
+   "calc": {
+    "result": "S",
+    "inputs": {
+     "t": 8
+    },
+    "expr": "100 * (1 - exp(-t / 4))",
+    "unit": "% clot strength",
+    "normal": [
+     60,
+     95
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "inr-equation",
+   "expr": {
+    "en": "INR = \\left( \\frac{PT_{\\text{patient}}}{PT_{\\text{normal}}} \\right)^{ISI}"
+   },
+   "note": {
+    "en": "The international normalized ratio standardizes prothrombin time across laboratories: the patient's PT divided by the lab's normal PT, raised to the thromboplastin's ISI. INR 1 is normal; warfarin therapy targets 2-3 (mechanical valves 2.5-3.5) — extrinsic and common pathway surveillance in one number."
+   },
+   "vars": [
+    {
+     "k": "INR",
+     "v": {
+      "en": "international normalized ratio"
+     }
+    },
+    {
+     "k": "PT",
+     "v": {
+      "en": "prothrombin time (s), normal 11-13"
+     }
+    },
+    {
+     "k": "ISI",
+     "v": {
+      "en": "thromboplastin sensitivity index (~1.0-1.4)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "inr",
+    "inputs": {
+     "Ptp": 12.5,
+     "Ptn": 11.5,
+     "Isi": 1.1
+    },
+    "expr": "pow(Ptp / Ptn, Isi)",
+    "unit": "INR",
+    "normal": [
+     0.8,
+     1.2
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "tensile-strength-recovery",
+   "expr": {
+    "en": "TS\\% = 80 \\times F \\times (1 - e^{-w/10})"
+   },
+   "note": {
+    "en": "The scar strength curve: roughly 10% of intact skin by two weeks, ~20% at three weeks, ~50% by six, and an asymptote near 80% — never 100%. Fibroblast activity scales the ceiling: steroids and diabetes lower it, and at triple activity you leave the realm of healing into keloid. This is why sutures hold what the scar cannot and why surgical wounds warn against heavy loading for six weeks Units: w in weeks of healing."
+   },
+   "vars": [
+    {
+     "k": "TS%",
+     "v": {
+      "en": "wound tensile strength (% of unwounded skin)"
+     }
+    },
+    {
+     "k": "F",
+     "v": {
+      "en": "fibroblast/collagen multiplier"
+     }
+    },
+    {
+     "k": "weeks",
+     "v": {
+      "en": "time since closure (weeks)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ts",
+    "inputs": {
+     "F": "@fibroblast-activity",
+     "W": 3
+    },
+    "expr": "80 * F * (1 - exp(-W / 10))",
+    "unit": "% of intact",
+    "normal": [
+     15,
+     30
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "epithelial-closure",
+   "expr": {
+    "en": "t_{\\text{close}} = \\frac{w}{2v}"
+   },
+   "note": {
+    "en": "Keratinocytes migrate from both edges at roughly a millimetre per day, so a wound's expected closure time is half its width divided by that speed — and hypoxia slows v directly. A 4-cm diabetic ulcer facing a 0.5 mm/day crawl needs over a month of perfect conditions; beyond that, graft or flap Units: the epithelialization rate v ≈ 1 mm/day."
+   },
+   "vars": [
+    {
+     "k": "t_close",
+     "v": {
+      "en": "days to epithelialize"
+     }
+    },
+    {
+     "k": "width",
+     "v": {
+      "en": "wound diameter (mm)"
+     }
+    },
+    {
+     "k": "v",
+     "v": {
+      "en": "migration speed (~1 mm/day, O₂-dependent)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tclose",
+    "inputs": {
+     "Width": 40,
+     "Oxy": "@oxygenation",
+     "V": "Oxy / 40"
+    },
+    "expr": "Width / 2 / V",
+    "unit": "days",
+    "normal": [
+     10,
+     30
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "collagen-accumulation",
+   "expr": {
+    "en": "C(w) = F × (1 − e^(−w ÷ 2.5))"
+   },
+   "note": {
+    "en": "Wound collagen piles up faster than strength returns: synthesis peaks days 5-21 and the collagen content reaches most of its plateau by three weeks — but it is immature type III. Strength comes later from cross-linking and the type-for-type swap, not from more collagen: quantity first, quality second."
+   },
+   "vars": [
+    {
+     "k": "C(w)",
+     "v": {
+      "en": "wound collagen content (% of plateau)"
+     }
+    },
+    {
+     "k": "w",
+     "v": {
+      "en": "weeks since injury"
+     }
+    },
+    {
+     "k": "F",
+     "v": {
+      "en": "fibroblast activity multiplier"
+     }
+    }
+   ],
+   "calc": {
+    "result": "coll",
+    "inputs": {
+     "F": "@fibroblast-activity",
+     "W": 3
+    },
+    "expr": "100 * F * (1 - exp(-W / 2.5))",
+    "unit": "% of plateau",
+    "normal": [
+     50,
+     85
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "fibroblast-oxygen-competence",
+   "expr": {
+    "en": "competence = pO₂ ÷ (pO₂ + 25)"
+   },
+   "note": {
+    "en": "Fibroblasts turn collagen over only when oxygen is present: prolyl and lysyl hydroxylases use molecular oxygen directly, and below ~30 mmHg the hydroxylation stalls — uncross-linked collagen that is weak and resorbable. Above 60 mmHg wounds heal fastest; below 20 they rarely heal at all. Perfusion is therapy: revascularize, offload, or hyperbaric oxygen."
+   },
+   "vars": [
+    {
+     "k": "competence",
+     "v": {
+      "en": "fibroblast synthetic capacity (%)"
+     }
+    },
+    {
+     "k": "pO₂",
+     "v": {
+      "en": "wound oxygen tension (mmHg)"
+     }
+    },
+    {
+     "k": "25",
+     "v": {
+      "en": "half-competence constant (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "comp",
+    "inputs": {
+     "Oxy": "@oxygenation"
+    },
+    "expr": "100 * Oxy / (Oxy + 25)",
+    "unit": "%",
+    "normal": [
+     50,
+     80
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "inflammatory-duration",
+   "expr": {
+    "en": "t_{\\text{inflam}} \\approx 3 \\times L_{\\text{inflam}}"
+   },
+   "note": {
+    "en": "The inflammatory act runs about three days in a clean wound, stretching with bacterial load, foreign bodies and necrotic tissue. Prolonged inflammation is not more healing — neutrophil proteases digest the fresh scaffold, and the wound locks into a chronic, ulcerated loop Units: days of the inflammatory phase."
+   },
+   "vars": [
+    {
+     "k": "days",
+     "v": {
+      "en": "duration of inflammatory phase"
+     }
+    },
+    {
+     "k": "load",
+     "v": {
+      "en": "inflammatory stimulus multiplier"
+     }
+    }
+   ],
+   "calc": {
+    "result": "days",
+    "inputs": {
+     "Load": "@inflammatory-load"
+    },
+    "expr": "3 * Load",
+    "unit": "days",
+    "normal": [
+     2,
+     5
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "wound-area-kinetics",
+   "expr": {
+    "en": "A(t) = A₀ × e^(−0.08 × t)"
+   },
+   "note": {
+    "en": "Open wounds shrink exponentially when healing well: losing ~8% of area per day, a 25 cm² ulcer halves in about 9 days. A plot that flattens — linear instead of exponential on the log scale — is the standard research definition of a non-healing wound and a signal to change therapy."
+   },
+   "vars": [
+    {
+     "k": "A(t)",
+     "v": {
+      "en": "wound area at day t (cm²)"
+     }
+    },
+    {
+     "k": "A₀",
+     "v": {
+      "en": "initial wound area"
+     }
+    },
+    {
+     "k": "0.08/day",
+     "v": {
+      "en": "typical fractional closure rate"
+     }
+    }
+   ],
+   "calc": {
+    "result": "area",
+    "inputs": {
+     "A0": 25,
+     "t": 14
+    },
+    "expr": "A0 * exp(-0.08 * t)",
+    "unit": "cm²",
+    "digits": 1
+   }
+  },
+  {
+   "id": "contraction-rate",
+   "expr": {
+    "en": "v_{\\text{myofibroblast}} \\approx 0.6\\text{--}0.75"
+   },
+   "note": {
+    "en": "Myofibroblasts — fibroblasts with smooth-muscle actin — ratchet open wounds smaller by ~0.75 mm per day at the edges. In loose skin (back, abdomen) contraction does most of the closing; in tight or cosmetic regions it is the enemy, the process behind contracture burns that limit joints Units: myofibroblasts pull the wound closed at ≈ 0.6–0.75 mm/day."
+   },
+   "vars": [
+    {
+     "k": "0.75 mm/day",
+     "v": {
+      "en": "edge advancement from contraction"
+     }
+    },
+    {
+     "k": "myofibroblast",
+     "v": {
+      "en": "contractile repair cell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cell-timeline",
+   "expr": {
+    "en": "platelets (min) → neutrophils (24-72 h) → macrophages (d 3-7) → fibroblasts (d 5-21)"
+   },
+   "note": {
+    "en": "The casting order of repair: each cell type both finishes its act and cues the next — platelet granules recruit neutrophils, neutrophil breakdown recruits macrophages, macrophage cytokines recruit fibroblasts and vessels. Skip a cue (debridement removing debris, macrophage failure in steroids) and the play suspends mid-scene."
+   },
+   "vars": [
+    {
+     "k": "timeline",
+     "v": {
+      "en": "dominant cell by time since injury"
+     }
+    }
+   ]
+  },
+  {
+   "id": "collagen-ratio-swap",
+   "expr": {
+    "en": "type III : type I ≈ 3:1 (week 1) → 1:5 (mature)"
+   },
+   "note": {
+    "en": "Early scar is rich in type III — thin, flexible, fast to lay down. Remodeling swaps it for type I, the thick roped collagen of skin and tendon, until the mature scar runs ~20% type III. The ratio, not the total, is what strength means: vitamin C or oxygen deficiency freezes the scar in its weak, type-III adolescence."
+   },
+   "vars": [
+    {
+     "k": "type III",
+     "v": {
+      "en": "early, fine-fiber collagen"
+     }
+    },
+    {
+     "k": "type I",
+     "v": {
+      "en": "mature, high-tensile collagen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "suture-timing",
+   "expr": {
+    "en": "t_{\\text{out}}\\colon\\ \\text{face} \\approx 5\\text{--}7 < \\text{limb} \\approx 10\\text{--}14 < \\text{back} \\approx 14"
+   },
+   "note": {
+    "en": "Suture removal times track both skin tension and cosmetic risk — but remember what strength actually is: at day 10 the wound holds under 10% of intact load, held together by sutures and faith. Reinforce with tape, restrict loading for six weeks, and let the remodeling chemistry finish Units: days until sutures come out."
+   },
+   "vars": [
+    {
+     "k": "removal",
+     "v": {
+      "en": "days sutures stay, by region"
+     }
+    },
+    {
+     "k": "TS day 10",
+     "v": {
+      "en": "tensile strength ~5-10% of intact"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "diabetic-ulcer",
+   "label": {
+    "en": "Diabetic foot ulcer"
+   },
+   "values": {
+    "wound-depth": 4,
+    "oxygenation": 15,
+    "fibroblast-activity": 0.5,
+    "inflammatory-load": 1.5
+   },
+   "question": {
+    "en": "A 4-mm-deep plantar ulcer with wound pO₂ of 15 mmHg and high inflammation. What is the healing arithmetic?"
+   },
+   "options": {
+    "en": [
+     "Stalled: fibroblast competence under 40%, epithelial crawl halved, neutrophils still digging",
+     "Normal healing, just slower by a few days",
+     "Accelerated healing from the inflammatory boost",
+     "Oxygen is irrelevant to wound healing"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 15 mmHg the hydroxylation enzymes are starving: collagen is laid down weak and the scar plateaus low; keratinocytes crawl at under half speed, and the prolonged neutrophil act digests scaffold faster than fibroblasts (running at half activity) rebuild it. Offloading, debridement, revascularization — then, if pO₂ stays low, hyperbaric oxygen — attack the actual variables."
+   },
+   "structure": "lymph-nodes"
+  },
+  {
+   "id": "keloid-tendency",
+   "label": {
+    "en": "Keloid former"
+   },
+   "values": {
+    "fibroblast-activity": 2,
+    "inflammatory-load": 1.5,
+    "wound-depth": 2,
+    "oxygenation": 50
+   },
+   "question": {
+    "en": "A earlobe piercing in a keloid former: fibroblast activity at double. The result is…"
+   },
+   "options": {
+    "en": [
+     "Collagen overshoot — a scar that extends beyond the original wound margins",
+     "A weaker-than-normal scar",
+     "Perfectly normal repair",
+     "Immediate hemostasis failure"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Keloids are dysregulated proliferation: fibroblasts over-respond to TGF-β, collagen synthesis outruns degradation, and the scar invades healthy skin beyond the wound edge — unlike hypertrophic scars, which stay within the margins and may regress. Treatment is pressure, steroid injection into the scar, and surgery only with adjuvant therapy, since cutting alone restarts the same loop."
+   },
+   "structure": "plasma-cells"
+  },
+  {
+   "id": "clean-surgical-wound",
+   "label": {
+    "en": "Clean surgical excision"
+   },
+   "values": {
+    "wound-depth": 1,
+    "inflammatory-load": 0.7,
+    "fibroblast-activity": 1,
+    "oxygenation": 55
+   },
+   "question": {
+    "en": "A healthy patient, clean approximated edges, good perfusion — healing by first intention. At three weeks the wound holds…"
+   },
+   "options": {
+    "en": [
+     "About 20% of intact tensile strength — resist the urge to lift heavy",
+     "Full strength",
+     "About 80% — essentially recovered",
+     "Zero strength without sutures"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "First intention minimizes the gap, so the inflammatory act is brief — but no timetable escapes the chemistry: ~10% strength at two weeks, ~20% at three, ~50% at six, ceiling near 80% ever. Sutures come out early only because the skin's outer seal, not its strength, has formed. Surgical advice to avoid heavy loading for six weeks is this curve, not tradition."
+   },
+   "structure": "spleen"
+  },
+  {
+   "id": "dirty-laceration",
+   "label": {
+    "en": "Contaminated laceration"
+   },
+   "values": {
+    "inflammatory-load": 2,
+    "oxygenation": 20,
+    "wound-depth": 3,
+    "fibroblast-activity": 0.8
+   },
+   "question": {
+    "en": "A farm-tool laceration, contaminated, closed immediately. Two days later it is red, hot and draining. Why?"
+   },
+   "options": {
+    "en": [
+     "Infection: bacteria locked inside prolonged the neutrophil act — the wound should have been left open after debridement",
+     "Normal healing — redness is expected for weeks",
+     "Suture reaction only, never an infection",
+     "Excess oxygen caused it"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Bacterial load doubles the inflammatory duration and neutrophil proteases dissolve both clot and fresh collagen; devitalized tissue at 20 mmHg is anaerobe territory. Contaminated wounds are washed, debrided and often left open — healing by second intention or delayed primary closure after 3-5 days of clean granulation. Closing contamination is sealing a battlefield before the cleanup crew arrives."
+   },
+   "structure": "lymph-nodes"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "The correct order of wound healing phases is…"
+   },
+   "options": {
+    "en": [
+     "Inflammation → hemostasis → remodeling → proliferation",
+     "Hemostasis → inflammation → proliferation → remodeling",
+     "Proliferation → hemostasis → inflammation → remodeling",
+     "Remodeling → proliferation → inflammation → hemostasis"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Stop the bleeding (seconds-minutes), clear the damage (days 1-7), rebuild the tissue (days 4-21), then strengthen for months. The phases overlap — macrophages hand off directly to fibroblasts — but the order is invariable, and each act must finish before the next plays well."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "At three weeks, a normally healing wound has roughly what tensile strength?"
+   },
+   "options": {
+    "en": [
+     "2% of intact skin",
+     "20% of intact skin",
+     "50% of intact skin",
+     "100% of intact skin"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "About a fifth. Collagen is abundant but immature type III; strength accrues over months of cross-linking and type I exchange, asymptoting near 80% at best. Scars never recover full strength — which is why old wounds and incisions remain the weak point forever after."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Vitamin C is required for wound healing because it…"
+   },
+   "options": {
+    "en": [
+     "Hydroxylates collagen's proline and lysine",
+     "Catalyzes fibrin cross-linking",
+     "Recruits neutrophils",
+     "Is a cofactor for thrombin"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Prolyl and lysyl hydroxylases need ascorbate as cofactor — without hydroxylation, collagen triple helices are unstable and weak: the old scurvy presentation of wounds reopening decades later. The same enzymes' absolute requirement for oxygen is why hypoxic wounds behave like scurvy on a local scale."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Healing is four acts: stop the bleeding, clean the stage, rebuild, remodel.",
+   "Scar strength is slow chemistry: ~20% at three weeks, ~80% ever.",
+   "Oxygen is the rate-limiting substrate of collagen — perfusion is therapy."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "4.6 + 21.2",
+  "topic": "Tissue Injury and Aging; Barrier Defenses and the Innate Immune Response"
+ }
+}

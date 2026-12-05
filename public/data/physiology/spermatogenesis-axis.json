@@ -1,0 +1,522 @@
+{
+ "topic": "spermatogenesis-axis",
+ "title": {
+  "en": "Spermatogenesis & the Testicular Axis"
+ },
+ "system": "reproductive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "endocrine-axis-diagram",
+ "summary": {
+  "en": "The testis runs a 74-day production line at 34 degrees — three below core — under a pituitary command loop that requires pulses, not levels. This lab follows spermatogonium to spermatozoon through the Sertoli cell's shelter, places Leydig testosterone as both product and local fuel, and explains why heat, anabolic steroids and varicoceles all land on the same 74-day conveyor."
+ },
+ "objectives": {
+  "en": [
+   "Trace the hypothalamic-pituitary-gonadal axis in the male, including inhibin B.",
+   "Sequence the 74-day spermatogenic pipeline inside the blood-testis barrier.",
+   "Explain how exogenous testosterone, heat and varicocele each impair spermatogenesis."
+  ]
+ },
+ "params": [
+  {
+   "id": "gnrh-pulse",
+   "label": {
+    "en": "GnRH pulsatility"
+   },
+   "unit": "%",
+   "min": 10,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    70,
+    100
+   ]
+  },
+  {
+   "id": "fsh",
+   "label": {
+    "en": "FSH drive"
+   },
+   "unit": "x",
+   "min": 0.1,
+   "max": 2.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "lh",
+   "label": {
+    "en": "LH drive"
+   },
+   "unit": "x",
+   "min": 0.1,
+   "max": 2.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "temperature",
+   "label": {
+    "en": "Scrotal temperature"
+   },
+   "unit": "°C",
+   "min": 32,
+   "max": 38,
+   "step": 0.2,
+   "default": 34,
+   "normal": [
+    33,
+    35.5
+   ]
+  },
+  {
+   "id": "exogenous-t",
+   "label": {
+    "en": "Exogenous androgen"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 0
+  }
+ ],
+ "steps": [
+  {
+   "id": "axis",
+   "label": {
+    "en": "The pulsed command loop"
+   },
+   "narration": {
+    "en": "GnRH arrives in pulses from the hypothalamus — continuous exposure down-regulates the very receptors it stimulates, a quirk that makes pharmacology of both contraceptive dreams and prostate cancer therapy. LH drives Leydig testosterone; FSH drives Sertoli function. Testosterone feeds back on the hypothalamus and pituitary; inhibin B from the Sertoli cell selectively brakes FSH — a two-channel feedback with one gland."
+   },
+   "duration": 7,
+   "highlight": [
+    "leydig-cells",
+    "sertoli-cells",
+    "anterior-pituitary"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "pipeline",
+   "label": {
+    "en": "The 74-day pipeline"
+   },
+   "narration": {
+    "en": "Spermatogonia at the tubule basement membrane divide by mitosis; at puberty some commit to meiosis, and over about 64 days plus 10 days of epididymal transit they become spermatozoa — genome halved, flagellum built, acrosome capped. The Sertoli cell's tight junctions seal the blood-testis barrier so the post-meiotic genome (with its new antigens) never meets the immune system. The pipeline is why fertility drugs take three months to show their effect."
+   },
+   "duration": 7,
+   "highlight": [
+    "seminiferous-tubules",
+    "sertoli-cells",
+    "epididymis"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "cool",
+   "label": {
+    "en": "Two degrees below"
+   },
+   "narration": {
+    "en": "Spermatogenesis requires 33-34 degrees; the scrotum is a radiator — pampiniform venous plexus countercurrent cooling, cremasteric and dartos reflexes adjusting the height. Cryptorchid testes left undescended after the first year suffer heat damage and carry a several-fold tumour risk; varicoceles (venous reflux) warm the testis a fraction of a degree and are the commonest correctable infertility cause."
+   },
+   "duration": 6,
+   "highlight": [
+    "testes",
+    "testes",
+    "epididymis"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "testosterone-local",
+   "label": {
+    "en": "The local high concentration"
+   },
+   "narration": {
+    "en": "Leydig testosterone diffusing into the tubule reaches concentrations 20-50 times peripheral blood — Sertoli cell androgen-binding protein holds it there. This local flood is what spermatogenesis actually requires, which is why peripheral testosterone levels correlate poorly with fertility: a man with modest serum levels can have a boiling intratubular androgen bath."
+   },
+   "duration": 6,
+   "highlight": [
+    "leydig-cells",
+    "sertoli-cells",
+    "seminiferous-tubules"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "steroids",
+   "label": {
+    "en": "The anabolic paradox"
+   },
+   "narration": {
+    "en": "Exogenous testosterone and its derivatives shut the axis down: no LH, no Leydig signal, intratubular androgen paradoxically falls and the pipeline empties — the bodybuilder's infertility. Spermatogenesis usually recovers months after stopping, but the axis can take a year to fully reset. This same suppression is the mechanism pursued (imperfectly) by hormonal male contraception."
+   },
+   "duration": 6,
+   "highlight": [
+    "leydig-cells",
+    "anterior-pituitary",
+    "seminiferous-tubules"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "pipeline-time",
+   "expr": {
+    "en": "t_{\\text{total}} \\approx 64 + 10 \\approx 74"
+   },
+   "note": {
+    "en": "Every intervention on fertility needs three months before its effect reads in a semen analysis Units: days — spermatogenesis ≈ 64 d plus epididymal transit ≈ 10 d."
+   },
+   "vars": [
+    {
+     "k": "Spermatocytogenesis",
+     "v": {
+      "en": "mitosis + meiosis ~64 d)"
+     }
+    },
+    {
+     "k": "Transit",
+     "v": {
+      "en": "epidymal maturation ~10 d)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "totalDays",
+    "inputs": {},
+    "expr": "64 + 10",
+    "unit": "days",
+    "digits": 0
+   }
+  },
+  {
+   "id": "inhibin-loop",
+   "expr": {
+    "en": "\\text{testosterone} \\Rightarrow \\downarrow LH;\\quad \\text{inhibin B} \\Rightarrow \\downarrow FSH"
+   },
+   "note": {
+    "en": "Two feedback channels; the semen analysis plus FSH reads the Sertoli compartment's health."
+   },
+   "vars": [
+    {
+     "k": "Inhibin B",
+     "v": {
+      "en": "the Sertoli cell's FSH-specific brake)"
+     }
+    },
+    {
+     "k": "Axis suppression",
+     "v": {
+      "en": "exogenous T empties both channels"
+     }
+    }
+   ]
+  },
+  {
+   "id": "btb",
+   "expr": {
+    "en": "\\text{Sertoli tight junctions} = \\text{blood-testis barrier}"
+   },
+   "note": {
+    "en": "Why sperm antigens are invisible to immunity — until vasectomy or trauma breaks the seal."
+   },
+   "vars": [
+    {
+     "k": "Sertoli junctions",
+     "v": {
+      "en": "the physical barrier)"
+     }
+    },
+    {
+     "k": "Autoimmunity",
+     "v": {
+      "en": "post-vasectomy antisperm antibodies)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "count-norms",
+   "expr": {
+    "en": "N \\geq 15;\\quad N_{\\text{total}} \\geq 39;\\quad M \\geq 0.4;\\quad F \\geq 0.04"
+   },
+   "note": {
+    "en": "WHO 5th edition reference limits — the fifth percentile of recent fathers, not a pass/fail line Units: semen reference — ≥ 15 million/mL, ≥ 39 million total, ≥ 40% motile, ≥ 4% normal forms."
+   },
+   "vars": [
+    {
+     "k": "Concentration",
+     "v": {
+      "en": "million per mL)"
+     }
+    },
+    {
+     "k": "Morphology",
+     "v": {
+      "en": "strict criteria)"
+     }
+    },
+    {
+     "k": "Azoospermia",
+     "v": {
+      "en": "zero sperm — obstructive vs secretory workup)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "local-t",
+   "expr": {
+    "en": "T_{\\text{intratubular}} \\approx 20\\text{--}50 \\times T_{\\text{blood}}"
+   },
+   "note": {
+    "en": "Why serum T is a poor fertility marker; why hCG therapy (LH-mimic) preserves the local bath."
+   },
+   "vars": [
+    {
+     "k": "Androgen-binding protein",
+     "v": {
+      "en": "Sertoli-made local reservoir)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "intratubularT",
+    "inputs": {
+     "lh": "@lh"
+    },
+    "expr": "20 * lh",
+    "unit": "x peripheral",
+    "digits": 0,
+    "normal": [
+     20,
+     50
+    ]
+   }
+  },
+  {
+   "id": "temp-window",
+   "expr": {
+    "en": "T_{\\text{optimal}} \\approx 33\\text{--}34"
+   },
+   "note": {
+    "en": "Scrotal cooling mechanisms: pampiniform countercurrent exchange, cremaster, dartos Units: °C — two to four degrees below core temperature."
+   },
+   "vars": [
+    {
+     "k": "Pampiniform plexus",
+     "v": {
+      "en": "arterial cooling network)"
+     }
+    },
+    {
+     "k": "Varicocele",
+     "v": {
+      "en": "reflux warms — the correctable cause)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "steroid-q",
+   "label": {
+    "en": "A bodybuilder on testosterone for a year has a sperm count n"
+   },
+   "values": {
+    "gnrh-pulse": 30,
+    "fsh": 0.2,
+    "lh": 0.2,
+    "temperature": 34,
+    "exogenous-t": 2.5
+   },
+   "question": {
+    "en": "A bodybuilder on testosterone for a year has a sperm count near zero. What happened?"
+   },
+   "options": {
+    "en": [
+     "Exogenous androgen suppressed LH, the Leydig cells went quiet, and the intratubular androgen bath drained",
+     "The tubules fibrosed permanently",
+     "Testosterone directly killed sperm",
+     "The epididymis blocked"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The axis reads ample androgen and shuts gonadotropin output: no LH means no Leydig production, and the 20-50x intratubinal concentration falls below the pipeline's needs. Stop the drug and the count usually recovers over 3-12 months — the axis needs time more than medication."
+   },
+   "structure": "leydig-cells"
+  },
+  {
+   "id": "varicocele-q",
+   "label": {
+    "en": "Why does a left varicocele impair semen quality?"
+   },
+   "values": {
+    "gnrh-pulse": 100,
+    "fsh": 1.1,
+    "lh": 1,
+    "temperature": 35.8,
+    "exogenous-t": 0
+   },
+   "question": {
+    "en": "Why does a left varicocele impair semen quality?"
+   },
+   "options": {
+    "en": [
+     "Venous reflux warms the testis and stasis its metabolites — a heat injury to a 34-degree process",
+     "It blocks the vas deferens",
+     "It lowers testosterone to zero",
+     "It is purely painful"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The left gonadal vein drains into the renal vein at a right angle (valve failure → reflux); the pampiniform countercurrent exchanger warms instead of cools. Even half a degree matters to an enzyme system tuned to 34. Repair helps a subset of subfertile men — especially with abnormal counts and palpable reflux."
+   },
+   "structure": "testes"
+  },
+  {
+   "id": "crypto-q",
+   "label": {
+    "en": "An undescended testis corrected at 18 months. Why did timing"
+   },
+   "values": {
+    "gnrh-pulse": 100,
+    "fsh": 1.2,
+    "lh": 1.1,
+    "temperature": 37,
+    "exogenous-t": 0
+   },
+   "question": {
+    "en": "An undescended testis corrected at 18 months. Why did timing matter?"
+   },
+   "options": {
+    "en": [
+     "Postnatal germ cells need the cooler scrotal environment in the first year for normal development and later fertility",
+     "Cosmesis only",
+     "The testis dies by 6 months",
+     "Testosterone production ends after infancy"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Germ cell maturation (gonocyte transformation) in the first months postnatal is temperature-sensitive; a testis kept warm loses its stem-cell foundation. Orchidopexy by 12-18 months preserves fertility potential and brings the testis where it can be examined for the lifelong tumour surveillance that follows."
+   },
+   "structure": "seminiferous-tubules"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sp-1",
+   "question": {
+    "en": "Which cell type mediates the blood-testis barrier?"
+   },
+   "options": {
+    "en": [
+     "Sertoli cells — their tight junctions compartmentalise the tubule",
+     "Leydig cells",
+     "Spermatogonia",
+     "Peritubular myoid cells"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Sertoli tight junctions divide the tubule into basal (spermatogonia, protected, immune-visible) and adluminal (meiotic and post-meiotic, sealed) compartments. The barrier protects novel antigens and creates the specialised environment meiosis requires."
+   }
+  },
+  {
+   "id": "sp-2",
+   "question": {
+    "en": "Why must GnRH be pulsatile?"
+   },
+   "options": {
+    "en": [
+     "Continuous GnRH down-regulates pituitary receptors — pulse frequency itself is the signal",
+     "It degrades instantly",
+     "The testis cannot sense constant levels",
+     "Pulsing saves energy"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Pulse frequency steers FSH/LH balance (slow favors FSH, fast favors LH) and sustained exposure causes receptor desensitisation — the basis of leuprolide's paradoxical blockade in prostate cancer and of the contraceptive potential of continuous GnRH."
+   }
+  },
+  {
+   "id": "sp-3",
+   "question": {
+    "en": "What does a markedly raised FSH with azoospermia suggest?"
+   },
+   "options": {
+    "en": [
+     "Secretory (non-obstructive) failure — the Sertoli compartment cannot make inhibin B or sperm",
+     "Obstruction with normal production",
+     "Retrograde ejaculation",
+     "Recent vasectomy"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "FSH reads Sertoli health: high FSH means the tubule's feedback has collapsed — the problem is production, not plumbing. Obstructive azoospermia keeps FSH normal; the split decides the clinic (retrieval vs reconstruction)."
+   }
+  },
+  {
+   "id": "sp-4",
+   "question": {
+    "en": "Why does mumps orchitis threaten fertility after puberty specifically?"
+   },
+   "options": {
+    "en": [
+     "Post-pubertal seminiferous epithelium is the virus's target — mature Sertoli and germ cells die",
+     "Children have no testes",
+     "The virus needs testosterone",
+     "It affects only Leydig cells"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Mumps infects the post-pubertal testis directly, destroying seminiferous epithelium (often with testicular atrophy); prepubertal boys are largely spared because the mature epithelium is the substrate. Sterility is rare, subfertility common; the germ cells, not the Leydig compartment, take the loss."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "The male axis runs on pulses: LH→Leyig→local testosterone, FSH→Sertoli→inhibin B — two channels, one loop.",
+   "Spermatogenesis is a 74-day conveyor sealed behind the blood-testis barrier at 34 degrees.",
+   "Heat, exogenous androgens and cryptorchidism all break the same pipeline — at different points."
+  ]
+ }
+}

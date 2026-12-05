@@ -1,0 +1,2340 @@
+{
+  "system": "integumentary",
+  "structures": [
+    {
+      "id": "skin",
+      "name": {
+        "en": "Skin (epidermis + dermis)"
+      },
+      "latin": {
+        "en": "Cutis"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The body's largest organ — about 1.8 square meters and several kilograms. Its epidermal shield over a tough dermal matrix forms the barrier against the outside world."
+      },
+      "function": {
+        "en": "Skin is a self-repairing barrier organ. The epidermis, a stratified squamous epithelium renewed every few weeks, excludes microbes and chemicals while sealing water in; the dermis supplies mechanical strength through collagen and elastin and houses the sensory receptors, vessels and appendages. Skin also dumps heat through its blood flow and sweat, makes vitamin D precursor under ultraviolet light and serves as a first immunological outpost. Its surface doubles as a readable diagnostic map — color, turgor and rash all signal systemic states."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Epidermis in five strata — basale, spinosum, granulosum, lucidum (thick skin only) and corneum — interlocked with the dermis through dermal papillae; the dermis divides into papillary and reticular layers, and the subcutaneous fat of the hypodermis anchors it below. Total area is about 1.8 square meters."
+          },
+          {
+            "k": "Histology",
+            "v": "Keratinocytes migrate outward while differentiating and cross-linking keratin filaments; melanocytes donate pigment-loaded melanosomes to them, Langerhans cells patrol as antigen presenters and Merkel cells transduce touch; the dermis holds collagen bundles, elastin, fibroblasts and sensory corpuscles."
+          },
+          {
+            "k": "Distribution",
+            "v": "Covers the entire external body, with thick, hairless, ridged skin on palms and soles and thin, hairy skin elsewhere; thickness runs from roughly half a millimeter on the eyelids to over four millimeters on the heel pads."
+          },
+          {
+            "k": "Function detail",
+            "v": "Physical, chemical and microbial barrier; heat dissipation through blood-flow shunts and sweat; ultraviolet protection by melanin; vitamin D photosynthesis; touch, pressure, vibration, temperature and pain sensation; fluid conservation; and immune surveillance with drainage to regional lymph nodes."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Skin turgor pinch and capillary refill are bedside estimates of hydration and perfusion — a physical exam built on skin mechanics.",
+          "Burn-depth assessment decides excision versus spontaneous healing and drives fluid-resuscitation formulas — fluid mechanics applied in burn care.",
+          "Transdermal patches and dissolving microneedle arrays exploit stratum-corneum penetration kinetics — the skin is the most engineered drug-delivery interface in medicine."
+        ]
+      },
+      "tags": [
+        "integumentary",
+        "barrier",
+        "thermoregulation",
+        "epidermis",
+        "whole-body"
+      ],
+      "relatedIds": [
+        "sweat-glands",
+        "sebaceous-glands",
+        "hair",
+        "lymphatic-vessels"
+      ],
+      "diagram": "skin-layers",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 5"
+      }
+    },
+    {
+      "id": "hair",
+      "name": {
+        "en": "Hair (follicles + shaft)"
+      },
+      "latin": {
+        "en": "Pilus"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "Keratin filaments grown from follicles sunk in the dermis. Hair insulates, senses light touch and carries identity signals — and its follicle is a stem-cell factory."
+      },
+      "function": {
+        "en": "Each hair is a column of dead, keratinized cells pushed up from a living follicle. The follicle cycles through growth, regression and rest phases, and its bulge-region stem cells regenerate not only the hair but also epidermis after wounding. Arrector pili muscles erect the shafts for insulation and produce goosebumps. Nerve baskets around the follicle turn each hair into a lever-arm touch sensor — the reason you feel a hair bend before anything touches the skin itself."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "The shaft with cuticle, cortex and medulla; the root inside the follicle, fed by a dermal papilla at its base; the matrix where cells divide; the bulge region holding stem cells; the arrector pili smooth muscle; and a sebaceous gland draining into the follicle neck."
+          },
+          {
+            "k": "Histology",
+            "v": "Matrix cells divide about once a day — among the fastest-dividing cells in the body — then keratinize as they move up; melanocytes in the matrix pigment the cortex, and inner and outer root sheaths scaffold the growing shaft."
+          },
+          {
+            "k": "Distribution",
+            "v": "Nearly universal except the palms, soles, distal phalanges and parts of the genitalia; the roughly five million follicles are densest on the scalp, and vellus hair distinguishes fine body hair from the terminal hair of scalp, brow and beard."
+          },
+          {
+            "k": "Function detail",
+            "v": "Thermoregulation through a trapped-air layer and piloerection; touch amplification via follicle nerve endings; ultraviolet shielding of the scalp; dispersal of sebum and sweat across the surface; and a growth cycle of anagen, catagen and telogen phases that sets maximum hair length."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Follicle stem cells migrate to re-epithelialize wounds — why burns that spare follicles heal with skin and those that destroy them require grafts.",
+          "Chemotherapy targets fast-dividing cells, including the follicle matrix — the anagen effluvium that explains hair loss during cancer treatment.",
+          "Segmental hair analysis dates drug and heavy-metal exposure like a timeline assay — forensic toxicology on a keratin substrate."
+        ]
+      },
+      "tags": [
+        "integumentary",
+        "follicle",
+        "stem-cells",
+        "touch",
+        "whole-body"
+      ],
+      "relatedIds": [
+        "skin",
+        "sebaceous-glands",
+        "sweat-glands"
+      ],
+      "diagram": "skin-layers",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 5"
+      }
+    },
+    {
+      "id": "nails",
+      "name": {
+        "en": "Nails"
+      },
+      "latin": {
+        "en": "Ungues"
+      },
+      "region": "hand",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "Hard keratin plates on the fingertips, grown from a matrix under the proximal skin fold. They protect the tips, fine-tune grip and record systemic health in their growth lines."
+      },
+      "function": {
+        "en": "Nails are rigid keratin backings for the fingertips. They heighten the sensitivity of the finger pad by providing counter-pressure, enable precise pinching and manipulation, and shield the richly innervated tip from trauma. The matrix, hidden under the proximal nail fold, produces the plate continuously — a few millimeters per month for fingernails, slower for toes. Because the plate preserves a growth record, nails offer clinicians a retrospective window on nutrition and oxygenation."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "The nail plate over the nail bed, with the lunula as the pale crescent of visible matrix at the base, the eponychium (cuticle), the hyponychium beneath the free edge, lateral nail folds, and the germinal matrix beneath the proximal fold that generates most of the plate."
+          },
+          {
+            "k": "Histology",
+            "v": "Matrix keratinocytes differentiate into hard, flattened onychocytes cross-linked by disulfide bonds — more compact than hair keratin; the nail bed's thin epithelium rides in longitudinal ridges that bind plate to bed, and melanocytes are sparse, so new pigmented streaks warrant scrutiny."
+          },
+          {
+            "k": "Distribution",
+            "v": "Twenty nails in total, on fingers and toes; fingernails advance about 3 mm per month and toenails about 1 mm, so a full fingernail represents roughly half a year of history from matrix to free edge."
+          },
+          {
+            "k": "Function detail",
+            "v": "Fingertip protection, counter-pressure that sharpens tactile discrimination during pinch and object release, scratching as tool and defense, and a diagnostic surface — clubbing, Beau lines, splinter hemorrhages and pitting are read like a growth chart."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Nail clubbing with loss of the normal profile angle signals chronic hypoxia or malignancy — the Schamroth window test is the bedside screening classic.",
+          "Beau lines — transverse growth arrests — date systemic insults such as chemotherapy or severe illness by their distance from the lunula.",
+          "Fingernail-mounted sensors for ultraviolet dosimetry and photoplethysmography turn the plate into a biosensor platform — instrumentation literally on-body."
+        ]
+      },
+      "tags": [
+        "integumentary",
+        "keratin",
+        "protection",
+        "diagnostics",
+        "hand"
+      ],
+      "relatedIds": [
+        "skin",
+        "hair",
+        "sweat-glands"
+      ],
+      "diagram": "skin-layers",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 5"
+      }
+    },
+    {
+      "id": "sweat-glands",
+      "name": {
+        "en": "Sweat glands (eccrine + apocrine)"
+      },
+      "latin": {
+        "en": "Glandulae sudoriferae"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "Coiled skin glands of two types: eccrine glands almost everywhere for cooling, and apocrine glands in armpit and groin producing scent from puberty on. Sweat is the body's coolant."
+      },
+      "function": {
+        "en": "Eccrine sweat glands are the body's evaporative cooling system. Their ducts open directly onto the skin surface, and sympathetic cholinergic stimulation releases hypotonic fluid that carries heat away as it evaporates. Apocrine glands, restricted to axillary and anogenital skin, empty into hair follicles and secrete a protein-rich fluid that skin bacteria convert into characteristic odor — a chemical-signaling role that matures at puberty. Together they excrete water, salts and small metabolites, and their output is now read by wearable sensors."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Eccrine glands: a secretory coil deep in the dermis plus a straight duct opening in the surface ridges; apocrine glands: larger coils emptying into hair follicles and concentrated in axillary, areolar and anogenital skin; a hybrid apoeccrine type also appears in axillary skin."
+          },
+          {
+            "k": "Histology",
+            "v": "The eccrine secretory coil mixes dark mucous cells, clear fluid-transporting cells and myoepithelial squeeze cells; its duct reabsorbs sodium, making acclimatized sweat more dilute; apocrine coils are wider, with granular secretory cells releasing by membrane budding."
+          },
+          {
+            "k": "Distribution",
+            "v": "Two to four million eccrine glands cover the whole body except the lips, nail beds and external ear canal, densest on palms, soles and forehead — including emotional, non-thermal sweating on the palms; apocrine glands activate at puberty in their restricted territories."
+          },
+          {
+            "k": "Secretions",
+            "v": "Eccrine sweat is about 99 percent water with sodium, chloride, urea, lactate and ammonia — a filtrate modified by ductal reabsorption; apocrine secretion adds proteins, lipids and steroid-like signals that skin bacteria metabolize into odor."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cystic-fibrosis diagnosis is built on sweat: elevated chloride in pilocarpine-stimulated sweat collected by iontophoresis is the diagnostic standard.",
+          "Hyperhidrosis treatments — antiperspirants, botulinum toxin, sympathectomy — all target sympathetic cholinergic drive; autonomic anatomy practiced in dermatology.",
+          "Wearable sweat biosensors now measure electrolytes, lactate, glucose and drugs in real time — sweat as a non-invasive analytical window."
+        ]
+      },
+      "tags": [
+        "integumentary",
+        "thermoregulation",
+        "secretion",
+        "biosensor",
+        "whole-body"
+      ],
+      "relatedIds": [
+        "skin",
+        "sebaceous-glands",
+        "hair",
+        "sympathetic-chain"
+      ],
+      "diagram": "skin-layers",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 5"
+      }
+    },
+    {
+      "id": "sebaceous-glands",
+      "name": {
+        "en": "Sebaceous glands"
+      },
+      "latin": {
+        "en": "Glandulae sebaceae"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The oil glands of the skin, usually opening into hair follicles. Their sebum conditions hair and skin and forms part of the surface barrier film."
+      },
+      "function": {
+        "en": "Sebaceous glands produce sebum, a lipid mixture emptied into hair follicles by holocrine secretion — whole cells disintegrate to release their contents. Sebum lubricates hair and skin, limits water loss through the epidermis and contributes an acidic surface film that discourages microbial colonization. Androgens at puberty enlarge the glands and step up production, which is why acne rides the hormonal wave of adolescence. The eyelid's meibomian glands are modified sebaceous glands whose oil film slows tear evaporation."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Saccular glands, usually several per follicle, draining into the follicular neck; free sebaceous glands open directly onto mucocutaneous surfaces such as the lips and eyelid margins; meibomian glands of the tarsal plate are specialized members of the family."
+          },
+          {
+            "k": "Histology",
+            "v": "Holocrine mode: peripheral basal cells divide, accumulate lipid droplets as they move centrally, then burst into the duct — the entire secretory cell line is consumed each cycle; a thin capsule and a short duct complete the unit."
+          },
+          {
+            "k": "Distribution",
+            "v": "Present everywhere except the palms and soles, which lack hair follicles; largest on the face, scalp and scrotum; Fordyce spots in the oral mucosa and Montgomery glands of the areola are visible family members."
+          },
+          {
+            "k": "Secretions",
+            "v": "Sebum: triglycerides, wax esters, squalene, cholesterol and free fatty acids released by bacterial lipases; the secretion is sterile at release but immediately becomes the substrate for the cutaneous microbiome — and for the biochemistry of acne."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Acne is follicular plugging plus sebum, bacteria and inflammation; retinoids normalize keratinization while isotretinoin shrinks the glands themselves.",
+          "Dry-eye disease links to meibomian gland dysfunction, and meibography images the glands in vivo — ocular-surface bioimaging in the clinic.",
+          "Sebum-collection tapes quantify skin-surface lipids for dermatology and cosmetic research — analytics straight off the skin surface."
+        ]
+      },
+      "tags": [
+        "integumentary",
+        "sebum",
+        "holocrine",
+        "skin-barrier",
+        "acne"
+      ],
+      "relatedIds": [
+        "skin",
+        "hair",
+        "sweat-glands"
+      ],
+      "diagram": "skin-layers",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 5"
+      }
+    },
+    {
+      "id": "hypodermis",
+      "name": {
+        "en": "Hypodermis"
+      },
+      "latin": {
+        "en": "Tela subcutanea"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The subcutaneous layer beneath the dermis — fat lobules and fascia that anchor, insulate and cushion the skin."
+      },
+      "function": {
+        "en": "The hypodermis is the body's interface between skin and everything beneath. Its fat lobules — organized into lobules by fibrous septa — store energy, insulate against cold, and shape the body's surface contour; its loose connective tissue lets skin glide over deeper structures while the septa tether it in place so it doesn't slide off. Caliber-predominant vessels and cutaneous nerves traverse this layer, making it the natural plane for surgeons and the intended depth for subcutaneous injections. Though it shares embryology with the dermis, it is formally not skin — a distinction that matters in burn depth classification and in flap surgery, where the hypodermis is the highway of blood supply."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Composition",
+            "v": "Adipocytes in lobules + fibrous septa with vessels and nerves; thickness varies by site and sex."
+          },
+          {
+            "k": "Anatomy note",
+            "v": "Technically below the skin: epidermis + dermis = cutis, the hypodermis is subcutaneous tissue."
+          },
+          {
+            "k": "Clinical landmarks",
+            "v": "Subcutaneous injections (insulin, heparin) land here; it is the dissection plane in mastectomy."
+          },
+          {
+            "k": "Regional variation",
+            "v": "Thick at buttocks and abdomen, paper-thin over the eyelids and dorsum of the hand."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cellulitis involves the dermis and hypodermis; when infection tracks deeper along the fascial planes it becomes necrotizing fasciitis — the surgical emergency that must not be missed.",
+          "Subcutaneous injections rely on the fat layer's slow absorption; too deep (intramuscular) and insulin acts unpredictably faster."
+        ]
+      },
+      "tags": [
+        "subcutaneous",
+        "fat",
+        "insulation"
+      ],
+      "relatedIds": [
+        "skin"
+      ],
+      "diagram": "skin-layers",
+      "partOf": "skin",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 5"
+      }
+    },
+    {
+      "id": "epidermis",
+      "name": {
+        "en": "Epidermis"
+      },
+      "latin": {
+        "en": "Epidermis"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The outermost layer of skin — avascular, stratified squamous epithelium that renews roughly every four weeks and forms the body’s primary barrier."
+      },
+      "function": {
+        "en": "The epidermis is a keratinized stratified squamous epithelium built almost entirely of keratinocytes. Stem cells in the deepest stratum basale divide continuously; their daughters are pushed upward, flattening and filling with keratin until they die and are shed as surface flakes about four weeks after birth. Intercellular lipids released by the maturing cells laminate the layers into a waterproof brick-and-mortar barrier that blocks water loss, microbes and most chemicals. Scattered among the keratinocytes are melanocytes that shield DNA from ultraviolet light, Langerhans cells that present antigen to the immune system, and Merkel cells that relay light touch. Being avascular, the whole layer is fed by diffusion from dermal capillaries — which is why deep burns that destroy that supply cannot heal on their own."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Strata",
+            "v": "Five layers in thick skin (corneum, lucidum, granulosum, spinosum, basale); thin skin lacks the lucidum."
+          },
+          {
+            "k": "Cell population",
+            "v": "About 90% keratinocytes; melanocytes, Langerhans antigen-presenting cells and Merkel touch cells make up the rest."
+          },
+          {
+            "k": "Blood supply",
+            "v": "No vessels — nutrients diffuse in from dermal papillary capillaries; the epidermis dies when that supply is lost."
+          },
+          {
+            "k": "Renewal",
+            "v": "Mitosis in the stratum basale pushes cells up; a keratinocyte reaches the surface and sheds in roughly four weeks."
+          },
+          {
+            "k": "Regional variation",
+            "v": "Thick, hairless epidermis on palms and soles; thin, hairy epidermis everywhere else."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A patient presents with well-demarcated, silvery, scaly plaques on the elbows and scalp. Psoriasis is keratinocyte turnover driven so hard that cells reach the surface in days instead of weeks, piling up before they can shed — the epidermis building itself out of rhythm.",
+          "A scalded hand shows painful redness and brisk capillary refill despite blistering. In a superficial partial-thickness burn the epidermis is destroyed but the dermal blood supply survives, so the barrier regrows without a scar — depth of burn is really a question of what feeds the epidermis.",
+          "A pearly, rolled-edge nodule with dilated surface vessels grows slowly on the nose. Basal cell carcinoma arises from the stratum basale, where the epidermis’s dividing population lives — sunlight-damaged stem cells that never stop renewing."
+        ]
+      },
+      "tags": [
+        "barrier",
+        "keratin",
+        "strata"
+      ],
+      "relatedIds": [
+        "skin",
+        "dermis",
+        "hair",
+        "nails"
+      ],
+      "diagram": "skin-layers",
+      "partOf": "skin",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 5"
+      }
+    },
+    {
+      "id": "dermis",
+      "name": {
+        "en": "Dermis"
+      },
+      "latin": {
+        "en": "Dermis"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The skin’s tough connective-tissue layer — vascular, innervated and packed with follicles and glands, it makes skin a sensing, healing, heat-regulating organ."
+      },
+      "function": {
+        "en": "The dermis is dense irregular connective tissue — mostly type I collagen with elastin — sandwiched between epidermis and hypodermis. Its superficial papillary layer throws finger-like dermal papillae into the epidermis, interlocking the two layers and feeding the avascular epidermis through capillary loops; the deeper reticular layer supplies the strength that lets skin resist tearing. Nearly everything that makes skin interesting lives here: Meissner and Merkel endings for fine touch, Ruffini and Pacinian corpuscles for stretch and vibration, the roots of hair follicles, sebaceous and sweat glands, and the dermal vascular plexuses that open to dump heat or shut down to conserve it. When the barrier is breached, it is dermal fibroblasts that rebuild the wound with granulation tissue — which is also why scars, lacking the original architecture, are forever."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Layers",
+            "v": "Papillary dermis (loose, with pegs into the epidermis) over reticular dermis (dense, collagen-dominated)."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Papillary and reticular plexuses; arteriovenous anastomoses reroute flow for heat conservation or loss."
+          },
+          {
+            "k": "Sensory receptors",
+            "v": "Meissner corpuscles and Merkel endings for fine touch; Ruffini for stretch; Pacinian for deep vibration."
+          },
+          {
+            "k": "Appendages",
+            "v": "Hair follicles, sebaceous glands and the secretory coils of sweat glands all live in — and arise from — the dermis."
+          },
+          {
+            "k": "Strength and lines",
+            "v": "Collagen bundles run in Langer’s lines; incisions parallel to them gape less and scar better."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A bed-bound patient develops a non-blanching redness over the sacrum that ulcerates within days. Pressure collapses the dermal microcirculation, starving skin until it necroses — pressure ulcers are dermal perfusion failures, not simple surface injuries.",
+          "A surgeon planning an excision marks the incision along the patient’s natural skin creases. Cutting across Langer’s lines pulls the collagen wound edges apart under tension, widening scars — the dermis’s grain is a surgical instruction.",
+          "A teenager shows itchy, linear, weepy vesicles along the wrist after wearing a new watch. Allergic contact dermatitis is a type IV reaction played out in the dermis — Langerhans cells carry the hapten to T cells, and the inflamed dermis floods the epidermis with fluid."
+        ]
+      },
+      "tags": [
+        "collagen",
+        "receptors",
+        "thermoregulation"
+      ],
+      "relatedIds": [
+        "skin",
+        "epidermis",
+        "hypodermis",
+        "hair",
+        "sweat-glands"
+      ],
+      "diagram": "skin-layers",
+      "partOf": "skin",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 5"
+      }
+    },
+    {
+      "id": "stratum-basale",
+      "name": {
+        "en": "Stratum basale"
+      },
+      "latin": {
+        "en": "Stratum basale"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The deepest epidermal layer — the single row of dividing cells that regenerates skin."
+      },
+      "function": {
+        "en": "The stratum basale is a single cuboidal layer anchored to the basement membrane by hemidesmosomes, holding the keratinocyte stem cells whose divisions continuously repopulate the epidermis. Every cell above is a descendant; the journey from basale to shed corneocyte takes roughly four weeks. Melanocytes sit here at a roughly 1:4 ratio to keratinocytes, handing melanosomes upward, and Merkel cells here provide light-touch reception."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Stem cells",
+            "v": "Keratinocyte stem cells divide — one stays, one differentiates."
+          },
+          {
+            "k": "Turnover",
+            "v": "Basale to shedding in about 4 weeks."
+          },
+          {
+            "k": "Neighbours",
+            "v": "Melanocytes (1:4 ratio) and Merkel touch cells share the row."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Basal cell carcinoma arises from this layer — hence its name — and its hedgehog-pathway mutation explains both its local invasiveness and its susceptibility to vismodegib.",
+          "The basal layer holds the epidermal stem cells, which is why basal cell carcinoma is the most common skin cancer: a pearly, telangiectatic nodule with rolled edges that ulcerates but almost never metastasizes."
+        ]
+      },
+      "tags": [
+        "epidermis",
+        "histology",
+        "skin"
+      ],
+      "relatedIds": [
+        "stratum-spinosum",
+        "epidermis",
+        "melanocytes"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "stratum-spinosum",
+      "name": {
+        "en": "Stratum spinosum"
+      },
+      "latin": {
+        "en": "Stratum spinosum"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The spiny prickle layer where keratinocytes strengthen their bonds and immune cells patrol."
+      },
+      "function": {
+        "en": "The stratum spinosum is several cells thick, its keratinocytes joined by abundant desmosomes that hold tight during tissue shrinkage, leaving the 'spines' of histology. Cells here begin keratin synthesis and produce lamellar granules; Langerhans dendritic cells stand sentinel among them, sampling antigen and carrying it to lymph nodes. This is the layer of acanthosis in psoriasis and of spongiosis in eczema."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Desmosomes",
+            "v": "Dense intercellular bonds — the prickles of prepared sections."
+          },
+          {
+            "k": "Langerhans cells",
+            "v": "Antigen-sampling dendritic immigrants of the immune system."
+          },
+          {
+            "k": "Pathology",
+            "v": "Acanthosis (psoriasis) and spongiosis (eczema) are named here."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pemphigus vulgaris is autoimmune attack on spinosum desmosomes: superficial blistering that sloughs with finger pressure (Nikolsky sign) — fatal before steroids."
+        ]
+      },
+      "tags": [
+        "epidermis",
+        "histology",
+        "skin"
+      ],
+      "relatedIds": [
+        "stratum-basale",
+        "stratum-granulosum"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "stratum-granulosum",
+      "name": {
+        "en": "Stratum granulosum"
+      },
+      "latin": {
+        "en": "Stratum granulosum"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The granular layer where keratinocytes die into bricks — the barrier is born here."
+      },
+      "function": {
+        "en": "The stratum granulosum is three to five cells thick, its keratinocytes packed with keratohyalin granules that complex keratin filaments into the matrix of the eventual dead cell. Here the lamellar granules extrude their lipid sheets into the intercellular space, welding cells into the bricks-and-mortar barrier. Nuclei and organelles are digested by programmed cell death — the cell becomes a corneocyte."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Keratohyalin",
+            "v": "Granules binding keratin into filaggrin matrix."
+          },
+          {
+            "k": "Lipid extrusion",
+            "v": "Lamellar bodies empty — the mortar around corneocyte bricks."
+          },
+          {
+            "k": "Cell death",
+            "v": "Organelles and nuclei are dissolved — keratinisation completes."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Filaggrin mutations that cripple this layer underlie atopic dermatitis: a leaky barrier lets antigen in, and the itch-scratch cycle remakes the skin."
+        ]
+      },
+      "tags": [
+        "epidermis",
+        "barrier",
+        "histology"
+      ],
+      "relatedIds": [
+        "stratum-spinosum",
+        "stratum-lucidum"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "stratum-lucidum",
+      "name": {
+        "en": "Stratum lucidum"
+      },
+      "latin": {
+        "en": "Stratum lucidum"
+      },
+      "region": "hands-feet",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The clear translucent layer of thick skin — an extra barrier for palms and soles."
+      },
+      "function": {
+        "en": "The stratum lucidum is a thin, clear band of flattened dead keratinocytes, visible only in thick skin (palms, soles, digits) where mechanical stress demands more armor. Its cells have lost nuclei and organelles, their eleidin — a transformed keratin product — giving the translucent appearance and some water resistance. It sits between granulosum and corneum, an exclusive feature of high-friction skin."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Only in thick skin",
+            "v": "Palms, soles and digital pads — the friction zones."
+          },
+          {
+            "k": "Content",
+            "v": "Dead, anucleate flat cells rich in eleidin."
+          },
+          {
+            "k": "Depth",
+            "v": "Thin (2-3 cells) but adds measurable abrasion resistance."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Its absence in thin skin is why the eyelid scars from trauma that palms shrug off: barrier thickness is regional by design."
+        ]
+      },
+      "tags": [
+        "epidermis",
+        "thick-skin",
+        "histology"
+      ],
+      "relatedIds": [
+        "stratum-granulosum",
+        "stratum-corneum"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "stratum-corneum",
+      "name": {
+        "en": "Stratum corneum"
+      },
+      "latin": {
+        "en": "Stratum corneum"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The outermost dead layer — twenty rows of bricks in lipid mortar, the true barrier."
+      },
+      "function": {
+        "en": "The stratum corneum is the finished wall: 15-30 sheets of dead, anucleate corneocytes filled with keratin, embedded in a lamellar lipid matrix (ceramides, cholesterol, fatty acids) secreted from below. It is the principal barrier to water loss, chemical ingress and microbial entry, constantly renewed as corneocytes are shed invisibly (about a million a day). Its thickness varies with friction — calluses are corneum hyperplasia."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Composition",
+            "v": "Dead keratin-filled bricks in ceramide-cholesterol mortar."
+          },
+          {
+            "k": "Shedding",
+            "v": "Desquamation of about 10^6 corneocytes daily — invisible turnover."
+          },
+          {
+            "k": "Regional variation",
+            "v": "15 layers thin at the eyelid to 50+ on the heel."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Psoriasis hurries the journey from basale to corneum eightfold: incompletely mature cells reach the surface in 4 days, piling into silvery scale.",
+          "The stratum corneum is brick-and-mortar - corneocyte bricks in a ceramide, cholesterol, and fatty-acid mortar; its thinness in preemies drives massive insensible water loss, and emollients patch the mortar in eczema."
+        ]
+      },
+      "tags": [
+        "epidermis",
+        "barrier",
+        "skin"
+      ],
+      "relatedIds": [
+        "stratum-lucidum",
+        "epidermis",
+        "hypodermis"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "dermal-papillae",
+      "name": {
+        "en": "Dermal papillae"
+      },
+      "latin": {
+        "en": "Papillae dermis"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The finger-like dermal projections interlocking with epidermal ridges — adhesion and nourishment."
+      },
+      "function": {
+        "en": "Dermal papillae are pegs of papillary dermis that rise into the epidermal undersurface, knitting the layers together so shear cannot separate them. Each carries a capillary loop, feeding the avascular epidermis by diffusion, plus Meissner corpuscles in friction skin and free nerve endings. Their pattern in thick skin — ridges and furrows — is the fingerprint: friction skin's grip and each person's unique mark."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Interlocking",
+            "v": "Papillae into epidermal rete ridges — mechanical coupling."
+          },
+          {
+            "k": "Nutrition",
+            "v": "Capillary loops feed the avascular epidermis."
+          },
+          {
+            "k": "Fingerprinting",
+            "v": "Papillary ridge patterns in friction skin are individual for life."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Blistering above the papillae (as in pemphigoid) is tense and subepidermal; split within (pemphigus) is flaccid — depth of split is the diagnostic geography."
+        ]
+      },
+      "tags": [
+        "dermis",
+        "histology",
+        "skin"
+      ],
+      "relatedIds": [
+        "papillary-dermis",
+        "epidermis"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "papillary-dermis",
+      "name": {
+        "en": "Papillary dermis"
+      },
+      "latin": {
+        "en": "Dermis papillaris"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The loose, richly vascular upper dermis — nutrient supply and immune lookout."
+      },
+      "function": {
+        "en": "The papillary dermis is loose areolar connective tissue directly beneath the basement membrane, its collagen fibres fine and its blood supply lavish. It houses the capillary loops, Meissner corpuscles for light touch, and a standing population of immune cells that police the skin surface. Its looseness makes it the plane where blisters form and where oedema of inflammation (wheals, urticaria) shows first."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Texture",
+            "v": "Loose areolar tissue — fine collagen, abundant capillaries."
+          },
+          {
+            "k": "Meissner bodies",
+            "v": "Light-touch corpuscles crowd the dermal papillae."
+          },
+          {
+            "k": "Urticaria site",
+            "v": "Superficial dermal oedema raises the classic wheal."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Urticaria's wheal-and-flare is papillary dermis in action: histamine-driven leakage into this loose layer raises the skin within minutes."
+        ]
+      },
+      "tags": [
+        "dermis",
+        "histology",
+        "skin"
+      ],
+      "relatedIds": [
+        "dermal-papillae",
+        "reticular-dermis"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "reticular-dermis",
+      "name": {
+        "en": "Reticular dermis"
+      },
+      "latin": {
+        "en": "Dermis reticularis"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The dense deep dermis — the leather layer of collagen and elastin that skin strength depends on."
+      },
+      "function": {
+        "en": "The reticular dermis is dense irregular connective tissue whose thick collagen bundles weave a mat of great tensile strength, laced with elastin for recoil. It hosts the deep adnexa — hair follicles, sebaceous and sweat glands — plus Pacinian corpuscles and free nerve endings. Its collagen architecture defines Langer's lines, and its destruction (deep burns) produces scarring because orderly weave cannot be rebuilt."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Strength",
+            "v": "Dense irregular collagen — tensile and shear-resistant."
+          },
+          {
+            "k": "Langer lines",
+            "v": "Collagen orientation governs surgical incision and scar spread."
+          },
+          {
+            "k": "Deep burns",
+            "v": "Third-degree injury here cannot regenerate; grafting is needed."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Stretch marks (striae) are reticular dermis tears: rapid growth or cortisol excess ruptures collagen bundles, leaving purple-then-silvery scars."
+        ]
+      },
+      "tags": [
+        "dermis",
+        "collagen",
+        "skin"
+      ],
+      "relatedIds": [
+        "papillary-dermis",
+        "hypodermis"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "melanocytes",
+      "name": {
+        "en": "Melanocytes"
+      },
+      "latin": {
+        "en": "Melanocyti"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The pigment cells of the basal layer — melanin factories shielding nuclear DNA."
+      },
+      "function": {
+        "en": "Melanocytes are neural-crest-derived cells of the stratum basale that make melanin in melanosomes and transfer them to surrounding keratinocytes (each melanocyte serves ~36). Eumelanin (brown-black) and pheomelanin (red-yellow) ratio sets skin, hair and eye colour; the melanin umbrella over keratinocyte nuclei absorbs and scatters ultraviolet radiation, converting its energy to heat. Racial variation reflects melanosome size and packaging, not melanocyte number."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Origin",
+            "v": "Neural crest — migrates to the basal epidermis in embryogenesis."
+          },
+          {
+            "k": "Transfer",
+            "v": "Melanosomes handed to ~36 keratinocytes each — supranuclear caps."
+          },
+          {
+            "k": "UV defence",
+            "v": "Absorbs and dissipates UV; tan is melanocyte up-regulation."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Melanoma is melanocyte malignancy with early metastatic potential — ABCDE criteria and the ugly-duckling sign catch it while still curable.",
+          "Melanoma screening is ABCDE: asymmetry, border irregularity, color variation, diameter over 6 mm, and evolution; Breslow thickness (depth in millimeters) then drives staging and sentinel-node decisions.",
+          "Skin color reflects melanosome size and packaging, not melanocyte number - all people carry the same density - and UV radiation drives the transfer of mature melanosomes to keratinocytes, the basis of tanning and photoprotection advice."
+        ]
+      },
+      "tags": [
+        "pigmentation",
+        "epidermis",
+        "uv-protection"
+      ],
+      "relatedIds": [
+        "stratum-basale",
+        "epidermis"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "keratinocytes",
+      "name": {
+        "en": "Keratinocytes"
+      },
+      "latin": {
+        "en": "Keratinocyti"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The workhorse epidermal cells — 90% of the epidermis, dying to become the barrier."
+      },
+      "function": {
+        "en": "Keratinocytes are the epidermis's dominant cells, so named for their keratin intermediate filaments. Born in the basal layer, they differentiate upward through spinosum and granulosum, accumulating keratin and lipids before their programmed death into corneocytes. Beyond barrier-building they are immunologically active — producing antimicrobial peptides, cytokines and vitamin D's first activation step after UV exposure."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Dominance",
+            "v": "About 90% of epidermal cells."
+          },
+          {
+            "k": "Keratinisation",
+            "v": "Upright differentiation ends in programmed cell death."
+          },
+          {
+            "k": "Vitamin D",
+            "v": "UV-driven cholecalciferol synthesis begins in these cells."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Burn depth is judged by keratinocyte survival: deep partial-thickness burns heal from surviving follicular keratinocytes; full-thickness burns have none left.",
+          "Psoriasis is keratinocyte hyperproliferation: epidermal transit collapses from about 28 days to under a week, producing the silvery scale, Auspitz sign, and nail pitting of a Th17/IL-23 axis the modern biologics target."
+        ]
+      },
+      "tags": [
+        "epidermis",
+        "barrier",
+        "vitamin-d"
+      ],
+      "relatedIds": [
+        "stratum-basale",
+        "stratum-corneum"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "langerhans-cells",
+      "name": {
+        "en": "Langerhans cells"
+      },
+      "latin": {
+        "en": "Cellulae Langerhans"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The epidermis's antigen-presenting dendritic cells — the skin's immune sentinels."
+      },
+      "function": {
+        "en": "Langerhans cells are dendritic cells of the stratum spinosum, standouts even in electron micrographs with their Birbeck granules. They capture antigen that breaches the barrier — chemical, microbial, tumour — then migrate via lymphatics to draining nodes, maturing into antigen-presenting cells that prime T cells. They are the reason contact dermatitis exists and the reason transplanted skin provokes rejection."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Stratum spinosum — 2-8% of epidermal cells."
+          },
+          {
+            "k": "Function",
+            "v": "Antigen capture then migration to nodes for T-cell priming."
+          },
+          {
+            "k": "Markers",
+            "v": "Birbeck granules, CD1a — the histologist's signature."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Nickel allergy is Langerhans-cell-mediated type IV hypersensitivity: sensitisation on first contact, then eczematous reaction 24-72 hours after re-exposure."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "epidermis",
+        "antigen-presentation"
+      ],
+      "relatedIds": [
+        "stratum-spinosum",
+        "lymph-nodes"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "eccrine-glands",
+      "name": {
+        "en": "Eccrine sweat glands"
+      },
+      "latin": {
+        "en": "Glandulae sudoriferae eccrinae"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The ubiquitous merocrine glands of thermoregulatory sweat — two to three million of them."
+      },
+      "function": {
+        "en": "Eccrine glands are simple coiled tubular glands almost everywhere in skin, densest on palms, soles and forehead. Their secretory coil is a syringe of primary fluid (plasma-like) which the duct reabsorbs from, delivering dilute, salt-poor sweat for evaporative cooling. They are cholinergically driven by sympathetic fibres — the exception to sympathetic adrenergicity — and respond to both heat (hypothalamic) and emotion (palmoplantar) stimuli."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Number",
+            "v": "Two-to-three million, densest on palms and soles."
+          },
+          {
+            "k": "Ductwork",
+            "v": "Ductal sodium reabsorption makes sweat hypotonic — aldosterone-sensitive."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic cholinergic — thermal and emotional pathways."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cystic fibrosis salt-wasting begins here: the eccrine duct's CFTR fails to reabsorb chloride, giving the salty sweat that names the disease.",
+          "Eccrine sweat carries the cystic fibrosis diagnosis: pilocarpine-stimulated sweat chloride of 60 mmol/L or more on two separate tests is the positive screen that confirms the CFTR mutation panel."
+        ]
+      },
+      "tags": [
+        "sweat",
+        "thermoregulation",
+        "skin"
+      ],
+      "relatedIds": [
+        "skin",
+        "hypodermis",
+        "thermoregulation"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "apocrine-glands",
+      "name": {
+        "en": "Apocrine sweat glands"
+      },
+      "latin": {
+        "en": "Glandulae sudoriferae apocrinae"
+      },
+      "region": "axilla-groin",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The scent glands of axilla and groin — puberty-activated, pheromone-suspected."
+      },
+      "function": {
+        "en": "Apocrine glands open into hair follicles of the axilla, areola and anogenital skin, dormant until androgens switch them on at puberty. Their protein-and-lipid-rich secretion is odourless until skin bacteria metabolise it into the characteristic axillary scent. The name 'apocrine' is a histological misnomer (they secrete merocrinely), but their emotional and hormonal responsiveness is real — stress sweating is theirs."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Distribution",
+            "v": "Axilla, areola, perianal — always follicle-associated."
+          },
+          {
+            "k": "Puberty",
+            "v": "Androgen-dependent awakening of function."
+          },
+          {
+            "k": "Product",
+            "v": "Steroid- and protein-rich fluid metabolised by skin flora to odour"
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Hidradenitis suppurativa is folliculo-apocrine occlusion disease of these zones: painful nodules, sinus tracts and scarring that flares with friction and smoking."
+        ]
+      },
+      "tags": [
+        "sweat",
+        "scent",
+        "skin"
+      ],
+      "relatedIds": [
+        "sweat-glands",
+        "hair"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "arrector-pili",
+      "name": {
+        "en": "Arrector pili muscles"
+      },
+      "latin": {
+        "en": "Musculi arrectores pilorum"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": true,
+      "summary": {
+        "en": "The tiny smooth muscles that goosebump — hair erection and sebum squeeze."
+      },
+      "function": {
+        "en": "Arrector pili are bundles of smooth muscle running obliquely from the mid-dermal hair follicle to the papillary dermis. Adrenergic sympathetic activation contracts them, erecting the hair (piloerection — goosebumps), dimpling the skin where they tether it, and compressing the sebaceous gland to express sebum. In furry mammals the response thickens the insulating layer and signals threat; in humans it survives as a vestige."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Type",
+            "v": "Smooth muscle — sympathetic adrenergic (adrenaline-sensitive)."
+          },
+          {
+            "k": "Triple action",
+            "v": "Hair erects, skin dimples, sebum is expressed."
+          },
+          {
+            "k": "Vestige",
+            "v": "Thermoregulatory in furred animals; emotional in us."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Goosebumps in a febrile, shivering patient are the visible signature of sympathetic thermogenesis — piloerection accompanies the rising phase of fever."
+        ]
+      },
+      "tags": [
+        "hair",
+        "smooth-muscle",
+        "skin"
+      ],
+      "relatedIds": [
+        "hair",
+        "sebaceous-glands"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "hair",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "hair-follicle",
+      "name": {
+        "en": "Hair follicles"
+      },
+      "latin": {
+        "en": "Folliculi pili"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": true,
+      "summary": {
+        "en": "The tubular epidermal down-growths that manufacture hair — and skin's reserve of stem cells."
+      },
+      "function": {
+        "en": "The hair follicle is an invagination of epidermis that wraps a dermal papilla feeding the matrix, the hair's growth factory. Bulb matrix cells divide every 23-72 hours — among the fastest in the body — pushing keratinised product upward in anagen (years), resting in telogen (months), then cycling again. The bulge region stores epidermal stem cells that can repopulate interfollicular epidermis after wounding."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Growth cycle",
+            "v": "Anagen (growth) to catagen to telogen (rest), months to years."
+          },
+          {
+            "k": "Matrix",
+            "v": "One of the fastest-dividing cell populations in the body."
+          },
+          {
+            "k": "Bulge stem cells",
+            "v": "The deep wound-healing reserve of the epidermis."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Chemotherapy targets fast dividers — hence anagen hair loss within weeks; scarring alopecia destroys follicles permanently, non-scarring types do not.",
+          "The hair follicle's sebaceous infundibulum is where Cutibacterium acnes (formerly Propionibacterium) hydrolyzes triglycerides into inflammatory free fatty acids - the target of benzoyl peroxide, retinoids, and isotretinoin."
+        ]
+      },
+      "tags": [
+        "hair",
+        "skin",
+        "stem-cells"
+      ],
+      "relatedIds": [
+        "hair",
+        "arrector-pili",
+        "sebaceous-glands"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "hair",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "meissner-corpuscles",
+      "name": {
+        "en": "Meissner corpuscles"
+      },
+      "latin": {
+        "en": "Corpuscula Meissneri"
+      },
+      "region": "fingertips",
+      "layer": 0,
+      "paired": true,
+      "summary": {
+        "en": "The light-touch receptors of dermal papillae — fingertips, lips, eyelids."
+      },
+      "function": {
+        "en": "Meissner corpuscles are encapsulated mechanoreceptors of the dermal papillae, stacks of flattened Schwann-cell lamellae wrapped around a nerve ending. They are rapidly adapting, firing at stimulus onset and offset — the flutter-and-tickle channel of discriminative touch, tuned to 10-50 Hz. Their density in fingertip papillae is the neurophysiological basis of two-point discrimination and braille reading."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Class",
+            "v": "Rapidly adapting — vibration 10-50 Hz, flutter, initial contact."
+          },
+          {
+            "k": "Location",
+            "v": "Dermal papillae of hairless, high-acuity skin."
+          },
+          {
+            "k": "Density",
+            "v": "Fingertip papillae may hold one corpuscle each."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Loss of Meissner input in diabetic neuropathy explains why patients cannot feel a coin's edge or read braille by touch before pinprick fails."
+        ]
+      },
+      "tags": [
+        "somatosensation",
+        "receptors",
+        "skin"
+      ],
+      "relatedIds": [
+        "dermal-papillae",
+        "pacinian-corpuscles"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pacinian-corpuscles",
+      "name": {
+        "en": "Pacinian corpuscles"
+      },
+      "latin": {
+        "en": "Corpuscula Paciniana"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": true,
+      "summary": {
+        "en": "The deep pressure and vibration receptors — onion-like lamellae in dermis and beyond."
+      },
+      "function": {
+        "en": "Pacinian corpuscles are large, onion-layered mechanoreceptors (up to 2 mm) of the deep dermis, subcutis, mesentery, periosteum and joint capsules. Their lamellae act as a mechanical high-pass filter: sustained pressure is filtered out, transient deformation fires a burst — a rapidly adapting receptor tuned to high-frequency vibration (100-300 Hz). They sense tool use, joint position and deep pressure."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Structure",
+            "v": "Onion-bulb lamellae around a single axon ending — a mechanical filter."
+          },
+          {
+            "k": "Tuning",
+            "v": "High-frequency vibration 100-300 Hz; off-response equally strong."
+          },
+          {
+            "k": "Range",
+            "v": "Dermis, joints, periosteum, mesentery — deep tissue everywhere."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The Rinne and Weber tuning-fork tests exploit Pacinian conduction through bone — 256 Hz forks test both hearing and vibratory sense.",
+          "Pacinian corpuscles report deep pressure and vibration; the 128-Hz tuning fork on the hallux plus the 10-g monofilament is the bedside screen that predicts which diabetic foot will ulcerate."
+        ]
+      },
+      "tags": [
+        "somatosensation",
+        "receptors",
+        "vibration"
+      ],
+      "relatedIds": [
+        "meissner-corpuscles",
+        "reticular-dermis"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 5 — The Integumentary System"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "nail-matrix",
+      "name": {
+        "en": "Nail matrix"
+      },
+      "latin": {
+        "en": "Matrix unguis"
+      },
+      "region": "hand",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The nail's growth factory — a band of germinative keratinocytes hidden under the proximal nail fold, its visible front edge the lunula; damage here means permanent nail deformity."
+      },
+      "function": {
+        "en": "The nail matrix is where the entire nail plate is born. Its keratinocytes divide and harden into onychocytes — flattened cells packed with hard keratin cross-linked by disulfide bonds — and are pushed forward over the nail bed, adding thickness and length. The matrix's distal portion shows through the plate as the lunula, the pale crescent at the nail's base. Fingernail matrix output runs about 3 mm per month — a complete fingernail in roughly six months — and toenails about a third of that, the timeline clinicians use to date growth arrests and injuries."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Under the proximal nail fold and nail root, extending several millimeters beneath the skin; its distal edge is the visible lunula."
+          },
+          {
+            "k": "Histology",
+            "v": "Basal keratinocytes with brisk mitoses differentiating into onychocytes — hard-keratin cells cemented by disulfide bonds, more compact than hair keratin."
+          },
+          {
+            "k": "Growth rate",
+            "v": "Fingernails about 3 mm per month, toenails about 1 mm — a fingernail fully regrows in about 6 months, a toenail in 12-18."
+          },
+          {
+            "k": "Melanocytes",
+            "v": "Sparse matrix melanocytes donate pigment to the plate — the origin of benign longitudinal melanonychia and of subungual melanoma."
+          },
+          {
+            "k": "Dependence",
+            "v": "The plate is entirely matrix product — the bed beneath adds almost nothing — so matrix injury writes itself permanently into the nail."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Beau lines — transverse ridges — mark temporary matrix shutdowns from chemotherapy, high fever or severe illness, and their distance from the lunula dates the insult.",
+          "A new single-band melanonychia in an adult requires matrix evaluation — biopsy of the matrix, not the plate, diagnoses subungual melanoma.",
+          "Matrix excision or injury — crush, surgery, lichen planus — leaves permanent dystrophy: splitting, ridging or pterygium, because the factory itself is scarred."
+        ]
+      },
+      "tags": [
+        "nail",
+        "keratin",
+        "growth-zone",
+        "integumentary"
+      ],
+      "relatedIds": [
+        "nails",
+        "nail-bed",
+        "nail-root",
+        "keratinocytes"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "nails",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "nail-bed",
+      "name": {
+        "en": "Nail bed"
+      },
+      "latin": {
+        "en": "Lectulus unguis"
+      },
+      "region": "hand",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The pink vascular skin beneath the nail plate — longitudinal capillary ridges that anchor the plate, tint the nail, and serve as a window on oxygenation and small-vessel disease."
+      },
+      "function": {
+        "en": "The nail bed is the thin, richly vascular epithelium stretching from the lunula to the hyponychium, tightly fused to the underside of the nail plate. Its capillaries run in fine longitudinal ridges parallel to growth — the basis of the nail's pink color and of the splinter-shaped hemorrhages that track in the same direction. The bed's surface ridges interlock with matching ridges on the plate's undersurface, welding the two together; that bond is why the nail moves forward as one piece and why separating it — onycholysis — is pathological. Clinically the bed is a translucent window: cyanosis, anemia and carbon monoxide poisoning all tint it."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Extent",
+            "v": "From the lunula at the matrix's edge to the hyponychium beneath the free edge — about two-thirds of the plate's length."
+          },
+          {
+            "k": "Histology",
+            "v": "Thin stratified squamous epithelium without a granular layer, over longitudinal dermal ridges carrying capillary loops; no hair follicles or glands."
+          },
+          {
+            "k": "Attachment",
+            "v": "Epithelial ridges interdigitate with the plate's underside — a weld, not glue, which is why the plate stays put until forcibly lifted."
+          },
+          {
+            "k": "Color physiology",
+            "v": "Bed capillaries show through the translucent plate: oxygenated blood reads pink, desaturated blood blue, carbon monoxide poisoning cherry-red."
+          },
+          {
+            "k": "Capillaroscopy",
+            "v": "The proximal bed's capillary loops are visible with a dermatoscope — enlarged loops and dropout mark scleroderma-spectrum disease."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Splinter hemorrhages — tiny linear streaks under the nail — are mostly traumatic, but new ones in several nails suggest endocarditis or vasculitis.",
+          "Clubbing reshapes the bed-to-fold angle past 180 degrees with a spongy, drumstick nail — a sign of lung cancer, chronic hypoxia or inflammatory bowel disease.",
+          "Nailfold capillaroscopy is the rheumatologist's microscope: giant capillaries and dropout distinguish scleroderma-spectrum disease from simple Raynaud's."
+        ]
+      },
+      "tags": [
+        "nail",
+        "capillaries",
+        "integumentary",
+        "diagnostics"
+      ],
+      "relatedIds": [
+        "nails",
+        "nail-matrix",
+        "nail-root",
+        "dermis"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "nails",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "nail-root",
+      "name": {
+        "en": "Nail root"
+      },
+      "latin": {
+        "en": "Radix unguis"
+      },
+      "region": "hand",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The buried proximal end of the nail — the plate's first-formed portion, hidden beneath the proximal nail fold and emerging from the matrix to anchor the nail's base."
+      },
+      "function": {
+        "en": "The nail root is the plate's hidden proximal segment: freshly made, still-soft keratin emerging from the matrix, lying in the nail groove under the proximal nail fold with the eponychium (cuticle) sealing the gap. It is the anchor from which the rest of the plate is pushed forward — the stationary seed of a structure whose visible life is all motion. Because the root is the plate's youngest and thinnest part, it is also the most vulnerable: trauma or disease at this level deforms the nail from its first millimeter onward."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Position",
+            "v": "The proximal 10-20 percent of the nail unit, embedded in the nail groove beneath the proximal nail fold, dorsal to the matrix."
+          },
+          {
+            "k": "Seal",
+            "v": "The eponychium or cuticle — stratum corneum from the proximal fold — glues fold to plate and bars bacteria and water from the root's territory."
+          },
+          {
+            "k": "Manufacture",
+            "v": "The root is the matrix's freshest product; it hardens and flattens fully only after emerging into view."
+          },
+          {
+            "k": "Anchoring",
+            "v": "Its bond with the underlying bed and the proximal fold keeps the plate from lifting at the base during daily trauma."
+          },
+          {
+            "k": "Exam relevance",
+            "v": "Disease that begins at the root — psoriasis, proximal subungual onychomycosis, subungual tumors — shows itself as proximal nail change."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Proximal subungual onychomycosis — fungus invading under the root at the fold — is the pattern associated with immunosuppression and HIV.",
+          "A subungual hematoma extending under the root with a lacerated bed warrants nail removal and repair to preserve future growth.",
+          "Paronychia — infection of the fold beside the root — swells the proximal nail margin painfully; chronic cases rag the cuticle and reshape the root."
+        ]
+      },
+      "tags": [
+        "nail",
+        "integumentary",
+        "keratin",
+        "anatomy"
+      ],
+      "relatedIds": [
+        "nails",
+        "nail-matrix",
+        "nail-bed"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "nails",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "hair-shaft",
+      "name": {
+        "en": "Hair shaft"
+      },
+      "latin": {
+        "en": "Scapus pili"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The dead keratin filament above the skin — three-layered hard keratin with no cells, nerves or vessels; what we see, style, test forensically and mourn when it thins."
+      },
+      "function": {
+        "en": "The hair shaft is the finished product of the follicle: fully keratinized, dead cells pushed out above the skin surface. Its architecture is three concentric layers — a central medulla (absent in fine hair), a thick cortex of hard alpha-keratin macrofibrils that gives strength and holds pigment, and an outer cuticle of overlapping scales that shield the cortex like roof tiles. Because the shaft is metabolically dead it cannot repair itself — split ends stay split. Scalp hair grows about a centimeter per month and can persist for years, so the shaft keeps a longitudinal chemical diary of diet, drugs and toxins."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Layers",
+            "v": "Medulla (a sparse core, absent in fine hairs), cortex (the bulk — keratin fibers plus melanin), cuticle (overlapping protective scales)."
+          },
+          {
+            "k": "Biochemistry",
+            "v": "Hard alpha-keratin with heavy disulfide cross-linking — the chemistry behind permanent waving and straightening, which break and re-form those bonds."
+          },
+          {
+            "k": "Pigment",
+            "v": "Melanin deposited in the cortex by follicular melanocytes: eumelanin makes brown-black, pheomelanin red-yellow, and their loss makes gray."
+          },
+          {
+            "k": "Dead tissue",
+            "v": "No nuclei, no vessels, no nerves — cutting hair hurts nobody, and a damaged shaft cannot heal or refill."
+          },
+          {
+            "k": "Growth math",
+            "v": "Roughly 1 cm per month on the scalp; anagen lasts years there but only months on eyebrows and lashes, which is why they stay short."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Hair is a chemical timeline: segmental analysis of the shaft reads months of drug exposure, poisoning and nutritional history — a forensic-toxicology staple.",
+          "Bubble hair — microscopic air bubbles from overheated styling — and brush-breakage are shaft diseases of grooming habits, not follicle disease.",
+          "Alopecia workup starts with the pull test: broken shafts point to shaft damage, while intact club-shaped bulbs point to follicle cycling disorders."
+        ]
+      },
+      "tags": [
+        "hair",
+        "keratin",
+        "integumentary",
+        "forensics"
+      ],
+      "relatedIds": [
+        "hair",
+        "hair-bulb",
+        "hair-follicle",
+        "hair-root-plexus"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "hair",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "hair-bulb",
+      "name": {
+        "en": "Hair bulb"
+      },
+      "latin": {
+        "en": "Bulbus pili"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The living, matrix-filled swelling at the follicle's base — its cells divide every 23-72 hours, making hair one of the fastest-dividing tissues in the body."
+      },
+      "function": {
+        "en": "The hair bulb is the follicle's factory floor: an egg-shaped expansion at the follicle's deep end, housing the hair matrix wrapped over the dermal papilla. Matrix cells divide every 23-72 hours — among the fastest cycling in the body — differentiating upward into the shaft's layers and the inner root sheath. Follicular melanocytes sit among them, injecting pigment into the new cortex; when they fail, hair goes gray. The dermal papilla beneath is the inductive conductor: it signals the matrix to keep producing and holds the follicle's identity, which is why papilla cells anchor hair-cloning research."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Architecture",
+            "v": "Matrix cells cup the dermal papilla; above them the keratogenous zone hardens new cells into shaft and inner root sheath."
+          },
+          {
+            "k": "Cell cycle",
+            "v": "Matrix turnover of 23-72 hours — chemotherapy, which targets fast dividers, therefore sheds anagen hair within weeks."
+          },
+          {
+            "k": "Pigment",
+            "v": "Melanocyte stem cells live just below the bulb in the follicular bulge; their descendants migrate in to pigment each new anagen hair."
+          },
+          {
+            "k": "Papilla",
+            "v": "A knot of specialized fibroblasts that instructs the matrix — transplant papilla cells and they can induce new follicle growth."
+          },
+          {
+            "k": "Pluck test",
+            "v": "A pulled anagen bulb is pigmented and sheathed; a telogen club is white, bare and club-shaped — the microscope's read on hair-loss type."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Anagen effluvium — chemotherapy's rapid hair loss — is the bulb's fast-dividing matrix succumbing; cooling the scalp spares bulbs by slowing their metabolism.",
+          "Alopecia areata attacks anagen bulbs: exclamation-mark hairs break at the narrowed bulb zone as the immune assault shuts the matrix down.",
+          "Hair-cloning research multiplies dermal papilla cells for re-implantation — growing new bulbs for follicles that scarring alopecia destroyed."
+        ]
+      },
+      "tags": [
+        "hair",
+        "matrix",
+        "stem-cells",
+        "integumentary"
+      ],
+      "relatedIds": [
+        "hair-follicle",
+        "hair-shaft",
+        "hair",
+        "melanocytes"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "hair",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "merkel-cells",
+      "name": {
+        "en": "Merkel cells"
+      },
+      "latin": {
+        "en": "Cellulae Merkel"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "Light-touch receptors of the basal epidermis — epithelial cells in synapse-like contact with sensory afferents, forming slowly adapting disks that read texture and fine form at the fingertips."
+      },
+      "function": {
+        "en": "Merkel cells are oval epidermal cells sitting in the stratum basale, in intimate contact with a sensory nerve ending — together the Merkel cell-neurite complex, a slowly adapting type I mechanoreceptor. They transduce sustained indentation: mechanical deflection opens their Piezo2 channels, and dense-core granules release neuropeptides that keep the paired A-beta afferent firing as long as pressure lasts, encoding edges, textures and fine spatial detail. They cluster in high-acuity skin — fingertips, lips and oral mucosa — partnering with rapidly adapting Meissner corpuscles to answer both 'what shape is this' and 'is it moving'."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Stratum basale of thick, hairless skin — fingertip ridges, lips and oral mucosa — clustered into touch spots over dermal papillae."
+          },
+          {
+            "k": "Physiology",
+            "v": "Slowly adapting type I receptor: fires steadily under sustained pressure, with small receptive fields for fine spatial discrimination."
+          },
+          {
+            "k": "Transduction",
+            "v": "Deflection opens Piezo2 channels; dense-core granules release neuropeptides onto the afferent — a synapse-like epithelial receptor."
+          },
+          {
+            "k": "Partnership",
+            "v": "Merkel answers 'what shape is pressed' while Meissner answers 'is it moving' — together they underpin braille reading and feeling a coin's edge."
+          },
+          {
+            "k": "Origin",
+            "v": "Long argued neural crest versus ectoderm; lineage tracing shows they arise from epidermal progenitors during development."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Merkel cell carcinoma — rare, aggressive, linked to Merkel cell polyomavirus — presents as a rapidly growing painless nodule on sun-exposed skin of the elderly.",
+          "Tactile acuity declines with age as Merkel complexes thin — one reason fine discrimination fades in elderly fingertips.",
+          "Piezo2 channel mutations strip Merkel-mediated touch in humans — genetic confirmation of the transduction line."
+        ]
+      },
+      "tags": [
+        "somatosensation",
+        "receptors",
+        "skin",
+        "touch"
+      ],
+      "relatedIds": [
+        "stratum-basale",
+        "meissner-corpuscles",
+        "epidermis",
+        "free-nerve-endings"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.1",
+        "topic": "Layers of the Skin"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "free-nerve-endings",
+      "name": {
+        "en": "Free nerve endings"
+      },
+      "latin": {
+        "en": "Terminationes nervorum liberae"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The skin's bare-dendrite alarm network — unencapsulated A-delta and C fiber endings that sense pain, itch and temperature nearly everywhere, cornea included."
+      },
+      "function": {
+        "en": "Free nerve endings are the simplest and most widespread cutaneous receptors: fine, unspecialized branches of sensory axons weaving between epidermal and dermal cells with no capsule or corpuscle around them. Different populations are tuned to different duties — polymodal nociceptors responding to intense mechanical, thermal and chemical stimuli, warm and cool thermoreceptors, and pruriceptors for itch. Transduction runs through a growing list of channels: TRPV1 for painful heat and capsaicin, TRPM8 for cold and menthol, ASICs for acid. Because they are slow fibers — A-delta for fast sharp pain, C for the slow burning ache — their message is urgent rather than precise."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Structure",
+            "v": "Bare terminal branches of A-delta and C fibers in epidermis, dermis, cornea, periosteum and viscera — no connective-tissue capsule."
+          },
+          {
+            "k": "Modalities",
+            "v": "Pain, itch, temperature and crude touch — the body's warning senses rather than its fine-detail senses."
+          },
+          {
+            "k": "Molecular sensors",
+            "v": "TRPV1 (painful heat, capsaicin), TRPM8 (cooling, menthol) and ASIC channels (acid) — the receptors that make chili burn and mint cool."
+          },
+          {
+            "k": "Two pain clocks",
+            "v": "A-delta fibers deliver fast sharp pain within a tenth of a second; C fibers add the slower, dull, aching second wave."
+          },
+          {
+            "k": "Density",
+            "v": "Highest in cornea and fingertips, present almost everywhere — tissue with no other receptor still hurts."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Capsaicin creams deplete substance P from C-fiber endings and desensitize them — neuropathic pain relief by burning the alarm into silence.",
+          "Small-fiber neuropathy of diabetes or amyloid burns free endings first: burning feet with normal reflexes and normal nerve-conduction studies.",
+          "Sunburn hyperalgesia is sensitized nociceptor endings — inflammatory mediators lower their thresholds until touch itself triggers pain."
+        ]
+      },
+      "tags": [
+        "somatosensation",
+        "nociception",
+        "pain",
+        "temperature"
+      ],
+      "relatedIds": [
+        "merkel-cells",
+        "epidermis",
+        "dermis",
+        "dorsal-root"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "14.1",
+        "topic": "Sensory Perception"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "hair-root-plexus",
+      "name": {
+        "en": "Hair root plexus"
+      },
+      "latin": {
+        "en": "Plexus radicis pili"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The nerve basket around each follicle — a palisade of A-beta endings that fires when the hair bends, giving hairy skin its distant-early-warning sense of touch."
+      },
+      "function": {
+        "en": "The hair root plexus is a lattice of sensory nerve endings wrapped around the follicle just below its sebaceous gland. It is a rapidly adapting mechanoreceptor tuned to hair movement: bend a hair and the plexus fires a burst at the start and stop of deflection, then falls silent. In furry animals it is the sensory system for air currents and light contact — whiskers are its masterpiece — and in humans it gives hairy skin a low-threshold early alarm: you feel the mosquito land on your arm hair before it ever reaches skin. With Merkel disks in hairless skin, it extends fine tactile surveillance across nearly the whole body surface."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Structure",
+            "v": "Circular and palisade arrays of A-beta endings hugging the follicle's outer root sheath below the sebaceous gland — a basket, not a capsule."
+          },
+          {
+            "k": "Physiology",
+            "v": "Rapidly adapting mechanoreceptor — fires on hair deflection at onset and offset, silent while the hair stays bent."
+          },
+          {
+            "k": "Afferent class",
+            "v": "Large myelinated A-beta fibers into the dorsal columns: fast conduction, so the 'something touched a hair' report outruns pain."
+          },
+          {
+            "k": "Comparative",
+            "v": "In mammals, sinus hair follicles (whiskers) carry the densest plexuses — blood-filled sinuses amplify the slightest deflection."
+          },
+          {
+            "k": "Distribution",
+            "v": "Every hairy follicle gets one; only palms, soles and lips — the hairless skin — must rely on Meissner and Merkel receptors instead."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The plexus is why you feel something brush your arm hair before skin contact — the skin's tripwire, and the reason hairy areas detect the lightest touch.",
+          "In length-dependent neuropathy, hair-plexus sensitivity fades along the longest nerves, contributing to unnoticed trauma in numb limbs.",
+          "Artificial hair sensors that copy this rapidly adapting response are a working model for prosthetic and robotic touch skin."
+        ]
+      },
+      "tags": [
+        "somatosensation",
+        "receptors",
+        "hair",
+        "touch"
+      ],
+      "relatedIds": [
+        "hair-follicle",
+        "hair",
+        "meissner-corpuscles",
+        "free-nerve-endings"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "14.1",
+        "topic": "Sensory Perception"
+      },
+      "partOf": "hair",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "eponychium",
+      "name": {
+        "en": "Eponychium (cuticle)"
+      },
+      "latin": {
+        "en": "Eponychium"
+      },
+      "region": "hand",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The thin seal where the proximal nail fold rides onto the nail — a living gasket that locks the sterile matrix compartment away from the dirty world."
+      },
+      "function": {
+        "en": "The eponychium is the keratinized edge of the proximal nail fold where its stratum corneum projects a few millimetres onto the nail body — the cuticle of salon vocabulary. Beneath that dead sheet, the living fold hugs the nail plate tightly, and the seal they form closes the gap between plate and skin over the nail matrix, the germinative zone that must stay clean to build a smooth nail. Every handshake, dishpan and doorknob tests this gasket: break it and bacteria, yeast and debris slip into the soft tissue beside the matrix, where infection can warp nail growth for good. Manicurists who trim or dissolve the cuticle for looks are removing a functional barrier — which is why paronychia, the infection of the nail fold, is an occupational disease of the over-manicured."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "At the proximal border of every nail, continuous with the lateral nail folds at each side; it visibly caps the base of the nail body."
+          },
+          {
+            "k": "Structure",
+            "v": "The stratum corneum of the proximal nail fold extended onto the nail plate; the living fold beneath carries capillaries and a small dermal core."
+          },
+          {
+            "k": "Histology",
+            "v": "Thin orthokeratinized squames continuous with the adjacent epidermal cornified layer; there is no granular transition where it fuses with the nail plate."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Tiny branches of the digital arteries supply the fold; the visible cuticle itself is avascular dead keratin."
+          },
+          {
+            "k": "Innervation",
+            "v": "The proximal nail fold is richly innervated by digital nerve endings — hence the sharp pain when the seal is torn or infected."
+          },
+          {
+            "k": "Function",
+            "v": "A physical seal against water, microbes and debris at the matrix's doorway; its watertight keratin strip is continuously shed and renewed."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The cuticle is not part of the nail plate — it is skin, the horn of the nail fold; and pushing it back does not make nails grow faster, it only exposes the seal."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Wound Healing — Inflammation to Scar (what happens when the seal breaks); Thermoregulation: Holding the 37° Line (skin barrier functions)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Acute paronychia — a Staphylococcus abscess where the cuticle was picked or trimmed — throbs at the nail base and often needs incision and drainage.",
+          "Chronic paronychia, usually Candida in dishwashers and nail-biting children, swells the fold and slowly ridges the nail as the matrix is irritated.",
+          "Hangnails are small tears of the eponychium; trimming them close invites infection, so moisturizing is the treatment and picking is the cause."
+        ]
+      },
+      "tags": [
+        "nail",
+        "cuticle",
+        "barrier",
+        "integumentary"
+      ],
+      "relatedIds": [
+        "nails",
+        "nail-matrix",
+        "nail-root",
+        "hyponychium",
+        "nail-bed"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "nails",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "hyponychium",
+      "name": {
+        "en": "Hyponychium"
+      },
+      "latin": {
+        "en": "Hyponychium"
+      },
+      "region": "hand",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The thickened stratum corneum beneath the nail's free edge — the distal underseal that fences the nail bed off from dirt, fungi and microbes."
+      },
+      "function": {
+        "en": "The hyponychium is the mass of keratinized epithelium anchoring the underside of the nail's free edge to the fingertip skin beyond the nail bed. It is the thickest stratum corneum in the region, and it performs the distal sealing job the eponychium does proximally: it closes the subungual space to water, dirt and pathogens, forming a flexible gasket that flexes with the fingertip while the nail rides stiffly above. Below it run dense sensory endings and a rich capillary bed, and the seal as a whole is remarkably antimicrobial — yet when the nail plate lifts or the seal is breached, fungi and bacteria colonize the warm gap beneath, which is exactly how onychomycosis and bacterial superinfection of onycholysis begin. It is the last piece of skin the nail leaves behind when it grows past the fingertip."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Beneath the free edge of every nail, just distal to the nail bed's termination, blending with the fingertip's epidermis."
+          },
+          {
+            "k": "Structure",
+            "v": "A thick wedge of stratum corneum between the nail plate above and the dermis below, sealed along an onychodermal band where plate meets skin."
+          },
+          {
+            "k": "Histology",
+            "v": "Compact orthokeratin over a stratum germinativum continuous with the nail bed's epithelium; it is the region's thickest cornified layer."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Digital arterial arcades; the rich flow explains the brisk, painful bleed when a crush splits the seal."
+          },
+          {
+            "k": "Innervation",
+            "v": "Dense endings of the digital nerves — together with the nail bed it makes the fingertip one of the body's most sensitive surfaces."
+          },
+          {
+            "k": "Function",
+            "v": "Distal barrier and anchor — it resists shear when the fingertip drags across surfaces and blocks pathogens from the subungual space."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The hyponychium is not the nail bed — the bed is vascular tissue under the attached plate; the hyponychium is dead keratin only beneath the free edge."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Wound Healing — Inflammation to Scar (subungual hematomas and regrowth); Thermoregulation: Holding the 37° Line (the skin's barrier teamwork)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Onycholysis lifts the plate off the bed and tears the hyponychial seal — fungi and bacteria then colonize the moist gap; keeping the nail trimmed short is part of cure.",
+          "A subungual hematoma — blood pounding under the plate after a crush — is drained through the nail by trephination, relieving pain instantly.",
+          "Runners' toes bleed beneath the plate when the hyponychium is sheared by the shoe; the black nail eventually sheds and regrows from the matrix."
+        ]
+      },
+      "tags": [
+        "nail",
+        "barrier",
+        "stratum-corneum",
+        "integumentary"
+      ],
+      "relatedIds": [
+        "nails",
+        "nail-bed",
+        "eponychium",
+        "stratum-corneum"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "nails",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "dermal-root-sheath",
+      "name": {
+        "en": "Dermal root sheath (glassy membrane)"
+      },
+      "latin": {
+        "en": "Vagina fibrosa radicis pili"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The follicle's connective-tissue sleeve — the glassy membrane that anchors each hair, feeds it, and receives both its muscle and its nerve endings."
+      },
+      "function": {
+        "en": "The dermal root sheath is the connective-tissue coat wrapping every hair follicle: an outer layer of collagen continuous with the dermis, and an inner glassy membrane — thick, clear and homogeneous — separating connective tissue from the follicle's epithelium. It is the follicle's docking hardware. Blood vessels travel in it to reach the dermal papilla that feeds the growing matrix; the arrector pili muscle anchors into it rather than into the epithelial layers, tugging the whole follicle when cold or fear makes hair stand; and the hair root plexus of nerve endings wraps around it, making each hair a mechanical antenna. Its cells also hold regenerative power — dermal sheath cells can repopulate damaged dermis and instruct new follicle growth, one reason follicular wounds often heal with hair intact."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Surrounds the length of every hair follicle from the sebaceous duct level down to the bulb, blending with dermal collagen outside."
+          },
+          {
+            "k": "Structure",
+            "v": "An outer fibrous sheath of longitudinal collagen plus the inner glassy membrane — a thick basement membrane shared with the follicle epithelium."
+          },
+          {
+            "k": "Histology",
+            "v": "Fibroblast-derived connective tissue with small vessels; the glassy membrane is PAS-positive, like all basement membranes, and strikingly clear in section."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Dermal papillary capillaries that loop into the bulb through the sheath feed the metabolically greedy matrix."
+          },
+          {
+            "k": "Innervation",
+            "v": "The hair root plexus wraps the sheath's outer layer; the arrector pili inserts into it, so follicle nerve endings fire when the muscle pulls."
+          },
+          {
+            "k": "Related structures",
+            "v": "Inside it lie the epithelial inner and outer root sheaths that mold the hair itself — the dermal sheath is the outermost of the follicle's three wrapping layers."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The 'root sheath' is plural worlds: the inner and outer root sheaths are epithelial, but the dermal root sheath is connective tissue — hair, epithelial sheaths and dermal sheath nest like a hand in two gloves."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Wound Healing — Inflammation to Scar (dermal sheath cells in repair); Thermoregulation: Holding the 37° Line (piloerection and insulation)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Scarring alopecias such as lichen planopilaris destroy the dermal sheath and papilla around the follicle — once that scaffold is gone, hair cannot regrow.",
+          "Dermal sheath cells can contribute to new dermis in deep wounds, which is why follicle-rich skin grafts heal with better texture than follicle-poor ones.",
+          "Traction and tight braiding shear follicles at their dermal sheath attachment; chronic pulling produces irreversible hairline recession."
+        ]
+      },
+      "tags": [
+        "hair",
+        "follicle",
+        "dermis",
+        "integumentary"
+      ],
+      "relatedIds": [
+        "hair-follicle",
+        "hair-bulb",
+        "arrector-pili",
+        "hair-root-plexus",
+        "dermal-papillae"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "hair",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "sweat-pore",
+      "name": {
+        "en": "Sweat pores"
+      },
+      "latin": {
+        "en": "Porus sudoriferus"
+      },
+      "region": "whole-body",
+      "layer": 0,
+      "paired": false,
+      "summary": {
+        "en": "The microscopic mouths of the eccrine ducts on every ridge and crease of skin — two to four million tiny fountains that vent hypotonic sweat for evaporative cooling."
+      },
+      "function": {
+        "en": "Sweat pores are the surface openings of the eccrine sweat ducts — a hundred or more per square centimetre on much of the skin, and densest on the palms, soles and forehead. Each is the terminus of a coiled gland buried in the dermis and a straight duct that reabsorbs salt on the way up, so what emerges is hypotonic — mostly water with some sodium chloride, antibodies, waste and the antimicrobial peptide dermicidin. In heat or exercise, acclimatized bodies can push more than a litre of sweat per hour through these openings, and the evaporation of that water is the body's most powerful cooling channel. The pores dot the friction ridges in rows so regular that forensic poroscopy once matched criminals by them — and their blockage, not excess sweat, is what produces the itchy rash of miliaria."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Across the whole skin surface except the eardrums, nail beds and margins of the lips; richest on palmar and plantar friction ridges, which they indent in rows."
+          },
+          {
+            "k": "Structure",
+            "v": "Terminal openings of eccrine ducts roughly 60-80 μm across at the ridge crests; two to four million of them serve the average body."
+          },
+          {
+            "k": "Histology",
+            "v": "The duct's double layer of cuboidal cells continues to the surface; ductal cells reabsorb sodium under aldosterone's influence, making sweat hypotonic to plasma."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Dermal capillary nets around each coiled gland feed the water and salt the pores deliver."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic cholinergic fibers drive eccrine secretion — an unusual sympathetic arrangement that explains the sweating of some poisons and drugs."
+          },
+          {
+            "k": "Function",
+            "v": "Evaporative heat loss plus surface defense: dermicidin and IgA in sweat deter microbes while the water flow cools."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Sweat is not 'toxins leaving the body' — it is plasma filtrate with salt and a little waste; the detox legend outruns the physiology."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Sweating — Evaporative Cooling Done Right (the cooling engine); Thermoregulation: Holding the 37° Line (setpoint defense)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In cystic fibrosis the duct cannot reabsorb chloride, so sweat collected at the pores by pilocarpine iontophoresis carries the diagnosis — chloride above 60 mmol/L in children.",
+          "Miliaria — the heat rash of blocked pores — backs sweat into the epidermis and ruptures the duct, raising itchy vesicles in folds and under occlusive clothing.",
+          "Aluminum-based antiperspirants precipitate gel plugs inside the duct just below the pore, physically damming the flow — a therapy aimed squarely at this structure."
+        ]
+      },
+      "tags": [
+        "sweat",
+        "eccrine",
+        "thermoregulation",
+        "integumentary"
+      ],
+      "relatedIds": [
+        "eccrine-glands",
+        "sweat-glands",
+        "epidermis",
+        "dermis"
+      ],
+      "diagram": "skin-layers",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "5.2",
+        "topic": "Accessory Structures of the Skin"
+      },
+      "partOf": "skin",
+      "reviewStatus": "generated"
+    }
+  ]
+}

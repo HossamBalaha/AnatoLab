@@ -1,0 +1,2541 @@
+{
+  "system": "endocrine",
+  "structures": [
+    {
+      "id": "pituitary",
+      "name": {
+        "en": "Pituitary gland"
+      },
+      "latin": {
+        "en": "Hypophysis"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The pea-sized conductor of the endocrine orchestra, hanging from the hypothalamus in a bony cradle. Its anterior lobe makes six hormones; its posterior lobe stores two brain-made ones."
+      },
+      "function": {
+        "en": "The pituitary translates neural commands into hormonal ones. The anterior lobe manufactures growth hormone, prolactin, ACTH, TSH, FSH and LH under hypothalamic releasing and inhibiting signals delivered by a portal blood system. The posterior lobe is not a factory but a depot: axons from hypothalamic neurons release vasopressin and oxytocin here on demand. Sitting just below the optic chiasm in the sella turcica, it is a small gland whose tumors announce themselves through vision, growth or the target glands it drives."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Anterior lobe (adenohypophysis) built from cords of secretory cells, and posterior lobe (neurohypophysis) of axon terminals; the infundibulum links both to the hypothalamus, and the whole gland rests in the sella turcica beneath the diaphragma sellae."
+          },
+          {
+            "k": "Histology",
+            "v": "Anterior lobe epithelial cords in rich sinusoidal capillaries, with acidophils (somatotrophs, lactotrophs) and basophils (corticotrophs, thyrotrophs, gonadotrophs); the posterior lobe is pale neuroglia and unmyelinated axons."
+          },
+          {
+            "k": "Blood supply",
+            "v": "A hypophyseal portal system — superior hypophyseal arteries form a primary capillary plexus in the stalk that carries hypothalamic releasing hormones down to a second plexus in the anterior lobe — while inferior hypophyseal arteries feed the posterior lobe directly."
+          },
+          {
+            "k": "Relations",
+            "v": "The optic chiasm above and in front makes bitemporal field loss the classic tumor sign; the sphenoid sinus below is the endoscopic transsphenoidal surgical route, and the cavernous sinuses flanking the sella carry cranial nerves III-VI."
+          },
+          {
+            "k": "Hormones",
+            "v": "Anterior: growth hormone, prolactin, ACTH, TSH, FSH and LH. Posterior: vasopressin and oxytocin, synthesized in the supraoptic and paraventricular nuclei of the hypothalamus and transported down axons for storage and release."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A pituitary adenoma pressing the optic chiasm causes bitemporal hemianopia — the visual-field pattern that localizes a lesion to the sella.",
+          "Prolactinomas cause galactorrhea and amenorrhea, and dopamine agonists shrink them pharmacologically — hormone feedback turned into treatment.",
+          "The hypothalamic-pituitary axes are the textbook biology of sensor-set-point-actuator control loops; closed-loop insulin systems borrow the same engineering logic."
+        ]
+      },
+      "tags": [
+        "endocrine",
+        "hormones",
+        "master-gland",
+        "feedback-axis",
+        "head-neck"
+      ],
+      "relatedIds": [
+        "hypothalamus",
+        "thyroid",
+        "adrenal-glands",
+        "eye"
+      ],
+      "diagram": "endocrine-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "pineal-gland",
+      "name": {
+        "en": "Pineal gland"
+      },
+      "latin": {
+        "en": "Glandula pinealis"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "A tiny pinecone-shaped gland in the midline roof of the third ventricle. It converts the day-night light signal into melatonin, the hormone of biological night."
+      },
+      "function": {
+        "en": "The pineal gland is the body's calendar clock. Retinal light information reaches it through a multisynaptic route, and darkness triggers its conversion of serotonin into melatonin, which then reports night length to the whole body. This entrains circadian and seasonal rhythms — sleep timing, temperature cycles and, in seasonal animals, reproduction. Its secretion profile is the reference signal for sleep research and shift-work medicine."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "A single midline organ of about 5-8 mm attached by a stalk to the posterior roof of the third ventricle, sitting between the two thalami and above the superior colliculi; pinealocytes form lobules, and calcified concretions accumulate with age."
+          },
+          {
+            "k": "Histology",
+            "v": "Lobules of pinealocytes in a dense capillary network with scattered glial cells; the calcified acervuli ('brain sand') are radio-opaque, making the gland a useful midline marker on CT scans."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Posterior choroidal arteries from the posterior cerebral circulation, with venous drainage to the internal cerebral veins and the great cerebral vein — a small organ with high flow per gram."
+          },
+          {
+            "k": "Relations",
+            "v": "Posterior to the third ventricle and habenular commissure, below the splenium of the corpus callosum and above the superior colliculi; upward-gaze palsy localizes lesions to this neighborhood."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pineal region tumors compress the midbrain tectum; paralysis of upward gaze with light-near pupillary dissociation (Parinaud syndrome) is the localizing pair.",
+          "Salivary or urinary melatonin profiles are the gold-standard circadian phase markers in sleep-laboratory research.",
+          "Shift-work lighting engineering — blue-light dosing and melatonin timing — is applied chronobiology built on this gland's physiology."
+        ]
+      },
+      "tags": [
+        "endocrine",
+        "melatonin",
+        "circadian",
+        "diencephalon",
+        "head-neck"
+      ],
+      "relatedIds": [
+        "thalamus",
+        "hypothalamus",
+        "cerebrum"
+      ],
+      "diagram": "endocrine-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "thyroid",
+      "name": {
+        "en": "Thyroid gland"
+      },
+      "latin": {
+        "en": "Glandula thyroidea"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "A butterfly-shaped gland wrapped around the trachea below the larynx, its two lobes joined by an isthmus. It sets the metabolic rate with thyroid hormone."
+      },
+      "function": {
+        "en": "The thyroid is the body's metabolic throttle. Its follicular cells trap iodine and assemble T4 and T3, which tune the basal metabolic rate of nearly every tissue — heart speed, gut motility, heat production and brain development all shift with them. Parafollicular C cells add calcitonin for calcium handling. The gland's unique dependence on dietary iodine makes its disease both common and, historically, easy to prevent."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Right and left lobes applied to the trachea, joined by a central isthmus at about the second and third tracheal rings; a pyramidal lobe rises from the isthmus in roughly a third of people — a remnant of the thyroglossal tract."
+          },
+          {
+            "k": "Histology",
+            "v": "Spherical follicles lined by cuboidal thyrocytes surrounding colloid, the stored thyroglobulin; parafollicular C cells sit between follicles and secrete calcitonin. When TSH arrives, follicle cells endocytose colloid to release hormone — visible activity under the microscope."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Superior thyroid artery from the external carotid and inferior thyroid artery from the subclavian, with an anastomotic arcade — one of the most richly perfused organs per gram — drained by three pairs of thyroid veins."
+          },
+          {
+            "k": "Relations",
+            "v": "Trachea and larynx medially, with the recurrent laryngeal nerves running in the tracheoesophageal groove close to the lobes; esophagus behind, carotid sheath laterally, and the parathyroids classically on the posterior capsule."
+          },
+          {
+            "k": "Hormones",
+            "v": "Thyroxine (T4), the long-lived reservoir form, and triiodothyronine (T3), the active form converted peripherally, plus calcitonin from C cells; synthesis requires iodide trapping, organification and coupling — steps that autoimmune and congenital disease can break."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Hoarseness after thyroid surgery means recurrent laryngeal nerve injury; identifying the nerve before ligating vessels is the operation's safety ritual.",
+          "Hyperthyroidism with eye signs points to Graves disease; hypothyroidism with a firm gland to Hashimoto — the antibody pair every exam recycles.",
+          "Radioactive iodine therapy exploits the gland's iodine trap for selective ablation — receptor-mediated targeting decades before the phrase became fashionable."
+        ]
+      },
+      "tags": [
+        "endocrine",
+        "thyroid-hormone",
+        "metabolism",
+        "iodine",
+        "head-neck"
+      ],
+      "relatedIds": [
+        "parathyroid-glands",
+        "pituitary",
+        "vagus-nerve",
+        "sympathetic-chain"
+      ],
+      "diagram": "endocrine-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "parathyroid-glands",
+      "name": {
+        "en": "Parathyroid glands"
+      },
+      "latin": {
+        "en": "Glandulae parathyroideae"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Usually four rice-grain glands on the thyroid's back surface. Their parathyroid hormone is the minute-to-minute regulator of blood calcium."
+      },
+      "function": {
+        "en": "The parathyroids guard the narrow calcium corridor that nerves, muscle and clotting depend on. When blood calcium dips, chief cells release PTH, which frees calcium from bone, tells kidney tubules to reclaim it and — through activated vitamin D — raises intestinal absorption. The feedback loop is tight and fast, acting within minutes to hours. Their tiny size and variable position make them the classic gland lost at surgery, so identifying and preserving them is a named objective of every thyroid operation."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Usually two superior and two inferior glands on the posterior thyroid capsule; the superior pair keeps a constant position, while the inferior pair migrates with the thymus in the embryo and can land anywhere from the jaw angle to the mediastinum."
+          },
+          {
+            "k": "Histology",
+            "v": "Chief cells secreting PTH dominate, with oxyphil cells increasing after puberty and adipocytes accumulating with age; a thin capsule distinguishes a normal parathyroid from thyroid nodules or lymph nodes on frozen section."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Branches of the inferior thyroid artery primarily — the reason thyroid surgeons preserve that vessel's trunk; the end-artery pattern makes devascularization the main cause of postoperative hypoparathyroidism."
+          },
+          {
+            "k": "Relations",
+            "v": "On the posterior thyroid capsule, outside the true thyroid capsule but within the pretracheal fascia, with the recurrent laryngeal nerve close by; ectopic sites include the thymus, carotid sheath and retroesophageal plane."
+          },
+          {
+            "k": "Hormones",
+            "v": "Parathyroid hormone raises serum calcium through bone resorption, renal reabsorption and indirect intestinal absorption via 1,25-dihydroxy vitamin D, while wasting phosphate at the kidney; high calcium shuts secretion off through the calcium-sensing receptor."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Perioral tingling and muscle cramps after thyroidectomy mean hypocalcemia from parathyroid injury — check Chvostek and Trousseau signs at the bedside.",
+          "Primary hyperparathyroidism — stones, bones, groans and psychiatric overtones — is usually a single adenoma, localized by sestamibi scan and intraoperative PTH kinetics.",
+          "The calcium-sensing receptor is the target of calcimimetic drugs — a receptor-engineering story straight out of feedback physiology."
+        ]
+      },
+      "tags": [
+        "endocrine",
+        "calcium",
+        "pth",
+        "feedback",
+        "head-neck"
+      ],
+      "relatedIds": [
+        "thyroid",
+        "pituitary",
+        "small-intestine"
+      ],
+      "diagram": "endocrine-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "inferior-thyroid-arteries",
+      "name": {
+        "en": "Inferior thyroid arteries"
+      },
+      "latin": {
+        "en": "Arteriae thyroideae inferiores"
+      },
+      "region": "neck",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The artery pair feeding the thyroid's lower poles. Each rises from the thyrocervical trunk of the subclavian and curves up behind the carotid sheath."
+      },
+      "function": {
+        "en": "The inferior thyroid artery arises from the thyrocervical trunk of the subclavian artery in the root of the neck, ascends behind the carotid sheath, then curves medially to reach the posterior surface of the thyroid's lower pole. Its branches anastomose freely with the superior thyroid artery and supply the parathyroid glands en route. The recurrent laryngeal nerve crosses its branches in the groove between trachea and oesophagus — the single most litigated anatomical relationship in thyroid surgery."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Origin",
+            "v": "The thyrocervical trunk of the subclavian."
+          },
+          {
+            "k": "Course",
+            "v": "Up behind the carotid sheath, then medially to the gland."
+          },
+          {
+            "k": "Supplies",
+            "v": "The lower thyroid pole plus the parathyroids."
+          },
+          {
+            "k": "Nerve crossing",
+            "v": "The recurrent laryngeal nerve weaves through its branches."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Ligation of the inferior thyroid artery risks parathyroid devascularisation — post-operative hypocalcaemia."
+        ]
+      },
+      "tags": [
+        "artery",
+        "thyroid",
+        "neck",
+        "parathyroid"
+      ],
+      "relatedIds": [
+        "thyroid",
+        "parathyroid-glands",
+        "subclavian-artery",
+        "superior-thyroid-arteries"
+      ],
+      "diagram": "vascular-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "superior-thyroid-arteries",
+      "name": {
+        "en": "Superior thyroid arteries"
+      },
+      "latin": {
+        "en": "Arteriae thyroideae superiores"
+      },
+      "region": "neck",
+      "layer": 3,
+      "paired": true,
+      "summary": {
+        "en": "The artery pair feeding the thyroid's upper poles. Each springs from the external carotid above the bifurcation and descends onto the gland."
+      },
+      "function": {
+        "en": "The superior thyroid artery arises from the external carotid artery just below the greater horn of the hyoid bone and descends onto the lateral thyroid lobe alongside the external laryngeal nerve. It supplies the upper pole of the thyroid, gives a superior laryngeal branch that pierces the thyrohyoid membrane, and anastomoses with its opposite twin and with the inferior thyroid artery of the same side. It is the surgeon's first vessel when mobilising the upper pole in a thyroidectomy."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Origin",
+            "v": "The external carotid, above the carotid bifurcation."
+          },
+          {
+            "k": "Course",
+            "v": "Down the lateral lobe with the external laryngeal nerve."
+          },
+          {
+            "k": "Branches",
+            "v": "A superior laryngeal branch plus upper-pole glandular rami."
+          },
+          {
+            "k": "Anastomosis",
+            "v": "Twinned across the midline; joins the inferior thyroid pair."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The external laryngeal nerve running with the artery is at risk during upper-pole ligation — a voice-breaking injury."
+        ]
+      },
+      "tags": [
+        "artery",
+        "thyroid",
+        "neck"
+      ],
+      "relatedIds": [
+        "thyroid",
+        "common-carotid-artery",
+        "inferior-thyroid-arteries"
+      ],
+      "diagram": "vascular-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "adrenal-glands",
+      "name": {
+        "en": "Adrenal (suprarenal) glands"
+      },
+      "latin": {
+        "en": "Glandulae suprarenales"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "Two glands capping the kidneys, each a cortex-plus-medulla duo. The cortex makes steroid hormones; the medulla is a modified sympathetic ganglion releasing adrenaline."
+      },
+      "function": {
+        "en": "Each adrenal gland is two endocrine organs in one wrapper. The cortex synthesizes aldosterone, cortisol and androgens from cholesterol, governing salt balance, the stress response and secondary sex characteristics. The medulla is embryologically neural tissue: its chromaffin cells are modified postganglionic sympathetic neurons that pour adrenaline and noradrenaline into the blood during the fight-or-flight surge. Cortex and medulla even receive their blood in different ways, underlining their separate identities."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Cortex with three zones — glomerulosa for aldosterone, fasciculata for cortisol, reticularis for androgens, remembered as 'salt, sugar, sex' — plus a catecholamine-making medulla; the right gland is pyramidal, the left semilunar, both inside the renal fascia."
+          },
+          {
+            "k": "Histology",
+            "v": "Zona glomerulosa's arched cell clusters, fasciculata's lipid-rich columns and reticularis's compact cords form the steroid factory; medullary chromaffin cells stain brown with chromium salts — the histochemistry that named them — and store catecholamines in granules like neurons do."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Three arterial sources — superior from the inferior phrenic, middle directly from the aorta, inferior from the renal artery — feeding a subcapsular plexus; the medulla is perfused by cortical venous blood, so cortisol arriving downstream primes catecholamine synthesis."
+          },
+          {
+            "k": "Relations",
+            "v": "The right gland sits between the inferior vena cava and the liver's bare area; the left lies behind the stomach and pancreatic tail near the spleen; both ride the kidney's upper pole inside the renal fascia."
+          },
+          {
+            "k": "Hormones",
+            "v": "Aldosterone for salt and water conservation, cortisol for stress, glucose and immune modulation on a daily rhythm, DHEA-androgens from the cortex, and adrenaline with noradrenaline from the medulla — roughly 80 to 20 in humans."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Addison disease presents with fatigue, low blood pressure and hyperpigmentation from excess ACTH precursor; adrenal crisis is the endocrine emergency not to miss.",
+          "Pheochromocytoma of the medulla causes paroxysmal headache, sweating and palpitations with hypertension; plasma or urine metanephrines screen for it before any imaging.",
+          "Chronic steroid therapy suppresses the hypothalamic-pituitary-adrenal axis; modeling cortisol feedback guides taper algorithms — pharmacokinetics meeting endocrine control."
+        ]
+      },
+      "tags": [
+        "endocrine",
+        "steroids",
+        "stress-response",
+        "catecholamines",
+        "abdomen"
+      ],
+      "relatedIds": [
+        "pituitary",
+        "sympathetic-chain",
+        "hypothalamus"
+      ],
+      "diagram": "endocrine-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "pancreatic-islets",
+      "name": {
+        "en": "Pancreatic islets (of Langerhans)"
+      },
+      "latin": {
+        "en": "Insulae pancreaticae"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "About a million microscopic endocrine islands scattered through the pancreas. Their beta, alpha and delta cells release insulin, glucagon and somatostatin to hold blood glucose steady."
+      },
+      "function": {
+        "en": "The islets of Langerhans are the body's glucose-control microprocessors. Beta cells sense rising glucose, oxidize it and release insulin in a biphasic pulse that drives uptake into muscle and fat, while alpha cells release glucagon when glucose falls, mobilizing liver glycogen. Delta cells pace the conversation with somatostatin. Each islet is a self-regulating unit with its own capillary basket draining directly to the liver, its principal target."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Beta cells (about 60 percent, insulin) form the core, with alpha cells (about 30 percent, glucagon), delta cells (about 10 percent, somatostatin) and PP cells as the mantle; the million islets together weigh only 1-2 g."
+          },
+          {
+            "k": "Histology",
+            "v": "Compact cords of endocrine cells wrapped in a fine basement membrane and a fenestrated capillary network denser than the surrounding exocrine tissue; beta-cell granules with crystalline cores store insulin, and autonomic fibers modulate secretion during meals and stress."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Islet capillaries are up to ten times denser than the exocrine pancreas's, draining through islet-acinar portal vessels that bathe acini in hormone before efferent blood runs to the portal vein — the liver sees insulin first."
+          },
+          {
+            "k": "Relations",
+            "v": "Distributed through the whole gland but densest in the tail, embedded within exocrine lobules; type 1 diabetes destroys them selectively by autoimmunity while the digestive tissue survives — the tissue-specific pattern that defines the disease."
+          },
+          {
+            "k": "Hormones",
+            "v": "Insulin from beta cells as the glucose-storage signal, glucagon from alpha cells as the mobilization signal, somatostatin from delta cells as the paracrine brake, plus pancreatic polypeptide; amylin co-secretes with insulin to slow gastric emptying and blunt glucagon."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Type 1 diabetes is islet autoimmunity; type 2 combines insulin resistance with eventual beta-cell failure — the distinction drives every treatment pathway.",
+          "Continuous glucose monitors paired with insulin pumps form closed-loop 'artificial pancreas' systems — arguably the most advanced closed-loop medical device in routine care.",
+          "Islet transplantation and stem-cell-derived beta cells aim to replace the endocrine unit itself, with encapsulation biomaterials shielding grafts from immune attack."
+        ]
+      },
+      "tags": [
+        "endocrine",
+        "glucose",
+        "insulin",
+        "islets",
+        "abdomen"
+      ],
+      "relatedIds": [
+        "pancreas",
+        "pituitary",
+        "adrenal-glands",
+        "small-intestine"
+      ],
+      "diagram": "endocrine-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "adipose-tissue",
+      "name": {
+        "en": "Adipose Tissue"
+      },
+      "latin": {
+        "en": "Textus adiposus"
+      },
+      "region": "whole-body",
+      "layer": 1,
+      "paired": false,
+      "summary": {
+        "en": "The body’s fat tissue — an energy store, insulator and cushion that doubles as its largest endocrine organ, secreting leptin and adiponectin to report energy reserves."
+      },
+      "function": {
+        "en": "Adipose tissue is loose connective tissue dominated by adipocytes — cells that hold a single fat droplet in white adipose, the body’s main energy bank, or many small droplets and packed mitochondria in brown adipose, a furnace that burns fat for heat in the newborn. Beyond storage, adipose is a full endocrine organ: leptin reports the size of the fat stores to the hypothalamus and holds the brake on appetite, while adiponectin improves insulin sensitivity — signals that fail in obesity even though leptin is abundant. Subcutaneous fat under the skin insulates and cushions; visceral fat inside the abdomen is metabolically livelier and more strongly linked to insulin resistance. The tissue also cushions organs, shapes the body, and converts androgens to estrogens after menopause."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Hormones",
+            "v": "Leptin (satiety, reports fat mass to the hypothalamus), adiponectin (insulin-sensitising) and resistin."
+          },
+          {
+            "k": "Types",
+            "v": "White adipose stores energy; brown adipose oxidizes fat for heat — abundant in infants, residual in adults."
+          },
+          {
+            "k": "Distribution",
+            "v": "Subcutaneous depot under the skin; metabolically riskier visceral depot around abdominal organs."
+          },
+          {
+            "k": "Insulation and cushion",
+            "v": "Subcutaneous fat cuts heat loss and mechanically protects; retro-orbital fat pads the eye."
+          },
+          {
+            "k": "Metabolic role",
+            "v": "Triglyceride uptake after meals, free-fatty-acid release in fasting; the classic insulin-antagonistic organ."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A patient with a body mass index of 38 reports constant hunger despite high leptin levels. Obesity drives leptin production ever higher, but hypothalamic receptors become resistant to the signal — a fat store that keeps shouting while the brain stops listening.",
+          "A person on long-term high-dose corticosteroids develops a rounded face and fat across the shoulders. Excess cortisol redistributes adipose to characteristic depots — Cushing syndrome reshapes the body’s fat map without adding many kilograms.",
+          "An infant of a cold delivery room fails to maintain body temperature. Brown adipose tissue performs non-shivering thermogenesis through uncoupling protein 1 — newborns depend on their brown fat furnace because they cannot shiver effectively."
+        ]
+      },
+      "tags": [
+        "leptin",
+        "endocrine",
+        "energy"
+      ],
+      "relatedIds": [
+        "hypodermis",
+        "skin",
+        "hypothalamus",
+        "pancreatic-islets"
+      ],
+      "diagram": "skin-layers",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 17"
+      }
+    },
+    {
+      "id": "anterior-pituitary",
+      "name": {
+        "en": "Anterior pituitary"
+      },
+      "latin": {
+        "en": "Hypophysis anterior"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The glandular front lobe of the hypophysis — six hormone-secreting cell types under hypothalamic command."
+      },
+      "function": {
+        "en": "The anterior pituitary (adenohypophysis) is true glandular tissue derived from oral ectoderm (Rathke's pouch), making up about three-quarters of the gland. Five cell types secrete seven hormones: growth hormone (somatotrophs), prolactin (lactotrophs), thyroid-stimulating hormone (thyrotrophs), adrenocorticotropic hormone (corticotrophs), and follicle-stimulating hormone plus luteinising hormone (gonadotrophs). All are controlled by hypothalamic releasing and inhibiting factors delivered through the hypophyseal portal system — a private blood link that concentrates the signals."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Origin",
+            "v": "Rathke's pouch ectoderm — unlike the neural posterior lobe."
+          },
+          {
+            "k": "Six secretions",
+            "v": "GH, prolactin, TSH, ACTH, FSH, LH — each from its own cell type."
+          },
+          {
+            "k": "Control",
+            "v": "Hypophyseal portal system: releasing hormones at high local concentration."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A prolactinoma is the commonest functioning pituitary adenoma: galactorrhoea, amenorrhoea and infertility from prolactin excess — dopamine agonists shrink it.",
+          "Prolactin is under tonic dopaminergic inhibition, so any sellar mass compressing the stalk raises it; adenomas that hypersecrete it cause galactorrhea and amenorrhea, and dopamine agonists like cabergoline shrink them.",
+          "Sheehan syndrome is postpartum pituitary infarction after hemorrhage: failure to lactate is the first sign, followed by sequential loss of the gonadotropin, thyroid, and adrenal axes - panhypopituitarism."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "hormones",
+        "feedback"
+      ],
+      "relatedIds": [
+        "pituitary",
+        "posterior-pituitary",
+        "hypothalamus"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "posterior-pituitary",
+      "name": {
+        "en": "Posterior pituitary"
+      },
+      "latin": {
+        "en": "Hypophysis posterior"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The neural back lobe that stores and releases hypothalamic oxytocin and vasopressin."
+      },
+      "function": {
+        "en": "The posterior pituitary (neurohypophysis) is down-growth of hypothalamic tissue, not a gland: the axon terminals of supraoptic and paraventricular magnocellular neurons end here, storing oxytocin and antidiuretic hormone in Herring bodies until action potentials release them into capillaries. The hypothalamo-hypophyseal tract carries them; severing it (stalk section) causes diabetes insipidus. There is no synthesising cell in the lobe itself."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Neural origin",
+            "v": "Axon terminals of hypothalamic magnocellular neurons."
+          },
+          {
+            "k": "Hormones",
+            "v": "Oxytocin and ADH — made in the hypothalamus, released here."
+          },
+          {
+            "k": "Stalk section",
+            "v": "Transection causes transient diabetes insipidus as axons regenerate poorly."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Central diabetes insipidus after neurosurgery reflects posterior-pituitary or stalk injury: dilute polyuria with driven thirst, answering to desmopressin.",
+          "ADH and oxytocin are made in hypothalamic nuclei and released from posterior pituitary terminals; after transsphenoidal surgery, central diabetes insipidus responds to desmopressin while nephrogenic DI does not - the water-deprivation test separates them."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "hormones",
+        "adh"
+      ],
+      "relatedIds": [
+        "pituitary",
+        "anterior-pituitary",
+        "hypothalamus"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "thyroid-follicles",
+      "name": {
+        "en": "Thyroid follicles"
+      },
+      "latin": {
+        "en": "Folliculi thyroidei"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The colloid-filled epithelial spheres that synthesise and store thyroid hormone."
+      },
+      "function": {
+        "en": "Thyroid follicles are the functional spheres of the gland: a single layer of thyrocytes ringing a colloid core of thyroglobulin, the peptide on whose tyrosines iodine is attached. Uniquely among endocrine glands, the thyroid stores months of hormone product extracellularly in colloid. TSH drives the whole cycle — iodide trapping, thyroglobulin synthesis, pinocytotic reuptake of colloid and lysosomal cleavage to release T4 and T3."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Colloid",
+            "v": "Extracellular thyroglobulin store — months of hormone in reserve."
+          },
+          {
+            "k": "Iodination",
+            "v": "Thyroperoxidase couples iodine to tyrosine residues on thyroglobulin."
+          },
+          {
+            "k": "Unique design",
+            "v": "The only gland that warehouses product outside cells."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Hashimoto's thyroiditis obliterates follicles: early colloid release may transiently cause thyrotoxicosis before hypothyroidism sets in as follicular tissue is destroyed."
+        ]
+      },
+      "tags": [
+        "thyroid",
+        "hormones",
+        "histology"
+      ],
+      "relatedIds": [
+        "thyroid",
+        "parafollicular-cells"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "thyroid",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "parafollicular-cells",
+      "name": {
+        "en": "Parafollicular (C) cells"
+      },
+      "latin": {
+        "en": "Cellulae parafolliculares"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The calcitonin-secreting cells scattered between thyroid follicles, watching serum calcium."
+      },
+      "function": {
+        "en": "Parafollicular cells (C cells) sit in the walls of thyroid follicles, derived from the ultimobranchial body rather than the gut. Their calcium-sensing receptor monitors plasma calcium; a rise above the set point triggers calcitonin release, which inhibits osteoclasts and lowers calcium — a low-power mirror of parathyroid hormone. In humans calcitonin is physiologically modest (thyroidectomy barely changes calcium balance) but pharmacologically useful in Paget's disease."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Origin",
+            "v": "Neural-crest-derived ultimobranchial body — migrates into the thyroid."
+          },
+          {
+            "k": "Signal",
+            "v": "Calcium-sensing receptor — high calcium triggers calcitonin."
+          },
+          {
+            "k": "Effect",
+            "v": "Osteoclast inhibition; minor in adult human calcium balance."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Medullary thyroid carcinoma is C-cell neoplasia: calcitonin is its tumour marker, and RET germline mutations define the familial forms (MEN 2).",
+          "C cells give rise to medullary thyroid carcinoma: calcitonin is its marker, familial MEN2 mutations in RET drive it, and carriers undergo prophylactic thyroidectomy - sometimes in childhood."
+        ]
+      },
+      "tags": [
+        "thyroid",
+        "calcium",
+        "hormones"
+      ],
+      "relatedIds": [
+        "thyroid",
+        "thyroid-follicles",
+        "parathyroid-glands"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "thyroid",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "adrenal-cortex",
+      "name": {
+        "en": "Adrenal cortex"
+      },
+      "latin": {
+        "en": "Cortex glandulae suprarenalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The steroid factory of the adrenal gland — three zones, three hormone families."
+      },
+      "function": {
+        "en": "The adrenal cortex is mesoderm-derived steroidogenic tissue in three histological zones, each named for its arrangement: the zona glomerulosa (aldosterone, salt), zona fasciculata (cortisol, stress and glucose) and zona reticularis (androgens, DHEA). All three run the same cholesterol-to-pregnenolone first step; their divergent enzymes specialise the zones. Cortical output is regulated by the renin-angiotensin system (aldosterone) and ACTH (cortisol, androgens)."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Three zones",
+            "v": "Glomerulosa — aldosterone; fasciculata — cortisol; reticularis — androgens."
+          },
+          {
+            "k": "Common start",
+            "v": "Cholesterol to pregnenolone, then zone-specific enzymes."
+          },
+          {
+            "k": "Regulation",
+            "v": "Renin-angiotensin for salt; ACTH for cortisol and androgens."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Addison's disease is cortical failure: cortisol and aldosterone both fall, giving hyperpigmentation (ACTH drive), hyponatraemia, hyperkalaemia and hypotension.",
+          "21-hydroxylase deficiency, the commonest congenital adrenal hyperplasia, blocks aldosterone and cortisol synthesis: androgen precursors accumulate, virilizing girls and salt-wasting boys with ambiguous genitalia at birth.",
+          "Primary adrenal failure (Addison disease) shows fatigue, hypotension, hyponatremia with hyperkalemia, and hyperpigmentation from ACTH drive; the fatal error is forgetting to double steroid doses during illness."
+        ]
+      },
+      "tags": [
+        "adrenal",
+        "steroids",
+        "hormones"
+      ],
+      "relatedIds": [
+        "adrenal-glands",
+        "adrenal-medulla",
+        "zona-fasciculata"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "adrenal-glands",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "adrenal-medulla",
+      "name": {
+        "en": "Adrenal medulla"
+      },
+      "latin": {
+        "en": "Medulla glandulae suprarenalis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The chromaffin core of the adrenal — a sympathetic ganglion turned hormone gland."
+      },
+      "function": {
+        "en": "The adrenal medulla is modified sympathetic tissue: chromaffin cells are postganglionic neurons without axons, innervated by preganglionic sympathetic fibres and releasing their transmitters into blood instead of synapses. The mix is roughly 80% adrenaline to 20% noradrenaline, plus a little dopamine — the systemic arm of the fight-or-flight response, amplifying neural sympathetic action for 30 seconds to minutes. Its catecholamines are stored in chromaffin granules with ATP and opioids."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Identity",
+            "v": "Postganglionic sympathetic cells secreting to blood — a neuroendocrine transducer."
+          },
+          {
+            "k": "Output",
+            "v": "Adrenaline ~80%, noradrenaline ~20%; half-life about 2 minutes."
+          },
+          {
+            "k": "Trigger",
+            "v": "Preganglionic sympathetic stimulation (T5-T9 splanchnic nerves), not ACTH."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Phaeochromocytoma turns the medulla into a catecholamine faucet: episodic headache, sweating and palpitations with paroxysmal hypertension — diagnose on plasma metanephrines."
+        ]
+      },
+      "tags": [
+        "adrenal",
+        "catecholamines",
+        "sympathetic"
+      ],
+      "relatedIds": [
+        "adrenal-glands",
+        "adrenal-cortex",
+        "sympathetic-chain"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "adrenal-glands",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "zona-glomerulosa",
+      "name": {
+        "en": "Zona glomerulosa"
+      },
+      "latin": {
+        "en": "Zona glomerulosa"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The thin outer adrenal zone that makes aldosterone — the salt-and-water hormone."
+      },
+      "function": {
+        "en": "The zona glomerulosa (the 'ball-crown' zone) is the outermost cortical layer, uniquely expressing aldosterone synthase and uniquely regulated by angiotensin II and plasma potassium rather than ACTH. Aldosterone acts on the distal nephron's principal cells: sodium retention, potassium secretion, and hydrogen excretion with it. The zone's hormone is the endocrine half of the renin-angiotensin-aldosterone axis."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Unique enzyme",
+            "v": "Aldosterone synthase (CYP11B2) — only in this zone."
+          },
+          {
+            "k": "Regulation",
+            "v": "Angiotensin II and hyperkalaemia, not ACTH."
+          },
+          {
+            "k": "Target",
+            "v": "Distal tubule ENaC and Na+/K+-ATPase: Na+ in, K+ out."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Primary aldosteronism (Conn's syndrome) drives this zone autonomously: hypertension with hypokalaemia and metabolic alkalosis — resistant hypertension's commonest secondary cause."
+        ]
+      },
+      "tags": [
+        "adrenal",
+        "aldosterone",
+        "electrolytes"
+      ],
+      "relatedIds": [
+        "adrenal-cortex",
+        "zona-fasciculata",
+        "kidney"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "adrenal-glands",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "zona-fasciculata",
+      "name": {
+        "en": "Zona fasciculata"
+      },
+      "latin": {
+        "en": "Zona fasciculata"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The thick middle adrenal zone of cortisol — the body's stress and glucose manager."
+      },
+      "function": {
+        "en": "The zona fasciculata (the 'bundle' zone) is the widest cortical layer, its lipid-laden cells arranged in cords that yield cortisol under ACTH command in a crisp circadian and stress-responsive rhythm. Cortisol is the quintessential stress hormone: gluconeogenesis and insulin resistance, protein catabolism, lipolysis, anti-inflammatory and immunosuppressive action, and vascular tone maintenance. Its negative feedback on the hypothalamus and pituitary is the feedback loop of Cushing's and Addison's diagnoses."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Cortisol rhythm",
+            "v": "Morning peak, midnight trough — timing is diagnostic, not just level."
+          },
+          {
+            "k": "Actions",
+            "v": "Hyperglycaemia, protein catabolism, anti-inflammation, permissive vascular tone."
+          },
+          {
+            "k": "Feedback",
+            "v": "Cortisol brakes CRH and ACTH — dexamethasone tests exploit it."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cushing's syndrome is fasciculata overdrive: central obesity, proximal myopathy, striae, hyperglycaemia — the dexamethasone suppression test maps the level of the lesion.",
+          "Cortisol from the zona fasciculata peaks at 6-8 AM; an overnight low-dose dexamethasone fails to suppress it in Cushing syndrome, whose face is moon-shaped with purple striae and proximal myopathy."
+        ]
+      },
+      "tags": [
+        "adrenal",
+        "cortisol",
+        "stress"
+      ],
+      "relatedIds": [
+        "adrenal-cortex",
+        "zona-glomerulosa",
+        "pituitary"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "adrenal-glands",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "zona-reticularis",
+      "name": {
+        "en": "Zona reticularis"
+      },
+      "latin": {
+        "en": "Zona reticularis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The inner adrenal zone producing DHEA and androgens — the adrenarche gland."
+      },
+      "function": {
+        "en": "The zona reticularis is the innermost cortical layer, a network of smaller cells making dehydroepiandrosterone (DHEA) and androstenedione — weak androgens that matter mostly as precursors: peripheral conversion to testosterone and oestrogens supplies a meaningful share of a woman's androgens throughout life. The zone is quiescent until adrenarche (around 6-8 years) and declines with age, and it responds to ACTH rather than possessing its own dedicated axis."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Products",
+            "v": "DHEA and androstenedione — precursor steroids."
+          },
+          {
+            "k": "Adrenarche",
+            "v": "Awakens at 6-8 years — the first event of puberty, before gonadarche."
+          },
+          {
+            "k": "Female androgens",
+            "v": "The adrenal supplies most of a woman's circulating testosterone."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Congenital adrenal hyperplasia (21-hydroxylase deficiency) shunts substrate into the reticularis pathway: androgen excess virilises, while cortisol and aldosterone deficiency decompensate."
+        ]
+      },
+      "tags": [
+        "adrenal",
+        "androgens",
+        "puberty"
+      ],
+      "relatedIds": [
+        "adrenal-cortex",
+        "adrenal-medulla"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "adrenal-glands",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pancreatic-beta-cells",
+      "name": {
+        "en": "Pancreatic beta cells"
+      },
+      "latin": {
+        "en": "Cellulae beta pancreaticae"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The insulin-secreting cells of the islets — the body's only glucose-storage switch."
+      },
+      "function": {
+        "en": "Beta cells make up about 70% of each islet of Langerhans, and their secretory product, insulin, is the only hormone capable of lowering blood glucose. Glucose enters via GLUT2, metabolism raises ATP, the KATP channel closes, the membrane depolarises, calcium enters and exocytosis releases stored insulin within seconds — the same coupling chain that sulphonylureas hijack. Amylin co-secretes to slow gastric emptying and glucagon release."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Fraction of islet",
+            "v": "About 70% of islet cells, centrally placed."
+          },
+          {
+            "k": "Coupling chain",
+            "v": "Glucose to ATP to KATP closure to Ca2+ entry to exocytosis."
+          },
+          {
+            "k": "Unique role",
+            "v": "The ONLY glucose-lowering hormone — everything else raises it."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Type 1 diabetes is autoimmune beta-cell destruction; type 2 begins with beta-cell strain against insulin resistance and ends in the same secretory failure.",
+          "Sulfonylureas like glipizide slam the beta-cell K-ATP channel shut and force insulin out - hypoglycemia is their signature risk, the reason metformin stays first-line in type 2 diabetes."
+        ]
+      },
+      "tags": [
+        "pancreas",
+        "insulin",
+        "islets"
+      ],
+      "relatedIds": [
+        "pancreatic-islets",
+        "pancreatic-alpha-cells"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "pancreatic-islets",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pancreatic-alpha-cells",
+      "name": {
+        "en": "Pancreatic alpha cells"
+      },
+      "latin": {
+        "en": "Cellulae alpha pancreaticae"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The glucagon-secreting islet cells — the anti-insulin, glucose-raising hormone."
+      },
+      "function": {
+        "en": "Alpha cells constitute about 20% of islet cells at the mantle, secreting glucagon in response to hypoglycaemia (direct glucose sensing), amino acids and sympathetic drive, suppressed by insulin and somatostatin. Glucagon mobilises fuel: hepatic glycogenolysis and gluconeogenesis, adipose lipolysis and ketogenesis. With insulin it forms the two-hormone push-pull that holds plasma glucose between meals and during fasting."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Islet mantle — about 20% of cells."
+          },
+          {
+            "k": "Triggers",
+            "v": "Hypoglycaemia, amino acids, sympathetic; suppressed by insulin and hyperglycaemia."
+          },
+          {
+            "k": "Actions",
+            "v": "Hepatic glycogenolysis, gluconeogenesis, lipolysis, ketogenesis."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In type 1 diabetes the counter-regulatory alpha cells lose their insulin brake: glucagon rises unopposed after meals, and glucagon excess drives DKA's ketogenesis."
+        ]
+      },
+      "tags": [
+        "pancreas",
+        "glucagon",
+        "islets"
+      ],
+      "relatedIds": [
+        "pancreatic-islets",
+        "pancreatic-beta-cells"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 17 — The Endocrine System"
+      },
+      "partOf": "pancreatic-islets",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "hypothalamic-nuclei",
+      "name": {
+        "en": "Hypothalamic nuclei"
+      },
+      "latin": {
+        "en": "Nuclei hypothalamici"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The neuron clusters that run the endocrine show — releasing hormones to the pituitary, oxytocin and ADH to its posterior lobe — with appetite, temperature and circadian departments beside them."
+      },
+      "function": {
+        "en": "The hypothalamus, though only a few grams below the third ventricle, is the body's homeostatic command center, and its nuclei are the departments. Magnocellular cells of the supraoptic and paraventricular nuclei make ADH and oxytocin and ship them down axons to the posterior pituitary for release into blood. Parvocellular cells secrete releasing and inhibiting hormones — TRH, CRH, GnRH, GHRH, somatostatin and dopamine — into the hypophyseal portal system to command the anterior pituitary. Around them, the arcuate and ventromedial nuclei run appetite, the preoptic area runs temperature, and the suprachiasmatic nucleus runs the circadian clock."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Key nuclei",
+            "v": "Supraoptic and paraventricular (ADH, oxytocin), arcuate and ventromedial (appetite), suprachiasmatic (circadian clock), preoptic (temperature, GnRH pulse generator)."
+          },
+          {
+            "k": "Two outputs",
+            "v": "Direct axonal release to the posterior pituitary, and portal-mediated command of the anterior pituitary — the neuroendocrine dual system."
+          },
+          {
+            "k": "Inputs",
+            "v": "Limbic and brainstem circuits, retinal fibers to the suprachiasmatic nucleus, and blood-borne signals — temperature, osmolality, glucose and hormone feedback."
+          },
+          {
+            "k": "Portal interface",
+            "v": "Releasing-hormone axons end on primary portal capillaries in the median eminence — the physical junction where neuron meets blood vessel."
+          },
+          {
+            "k": "Wider duties",
+            "v": "Thermoregulation, thirst and hunger, circadian timing, the stress response and autonomic tone are all hypothalamic products — endocrine is only half its job."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Hypothalamic damage — craniopharyngioma, sarcoid, tumor — deranges everything at once: obesity, temperature chaos, diabetes insipidus, sleep reversal and puberty disorders.",
+          "A hypothalamic hamartoma can fire GnRH pulses early: central precocious puberty in a young child, cured by removing the lesion.",
+          "The suprachiasmatic nucleus is the master clock — its degeneration in Alzheimer's disease shreds the sleep-wake cycle and worsens sundowning."
+        ]
+      },
+      "tags": [
+        "hypothalamus",
+        "releasing-hormones",
+        "homeostasis",
+        "neuroendocrine"
+      ],
+      "relatedIds": [
+        "pituitary",
+        "anterior-pituitary",
+        "posterior-pituitary",
+        "hypophyseal-portal-system"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "supraoptic-nucleus",
+      "name": {
+        "en": "Supraoptic nucleus"
+      },
+      "latin": {
+        "en": "Nucleus supraopticus"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The ADH factory — a magnocellular nucleus above the optic chiasm whose axons run to the posterior pituitary to release vasopressin whenever blood grows too concentrated."
+      },
+      "function": {
+        "en": "The supraoptic nucleus sits just above the optic chiasm in the anterior hypothalamus, a compact sheet of magnocellular neurosecretory cells. Nearly all of them synthesize antidiuretic hormone (vasopressin), packing it into granules that stream down the hypothalamo-hypophyseal tract to swellings in the posterior pituitary, where firing releases hormone into capillaries. The trigger loop is exquisitely closed: osmoreceptors in the same region sense a plasma osmolality rise of one to two percent, depolarizing the ADH neurons; the hormone then makes collecting ducts reabsorb water and constricts vessels when volume collapses."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Product",
+            "v": "Antidiuretic hormone (vasopressin) — the water-conserving, vessel-constricting peptide made almost exclusively here."
+          },
+          {
+            "k": "Anatomy",
+            "v": "One nucleus on each side of the third ventricle floor, directly above the optic chiasm — hence supra-optic."
+          },
+          {
+            "k": "Transport",
+            "v": "Axons descend in the hypothalamo-hypophyseal tract to posterior pituitary terminals — a gland at the end of an axon."
+          },
+          {
+            "k": "Control",
+            "v": "Osmolality is the fine signal (a 1-2 percent rise suffices); a large blood-volume drop via baroreceptor input adds a stronger, coarser trigger."
+          },
+          {
+            "k": "Thirst pairing",
+            "v": "Neighboring osmoreceptive neurons also drive thirst, so drinking water and conserving it are commanded together."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Central diabetes insipidus — destruction of the supraoptic cells or their tract — pours out liters of dilute urine and drives relentless thirst.",
+          "SIADH, the mirror disorder, floods the system with ADH: concentrated urine, dilute serum sodium, and confusion or seizures from hyponatremia.",
+          "Desmopressin, a long-acting vasopressin analogue, replaces the nucleus's product by nasal spray or tablet — hormone therapy one axon-terminal removed."
+        ]
+      },
+      "tags": [
+        "hypothalamus",
+        "adh",
+        "vasopressin",
+        "water-balance"
+      ],
+      "relatedIds": [
+        "paraventricular-nucleus",
+        "posterior-pituitary",
+        "hypothalamic-nuclei",
+        "collecting-duct"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "paraventricular-nucleus",
+      "name": {
+        "en": "Paraventricular nucleus"
+      },
+      "latin": {
+        "en": "Nucleus paraventricularis"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": true,
+      "summary": {
+        "en": "The multipurpose nucleus flanking the third ventricle — oxytocin for labor and milk let-down, plus ADH and the stress-axis hormones CRH and TRH that drive the anterior pituitary."
+      },
+      "function": {
+        "en": "The paraventricular nucleus is the hypothalamus's endocrine hub, named for its position hugging the third ventricle's walls. Its magnocellular division makes oxytocin (with some ADH) for release in the posterior pituitary; its parvocellular divisions make corticotropin-releasing hormone and thyrotropin-releasing hormone, which enter the portal system to command ACTH and TSH from the anterior pituitary. Oxytocin contracts the uterus in labor and squeezes milk toward the nipple when the infant suckles — the let-down reflex, itself a neuroendocrine arc wired through this nucleus."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Products",
+            "v": "Oxytocin (magnocellular, to the posterior pituitary) plus CRH and TRH (parvocellular, to the portal system) — one nucleus, three hormones, two routes."
+          },
+          {
+            "k": "Oxytocin physiology",
+            "v": "Uterine contraction in labor, milk ejection during suckling, and central roles in bonding and social behavior."
+          },
+          {
+            "k": "Stress axis",
+            "v": "Paraventricular CRH is the apex of the hypothalamic-pituitary-adrenal axis: CRH to ACTH to cortisol, the body's long-term stress response."
+          },
+          {
+            "k": "Suckling reflex",
+            "v": "Nipple afferents reach the nucleus, firing oxytocin neurons — milk flows within seconds, a true neuroendocrine reflex."
+          },
+          {
+            "k": "Autonomic command",
+            "v": "Paraventricular projections also steer sympathetic and parasympathetic outflow — endocrine and autonomic control in one place."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Synthetic oxytocin — the nucleus's product in a bottle — induces and augments labor and contracts the uterus against postpartum hemorrhage.",
+          "After posterior pituitary surgery, milk let-down can fail while lactation hormones persist — a lesion of the hypothalamo-hypophyseal tract.",
+          "Chronic stress research keeps returning to this nucleus: sustained CRH drive is the anatomical core of the stress axis's role in disease."
+        ]
+      },
+      "tags": [
+        "hypothalamus",
+        "oxytocin",
+        "crh",
+        "stress-axis"
+      ],
+      "relatedIds": [
+        "supraoptic-nucleus",
+        "posterior-pituitary",
+        "anterior-pituitary",
+        "hypothalamic-nuclei",
+        "uterus"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "hypophyseal-portal-system",
+      "name": {
+        "en": "Hypophyseal portal system"
+      },
+      "latin": {
+        "en": "Systema portale hypophysiale"
+      },
+      "region": "head",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The private two-capillary-bed link between hypothalamus and anterior pituitary — releasing hormones dropped into portal blood reach their gland cells undiluted and at full strength."
+      },
+      "function": {
+        "en": "The hypophyseal portal system is a shortcut that keeps the hypothalamus's whispers loud. Superior hypophyseal arteries feed a primary capillary plexus in the median eminence at the top of the stalk, where hypothalamic axon endings release their hormones — TRH, CRH, GnRH, GHRH, somatostatin, dopamine — directly into the blood. Portal veins carry the hormones straight down the infundibulum to a secondary capillary plexus bathing the anterior pituitary's secretory cells. Because the signals never enter the general circulation, a tiny hypothalamic squirt arrives at its targets concentrated: nanogram doses suffice."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Architecture",
+            "v": "Primary capillary plexus in the median eminence, portal veins down the infundibulum, secondary plexus in the anterior pituitary — two beds joined by one short private vessel."
+          },
+          {
+            "k": "Cargo",
+            "v": "TRH, CRH, GnRH and GHRH drive hormone release; somatostatin and dopamine inhibit — the hypothalamus's entire anterior-lobe vocabulary."
+          },
+          {
+            "k": "Why a portal",
+            "v": "Direct delivery keeps the releasing hormones concentrated; dilution into whole blood would make the signals inaudible."
+          },
+          {
+            "k": "Feedback lane",
+            "v": "The same plexus carries pituitary and target-gland hormones back up — short-loop and long-loop feedback close on the hypothalamus."
+          },
+          {
+            "k": "Contrast",
+            "v": "The posterior pituitary gets no portal input; it is wired by axons — anterior lobe by blood, posterior lobe by nerve."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Stalk section — trauma, surgery or a suprasellar tumor — cuts the portal link: gonadotropins, TSH, ACTH and GH fall, but prolactin rises, freed from portal dopamine's brake.",
+          "Dopamine agonists such as cabergoline mimic the portal system's dopamine brake and shrink prolactinomas — therapy designed around this circuit.",
+          "Kallmann syndrome — GnRH neurons that never migrate — leaves the portal bed silent of GnRH: no LH or FSH, absent puberty, with anosmia."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "hypothalamus",
+        "portal-circulation",
+        "releasing-hormones"
+      ],
+      "relatedIds": [
+        "anterior-pituitary",
+        "hypothalamic-nuclei",
+        "pituitary"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "thyroid-isthmus",
+      "name": {
+        "en": "Thyroid isthmus"
+      },
+      "latin": {
+        "en": "Isthmus glandulae thyroideae"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The bridge of thyroid tissue crossing the front of the trachea — usually over the second to fourth tracheal rings — joining the two lobes in front of the windpipe."
+      },
+      "function": {
+        "en": "The isthmus is the thyroid's anterior bridge: a band of glandular tissue, typically one to two centimeters tall, crossing the front of the trachea over the second to fourth tracheal rings and uniting the right and left lobes. Its tissue is the same follicular architecture as the lobes — colloid-filled follicles storing months of thyroid hormone under TSH's direction. Because it sits directly on the airway, the isthmus is a named landmark in neck surgery and airway procedures, and a pyramidal lobe — remnant of the embryologic thyroglossal duct — sometimes rises from its upper border toward the hyoid."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Position",
+            "v": "Anterior to the trachea, spanning the second to fourth tracheal rings, just below the cricoid cartilage."
+          },
+          {
+            "k": "Histology",
+            "v": "The same thyroid follicles as the lobes: thyrocytes ringing colloid, with parafollicular C cells scattered between follicles."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Branches of the superior thyroid artery from above and the inferior thyroid artery anastomose across it — a rich supply for a small band."
+          },
+          {
+            "k": "Variants",
+            "v": "A pyramidal lobe ascends from the isthmus or the adjacent lobe in many people — the thyroglossal duct's leftover."
+          },
+          {
+            "k": "Palpation",
+            "v": "The isthmus is palpable as soft fullness below the cricoid that rises with swallowing — the thyroid's fixed point in the physical exam."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Tracheostomy is performed below the isthmus, or through it after dividing it — the surgeon's reason for knowing its tracheal rings exactly.",
+          "A goiter grows across the isthmus first, making a visible midline swelling that rises on swallowing — the classic bedside sign.",
+          "Dividing the isthmus is the opening move of a thyroidectomy, exposing the trachea and both lobes for dissection."
+        ]
+      },
+      "tags": [
+        "thyroid",
+        "neck",
+        "trachea",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "thyroid",
+        "thyroid-follicles",
+        "trachea",
+        "parathyroid-glands"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.4",
+        "topic": "The Thyroid Gland"
+      },
+      "partOf": "thyroid",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "parathyroid-chief-cells",
+      "name": {
+        "en": "Parathyroid chief cells"
+      },
+      "latin": {
+        "en": "Cellulae principales"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The PTH-secreting workhorses of the parathyroid — small pale epithelial cells with a calcium-sensing receptor that releases hormone within seconds when serum calcium dips."
+      },
+      "function": {
+        "en": "Chief cells are the parathyroid's endocrine majority: small, polygonal, pale-staining cells packed with the secretory machinery for parathyroid hormone. Their surface carries the calcium-sensing receptor, a G-protein receptor that reads extracellular calcium minute by minute — a fall below the normal window silences the receptor and triggers PTH release within seconds. PTH then raises calcium on three fronts: osteoblast-mediated osteoclast activation in bone, calcium reabsorption with phosphate excretion in the kidney, and renal activation of vitamin D to boost intestinal absorption."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Histology",
+            "v": "Small polygonal cells with pale cytoplasm and secretory granules; the dominant population, with oxyphil cells scattered among them."
+          },
+          {
+            "k": "Sensor",
+            "v": "The calcium-sensing receptor on the cell membrane — the same receptor targeted by calcimimetic drugs."
+          },
+          {
+            "k": "Hormone action",
+            "v": "PTH frees calcium from bone via osteoblast RANKL, reclaims it in the distal kidney, dumps phosphate, and activates vitamin D for gut absorption."
+          },
+          {
+            "k": "Pulse pattern",
+            "v": "PTH is released in pulses that peak at night — the basis for intraoperative PTH timing during surgery."
+          },
+          {
+            "k": "Setpoint",
+            "v": "Chief cells defend a serum calcium of roughly 2.1-2.6 mmol/L (8.5-10.5 mg/dL) — the narrowest homeostatic corridor in the body."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A single chief-cell adenoma causes most primary hyperparathyroidism — stones, bones and groans — and an intraoperative PTH drop confirms removal.",
+          "Chronic kidney disease drives chief cells to hyperplasia: secondary hyperparathyroidism, with bone resorption, itch and vascular calcification.",
+          "Hungry bone syndrome after parathyroidectomy — calcium pouring into the rebuilding skeleton — is the chief cells' sudden silence made biochemical."
+        ]
+      },
+      "tags": [
+        "parathyroid",
+        "pth",
+        "calcium",
+        "histology"
+      ],
+      "relatedIds": [
+        "parathyroid-glands",
+        "oxyphil-cells",
+        "thyroid",
+        "small-intestine"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.5",
+        "topic": "The Parathyroid Glands"
+      },
+      "partOf": "parathyroid-glands",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "oxyphil-cells",
+      "name": {
+        "en": "Oxyphil cells"
+      },
+      "latin": {
+        "en": "Cellulae oxyphilae"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The parathyroid's other cell — large, mitochondria-rich, eosinophilic cells that appear after puberty and accumulate with age, holding a modest PTH reserve of uncertain purpose."
+      },
+      "function": {
+        "en": "Oxyphil cells are the parathyroid's second population: larger than chief cells, packed with mitochondria, and staining bright pink (oxyphilic) with eosin. They are scarce before puberty, then accumulate with age and in chronic kidney disease, sometimes forming clusters or nodules. They carry the calcium-sensing receptor and can secrete PTH in some settings, but their day job remains debated — leading hypotheses cast them as aged or exhausted chief cells, or as a reserve lineage that can reactivate. Their mitochondrial density suggests a high-energy metabolic state rather than simple quiescence."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Histology",
+            "v": "Large cells with deeply eosinophilic, granular cytoplasm from packed mitochondria and a small dark nucleus."
+          },
+          {
+            "k": "Ontogeny",
+            "v": "Absent or rare in children; they appear around puberty and accumulate with age — a cell population that grows as the gland ages."
+          },
+          {
+            "k": "Marker",
+            "v": "Mitochondrial abundance is their signature; PTH and calcium-sensing receptor expression are demonstrable but weak next to chief cells."
+          },
+          {
+            "k": "Distribution",
+            "v": "Scattered singly or in clusters among chief cells, often near the gland's periphery; prominent in chronic renal failure glands."
+          },
+          {
+            "k": "Mystery status",
+            "v": "Function remains unsettled — reserve secretory capacity, senescent chief cells and metabolic support roles are all proposed."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Oxyphil adenomas are rare parathyroid tumors that can autonomously secrete PTH — a hyperparathyroidism variant to recognize on histology.",
+          "In renal hyperparathyroidism, oxyphil nodules multiply — pathologists effectively date the gland's struggle by counting them.",
+          "The mitochondria-rich phenotype recurs across endocrine organs — oncocytic tumors of thyroid and salivary glands are its cousins."
+        ]
+      },
+      "tags": [
+        "parathyroid",
+        "histology",
+        "mitochondria",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "parathyroid-chief-cells",
+        "parathyroid-glands",
+        "thyroid"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.5",
+        "topic": "The Parathyroid Glands"
+      },
+      "partOf": "parathyroid-glands",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "chromaffin-cells",
+      "name": {
+        "en": "Chromaffin cells"
+      },
+      "latin": {
+        "en": "Cellulae chromaffines"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The adrenaline factories of the adrenal medulla — modified sympathetic neurons that stain with chromium salts and dump catecholamines into the bloodstream on fight-or-flight command."
+      },
+      "function": {
+        "en": "Chromaffin cells are the adrenal medulla's hormone makers: large, basophilic, epithelioid cells packed with catecholamine storage granules, named for turning brown with chromium salts — the chromaffin reaction — as their catecholamines oxidize. Developmentally they are postganglionic sympathetic neurons that lost their axons: preganglionic sympathetic fibers of the splanchnic nerves synapse on them directly, and instead of neurotransmission they secrete into blood — roughly 80 percent adrenaline, 20 percent noradrenaline, plus a little dopamine — amplifying the sympathetic message body-wide for the next minute or so."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Identity",
+            "v": "Modified postganglionic sympathetic neurons — neural-crest derived, axon-less, secreting to capillaries instead of synapsing."
+          },
+          {
+            "k": "Output mix",
+            "v": "Adrenaline about 80 percent and noradrenaline about 20 percent, plus traces of dopamine; the enzyme PNMT, induced by cortical cortisol, converts noradrenaline to adrenaline."
+          },
+          {
+            "k": "Trigger",
+            "v": "Preganglionic sympathetic fibers of the greater splanchnic nerve (T5-T9) — not ACTH; stress fires them within seconds."
+          },
+          {
+            "k": "Staining",
+            "v": "Chromium salts oxidize stored catecholamines to a brown polymer — the chromaffin reaction that named the cell."
+          },
+          {
+            "k": "Extra-adrenal kin",
+            "v": "Paraganglia — chromaffin-like tissue along the aorta, including the organ of Zuckerkandl — prominent in the fetus, mostly regressed in adults."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A pheochromocytoma is a chromaffin-cell tumor: episodic headache, sweating and palpitations with paroxysmal hypertension — diagnosed on plasma or urinary metanephrines.",
+          "Extra-adrenal chromaffin tissue gives rise to paragangliomas — the organ of Zuckerkandl is the classic childhood site.",
+          "Adrenaline's clinical arsenal — anaphylaxis pens, cardiac resuscitation, bronchodilation — is chromaffin-cell chemistry by prescription."
+        ]
+      },
+      "tags": [
+        "adrenal",
+        "catecholamines",
+        "sympathetic",
+        "histology"
+      ],
+      "relatedIds": [
+        "adrenal-medulla",
+        "adrenal-glands",
+        "sympathetic-chain"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.6",
+        "topic": "The Adrenal Glands"
+      },
+      "partOf": "adrenal-glands",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "somatotropes",
+      "name": {
+        "en": "Somatotropes"
+      },
+      "latin": {
+        "en": "Cellulae somatotropicae"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The anterior pituitary's growth-hormone factories — its most abundant secretory cells, packing roughly half the lobe and pulsing out GH around the clock."
+      },
+      "function": {
+        "en": "Somatotropes are the acidophilic cells of the anterior pituitary's pars distalis that synthesize and release growth hormone (somatotropin), a 191-amino-acid protein. They are the lobe's most numerous secretory population — about half of its endocrine cells — crowded into the lateral wings of the pars distalis. Their output is pulsatile: bursts arrive every couple of hours, with the day's largest surge beginning about an hour after deep sleep starts, driven by the seesaw of hypothalamic GHRH (accelerator) and somatostatin (brake) delivered through the hypophyseal portal vessels. GH acts directly to mobilize fat and spare glucose, and indirectly through insulin-like growth factors from the liver to build protein, cartilage and bone. When somatotropes fail in childhood, growth stalls; when they multiply into an adenoma, the body grows in ways that betray the patient's age."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Lateral wings of the pars distalis of the anterior pituitary, seated in the sella turcica beneath the hypothalamus."
+          },
+          {
+            "k": "Histology",
+            "v": "Large round acidophils filled with dense granules roughly 300-600 nm across; they stain orange-pink with orange G in classic histology preparations."
+          },
+          {
+            "k": "Product",
+            "v": "Growth hormone (somatotropin), a 191-amino-acid single-chain protein secreted in pulses totalling on the order of half a milligram a day in adults."
+          },
+          {
+            "k": "Control",
+            "v": "GHRH stimulates and somatostatin inhibits via the portal system; ghrelin from the stomach adds a mealtime signal, and IGF-1 with free fatty acids feeds back negatively."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The secondary plexus of the hypophyseal portal system bathes them — releasing hormones arrive concentrated, before systemic dilution."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "GH is not only a childhood 'height hormone' — in adults it keeps tuning lipid and carbohydrate metabolism, and most skeletal growth runs through IGF-1."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "The GH–IGF-1 Axis — Growth on a Timer (pulsatility and feedback); Metabolic Rate — The Body's Furnace (fuel mobilization)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A somatotrope adenoma before the growth plates fuse causes pituitary gigantism — adolescents stretching well past two metres with long limbs.",
+          "The same tumor in adults produces acromegaly: growing hands, feet and jaw, sweating, hypertension and diabetes, with raised IGF-1 confirming the diagnosis.",
+          "Childhood growth-hormone deficiency yields pituitary dwarfism — a small but well-proportioned child lagging the growth chart with normal intelligence."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "growth-hormone",
+        "acidophil",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "anterior-pituitary",
+        "hypophyseal-portal-system",
+        "chromophobes",
+        "pituitary"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "thyrotropes",
+      "name": {
+        "en": "Thyrotropes"
+      },
+      "latin": {
+        "en": "Cellulae thyrotropicae"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The rarest anterior-pituitary secretory cells — basophils that make TSH and stand at the throttle of the thyroid's metabolic furnace."
+      },
+      "function": {
+        "en": "Thyrotropes are the basophilic cells of the anterior pituitary devoted to thyroid-stimulating hormone (thyrotropin), a glycoprotein built from a common alpha subunit and a TSH-specific beta chain. They are the lobe's scarcest secretory type — only around five percent of its cells — scattered through the anteromedial mucoid wedge. Their job is servo control: TRH from the hypothalamus urges them on through the portal circulation, while circulating T3 and, to a lesser degree, T4 brake them directly at the cell — which is why primary thyroid failure swells both the hormone and the cells that make it. Each secreted TSH molecule binds follicular-cell receptors in the thyroid, triggering colloid uptake, hormone synthesis and release: the middle relay of the axis that sets the body's idle speed."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Anteromedial region of the pars distalis, present in smaller numbers than any other secretory cell type of the lobe."
+          },
+          {
+            "k": "Histology",
+            "v": "Large polygonal basophils carrying the smallest secretory granules of the pituitary family; they stain with PAS because of the glycoprotein they hold."
+          },
+          {
+            "k": "Product",
+            "v": "Thyroid-stimulating hormone — an alpha-beta glycoprotein dimer sharing its alpha chain with FSH, LH and hCG; only the beta chain is unique."
+          },
+          {
+            "k": "Control",
+            "v": "TRH stimulates via the portal vessels; thyroid hormones feed back negatively at both the thyrotrope and the TRH neuron; somatostatin and dopamine add mild inhibition."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Bathed by the secondary capillary plexus of the hypophyseal portal system, so TRH arrives undiluted and at full strength."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "A high TSH does not mean the pituitary is diseased — it usually means the thyroid is failing and thyrotropes are shouting louder to compensate."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "The Thyroid Axis — TSH, T4 and the Feedback Loop (setpoint and feedback); Metabolic Rate — The Body's Furnace (what TSH ultimately regulates)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In long-standing primary hypothyroidism thyrotropes hyperplase — the pituitary can visibly enlarge on MRI and shrink again with levothyroxine replacement.",
+          "A TSH-secreting adenoma is the rare cause of hyperthyroidism with high TSH instead of the suppressed TSH of Graves disease — so-called central hyperthyroidism.",
+          "Because the pituitary glycoproteins share an alpha subunit, older cross-reacting assays once misread TSH; modern two-site assays ended that era."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "tsh",
+        "thyroid",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "anterior-pituitary",
+        "thyroid",
+        "hypophyseal-portal-system",
+        "thyroid-colloid"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "corticotropes",
+      "name": {
+        "en": "Corticotropes"
+      },
+      "latin": {
+        "en": "Cellulae corticotropicae"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The pituitary's stress cells — basophils that carve ACTH from a POMC prohormone and drive the adrenal cortex in daily cortisol waves."
+      },
+      "function": {
+        "en": "Corticotropes are basophilic cells of the anterior pituitary that manufacture pro-opiomelanocortin (POMC), a 241-amino-acid precursor they cleave into ACTH, MSH-related peptides and beta-endorphin. Making up roughly a fifth of the lobe's secretory cells, they cluster in its central mucoid wedge. CRH from the hypothalamus — arriving in portal blood within seconds of a stressor — prompts them to release stored ACTH in bursts that ride a relentless daily rhythm: ACTH and cortisol peak together in the early morning and trough near midnight. ACTH reaches the adrenal cortex within a minute and unlocks cortisol synthesis in the zona fasciculata; cortisol then feeds back to silence both the CRH neuron and the corticotrope. The POMC bonus molecules explain clinical puzzles — its fragments darken skin when the hormone is massively elevated."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Central anteromedial pars distalis, about 15-20 percent of its secretory cells, with a few spilling into the pars intermedia."
+          },
+          {
+            "k": "Histology",
+            "v": "Basophils with large sparse granules; they stain PAS-positive like other glycoprotein makers, though ACTH itself is a plain peptide cut from POMC."
+          },
+          {
+            "k": "Product",
+            "v": "ACTH of 39 amino acids, cleaved from POMC alongside MSH and beta-endorphin — one gene, one prohormone, several active products."
+          },
+          {
+            "k": "Control",
+            "v": "CRH stimulates, cortisol suppresses (fast feedback at the pituitary, slower at the hypothalamus), and vasopressin synergizes with CRH during stress."
+          },
+          {
+            "k": "Rhythm",
+            "v": "Ultradian pulses ride a diurnal curve — the early-morning ACTH/cortisol peak is the anchor for timed blood tests and dexamethasone suppression protocols."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Corticotropes do not warehouse months of ACTH like the thyroid stores colloid — output is made and released on demand, which is why stress responses appear within minutes."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "The HPA Axis & Adrenal Response — Cortisol Under Fire (the stress cascade); Endocrine Feedback — Control Loops (negative feedback anatomy)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A corticotrope adenoma pouring ACTH causes Cushing disease — central obesity, purple striae, easy bruising and cortisol that dexamethasone cannot fully suppress.",
+          "After bilateral adrenalectomy the loss of cortisol feedback unleashes the cells — Nelson syndrome: a growing adenoma and bronze skin from MSH activity.",
+          "In primary adrenal failure (Addison disease) ACTH climbs unchecked, and its MSH-like fragments paint the skin bronze, deepest in creases and scars."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "acth",
+        "stress",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "anterior-pituitary",
+        "adrenal-cortex",
+        "hypophyseal-portal-system",
+        "hypothalamic-nuclei"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "gonadotropes",
+      "name": {
+        "en": "Gonadotropes"
+      },
+      "latin": {
+        "en": "Cellulae gonadotropicae"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The pituitary's fertility switchboard — basophils that release FSH and LH in GnRH-paced pulses, running gametes and sex hormones from puberty onward."
+      },
+      "function": {
+        "en": "Gonadotropes are basophilic anterior-pituitary cells — roughly a tenth of the lobe's secretory population — that produce the two gonadotropins, FSH and LH. Both are glycoprotein dimers sharing an alpha subunit with TSH; their distinct beta chains set target and potency. Their master signal is GnRH, delivered by the hypothalamus in pulses roughly an hour apart: pulsatile GnRH drives the cells, while a continuous GnRH stream paradoxically paralyses them — the basis of agonist drugs that shut the axis down. FSH nurtures gametes through Sertoli and granulosa cells; LH triggers testosterone from Leydig cells, ovulation and luteinization. Gonadal steroids and inhibin close negative-feedback loops, until a mid-cycle estrogen surge flips feedback positive to fire the LH spike that releases the egg."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Scattered through the pars distalis, most numerous alongside the somatotropes in its lateral wings."
+          },
+          {
+            "k": "Histology",
+            "v": "Medium-sized basophils with moderately large granules; after menopause they enlarge and dilate their secretory machinery as feedback hormones vanish."
+          },
+          {
+            "k": "Product",
+            "v": "FSH and LH — glycoprotein dimers with a shared alpha and unique beta chains; the placenta's hCG is a look-alike exploited by pregnancy tests."
+          },
+          {
+            "k": "Control",
+            "v": "Pulsatile GnRH from the kisspeptin-driven arcuate system stimulates; sex steroids and inhibin feed back negatively, and the mid-cycle estrogen surge flips the loop positive."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Portal plexus delivery — it is GnRH pulse frequency, not just concentration, that encodes the message the cells read."
+          },
+          {
+            "k": "Development",
+            "v": "They sit silent before puberty, held down by a childhood brake on kisspeptin neurons; puberty is the release of that brake, and GnRH pulses begin."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "LH is not 'the female hormone' of the pair — in men it is the testosterone trigger, and FSH is the gamete-nurturing one in both sexes."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "The 28-Day Hormone Loop (LH surge and ovulation); Spermatogenesis & the Testicular Axis (LH-Leydig, FSH-Sertoli partnership)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Kallmann syndrome — GnRH neurons that never migrate — leaves gonadotropes unstimulated: no puberty, infertility and anosmia from the same developmental slip.",
+          "In polycystic ovary syndrome the LH-to-FSH balance skews high, feeding excess androgen from theca cells and derailing follicle maturation.",
+          "Menopause removes ovarian feedback, so FSH and LH soar — a high FSH is the laboratory hallmark that the follicle pool is spent."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "fsh",
+        "lh",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "anterior-pituitary",
+        "hypothalamic-nuclei",
+        "hypophyseal-portal-system"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "lactotropes",
+      "name": {
+        "en": "Lactotropes (mammotrophs)"
+      },
+      "latin": {
+        "en": "Cellulae lactotropicae"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The pituitary's milk-hormone cells — acidophils held down by dopamine, the only anterior-lobe cells inhibited rather than driven by the hypothalamus."
+      },
+      "function": {
+        "en": "Lactotropes (mammotrophs) are the acidophilic cells of the anterior pituitary that secrete prolactin, a 198-amino-acid protein. They are unique in the lobe: their default state is secretion, held in check by dopamine released from hypothalamic neurons and delivered through the portal vessels as prolactin-inhibiting hormone. Block the dopamine brake and prolactin rises; cut the stalk and it rises higher still. During pregnancy, estrogen swells the lactotrope population until the cells dominate the lobe and the pituitary nearly doubles in mass, readying the mammary glands for milk-protein synthesis. After birth, suckling fires a reflex that briefly lifts dopamine inhibition with each feed — prolactin makes the milk while oxytocin ejects it. Beyond lactation, prolactin touches immunity and behavior across many vertebrates."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Posterolateral pars distalis, about 15-20 percent of secretory cells in men and nonpregnant women, multiplying hugely in pregnancy."
+          },
+          {
+            "k": "Histology",
+            "v": "Acidophils with large granules; in pregnancy and lactation they enlarge, multiply and empty their stores, and the whole lobe visibly grows."
+          },
+          {
+            "k": "Product",
+            "v": "Prolactin, a 198-amino-acid protein of the growth-hormone family, secreted in sleep-peaked pulses and surging with nipple stimulation, stress and estrogen."
+          },
+          {
+            "k": "Control",
+            "v": "Tonic inhibition by hypothalamic dopamine via the portal system — no dedicated releasing hormone is needed; estrogen and TRH add stimulation."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Portal plexus — the dopamine brake arrives undiluted, which is why any mass pressing the stalk disinhibits prolactin first."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Elevated prolactin is not automatically a prolactinoma — pregnancy, antipsychotics, hypothyroidism with high TRH, and stalk compression all lift it too."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Endocrine Feedback — Control Loops (inhibition by default); The 28-Day Hormone Loop (the hormonal backdrop of lactation)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Prolactinomas are the commonest working pituitary adenomas: galactorrhea, amenorrhea, lost libido and infertility, with visual field loss when large — dopamine agonists like cabergoline shrink them.",
+          "Any sellar mass pressing the stalk blocks dopamine traffic — mild hyperprolactinemia while other axes fail, the 'stalk effect' that flags non-prolactin tumors.",
+          "Antipsychotics that block dopamine D2 receptors lift prolactin pharmaceutically — galactorrhea and amenorrhea that resolve with a dose change or drug switch."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "prolactin",
+        "lactation",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "anterior-pituitary",
+        "hypophyseal-portal-system",
+        "chromophobes"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "pituicytes",
+      "name": {
+        "en": "Pituicytes"
+      },
+      "latin": {
+        "en": "Pituicytes"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The posterior pituitary's glial chaperones — astrocyte-like cells that cradle hormone-storing axon terminals and step aside when ADH release is called."
+      },
+      "function": {
+        "en": "Pituicytes are the specialized glial cells of the posterior pituitary (neurohypophysis), forming the bulk of its non-neuronal tissue. Like astrocytes elsewhere they wrap and support — here the axon terminals of the hypothalamo-hypophyseal tract, which arrive from the supraoptic and paraventricular nuclei loaded with ADH and oxytocin granules. Pituicytes make no hormones; they manage them. Their processes enfold the terminals and partially wall them off from the fenestrated capillaries, and when firing rates rise — dehydration, suckling, hemorrhage — they retract within minutes, exposing more terminal membrane to the bloodstream and lowering the resistance to hormone release. They also buffer potassium and recycle debris, making the posterior lobe a working synapse between neuron and capillary rather than a passive warehouse."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Throughout the posterior pituitary and infundibulum, interspersed among axons, Herring bodies and the fenestrated capillaries of the neurohypophysis."
+          },
+          {
+            "k": "Histology",
+            "v": "GFAP-positive astrocyte-like cells with branching processes, occasional lipid droplets and pigment; tanycyte-like variants line the infundibular recess."
+          },
+          {
+            "k": "Function",
+            "v": "Gliomodulation by physical gating — their processes cover axon terminals at rest and retract during sustained firing, tuning hormone access to capillaries."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Inferior hypophyseal arteries feed the posterior lobe's fenestrated capillary bed — the drain the hormones must reach."
+          },
+          {
+            "k": "Innervation",
+            "v": "They sense the same signals as the axons they shepherd — noradrenaline and osmotic-state cues remodel their shape within minutes."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The posterior pituitary synthesizes nothing — its hormones are made in hypothalamic cell bodies; pituicytes are support cells, never secretory ones."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Body Fluid Compartments & Osmolarity (ADH control of water); Sodium & Potassium Balance — The Electrolyte Ledger (volume and osmotic cues)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pituicytoma, a rare slow-growing glial tumor of the posterior pituitary, presents with headache, visual loss or diabetes insipidus and mimics a pituitary adenoma on MRI.",
+          "The MRI 'bright spot' of a healthy posterior pituitary comes from stored hormone granules — its absence hints at central diabetes insipidus when tract and glia are destroyed.",
+          "Surgery or trauma shearing the stalk damages axons and their pituicyte sheaths — transient or permanent central diabetes insipidus follows, with liters of dilute urine daily."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "neuroglia",
+        "adh",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "posterior-pituitary",
+        "hypothalamo-hypophyseal-tract",
+        "infundibulum",
+        "supraoptic-nucleus"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "chromophobes",
+      "name": {
+        "en": "Chromophobes"
+      },
+      "latin": {
+        "en": "Cellulae chromophobae"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The pale, weakly staining cells of the anterior pituitary — a mixed crew of resting secretory cells, stem precursors and nurse-like folliculostellate cells."
+      },
+      "function": {
+        "en": "Chromophobes are the anterior-pituitary cells that barely pick up acidic or basic dyes, because they hold few secretory granules. Classic counts make them about half the lobe's cells, but 'chromophobe' is a staining diagnosis, not a single cell type. Some are degranulated acidophils and basophils — somatotropes or corticotropes pausing between secretory cycles with their hormone already shipped; some are undifferentiated progenitors able to replenish the secretory populations; and a substantial share are folliculostellate cells — agranular, S-100-positive cells whose long processes form a network, mop up debris and dying cells, and pass cytokine and gap-junction signals across the lobe. They are the pituitary's quiet workforce: invisible to hormone assays, essential to its housekeeping and renewal."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Throughout the pars distalis and pars intermedia, often clustered around small follicles; classically about 50 percent of anterior-lobe cells by count."
+          },
+          {
+            "k": "Histology",
+            "v": "Small cells with scant pale cytoplasm and few granules; the folliculostellate members stain for S-100 protein and line the follicles they form."
+          },
+          {
+            "k": "Subtypes",
+            "v": "Degranulated secretory cells in a resting phase, undifferentiated progenitors, and folliculostellate cells — agranular, phagocytic and paracrine."
+          },
+          {
+            "k": "Function",
+            "v": "Renewal and cleanup — folliculostellate cells secrete cytokines such as IL-6 and form a gap-junction web that may help coordinate the lobe's secretory bursts."
+          },
+          {
+            "k": "Development",
+            "v": "Progenitor pools among them keep a low baseline of cell renewal in the adult gland, ramping up in pregnancy and after pituitary injury."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "'Chromophobe' does not mean idle or useless — it reflects low granule content; immunostaining for hormones, not dye, now names pituitary cells."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Endocrine Feedback — Control Loops (why modern pathology types cells by hormone immunoreactivity)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Nonfunctioning 'null-cell' adenomas — often chromophobe-staining — grow silently until they press the optic chiasm, causing bitemporal field loss with hypopituitarism.",
+          "Because they secrete no hormone, these tumors announce themselves late by mass effect; transsphenoidal removal rescues vision in most patients.",
+          "Pathology no longer stops at 'chromophobe adenoma' — immunostaining for pituitary hormones and transcription factors now names each tumor's lineage."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "histology",
+        "stem-cells",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "anterior-pituitary",
+        "somatotropes",
+        "lactotropes",
+        "corticotropes"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "hypothalamo-hypophyseal-tract",
+      "name": {
+        "en": "Hypothalamo-hypophyseal tract"
+      },
+      "latin": {
+        "en": "Tractus hypothalamo-hypophysialis"
+      },
+      "region": "head",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The great cable of axons running from hypothalamic nuclei down the stalk to the posterior pituitary — brain wiring that carries hormones instead of just impulses."
+      },
+      "function": {
+        "en": "The hypothalamo-hypophyseal tract is the bundle of axons descending from the supraoptic and paraventricular nuclei of the hypothalamus through the infundibulum into the posterior pituitary. It is the reason the posterior lobe is brain: the cell bodies synthesize oxytocin and ADH, package them with carrier neurophysins into granules, and stream them down the axons by fast axoplasmic transport — a journey of hours — to be stockpiled in swollen terminals called Herring bodies at the capillary bed. When the parent neurons fire, action potentials reach the terminals and trigger calcium-driven exocytosis of hormone directly into blood. The pituitary is thus two glands in one: an anterior lobe steered by portal blood and a posterior lobe that is literally an extension of hypothalamic neurons."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Cell bodies in the supraoptic (chiefly ADH) and paraventricular (chiefly oxytocin) nuclei; axons descend the infundibulum to end throughout the posterior pituitary."
+          },
+          {
+            "k": "Structure",
+            "v": "Unmyelinated axons with beaded swellings along their course and at their endings — the swellings are the Herring bodies where granules wait."
+          },
+          {
+            "k": "Transport",
+            "v": "Fast axoplasmic flow carries neurosecretory granules down the tract at a few hundred millimetres per day, so hormone made now reaches the lobe hours later."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Inferior hypophyseal arteries feed the posterior lobe's fenestrated capillaries into which the terminals release hormone; superior hypophyseal branches supply the stalk."
+          },
+          {
+            "k": "Contrast",
+            "v": "The anterior lobe takes its orders through the hypophyseal portal veins; the posterior lobe takes them through this axon cable — blood-borne signals on one side, nerve-borne on the other."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The posterior pituitary does not manufacture ADH or oxytocin — it stores and releases them; damage here is damage to hypothalamic neurons' endings."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Body Fluid Compartments & Osmolarity (ADH and water balance); Endocrine Feedback — Control Loops (how nerve-borne and blood-borne control differ)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Cut the tract — pituitary surgery, head trauma or a craniopharyngioma — and central diabetes insipidus follows: liters of dilute urine daily matched by raging thirst.",
+          "Desmopressin, a modified ADH, replaces the signal the tract can no longer deliver and closes the water leak — the definitive therapy for central diabetes insipidus.",
+          "Oxytocin infusion augments labor by doing artificially what paraventricular neurons do physiologically, timed to mimic the body's own contractions."
+        ]
+      },
+      "tags": [
+        "hypothalamus",
+        "posterior-pituitary",
+        "adh",
+        "oxytocin",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "posterior-pituitary",
+        "supraoptic-nucleus",
+        "paraventricular-nucleus",
+        "infundibulum",
+        "pituicytes"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "infundibulum",
+      "name": {
+        "en": "Infundibulum (pituitary stalk)"
+      },
+      "latin": {
+        "en": "Infundibulum"
+      },
+      "region": "head",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The funnel-shaped stalk suspending the pituitary from the hypothalamus — a two-lane bridge of portal veins outside and hormone axons within."
+      },
+      "function": {
+        "en": "The infundibulum, or pituitary stalk, is the slender funnel of tissue joining the hypothalamus to the pituitary gland, cradled by the meninges of the sella turcica. It is a two-lane bridge: its upper reaches carry the hypophyseal portal veins, which ferry releasing and inhibiting hormones from the median eminence down to the anterior lobe, while through its core run the axons of the hypothalamo-hypophyseal tract delivering ADH and oxytocin to the posterior lobe. Section it and the consequences split along those lanes: the anterior lobe loses its hypothalamic steering with prolactin freed from dopamine's brake, while the posterior lobe runs dry of hormone, producing diabetes insipidus. Anatomically tiny, physiologically it is the isthmus over which the entire endocrine command chain must pass."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Descends from the median eminence of the hypothalamus to the pituitary in the sella turcica; the diaphragma sellae encircles its waist."
+          },
+          {
+            "k": "Structure",
+            "v": "A tapering stalk less than a centimetre tall with a neural core — the tract — wrapped by a vascular sleeve of portal veins and thin pars tuberalis tissue."
+          },
+          {
+            "k": "Histology",
+            "v": "Axons with Herring-body swellings, pituicyte glia, fenestrated portal capillaries and pars tuberalis cells — tissues of both lobes meet and mingle in it."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Superior hypophyseal arteries feed the primary plexus at the median eminence; inferior hypophyseal arteries supply the posterior lobe at the stalk's lower end."
+          },
+          {
+            "k": "Innervation",
+            "v": "It carries rather than receives — supraoptic and paraventricular axons descend within it, and dopaminergic fibers end on its portal capillaries."
+          },
+          {
+            "k": "Development",
+            "v": "It is the persistent neck of the neurohypophyseal diverticulum that grew down from the floor of the diencephalon; the posterior lobe balloons at its tip."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The stalk is not a passive cord — one lesion here produces a double syndrome: prolactin rises as dopamine traffic fails while ADH traffic fails too."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Endocrine Feedback — Control Loops (the stalk as feedback conduit); Body Fluid Compartments & Osmolarity (the ADH pathway)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Pituitary stalk transection from birth trauma or surgery yields the classic split — panhypopituitarism with diabetes insipidus, yet prolactin oddly high.",
+          "Any mass stretching or compressing the stalk blocks dopamine first, so mild hyperprolactinemia with failing axes suggests a non-prolactin tumor — the stalk effect.",
+          "Craniopharyngiomas wrap the stalk: bitemporal vision loss, hypothalamic obesity and hormonal chaos in a child demand urgent imaging."
+        ]
+      },
+      "tags": [
+        "pituitary",
+        "hypothalamus",
+        "stalk",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "pituitary",
+        "hypophyseal-portal-system",
+        "hypothalamo-hypophyseal-tract",
+        "anterior-pituitary",
+        "posterior-pituitary"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.3",
+        "topic": "The Pituitary Gland and Hypothalamus"
+      },
+      "partOf": "pituitary",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "thyroid-colloid",
+      "name": {
+        "en": "Thyroid colloid"
+      },
+      "latin": {
+        "en": "Colloidum thyroideum"
+      },
+      "region": "neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The gel that fills every thyroid follicle — a thyroglobulin soup holding several months' reserve of thyroid hormone, the body's only extracellular hormone store."
+      },
+      "function": {
+        "en": "Colloid is the homogeneous, gel-like material that fills the lumen of every thyroid follicle. It is chiefly thyroglobulin — an enormous glycoprotein — on whose tyrosine residues iodine is attached and the hormones T3 and T4 are actually built, while still welded to the protein backbone. This makes the follicle lumen a warehouse: the gland keeps a two-to-three-month reserve of finished hormone outside its cells, unique among endocrine organs. When TSH arrives, follicular cells gulp droplets of colloid by pinocytosis, fuse them with lysosomes, and proteases carve the hormones free for secretion — mostly T4 with a smaller share of T3. The colloid's abundance tracks the gland's state: plentiful and pale when idle, scalloped and consumed when the gland is driven hard."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Inside every thyroid follicle, from the isthmus to the lobar tips, bounded by a single layer of thyrocytes whose apices touch it."
+          },
+          {
+            "k": "Structure",
+            "v": "A protein gel of thyroglobulin — a 660 kDa dimer, one of the body's largest secretory glycoproteins — storing iodinated tyrosines as raw and finished hormone."
+          },
+          {
+            "k": "Histology",
+            "v": "PAS-positive amber material; thyroperoxidase iodinates the tyrosines on the thyroglobulin scaffold, and lysosomal proteases later liberate T3 and T4 at secretion."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The thyroid's flow — among the highest per gram of any organ — delivers iodide to the follicular cells that build the colloid's stock."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic fibers adjust vessel tone and amplify TSH effects on the thyrocytes, but the colloid itself answers to TSH above all."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Colloid is not inert filler — it is active storage: hormones are synthesized on the thyroglobulin molecule itself, then cut loose only when TSH calls."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "The Thyroid Axis — TSH, T4 and the Feedback Loop (synthesis and storage); Metabolic Rate — The Body's Furnace (what the stored hormone controls)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Iodine starvation leaves follicles dilated with colloid the gland cannot iodinate — a colloid goiter swells the neck while hormone output falls.",
+          "In Graves disease, driven follicular cells carve the colloid into scalloped remnants — the histological signature of a gland working overtime.",
+          "Serum thyroglobulin becomes a tumor marker after thyroidectomy: any reappearance warns of recurrent papillary or follicular carcinoma."
+        ]
+      },
+      "tags": [
+        "thyroid",
+        "colloid",
+        "thyroglobulin",
+        "endocrine"
+      ],
+      "relatedIds": [
+        "thyroid-follicles",
+        "thyroid",
+        "parafollicular-cells",
+        "thyroid-isthmus"
+      ],
+      "diagram": "endocrine-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "17.4",
+        "topic": "The Thyroid Gland"
+      },
+      "partOf": "thyroid",
+      "reviewStatus": "generated"
+    }
+  ]
+}

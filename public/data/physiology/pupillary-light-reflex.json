@@ -1,0 +1,538 @@
+{
+ "topic": "pupillary-light-reflex",
+ "title": {
+  "en": "Pupillary Light Reflex — the Brain's F-Stop"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "eye-optics",
+ "summary": {
+  "en": "Light on one retina and both pupils shrink — a four-neuron arc that never asks the cortex, from retinal ganglion cells down the optic nerve to the pretectal nuclei, across to both Edinger–Westphal nuclei, out CN III to the ciliary ganglion and the sphincter pupillae. 2–4 mm in light, 4–8 mm in the dark, and every millimetre a readout of afferent and efferent health. Then break the circuit on purpose: Marcus Gunn afferents make both pupils betray the weak eye; a CN III palsy freezes just one."
+ },
+ "objectives": {
+  "en": [
+   "Trace the reflex from retina through pretectal nuclei to sphincter pupillae.",
+   "Explain why the reflex is consensual — the pretectal nuclei project bilaterally.",
+   "Separate afferent (Marcus Gunn) from efferent (CN III) pupil lesions at the bedside."
+  ]
+ },
+ "params": [
+  {
+   "id": "light-intensity",
+   "label": {
+    "en": "Light intensity"
+   },
+   "unit": "lux",
+   "min": 0,
+   "max": 10000,
+   "step": 100,
+   "default": 1000,
+   "normal": [
+    100,
+    2000
+   ]
+  },
+  {
+   "id": "afferent-integrity",
+   "label": {
+    "en": "Afferent integrity"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1
+   ]
+  },
+  {
+   "id": "efferent-tone",
+   "label": {
+    "en": "Efferent tone"
+   },
+   "unit": "×",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1
+   ]
+  },
+  {
+   "id": "adaptation-time",
+   "label": {
+    "en": "Adaptation time"
+   },
+   "unit": "s",
+   "min": 1,
+   "max": 60,
+   "step": 1,
+   "default": 10,
+   "normal": [
+    5,
+    20
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "retinal-catch",
+   "label": {
+    "en": "Photon catch"
+   },
+   "narration": {
+    "en": "A flash lands on the retina and the afferent limb begins as pure phototransduction: rhodopsin in rods, cone opsins in daylight wavelengths, cGMP-gated channels shut, photoreceptors hyperpolarise, and the signal crosses bipolar cells to the retinal ganglion cells whose axons form the optic nerve. A second, slower population also drives this reflex — melanopsin-containing intrinsically photosensitive ganglion cells, tuned to ambient brightness rather than images, which carry most of the sustained constriction and, as a bonus, entrain the circadian clock."
+   },
+   "duration": 6,
+   "highlight": [
+    "retina",
+    "fovea"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "afferent-limb",
+   "label": {
+    "en": "Down the optic nerve"
+   },
+   "narration": {
+    "en": "The ganglion-cell axons leave the eye as the optic nerve, CN II. At the optic chiasm the nasal fibres decussate and the temporal fibres stay put, so each optic tract carries the opposite visual field from both eyes. But the pupil fibres do not follow the visual pathway to the end: before the lateral geniculate nucleus they peel off in the brachium of the superior colliculus toward the pretectal area. That early exit is why total cortical blindness spares the pupil — you can lose both occipital lobes and still constrict perfectly to light."
+   },
+   "duration": 6,
+   "highlight": [
+    "optic-nerve",
+    "optic-chiasm"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.3
+  },
+  {
+   "id": "pretectal-switch",
+   "label": {
+    "en": "Pretectal switch"
+   },
+   "narration": {
+    "en": "In the dorsal midbrain, each pretectal nucleus collects input from both optic tracts and does something with permanent consequences: it projects to the Edinger–Westphal nuclei on BOTH sides, crossing through the posterior commissure. One flash, one retina — two preganglionic nuclei, activated equally. This tiny bilateral fan-out is the entire reason the reflex is consensual, and it hands the clinician a perfect natural experiment: shine light into one eye and compare the two pupils for speed and symmetry."
+   },
+   "duration": 5,
+   "highlight": [
+    "midbrain",
+    "brainstem"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "ew-fires",
+   "label": {
+    "en": "Edinger–Westphal fires"
+   },
+   "narration": {
+    "en": "The Edinger–Westphal nucleus — the parasympathetic companion of the oculomotor complex — fires preganglionic fibres that ride CN III toward the orbit. Clinical anatomy is written into this nerve's geography: the pupillomotor fibres run on the surface of CN III, exposed to the outside world. A compressive lesion — posterior communicating artery aneurysm, uncal herniation — catches them first and blows the pupil early, while the ischaemic microangiopathy of diabetic CN III palsy usually spares them. Surface fibres compress first, deep fibres infarct first."
+   },
+   "duration": 6,
+   "highlight": [
+    "cn-iii-oculomotor",
+    "midbrain"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "ganglion-handoff",
+   "label": {
+    "en": "Ciliary ganglion"
+   },
+   "narration": {
+    "en": "In the orbit the preganglionic parasympathetic fibres synapse in the ciliary ganglion, and the postganglionic axons leave as the short ciliary nerves to pierce the globe. They release acetylcholine onto muscarinic M3 receptors of the sphincter pupillae — a ring of smooth muscle circling the pupil like a camera iris — which narrows it to 2–4 mm in bright light against 4–8 mm in the dark. Simultaneously the sympathetic dilator pupillae, a radial muscle, is told to stand down. Smooth muscle answers slowly: this limb is the tardiest part of the reflex."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "ciliary-body",
+    "iris",
+    "cn-iii-oculomotor"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "direct-consensual",
+   "label": {
+    "en": "Direct and consensual"
+   },
+   "narration": {
+    "en": "Now grade the reflex like a neurologist. Light into the right eye: the right pupil constricts — the direct response — and the left constricts just as fast and just as far — the consensual response — because the pretectal switch lit both Edinger–Westphal nuclei with the same signal at the same moment. Since the two efferent limbs are separate wires, the symmetry is where lesions confess: an afferent defect dims both sides equally, an efferent defect dims only one. A single flashlight, moved between the eyes, will tell them apart."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "iris",
+    "optic-nerve"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 0.8
+  },
+  {
+   "id": "swinging-flashlight",
+   "label": {
+    "en": "Swinging flashlight"
+   },
+   "narration": {
+    "en": "The clinical crux: afferent versus efferent. Swing the flashlight from the good eye to the bad one. Afferent lesion — optic neuritis, severe retinopathy, the Marcus Gunn pupil: the pretectal area now receives less input than a second ago, so BOTH pupils paradoxically dilate mid-swing. Efferent lesion — CN III palsy, Adie's tonic pupil, pharmacological atropine: the affected pupil sits fixed and wide no matter where the light shines, while the fellow pupil constricts briskly to light in either eye, proving that eye's afferent limb is intact. Paradoxical dilation points afferent; a fixed pupil points efferent."
+   },
+   "duration": 6.5,
+   "highlight": [
+    "iris",
+    "brainstem"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "pupil-diameter",
+   "name": {
+    "en": "Steady-state pupil diameter"
+   },
+   "expr": {
+    "en": "D = D_{dark} - k \\, \\ln(1 + I \\cdot A) \\cdot E"
+   },
+   "note": {
+    "en": "The pupil compresses five orders of magnitude of brightness into a 2–8 mm range — logarithmic, like every well-designed sensory system. At the bench defaults the steady state lands near 2.8 mm; a dim reading lamp leaves ~4.4 mm; full darkness rests at ~7.6 mm. A pure efferent failure (E = 0) pins the pupil at the dark end; a total afferent failure does the same, because the reflex never hears the light."
+   },
+   "vars": [
+    {
+     "k": "D",
+     "v": {
+      "en": "pupil diameter (mm)"
+     },
+     "unit": "mm"
+    },
+    {
+     "k": "D_dark",
+     "v": {
+      "en": "dark-adapted diameter (~7.6 mm)"
+     }
+    },
+    {
+     "k": "I",
+     "v": {
+      "en": "illuminance (lux)"
+     }
+    },
+    {
+     "k": "A",
+     "v": {
+      "en": "afferent integrity (×)"
+     }
+    },
+    {
+     "k": "E",
+     "v": {
+      "en": "efferent tone (×)"
+     }
+    },
+    {
+     "k": "k",
+     "v": {
+      "en": "log slope (~0.7 mm per ln unit)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "D",
+    "inputs": {
+     "I": "@light-intensity",
+     "A": "@afferent-integrity",
+     "E": "@efferent-tone"
+    },
+    "expr": "max(2, min(8, 7.6 - 0.7 * log(1 + I * A) * E))",
+    "unit": "mm",
+    "normal": [
+     2,
+     8
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "constriction-fraction",
+   "name": {
+    "en": "Constriction fraction"
+   },
+   "expr": {
+    "en": "PC = 100 \\times \\left(1 - \\frac{D}{D_0}\\right)"
+   },
+   "note": {
+    "en": "Quantitative pupillometry reads constriction as a percentage of a dim-adapted 5.5 mm baseline: a healthy bright flash pulls the pupil in by roughly 20–50%. Flattening below ~15% flags efferent trouble — early CN III compression, an Adie pupil — even when the naked eye still calls the pupil 'reactive'."
+   },
+   "vars": [
+    {
+     "k": "PC",
+     "v": {
+      "en": "percent constriction from baseline (%)"
+     },
+     "unit": "%"
+    },
+    {
+     "k": "D",
+     "v": {
+      "en": "steady-state diameter under the flash (mm)"
+     }
+    },
+    {
+     "k": "D_0",
+     "v": {
+      "en": "dim-adapted baseline (~5.5 mm)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PC",
+    "inputs": {
+     "I": "@light-intensity",
+     "A": "@afferent-integrity",
+     "E": "@efferent-tone"
+    },
+    "expr": "max(0, 100 * (1 - max(2, min(8, 7.6 - 0.7 * log(1 + I * A) * E)) / 5.5))",
+    "unit": "%",
+    "normal": [
+     15,
+     60
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "plr-latency",
+   "name": {
+    "en": "Reflex latency budget"
+   },
+   "expr": {
+    "en": "t_{PLR} = t_{retina} + t_{conduction} + t_{pretectal} + t_{smooth}"
+   },
+   "note": {
+    "en": "The pupil is no knee jerk: about 250 ms pass before the iris even starts to move, and full constriction takes another ~0.5 s. Phototransduction and retinal processing eat ~100 ms, the brainstem chain ~85 ms, and smooth-muscle mechanics ~45 ms. Compare the stretch reflex at ~50 ms and the price of extra synapses plus a smooth-muscle effector becomes obvious."
+   },
+   "vars": [
+    {
+     "k": "t_PLR",
+     "v": {
+      "en": "flash-to-contraction onset (~250 ms)"
+     },
+     "unit": "ms"
+    },
+    {
+     "k": "t_retina",
+     "v": {
+      "en": "phototransduction + retinal relay (~100 ms)"
+     }
+    },
+    {
+     "k": "t_conduction",
+     "v": {
+      "en": "optic nerve + CN III conduction (~20 ms)"
+     }
+    },
+    {
+     "k": "t_pretectal",
+     "v": {
+      "en": "pretectal + EW + ganglion synapses (~85 ms)"
+     }
+    },
+    {
+     "k": "t_smooth",
+     "v": {
+      "en": "smooth-muscle onset lag (~45 ms)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "t_PLR",
+    "inputs": {
+     "tr": 100,
+     "tc": 20,
+     "tp": 85,
+     "tm": 45
+    },
+    "expr": "tr + tc + tp + tm",
+    "unit": "ms",
+    "normal": [
+     200,
+     320
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "consensual-symmetry",
+   "name": {
+    "en": "Consensual symmetry"
+   },
+   "expr": {
+    "en": "\\Delta D = |D_{direct} - D_{consensual}| \\approx 0"
+   },
+   "note": {
+    "en": "Because each pretectal nucleus feeds both Edinger–Westphal nuclei, the two efferent limbs receive the same command and both pupils land on the same diameter — normally within a few tenths of a millimetre. Physiological anisocoria up to 1 mm occurs in about a fifth of healthy people with otherwise perfect reflexes; the danger sign is not the asymmetry itself but a pupil that fails to constrict briskly and equally."
+   },
+   "vars": [
+    {
+     "k": "ΔD",
+     "v": {
+      "en": "interocular asymmetry (mm)"
+     },
+     "unit": "mm"
+    },
+    {
+     "k": "D_direct",
+     "v": {
+      "en": "pupil of the lit eye (mm)"
+     }
+    },
+    {
+     "k": "D_consensual",
+     "v": {
+      "en": "pupil of the fellow eye (mm)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "optic-neuritis-rapd",
+   "label": {
+    "en": "Optic neuritis — RAPD"
+   },
+   "values": {
+    "light-intensity": 3000,
+    "afferent-integrity": 0.25,
+    "efferent-tone": 1,
+    "adaptation-time": 10
+   },
+   "question": {
+    "en": "The flashlight swings from the healthy right eye to the inflamed left eye (afferent integrity 0.25). What do BOTH pupils do?"
+   },
+   "options": {
+    "en": [
+     "Both dilate — the weaker input reads as dimming, so both Edinger–Westphal nuclei ease off",
+     "Both stay constricted — the light is bright whichever eye it enters",
+     "Only the left pupil dilates; the right stays tightly constricted",
+     "Neither pupil changes — the right eye's input carries the reflex alone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "This is the relative afferent pupillary defect — the Marcus Gunn pupil. With the light in the good eye, both pupils are tight. Swing it to the optic-neuritis eye and the afferent barrage collapses to a quarter: both pretectal nuclei register less light, both Edinger–Westphal nuclei slow, and both pupils dilate even though the light is now in that eye. The paradoxical dilation is pathognomonic of an afferent lesion; both efferent limbs remain flawless."
+   },
+   "structure": "optic-nerve"
+  },
+  {
+   "id": "cn3-compression",
+   "label": {
+    "en": "CN III compression — blown pupil"
+   },
+   "values": {
+    "light-intensity": 5000,
+    "afferent-integrity": 1,
+    "efferent-tone": 0.05,
+    "adaptation-time": 8
+   },
+   "question": {
+    "en": "A posterior communicating artery aneurysm compresses the right CN III (efferent tone 0.05). What does the flashlight show?"
+   },
+   "options": {
+    "en": [
+     "The right pupil stays fixed and dilated; the left constricts to light in EITHER eye",
+     "Both pupils are fixed and dilated — the reflex arc is destroyed bilaterally",
+     "The right pupil constricts only when light enters the right eye",
+     "Both pupils constrict normally — CN III carries no pupillomotor fibres"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The pupillomotor fibres ride the surface of CN III, so a compressive aneurysm paralyses the sphincter pupillae first: the ipsilateral pupil rests wide at 6–8 mm and ignores light shone into either eye. But the afferent limb of that eye is intact — light in the right eye still drives the left Edinger–Westphal nucleus, and the left pupil constricts briskly to light in either eye. A fixed dilated pupil with a 'down and out' eye is a neurosurgical emergency: uncal herniation compresses the same surface fibres."
+   },
+   "structure": "iris"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-pretectal",
+   "question": {
+    "en": "Which midbrain structure distributes the light signal to BOTH Edinger–Westphal nuclei?"
+   },
+   "options": {
+    "en": [
+      "The pretectal nucleus",
+      "The lateral geniculate nucleus",
+      "The superior cervical ganglion",
+      "The substantia nigra"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Each pretectal nucleus projects bilaterally through the posterior commissure to both Edinger–Westphal nuclei. That fan-out is why the reflex is consensual and why one flash drives both pupils equally."
+   }
+  },
+  {
+   "id": "sc-cortical-blindness",
+   "question": {
+    "en": "Why does cortical blindness spare the pupillary light reflex?"
+   },
+   "options": {
+    "en": [
+      "Pupil fibres leave the visual pathway before the lateral geniculate nucleus",
+      "The iris receives its light input through a separate cranial nerve",
+      "The pretectal nucleus regenerates after cortical destruction",
+      "The cortex directly innervates the sphincter pupillae"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The visual pathway runs on to the LGN and calcarine cortex, but pupillomotor fibres exit at the brachium of the superior colliculus to reach the pretectal nuclei. Occipital destruction therefore blinds perception while the iris keeps constricting — a key localising fact at the bedside."
+   }
+  },
+  {
+   "id": "sc-rapd-side",
+   "question": {
+    "en": "During the swinging flashlight test, both pupils dilate as the light reaches the LEFT eye. The lesion is…"
+   },
+   "options": {
+    "en": [
+     "Afferent — left optic nerve or retina",
+     "Efferent — left CN III",
+     "Efferent — right CN III",
+     "Central — both Edinger–Westphal nuclei"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Paradoxical dilation on swinging to one eye means that eye's input is weaker than its fellow's — a relative afferent pupillary defect. An efferent lesion would instead have kept that pupil fixed and dilated throughout the entire test, whichever eye was lit."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Four neurons, no cortex: retina → pretectal → Edinger–Westphal → ciliary ganglion → sphincter pupillae.",
+   "The pretectal nuclei project to both sides — that one anatomical decision makes the reflex consensual.",
+   "Afferent lesions show as both pupils dilating on the swing (Marcus Gunn); efferent lesions fix one pupil in any light."
+  ]
+ }
+}

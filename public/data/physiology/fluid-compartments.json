@@ -1,0 +1,594 @@
+{
+ "topic": "fluid-compartments",
+ "title": {
+  "en": "Body Fluid Compartments & Osmolarity"
+ },
+ "system": "urinary",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "nephron-flow",
+ "summary": {
+  "en": "Two-thirds of body water is intracellular; of the remaining third, three-quarters is interstitial and only a sliver is plasma — yet that slither is the only pool that can be sampled, transfused or lost to haemorrhage. This lab moves water and solute between compartments with real osmotic arithmetic: infuse saline, sweat salt, add mannitol, and watch cell volume, osmolarity and plasma budget respond."
+ },
+ "objectives": {
+  "en": [
+   "Map the 42-litre adult body water into ICF, ISF and plasma with the 2:1 and 3:1 rules.",
+   "Predict cell swelling or shrinkage from plasma osmolarity changes.",
+   "Trace where each infusion fluid distributes before a single drop reaches a cell."
+  ]
+ },
+ "params": [
+  {
+   "id": "tbw",
+   "label": {
+    "en": "Total body water"
+   },
+   "unit": "L",
+   "min": 28,
+   "max": 56,
+   "step": 0.5,
+   "default": 42,
+   "normal": [
+    36,
+    48
+   ]
+  },
+  {
+   "id": "osmo",
+   "label": {
+    "en": "Plasma osmolarity"
+   },
+   "unit": "mOsm/kg",
+   "min": 250,
+   "max": 350,
+   "step": 1,
+   "default": 289,
+   "normal": [
+    275,
+    295
+   ]
+  },
+  {
+   "id": "na-add",
+   "label": {
+    "en": "Sodium load"
+   },
+   "unit": "mmol",
+   "min": -200,
+   "max": 200,
+   "step": 10,
+   "default": 0
+  },
+  {
+   "id": "water-add",
+   "label": {
+    "en": "Water load"
+   },
+   "unit": "L",
+   "min": -3,
+   "max": 3,
+   "step": 0.25,
+   "default": 0
+  },
+  {
+   "id": "albumin",
+   "label": {
+    "en": "Serum albumin"
+   },
+   "unit": "g/L",
+   "min": 15,
+   "max": 50,
+   "step": 1,
+   "default": 38,
+   "normal": [
+    34,
+    48
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "map",
+   "label": {
+    "en": "The 42-litre map"
+   },
+   "narration": {
+    "en": "A 70 kg adult is about 60% water: 42 litres. Two-thirds — 28 L — is intracellular, rich in potassium and magnesium. Of the 14 L extracellular, three-quarters — 10.5 L — is interstitial fluid bathing the cells, and the final quarter — 3.5 L — is plasma, the only compartment in direct continuity with the outside world via capillary walls. The 60-40-20 rule of thumb (60% water, 40% ICF, 20% ECF by body mass) survives every exam for a reason: it is the scaffold of every fluid-balance problem."
+   },
+   "duration": 7,
+   "highlight": [
+    "plasma",
+    "capillaries"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.4
+  },
+  {
+   "id": "barriers",
+   "label": {
+    "en": "The two membranes that matter"
+   },
+   "narration": {
+    "en": "Water crosses both the capillary wall and the cell membrane freely; sodium crosses capillaries easily but the cell membrane hardly at all; albumin crosses neither. This asymmetry creates the two great forces: oncotic pressure holds water in plasma across the capillary wall, and osmolarity equalises water across the cell membrane. Every fluid problem is a negotiation across one of these two barriers — decide which barrier, and the answer follows."
+   },
+   "duration": 6,
+   "highlight": [
+    "capillaries",
+    "plasma",
+    "erythrocytes"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "osmolarity",
+   "label": {
+    "en": "The osmometer and its sodium lever"
+   },
+   "narration": {
+    "en": "Plasma osmolarity is roughly twice the sodium plus glucose over 18 plus urea over 2.8 — and sodium is the lever that moves it, because where sodium goes, water follows. Raise extracellular sodium to 160 and the osmolarity climbs above 320: cells shrink as water leaves them. Drop it to 120 and cells swell — in the brain, a swelling that fits a rigid skull. Measured osmolarity minus calculated osmolarity is the osmolar gap: a hidden solute like mannitol or ethanol leaves a gap."
+   },
+   "duration": 7,
+   "highlight": [
+    "kidney",
+    "plasma"
+   ],
+   "diagram": [
+    "nephron-flow"
+   ],
+   "flow": "filtrate",
+   "flowRate": 0.5
+  },
+  {
+   "id": "fluids",
+   "label": {
+    "en": "Which fluid goes where"
+   },
+   "narration": {
+    "en": "Normal saline is extracellular: it stays in the ECF, split three-to-one between interstitium and plasma, so a litre of saline gives plasma only ~250 mL — and oedema-prone patients the rest. Five-percent dextrose is water wearing a glucose costume: the glucose is metabolised, the water distributes across everything, so a litre delivers only ~80 mL to plasma. Albumin stays intravascular until it leaks; mannitol is an osmotic mule that drags water out of cells and into urine."
+   },
+   "duration": 7,
+   "highlight": [
+    "capillaries"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "shifts",
+   "label": {
+    "en": "Tonicity in action"
+   },
+   "narration": {
+    "en": "Tonicity is osmolarity that water actually obeys — effective osmoles only. Sweating loses HYPOTONIC fluid (more water than salt), so remaining plasma becomes hypertonic and cells shrink. Drinking a litre of pure water makes plasma hypotonic and cells swell — which is why marathon over-drinkers seize. Infusing hypertonic saline pulls water out of swollen brain cells into plasma, buying minutes until the neurosurgeon arrives."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes",
+    "kidney"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "clinical",
+   "label": {
+    "en": "Third spacing and the lost litres"
+   },
+   "narration": {
+    "en": "Burns, sepsis and pancreatitis dump plasma into a 'third space' that no catheter can reach: functionally lost to circulation, physically present as oedema. The oncotic keeper is albumin — at 38 g/L it holds about 25 mmHg of pulling force. When cirrhosis drops albumin below 20, plasma leaks into the peritoneum as ascites and the effective circulating volume falls even though total body water is up."
+   },
+   "duration": 6,
+   "highlight": [
+    "plasma",
+    "plasma",
+    "capillaries"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "total-water",
+   "expr": {
+    "en": "TBW \\approx 0.6 \\times m"
+   },
+   "note": {
+    "en": "42 L in a 70 kg male; women average ~50-55% (fat holds less water); infants ~75% Units: fraction of body mass; 0.6 for adult males, about 0.5 for adult females."
+   },
+   "vars": [
+    {
+     "k": "TBW",
+     "v": {
+      "en": "total body water (L)"
+     }
+    },
+    {
+     "k": "0.6",
+     "v": {
+      "en": "water fraction of mass)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tbw",
+    "inputs": {
+     "mass": 70
+    },
+    "expr": "0.6 * mass",
+    "unit": "L",
+    "digits": 1
+   }
+  },
+  {
+   "id": "icf-ecf",
+   "expr": {
+    "en": "ICF = 2/3 TBW · ECF = 1/3 TBW"
+   },
+   "note": {
+    "en": "28 L inside cells, 14 L outside — and of the ECF, ISF:plasma = 3:1."
+   },
+   "vars": [
+    {
+     "k": "ICF",
+     "v": {
+      "en": "intracellular fluid (~28 L)"
+     }
+    },
+    {
+     "k": "ECF",
+     "v": {
+      "en": "extracellular fluid (~14 L)"
+     }
+    },
+    {
+     "k": "ISF",
+     "v": {
+      "en": "interstitial fluid (~10.5 L)"
+     }
+    },
+    {
+     "k": "Plasma",
+     "v": {
+      "en": "intravascular (~3.5 L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "icf",
+    "inputs": {
+     "tbw": "@tbw"
+    },
+    "expr": "tbw * 0.667",
+    "unit": "L",
+    "digits": 1
+   }
+  },
+  {
+   "id": "osm-calc",
+   "expr": {
+    "en": "P_{\\text{osm}} \\approx 2 \\times [Na^+] + \\frac{[\\text{glucose}]}{18} + \\frac{[\\text{urea}]}{2.8}"
+   },
+   "note": {
+    "en": "The bedside osmolarity calculation; normal 275-295 mOsm/kg."
+   },
+   "vars": [
+    {
+     "k": "Posm",
+     "v": {
+      "en": "plasma osmolarity (mOsm/kg)"
+     }
+    },
+    {
+     "k": "Na+",
+     "v": {
+      "en": "serum sodium (mmol/L)"
+     }
+    },
+    {
+     "k": "Glucose",
+     "v": {
+      "en": "mg/dL"
+     }
+    },
+    {
+     "k": "Urea (BUN)",
+     "v": {
+      "en": "mg/dL"
+     }
+    }
+   ],
+   "calc": {
+    "result": "posm",
+    "inputs": {
+     "naAdd": "@na-add"
+    },
+    "expr": "2 * (140 + naAdd / 14) + 90 / 18 + 14 / 2.8",
+    "unit": "mOsm/kg",
+    "digits": 0,
+    "normal": [
+     275,
+     295
+    ]
+   }
+  },
+  {
+   "id": "plasma-share",
+   "expr": {
+    "en": "Plasma gain = infusion x (plasma / ECF)"
+   },
+   "note": {
+    "en": "1 L normal saline → ~250 mL plasma, 750 mL interstitium. 1 L dextrose-5% → ~80 mL plasma."
+   },
+   "vars": [
+    {
+     "k": "Plasma gain",
+     "v": {
+      "en": "volume actually added to blood volume (L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "salineGain",
+    "inputs": {
+     "litres": 1
+    },
+    "expr": "(3.5 / 14) * litres",
+    "unit": "L",
+    "digits": 2
+   }
+  },
+  {
+   "id": "oncotic",
+   "expr": {
+    "en": "Net filtration = Kf[(Pc − Pi) − σ(πc − πi)]"
+   },
+   "note": {
+    "en": "Starling forces across the capillary: ~25 mmHg of albumin oncotic pull holds fluid in."
+   },
+   "vars": [
+    {
+     "k": "πc",
+     "v": {
+      "en": "plasma oncotic pressure ~25 mmHg"
+     }
+    },
+    {
+     "k": "Pc",
+     "v": {
+      "en": "capillary hydrostatic ~35 mmHg"
+     }
+    },
+    {
+     "k": "σ",
+     "v": {
+      "en": "reflection coefficient (1 for albumin)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "oncotic",
+    "inputs": {
+     "albumin": "@albumin"
+    },
+    "expr": "0.66 * albumin",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     20,
+     30
+    ]
+   }
+  },
+  {
+   "id": "free-water",
+   "expr": {
+    "en": "C_{H_2O} = V - C_{\\text{osm}}"
+   },
+   "note": {
+    "en": "Positive = diluting (water in excess); negative = concentrating (ADH working)."
+   },
+   "vars": [
+    {
+     "k": "CH2O",
+     "v": {
+      "en": "free water clearance (mL/h)"
+     }
+    },
+    {
+     "k": "V",
+     "v": {
+      "en": "urine flow"
+     }
+    },
+    {
+     "k": "Cosm",
+     "v": {
+      "en": "osmolar clearance = Uosm x V / Posm"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "water-load",
+   "label": {
+    "en": "A patient drinks 2 L of pure water rapidly. What happens to "
+   },
+   "values": {
+    "osmo": 265,
+    "na-add": 0,
+    "water-add": 2,
+    "tbw": 42,
+    "albumin": 38
+   },
+   "question": {
+    "en": "A patient drinks 2 L of pure water rapidly. What happens to cells?"
+   },
+   "options": {
+    "en": [
+     "They swell — plasma osmolarity falls and water moves inward",
+     "They shrink — water leaves for the interstitium",
+     "Nothing — water distributes without osmotic effect",
+     "They first shrink, then swell"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Pure water lowers plasma osmolarity below the intracellular set point; water crosses cell membranes until tonicity equalises, swelling every cell. In the rigid skull, swollen neurons seize — exercise-associated hyponatraemia is this experiment gone wrong."
+   },
+   "structure": "erythrocytes"
+  },
+  {
+   "id": "saline-q",
+   "label": {
+    "en": "Why does 1 L of normal saline expand plasma by only ~250 mL?"
+   },
+   "values": {
+    "osmo": 289,
+    "na-add": 0,
+    "water-add": 0,
+    "tbw": 42,
+    "albumin": 38
+   },
+   "question": {
+    "en": "Why does 1 L of normal saline expand plasma by only ~250 mL?"
+   },
+   "options": {
+    "en": [
+     "Saline is an ECF fluid: it distributes across interstitium and plasma 3:1",
+     "Half is instantly excreted",
+     "Saline is hypotonic to plasma",
+     "Red cells absorb it"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Isotonic saline has the same tonicity as plasma but no oncotic content, so it behaves as pure ECF: the ECF's own 3:1 interstitial-to-plasma split governs where it lands. Only about a quarter of the bag is intravascular — which is why haemorrhage needs blood or colloid, not saline alone."
+   },
+   "structure": "plasma"
+  },
+  {
+   "id": "sweat-q",
+   "label": {
+    "en": "A desert hiker sweats 3 L of hypotonic fluid. What is the pl"
+   },
+   "values": {
+    "osmo": 310,
+    "na-add": 0,
+    "water-add": -3,
+    "tbw": 39,
+    "albumin": 41
+   },
+   "question": {
+    "en": "A desert hiker sweats 3 L of hypotonic fluid. What is the plasma picture?"
+   },
+   "options": {
+    "en": [
+     "Hypertonic, hypernatraemic, shrunken cells",
+     "Hypotonic with cell swelling",
+     "Isotonic volume loss only",
+     "Normal osmolarity with low volume"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Sweat is salt-poor water: losing more water than solute concentrates what remains. Plasma osmolarity rises, thirst fires, ADH peaks, and cells shrink as water leaves them for the hypertonic ECF. The treatment is water (plus a little salt), not saline."
+   },
+   "structure": "kidney"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "fc-1",
+   "question": {
+    "en": "Which compartment contains the majority of body potassium?"
+   },
+   "options": {
+    "en": [
+     "Intracellular fluid (~98%)",
+     "Plasma",
+     "Interstitial fluid",
+     "Bone"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Potassium is the chief intracellular cation (~140 mmol/L vs 4 mmol/L in plasma). This is why a tiny shift of potassium between compartments — acidosis, insulin lack, cell death — moves the plasma concentration dramatically without any change in total-body potassium."
+   }
+  },
+  {
+   "id": "fc-2",
+   "question": {
+    "en": "A litre of 5% dextrose is infused. Where does the water end up?"
+   },
+   "options": {
+    "en": [
+     "Across all compartments, in proportion to their sizes",
+     "Only the plasma",
+     "Only the interstitium",
+     "Only inside red cells"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The glucose is metabolised to CO2 and water, leaving free water that crosses every membrane equally: about 2/3 into cells, and of the ECF share only a quarter into plasma (~80 mL per litre infused)."
+   }
+  },
+  {
+   "id": "fc-3",
+   "question": {
+    "en": "Why does hypoalbuminaemia cause oedema?"
+   },
+   "options": {
+    "en": [
+     "Plasma oncotic pressure falls, so capillary filtration is no longer opposed",
+     "Albumin leaks into cells and poisons them",
+     "Sodium retention is impossible",
+     "Capillary hydrostatic pressure doubles"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Albumin provides most of the plasma oncotic pull (~25 mmHg) that retrieves fluid at the venous end of the capillary. Lose it (cirrhosis, nephrotic syndrome, malnutrition) and net filtration rises — fluid accumulates in the interstitium as oedema or the peritoneum as ascites."
+   }
+  },
+  {
+   "id": "fc-4",
+   "question": {
+    "en": "Measured osmolarity is 330 but the calculated value is 290. What explains the osmolar gap?"
+   },
+   "options": {
+    "en": [
+     "An unmeasured solute — ethanol, mannitol, methanol or ethylene glycol",
+     "Laboratory error only",
+     "Sodium rose after the sample was drawn",
+     "Glucose is not osmotically active"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The calculated estimate uses sodium, glucose and urea. Any other effective osmole — alcohols, mannitol, glycols — adds to the measured but not the calculated value, leaving a gap above ~10 mOsm/kg. A toxicology classic."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Water obeys osmolarity across cells and oncotic pressure across capillaries — two barriers, two rules.",
+   "Sodium is the extracellular osmole: where it goes, water follows; it sets plasma volume and cell tone.",
+   "Know where each fluid goes: saline stays ECF (3:1), dextrose goes everywhere (mostly into cells), albumin stays put."
+  ]
+ }
+}

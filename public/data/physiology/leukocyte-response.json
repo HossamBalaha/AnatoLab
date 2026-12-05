@@ -1,0 +1,545 @@
+{
+ "topic": "leukocyte-response",
+ "title": {
+  "en": "The Leukocyte Response — Innate to Adaptive Timing"
+ },
+ "system": "lymphatic",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "lymphatic-map",
+ "summary": {
+  "en": "Neutrophils answer a bacterial call within minutes and die in hours; T cells take a week to peak and then remember forever. This lab plays the whole immune timeline — rolling, adhesion, diapedesis, phagocytosis, antigen presentation, clonal expansion — and shows why the differential count is a clock as much as a census."
+ },
+ "objectives": {
+  "en": [
+   "Sequence the innate response from chemotaxis to pus in the first hours.",
+   "Explain the adhesion cascade (selectins, integrins) that leukocytes use to exit blood.",
+   "Use the differential count as a timeline: bands, then neutrophils, then lymphocytes."
+  ]
+ },
+ "params": [
+  {
+   "id": "bacterial-load",
+   "label": {
+    "en": "Bacterial load"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "id": "innate-power",
+   "label": {
+    "en": "Innate response"
+   },
+   "unit": "x",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.4
+   ]
+  },
+  {
+   "id": "adaptive-power",
+   "label": {
+    "en": "Adaptive response"
+   },
+   "unit": "x",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.4
+   ]
+  },
+  {
+   "id": "neutrophil-count",
+   "label": {
+    "en": "Neutrophils"
+   },
+   "unit": "x10⁹/L",
+   "min": 0.2,
+   "max": 30,
+   "step": 0.1,
+   "default": 4,
+   "normal": [
+    2,
+    7.5
+   ]
+  },
+  {
+   "id": "days",
+   "label": {
+    "en": "Days since infection"
+   },
+   "unit": "d",
+   "min": 0,
+   "max": 14,
+   "step": 0.5,
+   "default": 0,
+   "normal": [
+    0,
+    0.5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "alarm",
+   "label": {
+    "en": "Minutes: the alarm"
+   },
+   "narration": {
+    "en": "Tissue macrophages meet the invaders and release tumour necrosis factor, interleukin-1 and interleukin-6 within minutes. These cytokines do three things: they wake the endothelium, they summon the liver's acute-phase response (C-reactive protein, fibrinogen — the lab's fever companions), and they reset the hypothalamic thermostat. Fever, CRP and a rising white count are one system reporting through three channels."
+   },
+   "duration": 7,
+   "highlight": [
+    "kupffer-cells",
+    "dendritic-cells",
+    "capillaries"
+   ],
+   "diagram": [
+    "lymphatic-map"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "rolling",
+   "label": {
+    "en": "The exit protocol"
+   },
+   "narration": {
+    "en": "Cytokine-activated endothelium expresses selectins; passing neutrophils catch them and slow to a roll. Chemokines then flip the neutrophil's integrins to high-affinity — arrest, flattening, and diapedesis between endothelial junctions, all within minutes. Each step is a drug target: corticosteroids dampen the selectins, anti-integrin therapies block arrest in multiple sclerosis."
+   },
+   "duration": 7,
+   "highlight": [
+    "leukocytes",
+    "capillaries",
+    "venules"
+   ],
+   "diagram": [
+    "lymphatic-map"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "phagocytosis",
+   "label": {
+    "en": "Hours: the feast"
+   },
+   "narration": {
+    "en": "Neutrophils arrive within the first hour, opsonise with complement C3b and antibody, engulf, and kill with an oxidative burst — dying in the process and leaving pus as their monument. Their short life makes the marrow's reserve decisive: the circulating pool turns over hourly, and a failing marrow shows neutropenia within days of chemotherapy. Left shift — immature bands in blood — means demand is outrunning supply."
+   },
+   "duration": 6,
+   "highlight": [
+    "leukocytes",
+    "plasma"
+   ],
+   "diagram": [
+    "lymphatic-map"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "presentation",
+   "label": {
+    "en": "Day 1-2: the briefing"
+   },
+   "narration": {
+    "en": "Dendritic cells that engulfed antigen mature and migrate to the draining node, where they present peptide on MHC to uncommitted T cells. Only a rare T cell carries the matching receptor — perhaps one in a hundred thousand — but clonal expansion turns that one cell into an army of effector and memory cells within days. This is the lag the innate response must cover: the reason wounds get worse before they get better."
+   },
+   "duration": 7,
+   "highlight": [
+    "dendritic-cells",
+    "lymph-nodes",
+    "t-lymphocytes"
+   ],
+   "diagram": [
+    "lymphatic-map"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "adaptive",
+   "label": {
+    "en": "Day 5-7: the specific answer"
+   },
+   "narration": {
+    "en": "Cytotoxic CD8 cells kill infected cells on contact; T helpers license macrophages (interferon-gamma) and B cells (interleukins); plasma cells pour out antibody at two thousand molecules a second. The timeline is stereotyped: IgM first, class-switched IgG within a week, affinity rising through somatic hypermutation. This is the curve every vaccine compresses with a booster — one exposure builds memory, the second answers fast."
+   },
+   "duration": 7,
+   "highlight": [
+    "plasma-cells",
+    "b-lymphocytes",
+    "antibodies"
+   ],
+   "diagram": [
+    "lymphatic-map"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "differential",
+   "label": {
+    "en": "The differential as clock"
+   },
+   "narration": {
+    "en": "A bacterial infection shows neutrophils within hours; a viral infection shifts to lymphocytes by days two-to-four, with atypical forms in mononucleosis. Eosinophils speak for parasites and allergy; monocytes rising late suggest resolution or chronic infection. The differential is not just a census — it is a timestamp of the illness."
+   },
+   "duration": 6,
+   "highlight": [
+    "leukocytes",
+    "t-lymphocytes"
+   ],
+   "diagram": [
+    "lymphatic-map"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "adhesion-cascade",
+   "expr": {
+    "en": "Roll → arrest → diapedesis: selectins → integrins → transmigration"
+   },
+   "note": {
+    "en": "The multi-step adhesion protocol; defective LFA-1 = leukocyte adhesion deficiency (no pus)."
+   },
+   "vars": [
+    {
+     "k": "Selectins",
+     "v": {
+      "en": "slow the cell to a roll"
+     }
+    },
+    {
+     "k": "Integrins",
+     "v": {
+      "en": "firm arrest after chemokine flip"
+     }
+    },
+    {
+     "k": "Diapedesis",
+     "v": {
+      "en": "squeeze between junctions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "neutrophil-kinetics",
+   "expr": {
+    "en": "t_{1/2,\\text{blood}} \\ll t_{\\text{marrow}};\\quad N_{\\text{reserve}} \\approx 10\\text{--}20 \\times N_{\\text{blood}}"
+   },
+   "note": {
+    "en": "Why chemotherapy neutropenia nadirs at day 7-10 — the production line's length Units: blood t½ ≈ 6 h; marrow transit 6–8 days."
+   },
+   "vars": [
+    {
+     "k": "t½",
+     "v": {
+      "en": "circulating half-life"
+     }
+    },
+    {
+     "k": "Marginated pool",
+     "v": {
+      "en": "equal size, ready instantly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "left-shift",
+   "expr": {
+    "en": "\\text{bands} + \\text{metamyelocytes in blood} \\Rightarrow \\text{production} > \\text{maturation}"
+   },
+   "note": {
+    "en": "The marrow releases immaturity under demand — 'shift to the left' on the smear."
+   },
+   "vars": [
+    {
+     "k": "Bands",
+     "v": {
+      "en": "immature neutrophils)"
+     }
+    },
+    {
+     "k": "Leukemoid",
+     "v": {
+      "en": ">50 x10⁹/L reactive — mimics leukaemia"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clonal-expansion",
+   "expr": {
+    "en": "N(t) \\approx N_0 \\times 10^{4\\text{--}6};\\quad t \\approx 5"
+   },
+   "note": {
+    "en": "The math behind the immune lag; memory responds in 1-2 days instead Units: one naive T cell expands to 10⁴–10⁶ effectors in about 5 days."
+   },
+   "vars": [
+    {
+     "k": "Expansion",
+     "v": {
+      "en": "mitotic doubling every 6-12 h"
+     }
+    },
+    {
+     "k": "Memory",
+     "v": {
+      "en": "the accelerated re-response"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antibody-timing",
+   "expr": {
+    "en": "t_{\\text{IgM}} < t_{\\text{IgG}} < t_{\\text{affinity maturation}}"
+   },
+   "note": {
+    "en": "Serology reads the timeline: IgM = now, IgG = past or rising (paired sera 2 weeks apart) Units: IgM day 5–7, IgG class-switch day 7–14, affinity maturation over weeks."
+   },
+   "vars": [
+    {
+     "k": "IgM",
+     "v": {
+      "en": "first, pentameric, complement-fixing"
+     }
+    },
+    {
+     "k": "IgG",
+     "v": {
+      "en": "class-switched, memory-backed"
+     }
+    }
+   ],
+   "calc": {
+    "result": "igmToIgg",
+    "inputs": {
+     "days": "@days"
+    },
+    "expr": "min(14, max(0, days))",
+    "unit": "day of IgG class switch",
+    "digits": 0
+   }
+  },
+  {
+   "id": "crp-fever",
+   "expr": {
+    "en": "t_{\\text{CRP rise}} \\approx 6\\text{--}8 < t_{\\text{CRP peak}} \\approx 48"
+   },
+   "note": {
+    "en": "The acute-phase tracker: serial CRP measures whether the antibiotic is working Units: hours after the insult."
+   },
+   "vars": [
+    {
+     "k": "CRP",
+     "v": {
+      "en": "liver acute-phase protein"
+     }
+    },
+    {
+     "k": "Procalcitonin",
+     "v": {
+      "en": "bacterial-specific — guides stopping"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "bacterial-q",
+   "label": {
+    "en": "Six hours into Staphylococcus abscess: what dominates the le"
+   },
+   "values": {
+    "bacterial-load": 2,
+    "innate-power": 1.3,
+    "adaptive-power": 1,
+    "neutrophil-count": 16,
+    "days": 0.25
+   },
+   "question": {
+    "en": "Six hours into Staphylococcus abscess: what dominates the lesion?"
+   },
+   "options": {
+    "en": [
+     "Neutrophils — the first-wave phagocytes, already dying into pus",
+     "Cytotoxic T cells",
+     "Plasma cells and antibody",
+     "Fibroblasts"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The innate wave owns the first hours: selectin-mediated rolling brings neutrophils, which phagocytose, oxidatively kill and die. Pus IS dead neutrophils. Adaptive cells are still receiving their briefing in the draining node."
+   },
+   "structure": "leukocytes"
+  },
+  {
+   "id": "viral-q",
+   "label": {
+    "en": "Day 4 of influenza: the differential shows 70% lymphocytes w"
+   },
+   "values": {
+    "bacterial-load": 0.5,
+    "innate-power": 0.9,
+    "adaptive-power": 1.5,
+    "neutrophil-count": 3.5,
+    "days": 4
+   },
+   "question": {
+    "en": "Day 4 of influenza: the differential shows 70% lymphocytes with atypical forms. Interpret."
+   },
+   "options": {
+    "en": [
+     "Typical viral timing — the adaptive arm taking over from neutrophils",
+     "Early bacterial sepsis",
+     "Leukaemia transformation",
+     "Cortisol excess"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Viruses shift the picture to lymphocytes by days three-to-five as T cells expand and traffic to infected mucosa. Atypical lymphocytes are the activated T blast cells of the response, not malignancy — Paul-Bunnell positivity in mononucleosis makes the point dramatically."
+   },
+   "structure": "t-lymphocytes"
+  },
+  {
+   "id": "neutropenia-q",
+   "label": {
+    "en": "Chemotherapy day 8: neutrophils 0.3 x10⁹/L, fever 38.5. What"
+   },
+   "values": {
+    "neutrophil-count": 0.3,
+    "bacterial-load": 1.5,
+    "innate-power": 0.3,
+    "adaptive-power": 0.8,
+    "days": 8
+   },
+   "question": {
+    "en": "Chemotherapy day 8: neutrophils 0.3 x10⁹/L, fever 38.5. What is the urgency and why?"
+   },
+   "options": {
+    "en": [
+     "Medical emergency — febrile neutropenia means no first-wave defence; culture and antibiotics within the hour",
+     "Routine — observe overnight",
+     "The fever proves immunity works",
+     "Give G-CSF and wait"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The marrow line has collapsed; the innate first wave cannot be raised. Fever in a neutropenic patient is sepsis until proven otherwise — the mortality of delays is measured in hours. Broad-spectrum antibiotics start immediately after cultures, G-CSF supports marrow recovery."
+   },
+   "structure": "bone-marrow"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "lr-1",
+   "question": {
+    "en": "Which cell bridges innate and adaptive immunity?"
+   },
+   "options": {
+    "en": [
+     "Dendritic cells — innate phagocytes that present antigen to naive T cells",
+     "Erythrocytes",
+     "Platelets",
+     "Osteoblasts"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Dendritic cells are the professional antigen-presenting sentinels: innate in their tissue sampling, adaptive in their consequence — the only cells that efficiently prime naive T cells. Without the bridge, the adaptive army never receives its briefing."
+   }
+  },
+  {
+   "id": "lr-2",
+   "question": {
+    "en": "What does a 'left shift' in the neutrophil lineage indicate?"
+   },
+   "options": {
+    "en": [
+     "Immature band forms released — demand exceeding maturation speed",
+     "B-cell leukaemia",
+     "Viral infection resolving",
+     "Iron deficiency"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Under bacterial pressure the marrow empties its storage pools and releases immature precursors. The more immature the cells in blood, the harder the demand — a left shift with toxic granulation is the smear-face of overwhelming infection."
+   }
+  },
+  {
+   "id": "lr-3",
+   "question": {
+    "en": "Why does secondary antibody response outpace the primary?"
+   },
+   "options": {
+    "en": [
+     "Memory B cells are pre-selected and pre-class-switched — expansion starts from thousands, not one",
+     "Antibody is stored from the first response",
+     "The liver makes antibody faster",
+     "T cells are bypassed"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Primary response begins from the few naive cells with matching receptors: IgM after 5-7 days. Memory cells number thousands, already class-switched and affinity-matured — IgG within 24-48 hours, higher and longer-lasting. Vaccination is the deliberate creation of this asymmetry."
+   }
+  },
+  {
+   "id": "lr-4",
+   "question": {
+    "en": "Interleukin-6 drives which lab abnormality within hours of infection?"
+   },
+   "options": {
+    "en": [
+     "C-reactive protein rise (and fibrinogen, ESR acceleration)",
+     "Neutropenia",
+     "Hyperkalaemia",
+     "Haemoglobin rise"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "IL-6 is the chief switch for the hepatic acute-phase response: CRP, fibrinogen, serum amyloid A and hepcidin all rise. ESR rises as fibrinogen stacks red cells; CRP responds faster and falls faster — the better tracker of active inflammation."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Innate now, adaptive next week: the differential count is a timeline read through cells.",
+   "The adhesion cascade — roll, arrest, cross — is the gate for all immune cell traffic.",
+   "Memory changes the equation: one exposure teaches, the second answers in a day."
+  ]
+ }
+}

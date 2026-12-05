@@ -1,0 +1,567 @@
+{
+  "topic": "acid-base-balance",
+  "title": {
+    "en": "Acid-Base Balance — Two Organs, One Ratio"
+  },
+  "system": "urinary",
+  "modes": [
+    "narrated",
+    "lab",
+    "diagram"
+  ],
+  "diagram": "kidney-nephron",
+  "summary": {
+    "en": "Blood pH lives between 7.35 and 7.45, and the Henderson–Hasselbalch equation explains why: pH is simply the ratio of bicarbonate, the kidney's ion, to dissolved CO2, the lung's gas. Drag the sliders through ketoacidosis, panic breathing and COPD retention, and watch chemical buffers, ventilation and renal H+ secretion defend the same number on three different clocks."
+  },
+  "objectives": {
+    "en": [
+      "Compute arterial pH from bicarbonate and PCO2 with the Henderson–Hasselbalch equation.",
+      "Name the four primary acid–base disorders and the compensation each one recruits.",
+      "Explain why respiratory compensation works in minutes while renal compensation needs hours to days."
+    ]
+  },
+  "params": [
+    {
+      "id": "hco3",
+      "label": {
+        "en": "Plasma bicarbonate"
+      },
+      "unit": "mEq/L",
+      "min": 10,
+      "max": 40,
+      "step": 0.5,
+      "default": 24,
+      "normal": [
+        22,
+        26
+      ]
+    },
+    {
+      "id": "pco2",
+      "label": {
+        "en": "Arterial PCO2"
+      },
+      "unit": "mmHg",
+      "min": 15,
+      "max": 80,
+      "step": 1,
+      "default": 40,
+      "normal": [
+        35,
+        45
+      ]
+    },
+    {
+      "id": "vent-rate",
+      "label": {
+        "en": "Alveolar ventilation"
+      },
+      "unit": "L/min",
+      "min": 2,
+      "max": 15,
+      "step": 0.5,
+      "default": 4.8,
+      "normal": [
+        4,
+        6
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "three-clocks",
+      "label": {
+        "en": "Three clocks, one number"
+      },
+      "narration": {
+        "en": "Metabolism dumps acid into your blood all day, yet pH stays pinned between 7.35 and 7.45 — a free hydrogen ion concentration of roughly 40 nanomoles per litre. Three defences stand guard on three different clocks: chemical buffers act in seconds, the lungs adjust in minutes, the kidneys need hours to days. Keep that hierarchy in mind and every blood gas panel becomes readable."
+      },
+      "duration": 7,
+      "highlight": [
+        "kidney"
+      ],
+      "diagram": [
+        "kidney"
+      ],
+      "flow": "none",
+      "flowRate": 0
+    },
+    {
+      "id": "buffer-shield",
+      "label": {
+        "en": "The buffer shield"
+      },
+      "narration": {
+        "en": "The front line is chemical. Bicarbonate and carbonic acid circulate at a twenty-to-one ratio, which makes the pair excellent at soaking up acid — and most metabolic waste is acid. Proteins and hemoglobin add buffering power inside cells, and phosphate helps in urine. But buffers only buy time: not a single hydrogen ion leaves the body by buffering alone."
+      },
+      "duration": 6,
+      "highlight": [
+        "nephron"
+      ],
+      "diagram": [
+        "nephron"
+      ],
+      "flow": "none",
+      "flowRate": 0
+    },
+    {
+      "id": "minute-hand",
+      "label": {
+        "en": "Lungs — the minute hand"
+      },
+      "narration": {
+        "en": "Carbonic acid is just dissolved CO2, and CO2 is a gas the lungs can exhale. When pH dips, chemoreceptors in the carotid and aortic bodies and the medulla's central sensors drive ventilation upward — doubling the breathing rate for under a minute lifts pH by about 0.3. Respiratory compensation is fast but partial: it blunts the disturbance, it never fully erases it."
+      },
+      "duration": 7,
+      "highlight": [
+        "kidney"
+      ],
+      "diagram": [
+        "renal-cortex"
+      ],
+      "flow": "none",
+      "flowRate": 0
+    },
+    {
+      "id": "hour-hand",
+      "label": {
+        "en": "Kidneys — the hour hand"
+      },
+      "narration": {
+        "en": "The kidney owns the other half of the ratio. Tubular cells secrete hydrogen ions into the filtrate and, in exchange, reclaim and regenerate bicarbonate for the blood. Because tubule cells are impermeable to bicarbonate itself, every filtered ion is rescued indirectly: the secreted H+ combines with it in the lumen, CO2 diffuses back into the cell, and a fresh bicarbonate is made and returned to the peritubular capillaries. Slow, tireless, and the only defence that actually removes acid from the body."
+      },
+      "duration": 8,
+      "highlight": [
+        "nephron",
+        "collecting-duct"
+      ],
+      "diagram": [
+        "nephron",
+        "renal-cortex"
+      ],
+      "flow": "none",
+      "flowRate": 0
+    },
+    {
+      "id": "reading-the-panel",
+      "label": {
+        "en": "Reading the panel"
+      },
+      "narration": {
+        "en": "Four primary disorders come from moving one variable. Low bicarbonate is metabolic acidosis; high bicarbonate is metabolic alkalosis; high PCO2 is respiratory acidosis; low PCO2 is respiratory alkalosis. Read pH first — acidemia or alkalemia — then ask which variable moved in the direction that explains it. That one is the primary process; the other variable's drift is the compensation."
+      },
+      "duration": 7,
+      "highlight": [
+        "kidney"
+      ],
+      "diagram": [
+        "kidney"
+      ],
+      "flow": "none",
+      "flowRate": 0
+    },
+    {
+      "id": "anion-gap",
+      "label": {
+        "en": "The anion gap question"
+      },
+      "narration": {
+        "en": "In metabolic acidosis, ask next: did bicarbonate vanish with a matching rise in chloride, or was it consumed by acids you cannot see on the panel? The anion gap — sodium minus chloride minus bicarbonate — answers. A gap around twelve is normal; a gap climbing past sixteen means ketones, lactate, renal acids or a toxin is charging the bill."
+      },
+      "duration": 6,
+      "highlight": [
+        "renal-cortex"
+      ],
+      "diagram": [
+        "renal-cortex",
+        "nephron"
+      ],
+      "flow": "none",
+      "flowRate": 0
+    },
+    {
+      "id": "winters-check",
+      "label": {
+        "en": "Compensation, quantified"
+      },
+      "narration": {
+        "en": "Compensation is predictable enough to compute. Winter's formula says that in metabolic acidosis the lungs should drive PCO2 to about one and a half times the bicarbonate, plus eight. If the measured PCO2 lands within two millimetres of that target, the respiratory compensation is appropriate. If it sits far above or below, a second primary disorder is hiding in the panel."
+      },
+      "duration": 7,
+      "highlight": [
+        "nephron"
+      ],
+      "diagram": [
+        "nephron"
+      ],
+      "flow": "none",
+      "flowRate": 0
+    },
+    {
+      "id": "mixed-warning",
+      "label": {
+        "en": "When both wheels slip"
+      },
+      "narration": {
+        "en": "A pH that looks almost normal can be the most dangerous panel on the chart. When one disorder pushes pH down and another pushes it up — aspirin poisoning, sepsis, cardiac arrest — pH settles mid-range while both components are badly deranged. Always read pH, bicarbonate and PCO2 together: a comfortable pH with ugly numbers means mixed, not fine."
+      },
+      "duration": 6,
+      "highlight": [
+        "kidney",
+        "nephron"
+      ],
+      "diagram": [
+        "kidney",
+        "renal-cortex"
+      ],
+      "flow": "none",
+      "flowRate": 0
+    }
+  ],
+  "formulas": [
+    {
+      "id": "henderson-hasselbalch",
+      "expr": {
+        "en": "pH = 6.1 + log10( [HCO3−] / (0.03 × PCO2) )"
+      },
+      "note": {
+        "en": "The whole acid–base story in one line: pH tracks the ratio of the kidney's ion to the lung's gas. At HCO3− 24 mEq/L and PCO2 40 mmHg the ratio is 20:1 and pH is exactly 7.40. The 0.03 factor converts PCO2 into dissolved CO2 (Henry's law), and 6.1 is the pK of the bicarbonate system."
+      },
+      "vars": [
+        {
+          "k": "pH",
+          "v": {
+            "en": "arterial pH, normal 7.35–7.45"
+          }
+        },
+        {
+          "k": "[HCO3−]",
+          "v": {
+            "en": "plasma bicarbonate, 22–26 mEq/L — the renal arm of the ratio"
+          }
+        },
+        {
+          "k": "PCO2",
+          "v": {
+            "en": "arterial carbon dioxide tension, 35–45 mmHg — the respiratory arm"
+          }
+        },
+        {
+          "k": "0.03",
+          "v": {
+            "en": "solubility of CO2 in plasma (mEq/L per mmHg)"
+          }
+        },
+        {
+          "k": "6.1",
+          "v": {
+            "en": "pK of the carbonic acid–bicarbonate pair"
+          }
+        }
+      ],
+      "calc": {
+        "result": "pH",
+        "inputs": {
+          "hco3": "@hco3",
+          "pco2": "@pco2"
+        },
+        "expr": "6.1 + log(hco3 / (0.03 * pco2)) / log(10)",
+        "unit": "",
+        "normal": [
+          7.35,
+          7.45
+        ],
+        "digits": 2
+      }
+    },
+    {
+      "id": "anion-gap",
+      "expr": {
+        "en": "AG = [Na+] − ([Cl−] + [HCO3−])"
+      },
+      "note": {
+        "en": "What is left over when the measured anions are subtracted from the measured cations — normally 8–12 mEq/L of plasma proteins and organic acids. A high gap in metabolic acidosis means an unmeasured acid (ketoacids, lactate, salicylate) consumed the bicarbonate; a normal gap means bicarbonate was lost from gut or kidney, with chloride stepping in to replace it."
+      },
+      "vars": [
+        {
+          "k": "[Na+]",
+          "v": {
+            "en": "plasma sodium, fixed at 140 mEq/L in this model"
+          }
+        },
+        {
+          "k": "[Cl−]",
+          "v": {
+            "en": "plasma chloride, fixed at 104 mEq/L in this model"
+          }
+        },
+        {
+          "k": "[HCO3−]",
+          "v": {
+            "en": "plasma bicarbonate — the live slider"
+          }
+        },
+        {
+          "k": "AG",
+          "v": {
+            "en": "anion gap; ~12 mEq/L is the usual healthy value, >16–18 signals unmeasured acids"
+          }
+        }
+      ],
+      "calc": {
+        "result": "AG",
+        "inputs": {
+          "Na": 140,
+          "Cl": 104,
+          "hco3": "@hco3"
+        },
+        "expr": "Na - (Cl + hco3)",
+        "unit": "mEq/L",
+        "normal": [
+          8,
+          12
+        ],
+        "digits": 0
+      }
+    },
+    {
+      "id": "winters-formula",
+      "expr": {
+        "en": "Expected PCO2 = 1.5 × [HCO3−] + 8 (± 2)"
+      },
+      "note": {
+        "en": "In metabolic acidosis the respiratory centre should drive PCO2 down to this target — Winter's formula. A measured PCO2 above the expected range means a coexisting respiratory acidosis; below it, a coexisting respiratory alkalosis. The formula applies only to metabolic acidosis, never to alkalosis or respiratory disorders."
+      },
+      "vars": [
+        {
+          "k": "Expected PCO2",
+          "v": {
+            "en": "predicted compensatory CO2 tension (mmHg)"
+          }
+        },
+        {
+          "k": "[HCO3−]",
+          "v": {
+            "en": "plasma bicarbonate — the live slider"
+          }
+        },
+        {
+          "k": "± 2",
+          "v": {
+            "en": "acceptable scatter around the prediction (mmHg)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "Expected PCO2",
+        "inputs": {
+          "hco3": "@hco3"
+        },
+        "expr": "1.5 * hco3 + 8",
+        "unit": "mmHg",
+        "digits": 0
+      }
+    },
+    {
+      "id": "buffer-ratio",
+      "expr": {
+        "en": "[HCO3−] : [H2CO3] ≈ 20 : 1 at pH 7.4"
+      },
+      "note": {
+        "en": "Bicarbonate outnumbers carbonic acid twenty to one in health, which makes the pair a powerful proton sink — ideal, because metabolism generates acid, not base. The ratio is 'open at both ends': the lungs continuously exhale the acid side as CO2, while the kidneys continuously regenerate the bicarbonate side. That is why this buffer outperforms any closed beaker system."
+      },
+      "vars": [
+        {
+          "k": "[HCO3−]",
+          "v": {
+            "en": "plasma bicarbonate — the base of the pair"
+          }
+        },
+        {
+          "k": "[H2CO3]",
+          "v": {
+            "en": "carbonic acid, in equilibrium with dissolved CO2"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "diabetic-ketoacidosis",
+      "label": {
+        "en": "Diabetic ketoacidosis"
+      },
+      "values": {
+        "hco3": 10,
+        "pco2": 25,
+        "vent-rate": 12
+      },
+      "question": {
+        "en": "A 19-year-old with untreated type 1 diabetes is breathing deep and fast. HCO3− 10, PCO2 25. Predict the pH and the disorder."
+      },
+      "options": {
+        "en": [
+          "≈7.22 — metabolic acidosis with appropriate respiratory compensation",
+          "≈7.22 — respiratory acidosis with renal compensation",
+          "≈7.60 — metabolic alkalosis, over-breathing",
+          "≈7.40 — fully compensated, no real disorder"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "pH = 6.1 + log10(10 ÷ (0.03 × 25)) ≈ 7.22 — acidemia from a primary metabolic acidosis. Winter's target is 1.5 × 10 + 8 = 23, and the measured 25 sits inside the ±2 window, so the deep Kussmaul breathing is compensating exactly as it should. The anion gap is 140 − (104 + 10) = 26: ketoacids consumed the bicarbonate."
+      },
+      "structure": "kidney"
+    },
+    {
+      "id": "panic-hyperventilation",
+      "label": {
+        "en": "Panic attack hyperventilation"
+      },
+      "values": {
+        "hco3": 22,
+        "pco2": 20,
+        "vent-rate": 12
+      },
+      "question": {
+        "en": "A frightened student hyperventilates: PCO2 crashes to 20 while HCO3− is still 22. The pH will be…"
+      },
+      "options": {
+        "en": [
+          "≈7.66 — acute respiratory alkalosis",
+          "≈7.20 — respiratory acidosis",
+          "≈7.40 — unchanged, buffers absorb it",
+          "≈7.55 — metabolic alkalosis"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "pH = 6.1 + log10(22 ÷ 0.6) ≈ 7.66. Blowing off CO2 strips the denominator and the blood turns alkalotic within minutes. Bicarbonate is still normal because the kidney's slow compensation has barely started — this is an acute picture. Tingling lips and the classic cure, rebreathing exhaled air from a paper bag, follow directly from this arithmetic."
+      },
+      "structure": "nephron"
+    },
+    {
+      "id": "copd-co2-retention",
+      "label": {
+        "en": "COPD — chronic CO2 retention"
+      },
+      "values": {
+        "hco3": 32,
+        "pco2": 65,
+        "vent-rate": 3
+      },
+      "question": {
+        "en": "A long-time COPD patient holds PCO2 at 65 with HCO3− 32. What has the kidney been doing for weeks?"
+      },
+      "options": {
+        "en": [
+          "Secreting H+ and generating new bicarbonate — chronic respiratory acidosis, compensated",
+          "Excreting bicarbonate in the urine — metabolic acidosis",
+          "Nothing — if pH is not 7.40, no compensation occurred",
+          "Dumping bicarbonate into the urine to lower the pH"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "pH = 6.1 + log10(32 ÷ 1.95) ≈ 7.32 — barely acidemic despite a PCO2 of 65. Renal H+ secretion and new bicarbonate generation have raised HCO3− to 32 over days (chronic compensation predicts roughly +3.5 mEq/L per 10 mmHg of retained CO2), clawing most of the pH back. This slow, thorough renal work is why CO2 retainers can live at a PCO2 the acute lung could never tolerate."
+      },
+      "structure": "collecting-duct"
+    },
+    {
+      "id": "aspirin-mixed",
+      "label": {
+        "en": "Aspirin overdose — mixed disorder"
+      },
+      "values": {
+        "hco3": 16,
+        "pco2": 30,
+        "vent-rate": 10
+      },
+      "question": {
+        "en": "A salicylate-toxic patient shows HCO3− 16 with PCO2 30. The pH computes to 7.35 — almost normal. What is going on?"
+      },
+      "options": {
+        "en": [
+          "Two disorders at once: high-gap metabolic acidosis plus respiratory alkalosis",
+          "A single, fully compensated metabolic acidosis",
+          "Perfectly normal physiology",
+          "Respiratory acidosis with appropriate renal compensation"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Salicylate is a double insult: it deranges metabolism to produce organic acids while directly stimulating the respiratory centre. The acidosis pulls pH down, the alkalosis pushes it up, and pH lands deceptively close to normal while both HCO3− and PCO2 are badly wrong — the measured PCO2 of 30 sits at the bottom edge of Winter's range (1.5 × 16 + 8 = 32 ± 2). A near-normal pH with deranged numbers should always raise the suspicion of a mixed disorder."
+      },
+      "structure": "kidney"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "pH 7.29, HCO3− 12 mEq/L, PCO2 26 mmHg. The primary disorder is…"
+      },
+      "options": {
+        "en": [
+          "Metabolic acidosis with appropriate respiratory compensation",
+          "Respiratory acidosis with renal compensation",
+          "Metabolic alkalosis with hypoventilation",
+          "Respiratory alkalosis with renal compensation"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "pH is low — acidemia — and bicarbonate has fallen far outside its band, so the metabolic side is primary. Winter's target is 1.5 × 12 + 8 = 26, exactly the measured PCO2: the lungs are compensating appropriately, and the high anion gap (140 − 104 − 12 = 24) points to an unmeasured acid."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "Put the three acid–base defences in order of speed."
+      },
+      "options": {
+        "en": [
+          "Chemical buffers (seconds) → respiratory compensation (minutes) → renal compensation (hours to days)",
+          "Renal → respiratory → buffers",
+          "Respiratory → buffers → renal",
+          "All three act within seconds"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Buffers soak up protons instantly, the lungs adjust CO2 within a few breaths, and renal H+ secretion with bicarbonate regeneration needs hours to days to reach full power. The speed hierarchy is why acute disorders look worse on paper than chronic ones of the same magnitude."
+      }
+    },
+    {
+      "id": "sc-s3",
+      "question": {
+        "en": "In chronic respiratory acidosis, the kidney responds by…"
+      },
+      "options": {
+        "en": [
+          "Secreting more H+ into the tubule and generating new bicarbonate for the blood",
+          "Excreting bicarbonate in the urine",
+          "Suppressing ventilation to hold onto CO2",
+          "Converting plasma bicarbonate into protein buffers"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Facing a chronically high PCO2, tubular cells step up H+ secretion and manufacture new bicarbonate that returns to the peritubular capillaries — which is why COPD patients walk around with HCO3− in the low 30s and a near-normal pH instead of severe acidemia."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "pH is a ratio, not an isolated number: the kidney owns the bicarbonate numerator, the lung owns the 0.03 × PCO2 denominator.",
+      "Speed hierarchy rules the panel: buffers in seconds, lungs in minutes, kidneys in hours to days.",
+      "Compensation blunts but never overshoots — a normal-looking pH with abnormal HCO3− and PCO2 means two disorders, not zero."
+    ]
+  },
+  "source": {
+    "file": "AnatomyAndPhysiology-LR.pdf",
+    "chapter": "26",
+    "topic": "Fluid, Electrolyte, and Acid-Base Balance"
+  }
+}

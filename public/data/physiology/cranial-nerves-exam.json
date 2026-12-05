@@ -1,0 +1,896 @@
+{
+ "topic": "cranial-nerves-exam",
+ "title": {
+  "en": "Cranial Nerves - Twelve Stations, One Exam"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "cranial-nerves",
+ "summary": {
+  "en": "Twelve nerve pairs leave the brainstem through skull foramina to run smell, sight, eye movement, face sensation and expression, hearing, balance and the viscera of chest and gut. Walk the exam station by station - sniff, read the chart, trace the H, grin, shrug, stick out the tongue - and learn which lesion hides behind each failed test, from third-nerve palsy to Bell's."
+ },
+ "objectives": {
+  "en": [
+   "Assign each cranial nerve its modalities: sensory, motor or parasympathetic.",
+   "Match bedside tests to the nerve and tract they probe.",
+   "Localise classic lesions: CN III palsy, Bell's palsy, trigeminal neuralgia, CN VI palsy."
+  ]
+ },
+ "params": [
+  {
+   "id": "pupil-mm",
+   "label": {
+    "en": "Pupil diameter"
+   },
+   "unit": "mm",
+   "min": 1,
+   "max": 8,
+   "step": 0.5,
+   "default": 3,
+   "normal": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "lid-ptosis",
+   "label": {
+    "en": "Ptosis (lid droop)"
+   },
+   "unit": "mm",
+   "min": 0,
+   "max": 4,
+   "step": 0.5,
+   "default": 0,
+   "normal": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "eye-abduction",
+   "label": {
+    "en": "Lateral rectus function"
+   },
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    90,
+    100
+   ]
+  },
+  {
+   "id": "face-symmetry",
+   "label": {
+    "en": "Facial symmetry"
+   },
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    90,
+    100
+   ]
+  },
+  {
+   "id": "tongue-strength",
+   "label": {
+    "en": "Tongue strength"
+   },
+   "unit": "%",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    90,
+    100
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "station-smell-sight",
+   "label": {
+    "en": "Station 1 - smell and sight (CN I, II)"
+   },
+   "narration": {
+    "en": "Open with coffee or vanilla, one nostril at a time: CN I is pure special sensory, and its fibres are the only ones that regenerate routinely. Then the chart: Snellen acuity, visual fields by confrontation, and the fundoscope. CN II is brain, not nerve - myelinated by oligodendrocytes and wrapped in meninges - which is why papilloedema and multiple sclerosis pick on it."
+   },
+   "duration": 6,
+   "highlight": [
+    "cn-i-olfactory",
+    "cn-ii-optic",
+    "frontal-lobe"
+   ],
+   "diagram": [
+    "cn-i-olfactory",
+    "cn-ii-optic"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "station-eye-h",
+   "label": {
+    "en": "Station 2 - the eyes' H (CN III, IV, VI)"
+   },
+   "narration": {
+    "en": "Draw an H with your finger: six cardinal positions test six muscles. LR6, SO4, all the rest ride CN III. Then the pupils: light in one eye must constrict both - CN II afferent, CN III efferent. A third-nerve palsy parks the eye down and out with ptosis; if the pupil is blown, the parasympathetic fibres on the surface are being squeezed - a surgical emergency. A pupil-sparing palsy is usually microvascular."
+   },
+   "duration": 8,
+   "highlight": [
+    "cn-iii-oculomotor",
+    "cn-iv-trochlear",
+    "cn-vi-abducens",
+    "eye"
+   ],
+   "diagram": [
+    "cn-iii-oculomotor",
+    "cn-iv-trochlear",
+    "cn-vi-abducens"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.2
+  },
+  {
+   "id": "station-trigeminal",
+   "label": {
+    "en": "Station 3 - the face's three territories (CN V)"
+   },
+   "narration": {
+    "en": "Light touch on forehead (V1), cheek (V2) and jaw (V3), then a cotton wisp on each cornea - the blink that follows is V1 in, CN VII out. V3 also carries the muscles of mastication: clench the jaw, push it side to side. Trigeminal neuralgia is V2/V3 lightning - lancinating shocks triggered by touch or chewing, treated with carbamazepine or microvascular decompression."
+   },
+   "duration": 7,
+   "highlight": [
+    "cn-v-trigeminal",
+    "somatosensory-cortex"
+   ],
+   "diagram": [
+    "cn-v-trigeminal"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "station-facial",
+   "label": {
+    "en": "Station 4 - expression, taste, tears (CN VII)"
+   },
+   "narration": {
+    "en": "Raise brows, screw up the eyes, smile, puff the cheeks. The upper face has cortical input from both hemispheres; a stroke spares the forehead while a Bell's palsy takes the whole half - forehead included - plus taste on the anterior two-thirds and, via the stapedius, tolerance for noise. Protect the eye: a lid that cannot blink dries the cornea. Most patients (70-85 percent) recover fully."
+   },
+   "duration": 8,
+   "highlight": [
+    "cn-vii-facial",
+    "primary-motor-cortex"
+   ],
+   "diagram": [
+    "cn-vii-facial"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "station-hearing-balance",
+   "label": {
+    "en": "Station 5 - hearing and balance (CN VIII)"
+   },
+   "narration": {
+    "en": "Whispered numbers behind each ear screen hearing; the 512 Hz tuning fork separates conductive from sensorineural loss - Weber lateralises to the blockage, Rinne stays positive in normal ears. The vestibular arm gets its own workout: a head-impulse test whose catch-up saccade betrays a dead canal. The full story lives in the vestibular lab."
+   },
+   "duration": 6,
+   "highlight": [
+    "cn-viii-vestibulocochlear",
+    "inner-ear"
+   ],
+   "diagram": [
+    "cn-viii-vestibulocochlear"
+   ],
+   "flow": "impulse",
+   "flowRate": 1
+  },
+  {
+   "id": "station-throat-neck-tongue",
+   "label": {
+    "en": "Stations 6-8 - throat, neck and tongue (CN IX-XII)"
+   },
+   "narration": {
+    "en": "Say 'ah': the palate rises and the uvula points away from a vagal lesion. The gag reflex wires CN IX in, CN X out - and IX also quietly carries the carotid body and sinus afferents you met in the baroreflex lab. Shrug against resistance and turn the head (XI). Stick out the tongue: it deviates TOWARD a hypoglossal lesion, away from a cortical one. IX and X carry the only cranial-outflow parasympathetics - parotid for IX, the thoracoabdominal viscera for X."
+   },
+   "duration": 8,
+   "highlight": [
+    "cn-ix-glossopharyngeal",
+    "cn-x-vagus",
+    "cn-xi-accessory",
+    "cn-xii-hypoglossal",
+    "medulla-oblongata"
+   ],
+   "diagram": [
+    "cn-ix-glossopharyngeal",
+    "cn-x-vagus",
+    "cn-xi-accessory",
+    "cn-xii-hypoglossal"
+   ],
+   "flow": "impulse",
+   "flowRate": 1.4
+  }
+ ],
+ "formulas": [
+  {
+   "id": "modality-rule",
+   "expr": {
+    "en": "12 = 3_{\\text{sensory}} + 4_{\\text{motor}} + 4_{\\text{mixed}} + 1_{\\text{motor-parasympathetic}}"
+   },
+   "note": {
+    "en": "The organisational spine of the exam: I, II and VIII are pure sensory; IV, VI, XI and XII pure motor; V, VII, IX and X mixed; III is motor plus parasympathetic. Count them off on your fingers and the twelve stop being a list."
+   },
+   "vars": [
+    {
+     "k": "purely sensory",
+     "v": {
+      "en": "I olfaction, II vision, VIII hearing and balance"
+     }
+    },
+    {
+     "k": "purely motor",
+     "v": {
+      "en": "IV, VI, XI, XII - eye, shrug and tongue muscles"
+     }
+    },
+    {
+     "k": "mixed",
+     "v": {
+      "en": "V, VII, IX, X - sensory plus motor territory"
+     }
+    },
+    {
+     "k": "CN III",
+     "v": {
+      "en": "oculomotor - motor plus parasympathetic pupilloconstrictors"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Total",
+    "inputs": {
+     "Sensory": 3,
+     "Motor": 4,
+     "Mixed": 4,
+     "Oculomotor": 1
+    },
+    "expr": "Sensory + Motor + Mixed + Oculomotor",
+    "unit": "nerves",
+    "digits": 0,
+    "normal": [
+     12,
+     12
+    ]
+   }
+  },
+  {
+   "id": "rule-of-fours",
+   "expr": {
+    "en": "Midbrain 4 (III, IV) - Pons 4 (V-VIII) - Medulla 4 (IX-XII)"
+   },
+   "note": {
+    "en": "Brainstem localisation by arithmetic: four cranial nerve nuclei clusters per level, front to back. The exam station that fails tells you the axial level before any scan does."
+   },
+   "vars": [
+    {
+     "k": "Midbrain",
+     "v": {
+      "en": "III and IV nuclei - tectal level"
+     }
+    },
+    {
+     "k": "Pons",
+     "v": {
+      "en": "V, VI, VII, VIII nuclei"
+     }
+    },
+    {
+     "k": "Medulla",
+     "v": {
+      "en": "IX, X, XI, XII nuclei"
+     }
+    },
+    {
+     "k": "4 + 4 + 4",
+     "v": {
+      "en": "the twelve nerves by level"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lr6-so4",
+   "expr": {
+    "en": "LR_6,\\ SO_4,\\ \\text{else} = CN\\ III"
+   },
+   "note": {
+    "en": "The extraocular mnemonic: lateral rectus is CN VI, superior oblique is CN IV, the remaining four muscles plus lid and pupil ride CN III. One glance at a down-and-out eye names the nerve."
+   },
+   "vars": [
+    {
+     "k": "LR6",
+     "v": {
+      "en": "lateral rectus - abducens (CN VI)"
+     }
+    },
+    {
+     "k": "SO4",
+     "v": {
+      "en": "superior oblique - trochlear (CN IV)"
+     }
+    },
+    {
+     "k": "rest CN III",
+     "v": {
+      "en": "superior, inferior, medial rectus and inferior oblique"
+     }
+    }
+   ]
+  },
+  {
+   "id": "snellen-acuity",
+   "expr": {
+    "en": "VA = \\frac{d_{\\text{test}}}{d_{\\text{letter}}}"
+   },
+   "note": {
+    "en": "The Snellen fraction: at 20 feet you read letters a normal eye resolves at 40 feet, your acuity is half - 20/40. Legal blindness starts at 20/200."
+   },
+   "vars": [
+    {
+     "k": "VA",
+     "v": {
+      "en": "visual acuity as a fraction of normal"
+     }
+    },
+    {
+     "k": "test distance",
+     "v": {
+      "en": "chart distance (feet)"
+     }
+    },
+    {
+     "k": "letter distance",
+     "v": {
+      "en": "distance at which a normal eye reads that line"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Acuity",
+    "inputs": {
+     "D": 40
+    },
+    "expr": "100 * 20 / D",
+    "unit": "% of 20/20",
+    "digits": 0,
+    "normal": [
+     50,
+     100
+    ]
+   }
+  },
+  {
+   "id": "pupil-area",
+   "expr": {
+    "en": "A = pi x (d / 2)^2"
+   },
+   "note": {
+    "en": "Why a dilated pupil floods the retina: area grows with the square of diameter. An 8 mm pupil passes about five times the light of a 3 mm one - the physics behind photophobia and behind the ophthalmologist's favourite trick."
+   },
+   "vars": [
+    {
+     "k": "A",
+     "v": {
+      "en": "pupil area (mm2)"
+     }
+    },
+    {
+     "k": "d",
+     "v": {
+      "en": "pupil diameter (mm)"
+     }
+    },
+    {
+     "k": "pi",
+     "v": {
+      "en": "3.14159 - circle geometry"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Area",
+    "inputs": {
+     "d": "@pupil-mm"
+    },
+    "expr": "3.14159 * d * d / 4",
+    "unit": "mm2",
+    "digits": 1,
+    "normal": [
+     3,
+     20
+    ]
+   }
+  },
+  {
+   "id": "anisocoria",
+   "expr": {
+    "en": "\\text{anisocoria} = |R - L|"
+   },
+   "note": {
+    "en": "Up to a fifth of healthy people carry a millimetre or less of pupillary asymmetry. Beyond 1 mm - or a dilated fixed pupil beside a down-and-out eye - think compression of CN III until imaging proves otherwise Units: pupil diameters in millimetres."
+   },
+   "vars": [
+    {
+     "k": "Anisocoria",
+     "v": {
+      "en": "pupillary size difference (mm)"
+     }
+    },
+    {
+     "k": "right, left",
+     "v": {
+      "en": "pupil diameters (mm)"
+     }
+    },
+    {
+     "k": "1 mm",
+     "v": {
+      "en": "physiologic upper limit"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Aniso",
+    "inputs": {
+     "R": 3.5,
+     "L": 3
+    },
+    "expr": "abs(R - L)",
+    "unit": "mm",
+    "digits": 1,
+    "normal": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "corneal-reflex-arc",
+   "expr": {
+    "en": "Corneal blink: V1 afferent - VII efferent"
+   },
+   "note": {
+    "en": "The two-neuron blink: touch the cornea and both eyes shut. V1 disease blinds the blink on both sides for one cornea; a facial palsy weakens both blinks on that side. One reflex, two nerves, instant localisation."
+   },
+   "vars": [
+    {
+     "k": "V1",
+     "v": {
+      "en": "ophthalmic division afferent limb"
+     }
+    },
+    {
+     "k": "VII",
+     "v": {
+      "en": "facial nerve efferent limb"
+     }
+    },
+    {
+     "k": "consensual",
+     "v": {
+      "en": "both orbicularis oculi contract"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gag-reflex-arc",
+   "expr": {
+    "en": "Gag: IX afferent - X efferent"
+   },
+   "note": {
+    "en": "Touch the posterior wall and the pharynx squeezes: IX senses, X executes. The palate lift tells the same story - the uvula deviates away from the weak, vagus-lesioned side."
+   },
+   "vars": [
+    {
+     "k": "IX",
+     "v": {
+      "en": "glossopharyngeal afferent limb"
+     }
+    },
+    {
+     "k": "X",
+     "v": {
+      "en": "vagal efferent limb"
+     }
+    },
+    {
+     "k": "uvula",
+     "v": {
+      "en": "points away from the lesioned side"
+     }
+    }
+   ]
+  },
+  {
+   "id": "facial-cortical-map",
+   "expr": {
+    "en": "\\text{upper face} = \\text{bilateral input};\\quad \\text{lower face} = \\text{contralateral only}"
+   },
+   "note": {
+    "en": "The single most-tested asymmetry rule: forehead wrinkles survive a cortical stroke because the upper face listens to both hemispheres. A peripheral VII lesion takes forehead, eye and mouth together - no cortical rescue exists."
+   },
+   "vars": [
+    {
+     "k": "upper face",
+     "v": {
+      "en": "bilateral corticobulbar supply"
+     }
+    },
+    {
+     "k": "lower face",
+     "v": {
+      "en": "contralateral supply only"
+     }
+    },
+    {
+     "k": "UMN sign",
+     "v": {
+      "en": "forehead sparing"
+     }
+    },
+    {
+     "k": "LMN sign",
+     "v": {
+      "en": "whole-hemifacial weakness"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bells-recovery",
+   "expr": {
+    "en": "P_{\\text{full recovery}} \\approx 70\\text{--}85\\%"
+   },
+   "note": {
+    "en": "Idiopathic peripheral VII palsy peaking over 48 hours. Steroids within 72 hours raise the odds; eye protection is non-negotiable. Roughly four in five patients get the face back within weeks to months."
+   },
+   "vars": [
+    {
+     "k": "Bell's palsy",
+     "v": {
+      "en": "acute idiopathic facial nerve palsy"
+     }
+    },
+    {
+     "k": "recovery",
+     "v": {
+      "en": "fraction regaining normal function"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Recover",
+    "inputs": {
+     "N": 100,
+     "Pct": 80
+    },
+    "expr": "N * Pct / 100",
+    "unit": "of 100 patients",
+    "digits": 0,
+    "normal": [
+     70,
+     85
+    ]
+   }
+  },
+  {
+   "id": "taste-map",
+   "expr": {
+    "en": "\\text{anterior } \\tfrac{2}{3} = CN\\ VII;\\quad \\text{posterior } \\tfrac{1}{3} = CN\\ IX"
+   },
+   "note": {
+    "en": "The chorda tympani (VII) supplies taste behind the anterior two-thirds via the lingual nerve; IX owns the posterior third. Taste loss from the front of the tongue places a facial lesion proximal to the chorda."
+   },
+   "vars": [
+    {
+     "k": "anterior 2/3",
+     "v": {
+      "en": "chorda tympani, CN VII"
+     }
+    },
+    {
+     "k": "posterior 1/3",
+     "v": {
+      "en": "CN IX"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Anterior",
+    "inputs": {
+     "Ant": 2,
+     "Total": 3
+    },
+    "expr": "100 * Ant / Total",
+    "unit": "% of tongue",
+    "digits": 0,
+    "normal": [
+     60,
+     70
+    ]
+   }
+  },
+  {
+   "id": "cn3-palsy-signs",
+   "expr": {
+    "en": "CN\\ III\\colon \\text{ptosis} + \\text{mydriasis} + \\text{down-and-out}"
+   },
+   "note": {
+    "en": "The parasympathetic pupilloconstrictors ride the nerve's surface, so compression - aneurysm, uncal herniation - blows the pupil first. Microvascular ischemia of the core (diabetes) spares it. Pupil involvement is the red flag that turns observation into emergency imaging."
+   },
+   "vars": [
+    {
+     "k": "ptosis",
+     "v": {
+      "en": "levator palpebrae weakness"
+     }
+    },
+    {
+     "k": "mydriasis",
+     "v": {
+      "en": "unopposed dilator - parasympathetic loss"
+     }
+    },
+    {
+     "k": "down and out",
+     "v": {
+      "en": "unopposed lateral rectus and superior oblique"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn6-palsy-signs",
+   "expr": {
+    "en": "CN\\ VI\\colon \\text{failed abduction} + \\text{diplopia}"
+   },
+   "note": {
+    "en": "The abducens nerve runs the longest intracranial course of any nerve, so raised intracranial pressure stretches it first - a false localising sign. In older diabetics it is usually microvascular and self-limiting."
+   },
+   "vars": [
+    {
+     "k": "abduction",
+     "v": {
+      "en": "lateral rectus action"
+     }
+    },
+    {
+     "k": "diplopia",
+     "v": {
+      "en": "horizontal double vision, worse toward the lesion"
+     }
+    },
+    {
+     "k": "false localiser",
+     "v": {
+      "en": "ICP stretches the long CN VI"
+     }
+    }
+   ]
+  },
+  {
+   "id": "blink-rate",
+   "expr": {
+    "en": "f_{\\text{blink}} \\approx 15\\text{--}20"
+   },
+   "note": {
+    "en": "VII closes, V1 tells it when: the tear-film maintenance loop blinks about every three to four seconds. The rate falls early in Parkinson's disease - one of its quietest signs Units: spontaneous blinks per minute."
+   },
+   "vars": [
+    {
+     "k": "blink rate",
+     "v": {
+      "en": "spontaneous blinks per minute"
+     }
+    },
+    {
+     "k": "VII",
+     "v": {
+      "en": "orbicularis oculi closes the lid"
+     }
+    },
+    {
+     "k": "V1",
+     "v": {
+      "en": "corneal dryness sensor"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Interval",
+    "inputs": {
+     "Rate": 18
+    },
+    "expr": "60 / Rate",
+    "unit": "s",
+    "digits": 1,
+    "normal": [
+     3,
+     4
+    ]
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "cn-iii-compressive",
+   "label": {
+    "en": "Thunderclap headache with a blown pupil"
+   },
+   "values": {
+    "pupil-mm": 7,
+    "lid-ptosis": 3,
+    "eye-abduction": 100,
+    "face-symmetry": 100,
+    "tongue-strength": 100
+   },
+   "question": {
+    "en": "A 58-year-old with sudden severe headache has a 7 mm unresponsive pupil, 3 mm of ptosis, and an eye resting down and out. Which nerve, and why is the pupil involved?"
+   },
+   "options": {
+    "en": [
+     "CN III - surface parasympathetic fibres compressed (posterior communicating aneurysm until proven otherwise)",
+     "CN VI - the long course makes it pressure-sensitive",
+     "CN VII - Bell's palsy of the orbital muscles",
+     "CN IV - trochlear palsy with mydriasis"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Pupil-involving CN III palsy is the neurosurgical emergency: parasympathetic fibres on the nerve's surface are crushed first by an expanding aneurysm or herniating temporal lobe. Pupil-sparing third-nerve palsies are typically microvascular (diabetes) and managed medically - the pupil is the triage dial."
+   },
+   "structure": "cn-iii-oculomotor"
+  },
+  {
+   "id": "bells-palsy-scenario",
+   "label": {
+    "en": "The whole half-face fell over 48 hours"
+   },
+   "values": {
+    "face-symmetry": 40,
+    "pupil-mm": 3,
+    "lid-ptosis": 0,
+    "eye-abduction": 100,
+    "tongue-strength": 100
+   },
+   "question": {
+    "en": "Over two days a woman loses the entire left face - forehead, eye closure and mouth - plus taste on the anterior tongue. Where is the lesion?"
+   },
+   "options": {
+    "en": [
+     "A cortical stroke - but the forehead should be spared, so reconsider",
+     "The facial nerve itself, proximal enough to take the chorda tympani - Bell's palsy",
+     "Trigeminal neuralgia of the motor root",
+     "Myasthenia gravis - fatigable weakness of the whole face"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The whole hemiface including the forehead means the lesion is the nerve (LMN), not the cortex: upper-face muscles only survive cortical lesions thanks to bilateral input. Add anterior-tongue taste loss and the lesion sits proximal to the chorda tympani. Steroids early, tape and lubricant for the exposed eye; about 80 percent recover."
+   },
+   "structure": "cn-vii-facial"
+  },
+  {
+   "id": "cn-vi-palsy-scenario",
+   "label": {
+    "en": "Double vision worst looking right"
+   },
+   "values": {
+    "eye-abduction": 20,
+    "pupil-mm": 3,
+    "lid-ptosis": 0,
+    "face-symmetry": 100,
+    "tongue-strength": 100
+   },
+   "question": {
+    "en": "A 66-year-old diabetic reports horizontal double vision worst gazing right; the right eye will not abduct past midline. Which nerve, and the likely mechanism?"
+   },
+   "options": {
+    "en": [
+     "CN IV - trochlear palsy",
+     "CN III - compressive aneurysm",
+     "CN VI - microvascular ischemia of the abducens, usually self-limiting",
+     "CN I - olfactory neuropathy"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Abduction is pure lateral rectus, pure CN VI. In older patients with diabetes or hypertension the cause is usually microvascular - small-vessel ischemia of the nerve - and resolves over weeks. But CN VI is also the classic false localiser of raised intracranial pressure: any sixth-nerve palsy deserves pressure on the differential."
+   },
+   "structure": "cn-vi-abducens"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-cn-1",
+   "question": {
+    "en": "Which nerve carries the afferent limb of the corneal blink reflex?"
+   },
+   "options": {
+    "en": [
+     "CN VII - facial",
+     "V1 - the ophthalmic division of trigeminal",
+     "CN IX - glossopharyngeal",
+     "CN II - optic"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The blink arc is V1 in, VII out: the cornea senses through the ophthalmic division, and the facial nerve closes both eyes. An absent blink with intact facial movement localises to V1; weak closure with intact sensation localises to VII."
+   }
+  },
+  {
+   "id": "sc-cn-2",
+   "question": {
+    "en": "The gag reflex is wired:"
+   },
+   "options": {
+    "en": [
+     "CN IX afferent, CN X efferent",
+     "CN X afferent, CN IX efferent",
+     "CN VII both limbs",
+     "CN XII afferent, CN V efferent"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Glossopharyngeal senses the posterior pharynx; vagus executes the squeeze and the palate lift. IX also carries carotid body and sinus afferents - the same nerve that feeds the baroreflex its carotid data."
+   }
+  },
+  {
+   "id": "sc-cn-3",
+   "question": {
+    "en": "After a stroke, the right lower face is weak but the forehead wrinkles normally. The lesion sits:"
+   },
+   "options": {
+    "en": [
+     "In the right facial nucleus",
+     "In the left facial nerve at the stylomastoid foramen",
+     "In the left cortex or corticobulbar tract, above the facial nucleus",
+     "In the right CN VII sheath"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Forehead sparing is the signature of an upper motor neuron lesion: the upper face receives corticobulbar input from both hemispheres and survives a unilateral cortical lesion. A nerve lesion would take the whole hemiface."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Walk the exam I through XII and the modality mix tells you the level.",
+   "LR6 SO4 rest3 - and the pupil rides the surface of CN III, so compression blows it first.",
+   "Forehead sparing means central; whole-face droop means the nerve itself."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "16.3",
+  "topic": "The Cranial Nerve Exam"
+ }
+}

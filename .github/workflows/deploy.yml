@@ -1,0 +1,142 @@
+# Deploy the site to GitHub Pages on every push to main.
+#
+# What happens on every push (or a manual run from the Actions tab):
+#   1. QUALITY GATE — the same checks the repo ships locally:
+#        npm ci, typecheck (tsc --noEmit), eslint, the content-contract
+#        validation, the whole-app i18n key audit and the full vitest suite
+#        (content contracts + math/mesh audits). A red check stops the deploy.
+#   2. BUILD — checkout + Node 20 (npm cache warm), then:
+#        derive the deploy sub-path from the repository name:
+#          https://<user>.github.io/<repo>/  ->  VITE_BASE=/<repo>/
+#          https://<user>.github.io/         ->  VITE_BASE=/          (root site)
+#        (the app uses hash routing — /#/atlas/body — so deep links work on
+#        Pages without any 404 fallback trick; only the ASSET base path needs
+#        the sub-path)
+#        then `npm run build` (the plain static build into dist/), with the
+#        SEO surface (sitemap.xml / robots.txt / public/seo pages) rewritten
+#        from the placeholder host to the deployment's real Pages URL.
+#   3. DEPLOY — dist/ is uploaded as the Pages artifact and deployed to
+#      Pages. One deployment at a time; a new push replaces the in-flight one.
+#
+# One-time repository setup (Settings → Pages):
+#   - Build and deployment → Source: **GitHub Actions** (NOT "Deploy from a
+#     branch" — that would serve the raw repo instead of the build)
+# Then push to main and the site goes live at the Pages URL:
+#   https://<user>.github.io/<repo>/
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deployment at a time; a new push replaces the in-flight one
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  # ——— the quality gate: red checks never reach the site ————————————————
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Content contracts + i18n key audit
+        run: |
+          npm run validate:content
+          node tools/check-i18n-keys.mjs
+
+      - name: Unit + contract tests
+        run: npm test
+
+  build:
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Derive the deploy base path
+        id: base
+        shell: bash
+        run: |
+          OWNER="${GITHUB_REPOSITORY%%/*}"
+          REPO="${GITHUB_REPOSITORY##*/}"
+          # a <user>.github.io root repository serves at /, every other
+          # (project) repository serves at /<repo-name>/
+          if [ "$REPO" = "$OWNER.github.io" ]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"
+            echo "site=https://${OWNER}.github.io/" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/$REPO/" >> "$GITHUB_OUTPUT"
+            echo "site=https://${OWNER}.github.io/$REPO/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Point the SEO surface at the real Pages URL
+        # the shipped sitemap.xml / robots.txt / public/seo pages carry a
+        # https://anatolab.example placeholder host — rewrite it to the
+        # deployment's real URL so crawlers see live links (a no-op when
+        # the placeholder is absent)
+        shell: bash
+        env:
+          SITE: ${{ steps.base.outputs.site }}
+        run: |
+          if grep -rq "https://anatolab.example" public; then
+            grep -rl "https://anatolab.example" public | xargs sed -i "s|https://anatolab.example|${SITE%/}|g"
+            echo "rewrote the placeholder host to ${SITE}"
+          else
+            echo "no placeholder host found — nothing to rewrite"
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the static site
+        run: npm run build
+        env:
+          VITE_BASE: ${{ steps.base.outputs.base }}
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,382 @@
+{
+  "topic": "endocrine-feedback",
+  "title": {
+    "en": "Endocrine Feedback — Control Loops"
+  },
+  "system": "endocrine",
+  "modes": [
+    "narrated",
+    "lab"
+  ],
+  "diagram": "endocrine-axis-diagram",
+  "summary": {
+    "en": "Hypothalamus → pituitary → gland → product → back to the hypothalamus. It is a cascaded controller with the setpoint at the top and an integrator (the blood) in the loop. Drive the HPA and HPT axes and set the loop gain — this is where physiology becomes control theory."
+  },
+  "objectives": {
+    "en": [
+      "Draw a negative-feedback loop and label every element.",
+      "Predict the effect of loop gain on disturbance rejection and stability.",
+      "Explain the clinical meaning of primary vs regulatory hormone failure."
+    ]
+  },
+  "params": [
+    {
+      "id": "setpoint",
+      "label": {
+        "en": "Setpoint"
+      },
+      "unit": "µg/dL",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "default": 15,
+      "normal": [
+        10,
+        20
+      ]
+    },
+    {
+      "id": "gain",
+      "label": {
+        "en": "Loop gain"
+      },
+      "unit": "×",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.1,
+      "default": 1.2,
+      "normal": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "disturbance",
+      "label": {
+        "en": "Stress input (t=8h)"
+      },
+      "unit": "×",
+      "min": 0,
+      "max": 3,
+      "step": 0.2,
+      "default": 1.5,
+      "normal": [
+        0,
+        0.5
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "architecture",
+      "label": {
+        "en": "The cascade"
+      },
+      "narration": {
+        "en": "Three layers: the hypothalamus releases CRH (or TRH) in pulses; the anterior pituitary answers with ACTH (or TSH); the target gland — adrenal cortex or thyroid — releases the product hormone. Each arrow has its own gain and delay, and the product feeds back on the top two layers. Drawn as a block diagram, this is a textbook cascaded controller."
+      },
+      "duration": 7,
+      "highlight": [
+        "pituitary",
+        "adrenal-glands"
+      ],
+      "diagram": [
+        "hypothalamus",
+        "pituitary"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "hpa",
+      "label": {
+        "en": "HPA under stress"
+      },
+      "narration": {
+        "en": "At t=8h a disturbance hits — surgery, an exam, hypoglycemia. CRH pulses intensify, ACTH rises within minutes, and cortisol follows. Cortisol mobilizes glucose and fatty acids, and — beautifully — it feeds back to quiet its own axis. The bump in the lab graph is the stress test every endocrinologist reads."
+      },
+      "duration": 7,
+      "highlight": [
+        "adrenal-glands"
+      ],
+      "diagram": [
+        "adrenal",
+        "feedback"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "hpt",
+      "label": {
+        "en": "HPT sets basal rate"
+      },
+      "narration": {
+        "en": "The thyroid loop is slower and integrative: T4 has a half-life of ~7 days. TSH is the dial clinicians use — a high TSH with low T4 is primary failure (the problem is at the gland), a low TSH with low T4 is secondary (the problem is above). The axis tells you WHERE the fault is, like fault isolation in any instrumented system."
+      },
+      "duration": 6,
+      "highlight": [
+        "thyroid"
+      ],
+      "diagram": [
+        "thyroid",
+        "feedback"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "gain-game",
+      "label": {
+        "en": "Gain determines the character"
+      },
+      "narration": {
+        "en": "In the lab, sweep the loop gain: low gain → sluggish correction, the disturbance lingers. High gain → fast rejection but overshoot and, past a stability margin, oscillation. Primary hyperparathyroidism, where the setpoint is broken, is the biological version of a stuck sensor. This dial is why engineers recognize endocrinology immediately."
+      },
+      "duration": 7,
+      "highlight": [
+        "parathyroid-glands",
+        "pituitary"
+      ],
+      "diagram": [
+        "feedback",
+        "hypothalamus"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    }
+  ],
+  "formulas": [
+    {
+      "id": "loop-gain",
+      "expr": {
+        "en": "S_{closed} = \\frac{1}{1 + L}"
+      },
+      "note": {
+        "en": "L = loop gain: disturbances shrink by this factor — high-gain axes barely flinch."
+      },
+      "vars": [
+        {
+          "k": "S_closed",
+          "v": {
+            "en": "closed-loop sensitivity to disturbances"
+          }
+        },
+        {
+          "k": "L",
+          "v": {
+            "en": "loop gain — how hard the feedback corrects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "half-life",
+      "expr": {
+        "en": "t_{1/2} = \\frac{ln\\,2 \\times V_d}{CL}"
+      },
+      "note": {
+        "en": "Cortisol t½ ≈ 60–90 min; T4 ≈ 7 days — half-life sets the dosing rhythm."
+      },
+      "vars": [
+        {
+          "k": "t_1/2",
+          "v": {
+            "en": "hormone half-life"
+          }
+        },
+        {
+          "k": "V_d",
+          "v": {
+            "en": "volume of distribution"
+          }
+        },
+        {
+          "k": "CL",
+          "v": {
+            "en": "clearance rate"
+          }
+        }
+      ],
+      "calc": {
+        "result": "t_half",
+        "inputs": {
+          "Vd": 40,
+          "CL": 5
+        },
+        "expr": "0.693 * Vd / CL",
+        "unit": "h",
+        "digits": 1
+      }
+    },
+    {
+      "id": "steady-state",
+      "expr": {
+        "en": "P_{ss} = \\frac{S}{CL}"
+      },
+      "note": {
+        "en": "Steady state = secretion rate ÷ clearance — every axis enforces the inflow/outflow balance."
+      },
+      "vars": [
+        {
+          "k": "P_ss",
+          "v": {
+            "en": "steady-state plasma level"
+          }
+        },
+        {
+          "k": "S",
+          "v": {
+            "en": "secretion rate"
+          }
+        },
+        {
+          "k": "CL",
+          "v": {
+            "en": "clearance"
+          }
+        }
+      ],
+      "calc": {
+        "result": "P_ss",
+        "inputs": {
+          "S": 60,
+          "CL": 5
+        },
+        "expr": "S / CL",
+        "unit": "µg/dL",
+        "digits": 1
+      }
+    },
+    {
+      "id": "hill-dose",
+      "expr": {
+        "en": "Response = \\frac{[H]^n}{EC_{50}^n + [H]^n}"
+      },
+      "note": {
+        "en": "The dose-response curve: n (the Hill coefficient) sets steepness, EC50 sets sensitivity. Endocrine disease is usually this curve shifted — receptor mutations move EC50 by orders of magnitude."
+      },
+      "vars": [
+        {
+          "k": "[H]",
+          "v": {
+            "en": "free hormone concentration"
+          }
+        },
+        {
+          "k": "EC_50",
+          "v": {
+            "en": "concentration giving half-maximal effect"
+          }
+        },
+        {
+          "k": "n",
+          "v": {
+            "en": "Hill coefficient (cooperativity)"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "high-gain",
+      "label": {
+        "en": "High gain — 3×"
+      },
+      "values": {
+        "setpoint": 15,
+        "gain": 3,
+        "disturbance": 1.5
+      },
+      "question": {
+        "en": "A feedback loop with very high gain responds to a disturbance by…"
+      },
+      "options": {
+        "en": [
+          "Snapping the hormone back fast — but risking oscillation if it is too fast",
+          "Ignoring the disturbance completely",
+          "Amplifying the disturbance",
+          "Shutting the gland off permanently"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "High gain flattens the error: the disturbance is corrected almost completely, and quickly. Push gain too far and the correction overshoots — oscillation, the endocrine version of screeching feedback."
+      },
+      "structure": "pituitary"
+    },
+    {
+      "id": "low-gain",
+      "label": {
+        "en": "Failing gland — gain 0.5×"
+      },
+      "values": {
+        "setpoint": 15,
+        "gain": 0.5,
+        "disturbance": 1.5
+      },
+      "question": {
+        "en": "The gland answers the controller only weakly. After a disturbance, hormone levels…"
+      },
+      "options": {
+        "en": [
+          "Drift far from the setpoint and settle late and low",
+          "Return instantly",
+          "Oscillate wildly",
+          "Stay exactly at setpoint"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Low loop gain means weak correction — a big, slow error remains. In real glands that is hypothyroidism or adrenal insufficiency: the pituitary shouts, the target organ whispers back."
+      },
+      "structure": "thyroid"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "Most endocrine axes are regulated by which feedback sign?"
+      },
+      "options": {
+        "en": [
+          "Positive feedback",
+          "Negative feedback",
+          "No feedback",
+          "Random"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Negative feedback is the norm — output suppresses its own stimulus. Positive feedback exists for events that must run to completion: ovulation, labour, clotting."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "The hypothalamic–pituitary axis hierarchy goes…"
+      },
+      "options": {
+        "en": [
+          "Hypothalamus → pituitary → target gland → hormone effects",
+          "Target gland → hypothalamus → blood",
+          "Pituitary → hypothalamus → target",
+          "Blood → target → hypothalamus only"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Releasing hormones from the hypothalamus command the pituitary; the pituitary's trophic hormones command the gland; the gland's output feeds back on both."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "Feedback is the grammar of endocrinology — every axis is a loop, not a line.",
+      "Gain buys accuracy at the risk of oscillation; delay makes oscillation worse.",
+      "A 'high TSH with low T4' pattern means the loop is shouting at a deaf gland."
+    ]
+  }
+}

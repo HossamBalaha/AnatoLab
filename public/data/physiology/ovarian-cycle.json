@@ -1,0 +1,360 @@
+{
+ "topic": "ovarian-cycle",
+ "title": {
+  "en": "The 28-Day Hormone Loop"
+ },
+ "system": "reproductive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "ovarian-cycle",
+ "summary": {
+  "en": "Two organs, one script: the ovary ripens a follicle while the uterus rebuilds its lining, an LH spike releases the egg, and the corpus luteum holds the lining ready for two weeks before the whole set resets. The bench redraws the four-hormone curve for any cycle length — and shows why the luteal phase is always the fixed one."
+ },
+ "objectives": {
+  "en": [
+   "Narrate the cycle's hormone duet: FSH recruitment, LH surge, luteal progesterone.",
+   "Explain the two-ovary two-cell theory of estradiol production.",
+   "Predict ovulation day from cycle length and explain the fixed luteal phase."
+  ]
+ },
+ "params": [
+  {
+   "id": "cycle-days",
+   "label": {
+    "en": "Cycle length"
+   },
+   "unit": "days",
+   "min": 21,
+   "max": 35,
+   "step": 1,
+   "default": 28,
+   "normal": [
+    21,
+    35
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "menses",
+   "label": {
+    "en": "Days 1–5: menses"
+   },
+   "narration": {
+    "en": "The cycle is counted from the first day of menstrual flow. With no pregnancy, the corpus luteum of the previous cycle has collapsed into scar tissue; its progesterone and estrogen fall away, and the spiral arteries of the endometrium constrict. Deprived of oxygen, the stratum functionalis dies and is shed — only the basal layer beneath survives to regrow it. Prostaglandins drive the uterine contractions that expel the debris, which is the cramping."
+   },
+   "duration": 7,
+   "highlight": [
+    "uterus",
+    "ovaries"
+   ],
+   "diagram": [
+    "menses"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "follicular",
+   "label": {
+    "en": "Follicular: the race"
+   },
+   "narration": {
+    "en": "With the steroid brake gone, the hypothalamus releases GnRH and the pituitary sends FSH. FSH recruits a cohort of follicles; their granulosa cells make estrogen and the theca shells supply the androgen substrate. Most competitors die by atresia as rising estrogen feeds negative feedback on FSH — one dominant follicle wins because it holds the most FSH receptors. Meanwhile estrogen rebuilds the endometrium: the proliferative phase of the uterus runs in parallel."
+   },
+   "duration": 8,
+   "highlight": [
+    "ovaries",
+    "uterus",
+    "pituitary"
+   ],
+   "diagram": [
+    "follicular"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "lh-surge",
+   "label": {
+    "en": "The LH surge"
+   },
+   "narration": {
+    "en": "Near mid-cycle the dominant follicle's estrogen output crosses a sustained threshold — and feedback flips from negative to positive. High estradiol makes the pituitary release a sudden flood of LH (and a smaller FSH bump). This surge completes the oocyte's first meiotic division, digests the follicle wall with enzymes, and pushes fluid into the follicle until it bursts."
+   },
+   "duration": 6,
+   "highlight": [
+    "ovaries",
+    "pituitary"
+   ],
+   "diagram": [
+    "ovulation"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "ovulation",
+   "label": {
+    "en": "Ovulation"
+   },
+   "narration": {
+    "en": "Around day 14 of a 28-day cycle (cycle length minus 14 in general) the egg leaves the ovary. Fimbriae of the uterine tube sweep it into the tube, where fertilization must occur within about a day — sperm need several hours of capacitation first. The empty follicle does not wither: its granulosa cells reorganize, accumulate lipid, and yellow into the corpus luteum."
+   },
+   "duration": 6,
+   "highlight": [
+    "ovaries",
+    "fallopian-tubes"
+   ],
+   "diagram": [
+    "ovulation"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "luteal",
+   "label": {
+    "en": "Luteal: progesterone rule"
+   },
+   "narration": {
+    "en": "The corpus luteum is a temporary gland whose progesterone dominates the next ~14 days — the fixed phase of the cycle. Under progesterone the endometrium becomes secretory: glycogen-rich glands, spiral arteries lengthened, a lining primed for implantation. Basal body temperature rises about half a degree. Progesterone also locks the gate: it suppresses further GnRH pulses, so no new follicle races ahead prematurely."
+   },
+   "duration": 7,
+   "highlight": [
+    "ovaries",
+    "uterus"
+   ],
+   "diagram": [
+    "luteal"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "reset-or-pregnancy",
+   "label": {
+    "en": "Reset — or pregnancy"
+   },
+   "narration": {
+    "en": "Two endings. If no embryo implants within 10–12 days, the corpus luteum dies, hormones crash, and menses resets the cycle. If the implanted blastocyst's chorionic villi secrete human chorionic gonadotropin (hCG), the corpus luteum is rescued and keeps progesterone flowing until the placenta takes over — hCG is exactly what a pregnancy test detects."
+   },
+   "duration": 6,
+   "highlight": [
+    "uterus"
+   ],
+   "diagram": [
+    "luteal"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "cycle-parts",
+   "expr": {
+    "en": "L_{cycle} = L_{follicular} + L_{luteal}"
+   },
+   "note": {
+    "en": "Cycle length varies almost entirely through the follicular phase. The luteal phase is fixed at about 14 days because the corpus luteum has a built-in lifespan — the single most useful rule for predicting ovulation."
+   },
+   "vars": [
+    {
+     "k": "L_cycle",
+     "v": {
+      "en": "cycle length (typically 21–35 days)"
+     }
+    },
+    {
+     "k": "L_follicular",
+     "v": {
+      "en": "follicular phase (variable, ~7–21 days)"
+     }
+    },
+    {
+     "k": "L_luteal",
+     "v": {
+      "en": "luteal phase (fixed ≈ 14 days)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ovulation-day",
+   "expr": {
+    "en": "\\text{ovulation day} \\approx L_{cycle} - 14"
+   },
+   "note": {
+    "en": "The clinical calendar rule: in a 28-day cycle ovulation lands near day 14; in a 34-day cycle near day 20. Fertile days are the five before ovulation plus the day itself — sperm survive up to five days, the egg less than one."
+   },
+   "vars": [
+    {
+     "k": "L_cycle",
+     "v": {
+      "en": "first day of menses to first day of next menses"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Ovulation",
+    "inputs": {
+     "L": "@cycle-days"
+    },
+    "expr": "L - 14",
+    "unit": "cycle day",
+    "normal": [
+     7,
+     21
+    ],
+    "digits": 0
+   }
+  },
+  {
+   "id": "feedback-switch",
+   "expr": {
+    "en": "E_2 > E_{thr} \\Rightarrow LH_{surge}"
+   },
+   "note": {
+    "en": "The endocrine hinge of the cycle: estradiol below threshold suppresses LH (negative feedback); above threshold, sustained for ~36 hours, it amplifies LH release (positive feedback). Bioengineering lens: a controller whose loop gain changes sign — and the oscillation it creates IS the cycle."
+   },
+   "vars": [
+    {
+     "k": "E_2",
+     "v": {
+      "en": "estradiol from the dominant follicle"
+     }
+    },
+    {
+     "k": "E_thr",
+     "v": {
+      "en": "threshold level held ~36 h that flips the feedback sign"
+     }
+    },
+    {
+     "k": "LH",
+     "v": {
+      "en": "luteinizing hormone — the ovulation trigger"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bbt-shift",
+   "expr": {
+    "en": "\\Delta T_{\\text{basal}} \\approx +0.3"
+   },
+   "note": {
+    "en": "Progesterone resets the hypothalamic thermostat upward: basal body temperature climbs 0.3–0.5 °C the day after ovulation and stays high until menses. Cheap, indirect, and the principle behind fertility-awareness temperature tracking Units: the luteal basal temperature rise in °C."
+   },
+   "vars": [
+    {
+     "k": "T_basal",
+     "v": {
+      "en": "body temperature measured at rest, before rising"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "short-cycle",
+   "label": {
+    "en": "Short cycle — 22 days"
+   },
+   "values": {
+    "cycle-days": 22
+   },
+   "question": {
+    "en": "A 22-day cycle shortens which phase?"
+   },
+   "options": {
+    "en": [
+     "The follicular phase — the luteal phase is fixed at ~14 days",
+     "The luteal phase",
+     "Both equally",
+     "Menses only"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The corpus luteum has a built-in ~14-day lifespan; cycle-length variation is almost entirely follicular. A 22-day cycle ovulates around day 8."
+   },
+   "structure": "ovaries"
+  },
+  {
+   "id": "long-cycle",
+   "label": {
+    "en": "Long cycle — 34 days"
+   },
+   "values": {
+    "cycle-days": 34
+   },
+   "question": {
+    "en": "In a 34-day cycle, ovulation is expected near day…"
+   },
+   "options": {
+    "en": [
+     "17",
+     "20",
+     "28",
+     "Day 2"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "34 − 14 = day 20. The minus-fourteen rule is the single most useful bedside formula in menstrual physiology."
+   },
+   "structure": "ovaries"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "What directly triggers ovulation?"
+   },
+   "options": {
+    "en": [
+     "A slow FSH rise",
+     "The mid-cycle LH surge",
+     "Progesterone peak",
+     "Prolactin"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Sustained high estradiol flips its feedback from negative to positive on the pituitary — the LH surge bursts the follicle within about a day."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "The corpus luteum's main product is…"
+   },
+   "options": {
+    "en": [
+     "Progesterone",
+     "LH",
+     "FSH",
+     "Oxytocin"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Progesterone from the luteinized follicle prepares and maintains the endometrium. Its collapse after ~14 days removes support — menstruation."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "The cycle is a feedback relay: estradiol's switch from brake to accelerator is the hinge.",
+   "Luteal phase ≈ 14 days, always — subtract it to find ovulation.",
+   "Two cells, two gonadotropins: theca make androgen, granulosa aromatize it."
+  ]
+ }
+}

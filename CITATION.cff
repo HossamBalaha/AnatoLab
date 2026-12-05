@@ -1,0 +1,40 @@
+# The citation record for AnatoLab — GitHub renders this file as the
+# "Cite this repository" button.
+#
+# The first public release is v0.1.0 (the version lives here and in
+# package.json — the release artifacts carry it; the app itself shows no
+# version strings anywhere). Citation tooling (CFF 1.2, GitHub, Zenodo)
+# requires the field for software records.
+cff-version: 1.2.0
+message: >-
+  If AnatoLab helps your study or teaching, please cite it using the
+  record below.
+title: AnatoLab — a 3D anatomy & physiology study environment
+type: software
+authors:
+  - name: Hossam Magdy Balaha
+    website: https://hossambalaha.github.io/
+repository-code: https://github.com/HossamBalaha/AnatoLab
+url: https://hossambalaha.github.io/AnatoLab/
+abstract: >-
+  AnatoLab is a browser-and-desktop study environment for anatomy and
+  physiology built by and for bioengineering students: a real-body 3D atlas
+  (BodyParts3D; NIH 3D Human Reference Atlas bodies on demand), 707
+  textbook-depth structure cards, 81 interactive physiology labs with live
+  parameters and calculators, five quiz modes with SM-2 spaced repetition
+  and an Anki .apkg export, classroom live mode with zero-config
+  multi-device rooms, lessons and study plans, a DICOM slice viewer, and a
+  14-language interface. Everything runs on the user's own machine — no
+  accounts, no tracking.
+keywords:
+  - anatomy
+  - physiology
+  - 3d-visualization
+  - education
+  - bioengineering
+  - spaced-repetition
+  - interactive-learning
+license: MIT
+license-url: https://github.com/HossamBalaha/AnatoLab/blob/main/LICENSE
+version: "0.1.0"
+date-released: "2026-12-05"

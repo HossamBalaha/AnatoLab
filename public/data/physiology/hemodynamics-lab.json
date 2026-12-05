@@ -1,0 +1,526 @@
+{
+  "topic": "hemodynamics-lab",
+  "title": {
+    "en": "Hemodynamics Lab"
+  },
+  "system": "cardiovascular",
+  "modes": [
+    "narrated",
+    "lab"
+  ],
+  "diagram": "heart-flow-diagram",
+  "summary": {
+    "en": "The parameter bench for the whole circulation: set heart rate, stroke volume and systemic vascular resistance and read the cardiac output and mean arterial pressure the way a perfusion console would. This is MAP ≈ CO × SVR — the equation every ICU titrates."
+  },
+  "objectives": {
+    "en": [
+      "Compute cardiac output, pulse pressure and MAP from HR, SV and SVR.",
+      "Read the dicrotic notch and pulse pressure off an arterial waveform.",
+      "Predict which cardiovascular variable each clinical shock state hits hardest."
+    ]
+  },
+  "params": [
+    {
+      "id": "hr",
+      "label": {
+        "en": "Heart rate"
+      },
+      "unit": "bpm",
+      "min": 40,
+      "max": 190,
+      "step": 5,
+      "default": 72,
+      "normal": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "sv",
+      "label": {
+        "en": "Stroke volume"
+      },
+      "unit": "mL",
+      "min": 20,
+      "max": 120,
+      "step": 2,
+      "default": 70,
+      "normal": [
+        55,
+        100
+      ]
+    },
+    {
+      "id": "svr",
+      "label": {
+        "en": "SVR"
+      },
+      "unit": "×",
+      "min": 0.4,
+      "max": 3,
+      "step": 0.05,
+      "default": 1,
+      "normal": [
+        0.8,
+        1.2
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "task-baseline",
+      "label": {
+        "en": "Set a healthy baseline"
+      },
+      "narration": {
+        "en": "Start at HR 72, SV 70 mL, SVR 1×. Read the waveform: pulse pressure, the dicrotic notch, and MAP around 93 mmHg. Try to keep the tracing on screen while you change one dial at a time — that is how you learn which variable owns which feature of the wave."
+      },
+      "duration": 8,
+      "highlight": [
+        "aorta"
+      ],
+      "diagram": [
+        "aorta-out"
+      ],
+      "flow": "systemic",
+      "flowRate": 1
+    },
+    {
+      "id": "task-hypovolemia",
+      "label": {
+        "en": "Bleed it: drop SV to 40"
+      },
+      "narration": {
+        "en": "Hold HR and SVR and cut stroke volume to ~40 mL — a hemorrhage model. CO falls with it; the waveform shrinks. Now recover MAP by raising SVR — the baroreflex does exactly this within seconds in real life. What happens to pulse pressure, and why can you feel it at the radial artery?"
+      },
+      "duration": 8,
+      "highlight": [
+        "aorta",
+        "radial-artery"
+      ],
+      "diagram": [
+        "body"
+      ],
+      "flow": "systemic",
+      "flowRate": 0.7
+    },
+    {
+      "id": "task-exercise",
+      "label": {
+        "en": "Exercise: 150 bpm, SV 90"
+      },
+      "narration": {
+        "en": "Set HR 150 and SV 90 mL — steady-state exercise. CO clears 13 L/min. Notice that in exercise SVR falls (muscle beds dilate) yet MAP rises, because flow rises even harder. CO is the player, pressure is the score."
+      },
+      "duration": 8,
+      "highlight": [
+        "left-ventricle"
+      ],
+      "diagram": [
+        "lv"
+      ],
+      "flow": "systemic",
+      "flowRate": 1.8
+    },
+    {
+      "id": "task-block",
+      "label": {
+        "en": "Beta-block the rate"
+      },
+      "narration": {
+        "en": "Drop HR to 50 with SV 70. Watch diastole stretch on the time axis — the dicrotic window widens and the waveform separates. Longer diastole means more coronary perfusion: the whole rationale behind rate control in angina."
+      },
+      "duration": 8,
+      "highlight": [
+        "coronary-arteries"
+      ],
+      "diagram": [
+        "body"
+      ],
+      "flow": "systemic",
+      "flowRate": 0.9
+    }
+  ],
+  "formulas": [
+    {
+      "id": "map-svr",
+      "expr": {
+        "en": "MAP \\approx CO \\times SVR"
+      },
+      "note": {
+        "en": "With CVP ≈ 0, MAP tracks the product — add CVP back when it is not negligible."
+      },
+      "vars": [
+        {
+          "k": "MAP",
+          "v": {
+            "en": "mean arterial pressure (mmHg)"
+          }
+        },
+        {
+          "k": "CO",
+          "v": {
+            "en": "cardiac output (L/min)"
+          }
+        },
+        {
+          "k": "SVR",
+          "v": {
+            "en": "systemic vascular resistance (mmHg·min/L)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "MAP",
+        "inputs": {
+          "CO": "HR*SV/1000",
+          "HR": "@hr",
+          "SV": "@sv",
+          "SVR": "@svr"
+        },
+        "expr": "min(220,max(30, 93 * (CO/5) * SVR * 0.85 + 12))",
+        "unit": "mmHg",
+        "normal": [
+          70,
+          100
+        ],
+        "digits": 0
+      }
+    },
+    {
+      "id": "ohm-flow",
+      "expr": {
+        "en": "Q = \\frac{ΔP}{R}"
+      },
+      "note": {
+        "en": "Every flow in physiology — blood, air, urine — is an Ohm's-law child."
+      },
+      "vars": [
+        {
+          "k": "Q",
+          "v": {
+            "en": "blood flow (L/min)"
+          }
+        },
+        {
+          "k": "ΔP",
+          "v": {
+            "en": "pressure drop across the bed"
+          }
+        },
+        {
+          "k": "R",
+          "v": {
+            "en": "resistance of the bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poiseuille",
+      "expr": {
+        "en": "Q = \\frac{\\Delta P\\,\\pi\\,r^4}{8\\,\\eta\\,L}"
+      },
+      "note": {
+        "en": "The r⁴ says it all: halve the radius and flow drops 16-fold. Vessels rule by radius, not length."
+      },
+      "vars": [
+        {
+          "k": "Q",
+          "v": {
+            "en": "flow"
+          }
+        },
+        {
+          "k": "ΔP",
+          "v": {
+            "en": "pressure drop"
+          }
+        },
+        {
+          "k": "r",
+          "v": {
+            "en": "vessel radius — the lever that matters most"
+          }
+        },
+        {
+          "k": "η",
+          "v": {
+            "en": "viscosity"
+          }
+        },
+        {
+          "k": "L",
+          "v": {
+            "en": "vessel length"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pulse-pressure",
+      "expr": {
+        "en": "PP = SBP − DBP \\; (∝ \\frac{SV}{C_{aorta}})"
+      },
+      "note": {
+        "en": "Wide PP = stiff aorta or big stroke volume — the pulse the fingers palpate."
+      },
+      "vars": [
+        {
+          "k": "PP",
+          "v": {
+            "en": "pulse pressure"
+          }
+        },
+        {
+          "k": "SBP",
+          "v": {
+            "en": "systolic pressure"
+          }
+        },
+        {
+          "k": "DBP",
+          "v": {
+            "en": "diastolic pressure"
+          }
+        },
+        {
+          "k": "SV",
+          "v": {
+            "en": "stroke volume"
+          }
+        },
+        {
+          "k": "C_aorta",
+          "v": {
+            "en": "aortic compliance — stretchiness"
+          }
+        }
+      ]
+    },
+    {
+      "id": "velocity",
+      "expr": {
+        "en": "v = \\frac{Q}{A} = \\frac{Q}{\\pi\\,r^2}"
+      },
+      "note": {
+        "en": "Same flow through a narrower pipe means faster blood. The aorta carries ~5 L/min at ~30 cm/s, but capillaries — total cross-section a thousand times larger — crawl at under 1 mm/s: exactly the speed that lets exchange happen."
+      },
+      "vars": [
+        {
+          "k": "v",
+          "v": {
+            "en": "flow velocity (cm/s)"
+          }
+        },
+        {
+          "k": "Q",
+          "v": {
+            "en": "flow rate"
+          }
+        },
+        {
+          "k": "A",
+          "v": {
+            "en": "total cross-sectional area"
+          }
+        },
+        {
+          "k": "r",
+          "v": {
+            "en": "vessel radius"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cardiac-output",
+      "expr": {
+        "en": "CO = \\frac{HR \\times SV}{1000}"
+      },
+      "note": {
+        "en": "The output of the pump per minute — roughly 5 L/min at rest, up to 20–25 L/min in trained athletes."
+      },
+      "vars": [
+        {
+          "k": "CO",
+          "v": {
+            "en": "cardiac output (L/min)"
+          }
+        },
+        {
+          "k": "HR",
+          "v": {
+            "en": "heart rate (beats/min)"
+          }
+        },
+        {
+          "k": "SV",
+          "v": {
+            "en": "stroke volume (mL/beat)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "CO",
+        "inputs": {
+          "HR": "@hr",
+          "SV": "@sv"
+        },
+        "expr": "HR * SV / 1000",
+        "unit": "L/min",
+        "normal": [
+          4,
+          8
+        ],
+        "digits": 2
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hemorrhage",
+      "label": {
+        "en": "Hemorrhage — volume lost"
+      },
+      "values": {
+        "hr": 125,
+        "sv": 45,
+        "svr": 1.8
+      },
+      "question": {
+        "en": "After losing a litre of blood: HR 125, SV 45, SVR 1.8×. Mean arterial pressure will be…"
+      },
+      "options": {
+        "en": [
+          "Below normal — vasoconstriction cannot fully rescue the lost flow",
+          "High — the tachycardia more than compensates",
+          "Perfectly normal — compensation is exact",
+          "Zero — the heart stops"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Tachycardia props cardiac output near ~5.6 L/min despite the halved stroke volume; SVR tries to defend MAP and mostly succeeds at rest, but pulse pressure narrows (SV is low) — the classic narrow-pressure, fast-heart picture of compensated hemorrhage."
+      },
+      "structure": "aorta"
+    },
+    {
+      "id": "exercise",
+      "label": {
+        "en": "Exercise — high flow, dilated vessels"
+      },
+      "values": {
+        "hr": 150,
+        "sv": 100,
+        "svr": 0.6
+      },
+      "question": {
+        "en": "During hard exercise the vessels dilate (SVR 0.6×) while CO nearly triples. MAP…"
+      },
+      "options": {
+        "en": [
+          "Rises moderately — flow up beats resistance down",
+          "Falls toward zero",
+          "Doubles",
+          "Is unchanged because CO and SVR offset exactly"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "MAP ≈ CO × SVR. CO triples while SVR nearly halves, so MAP rises only ~30–40% — perfusion pressure is defended while muscle flow explodes. Watch the pulse pressure widen as SV climbs."
+      },
+      "structure": "aorta"
+    },
+    {
+      "id": "vasoconstriction",
+      "label": {
+        "en": "Stiff arteries — SVR 2.2×"
+      },
+      "values": {
+        "hr": 72,
+        "sv": 70,
+        "svr": 2.2
+      },
+      "question": {
+        "en": "Atherosclerosis and vasoconstriction raise SVR to 2.2× with unchanged pump. What happens?"
+      },
+      "options": {
+        "en": [
+          "MAP climbs well above normal and the heart works harder against it",
+          "MAP falls because resistance blocks all flow",
+          "Nothing changes",
+          "CO doubles"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "With CO fixed, MAP tracks SVR — hypertension follows. The ventricle now ejects against a higher afterload, raising wall stress and myocardial oxygen demand. This is afterload-driven hypertension."
+      },
+      "structure": "aorta"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-s1",
+      "question": {
+        "en": "MAP is best estimated from blood pressure as…"
+      },
+      "options": {
+        "en": [
+          "SBP − DBP",
+          "DBP + ⅓(SBP − DBP)",
+          "(SBP + DBP) × 2",
+          "SBP × 0.4"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Because diastole occupies ~2/3 of the cycle at rest, MAP sits closer to DBP: MAP ≈ DBP + pulse pressure / 3."
+      }
+    },
+    {
+      "id": "sc-s2",
+      "question": {
+        "en": "Which vessel class holds the largest blood volume?"
+      },
+      "options": {
+        "en": [
+          "Arteries",
+          "Capillaries",
+          "Veins and venules",
+          "The aorta"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "About two thirds of blood volume resides in the venous system — it is the capacitance reservoir the heart draws on."
+      }
+    },
+    {
+      "id": "sc-s3",
+      "question": {
+        "en": "Narrowing an arteriole to half its radius (same pressure) changes flow to…"
+      },
+      "options": {
+        "en": [
+          "Half",
+          "Unchanged",
+          "1/16 of original",
+          "Double"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Poiseuille: flow goes with r⁴ — halving radius cuts flow 16-fold. That is why arterioles, tiny but muscular, own the resistance."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "MAP ≈ CO × SVR — every hemodynamic state is a negotiation between pump and pipes.",
+      "Pulse pressure tracks stroke volume and aortic stiffness: narrow in hemorrhage, wide in stiff arteries.",
+      "The dicrotic notch is the aortic valve snapping shut — the waveform's signature of diastole beginning."
+    ]
+  }
+}

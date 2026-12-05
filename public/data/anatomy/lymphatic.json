@@ -1,0 +1,2341 @@
+{
+  "system": "lymphatic",
+  "structures": [
+    {
+      "id": "spleen",
+      "name": {
+        "en": "Spleen"
+      },
+      "latin": {
+        "en": "Splen"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The largest lymphoid organ, tucked under the left diaphragm behind the stomach. It filters blood, recycles worn erythrocytes and responds to blood-borne antigens."
+      },
+      "function": {
+        "en": "The spleen polices the bloodstream the way lymph nodes police lymph. In its red pulp, macrophages dismantle aged erythrocytes and salvage their iron; in the white pulp, lymphocytes survey blood-borne antigens and mount antibody responses, especially against encapsulated bacteria. It also stores platelets and can act as a blood reservoir. Despite these duties it is dispensable — but the person without a spleen carries a lifelong infection risk that vaccination must cover."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "A notched anterior border, diaphragmatic and visceral surfaces, and a hilum transmitting the splenic vessels; the parenchyma divides into red pulp of filtering cords and venous sinuses, and white pulp of periarteriolar lymphoid sheaths and follicles."
+          },
+          {
+            "k": "Histology",
+            "v": "White pulp forms T-cell sheaths and B-cell follicles around central arterioles; red pulp consists of macrophage-packed cords of Billroth between fenestrated venous sinuses, and the open circulation forces erythrocytes to squeeze through — the physical test that aged cells fail."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The splenic artery from the celiac trunk takes a characteristically tortuous course along the pancreas's upper border; the splenic vein joins the superior mesenteric vein to form the portal vein, hence splenomegaly in portal hypertension."
+          },
+          {
+            "k": "Relations",
+            "v": "Left kidney behind, stomach in front, pancreatic tail at the hilum and the splenic flexure of colon below; the organ sits under ribs 9-11, with the tenth rib crossing its middle — the trauma reference line."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Left lower rib trauma with abdominal pain and referred left shoulder pain (Kehr sign) suggests splenic rupture — bleeding into the peritoneum is the emergency.",
+          "After splenectomy, vaccination against encapsulated organisms — pneumococcus, meningococcus and Haemophilus — is mandatory because the anti-capsule antibody response lived in this organ.",
+          "Howell-Jolly bodies on a blood smear are the fingerprint of an absent or autoinfarcted spleen — a diagnostic pearl in sickle-cell disease."
+        ]
+      },
+      "tags": [
+        "lymphatic",
+        "blood-filter",
+        "red-pulp",
+        "immunity",
+        "abdomen"
+      ],
+      "relatedIds": [
+        "lymph-nodes",
+        "stomach",
+        "pancreas",
+        "thoracic-duct"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "thymus",
+      "name": {
+        "en": "Thymus"
+      },
+      "latin": {
+        "en": "Thymus"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "A lymphoid organ behind the sternum that schools developing T cells. It flourishes in childhood, then steadily involutes into fat after puberty."
+      },
+      "function": {
+        "en": "The thymus is the cradle and classroom of T lymphocytes. Bone-marrow precursors arrive, rearrange their antigen receptors, and pass through positive and negative selection — tolerance training in which self-reactive clones are deleted. Only a small percentage graduate and leave as naive T cells for the periphery. After puberty the organ involutes, its working tissue gradually replaced by fat, yet the T-cell repertoire it built lasts a lifetime."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Two lobes joined in the midline, each with an outer cortex packed with immature thymocytes and an inner medulla holding mature cells, Hassall corpuscles and dendritic cells; it occupies the anterior superior mediastinum behind the sternum."
+          },
+          {
+            "k": "Histology",
+            "v": "An epithelial-cell network forms the three-dimensional scaffold that presents self-antigens for tolerance education; the densely staining cortex and paler medulla mirror the selection sequence, and Hassall corpuscles are the medulla's hallmark."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Small branches from the internal thoracic and inferior thyroid arteries, with a blood-thymus barrier in the cortex keeping antigens away from maturing cells; venous drainage runs to the brachiocephalic veins."
+          },
+          {
+            "k": "Relations",
+            "v": "Behind the manubrium and upper sternum, in front of the great vessels and pericardium; it extends into the neck in children, where enlargement can compress the trachea, and the phrenic nerves pass lateral to it."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Myasthenia gravis associates with thymic hyperplasia or thymoma, and thymectomy is part of the treatment algorithm in selected patients.",
+          "A prominent thymus can mimic cardiomegaly on a child's chest X-ray — the 'sail sign' beneath the aortic knuckle is normal thymic tissue.",
+          "T-cell repertoire engineering and immune-tolerance research trace their conceptual lineage to thymic selection — the organ is the reference model of immune education."
+        ]
+      },
+      "tags": [
+        "lymphatic",
+        "t-cells",
+        "immunity",
+        "involution",
+        "thorax"
+      ],
+      "relatedIds": [
+        "lymph-nodes",
+        "tonsils",
+        "lymphatic-vessels"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "tonsils",
+      "name": {
+        "en": "Tonsils (pharyngeal, palatine, lingual)"
+      },
+      "latin": {
+        "en": "Tonsillae"
+      },
+      "region": "head-neck",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "A ring of lymphoid tissue guarding the entrance to throat and airway — palatine, pharyngeal and lingual tonsils. First contact site for inhaled and swallowed antigens."
+      },
+      "function": {
+        "en": "The tonsillar ring (Waldeyer's ring) is an immunological checkpoint where lymphoid tissue samples everything entering the airway and gut. Palatine tonsils flank the oropharynx, the pharyngeal tonsil (adenoids) roofs the nasopharynx, and lingual tonsils sit at the tongue base. Their crypts trap antigen and feed memory-lymphocyte production in childhood, when the ring is largest. Recurrent infection of this same tissue is one of the most common reasons a child meets a surgeon."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Palatine tonsils in the tonsillar fossa between the palatoglossal and palatopharyngeal arches; the pharyngeal tonsil (adenoids) on the nasopharyngeal roof; lingual tonsils at the tongue base; and tubal tonsils near the auditory tube openings complete the ring."
+          },
+          {
+            "k": "Histology",
+            "v": "Lymphoid follicles with germinal centers wrapped in a partial capsule and covered by non-keratinized squamous epithelium that dips into deep crypts; the crypt system trades antigen exposure for infection risk — the anatomic reason tonsillitis recurs."
+          },
+          {
+            "k": "Blood supply",
+            "v": "The tonsillar branch of the facial artery is the main feeder, with contributions from the lingual, ascending palatine and ascending pharyngeal arteries; the internal carotid artery passes about 2.5 cm posterolaterally — the measurement that keeps tonsillectomy honest."
+          },
+          {
+            "k": "Relations",
+            "v": "The palatine tonsil's lateral pole touches the superior constrictor muscle, with the glossopharyngeal nerve nearby; infection here refers pain to the ear through the tympanic branch — referred otalgia every clinician must interpret."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Peritonsillar abscess (quinsy) pushes the tonsil medially, deviates the uvula and causes trismus; the shifted midline and drooling demand urgent drainage.",
+          "Adenoid hypertrophy in children causes mouth breathing, snoring and eustachian-tube dysfunction with recurrent otitis media — the ENT symptom triangle.",
+          "Post-tonsillectomy hemorrhage risk stems from the tonsillar branch of the facial artery — the classic bleeding-anatomy lesson taught on surgical simulators."
+        ]
+      },
+      "tags": [
+        "lymphatic",
+        "waldeyer-ring",
+        "malt",
+        "immunity",
+        "head-neck"
+      ],
+      "relatedIds": [
+        "lymph-nodes",
+        "thymus",
+        "tongue",
+        "salivary-glands"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "lymph-nodes",
+      "name": {
+        "en": "Lymph nodes (cervical, axillary, inguinal clusters)"
+      },
+      "latin": {
+        "en": "Nodi lymphoidei"
+      },
+      "region": "trunk",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "Hundreds of bean-shaped filtration stations along the lymphatic vessels, clustered in the neck, armpit and groin. They screen lymph for pathogens and tumor cells before it rejoins the blood."
+      },
+      "function": {
+        "en": "Lymph nodes are the immune system's sentry posts. Lymph arriving through afferent vessels percolates through sinuses lined with macrophages and past lymphocyte-rich follicles, where antigens trigger clonal expansion — the reason a reacting node swells. Filtered lymph leaves through one efferent vessel at the hilum beside the node's small arteries and veins. Clinically, nodes are both alarm and map: their enlargement points to a drainage territory, and tumor spread through them stages cancer."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Major stations: cervical nodes drain the head, neck and thyroid; axillary nodes drain the breast and upper limb — home of the sentinel node in breast surgery; inguinal nodes drain the lower limb and external genital skin; mediastinal and hilar nodes serve the lungs; mesenteric and para-aortic nodes serve the gut and pelvic organs."
+          },
+          {
+            "k": "Histology",
+            "v": "A capsule and trabeculae frame a cortex of B-cell follicles — with germinal centers when activated — a paracortex of T cells and high endothelial venules where lymphocytes enter, and a medulla of cords and sinuses converging on the efferent lymphatic."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Small hilar arteries and veins serve each node; lymphocytes recirculate continuously from blood into the node through the high endothelial venules and back out via efferent lymph — the traffic pattern studied with homing assays."
+          },
+          {
+            "k": "Relations",
+            "v": "The cervical chain tracks the internal jugular vein, axillary nodes sit in fat around the axillary vessels, and inguinal nodes cluster below the inguinal ligament around the femoral vein — each cluster sits where a region's lymph converges."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Tender, mobile nodes suggest infection; hard, fixed, painless nodes suggest malignancy — the bedside pair that triages lymphadenopathy.",
+          "Sentinel-node biopsy maps the first node in a tumor's drainage basin using blue dye and radioactive tracer with a gamma probe — radio-guided surgery in daily practice.",
+          "Nodal staging drives cancer treatment decisions, and quantitative imaging of nodal size and uptake is a benchmark task in medical-image analysis."
+        ]
+      },
+      "tags": [
+        "lymphatic",
+        "filtration",
+        "immunity",
+        "cancer-staging",
+        "trunk"
+      ],
+      "relatedIds": [
+        "lymphatic-vessels",
+        "thoracic-duct",
+        "spleen",
+        "tonsils",
+        "thymus"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "thoracic-duct",
+      "name": {
+        "en": "Thoracic duct"
+      },
+      "latin": {
+        "en": "Ductus thoracicus"
+      },
+      "region": "thorax",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The lymphatic superhighway — a single vessel running from the abdomen up to the left neck. It returns lymph and absorbed fat from most of the body to the bloodstream."
+      },
+      "function": {
+        "en": "The thoracic duct is the main collecting channel of the lymphatic system. It begins as the cisterna chyli in the abdomen, receives intestinal lymph laden with absorbed fat, climbs the posterior mediastinum between aorta and azygos vein, and empties into the venous system at the junction of the left internal jugular and subclavian veins. Everything below the diaphragm plus the left head, neck, chest and arm drains through this one tube; only the right upper quadrant uses its own smaller right lymphatic duct."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "The cisterna chyli, a saccular origin on the anterior vertebral bodies at about L1-L2; a thoracic portion climbing to T4-T5 where it crosses to the left; and a cervical arch over the subclavian artery ending at the left jugulo-subclavian junction."
+          },
+          {
+            "k": "Histology",
+            "v": "A three-layered wall like a vein — intima with valves, smooth-muscle media and adventitia — but thinner; valves are densest near the termination, and the lymph itself is propelled by smooth-muscle contraction, arterial pulsation and breathing, since the system has no central pump."
+          },
+          {
+            "k": "Relations",
+            "v": "Crosses the diaphragm at the aortic hiatus, ascends between the azygos vein and descending aorta behind the esophagus, then sweeps leftward behind the esophagus at about T5 — a structure at risk in posterior mediastinal surgery and left neck dissections."
+          },
+          {
+            "k": "Tributaries",
+            "v": "The intestinal trunks carrying chyle, the right and left lumbar trunks from the lower body wall and legs, and in the neck the left jugular, subclavian and bronchomediastinal trunks — the confluence that makes this one duct drain roughly three-quarters of the body."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Chylothorax — milky, triglyceride-rich pleural fluid after thoracic surgery or trauma — means thoracic duct injury; the fluid composition is the laboratory signature.",
+          "Left subclavian central venous catheterization risks the duct's termination; late lymph leak is a recognized complication of that access site.",
+          "Sentinel-node tracers and lipophilic drug-delivery research ride these same lymph-flow dynamics — a fluid-mechanics problem in vivo."
+        ]
+      },
+      "tags": [
+        "lymphatic",
+        "chyle",
+        "drainage",
+        "posterior-mediastinum",
+        "thorax"
+      ],
+      "relatedIds": [
+        "lymphatic-vessels",
+        "lymph-nodes",
+        "esophagus"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "lymphatic-vessels",
+      "name": {
+        "en": "Lymphatic vessels"
+      },
+      "latin": {
+        "en": "Vasa lymphatica"
+      },
+      "region": "trunk",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The body's drainage network: blind-ended capillaries collecting excess tissue fluid and carrying it through valved collecting vessels and trunks back to the bloodstream."
+      },
+      "function": {
+        "en": "Lymphatic vessels are the one-way return system for the fluid that blood capillaries leak. Initial lymphatics take up fluid, proteins and even cells, then collecting vessels with valves and smooth muscle propel the lymph onward through lymph nodes for immune screening. The network also absorbs dietary fat from the gut as chyle. When it fails — obstruction, node removal, parasitic infection — protein-rich fluid accumulates as lymphedema, the clinical face of this otherwise invisible system."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Parts",
+            "v": "Blind-ended initial lymphatics in the tissues, precollectors, larger collecting vessels with valves and smooth muscle, lymph-node chains placed inline, then lymphatic trunks and finally the thoracic duct and right lymphatic duct emptying into the venous angles."
+          },
+          {
+            "k": "Histology",
+            "v": "Initial lymphatics are overlapping endothelial cells anchored by filaments to the matrix, opening like flaps when tissue pressure rises, with an incomplete basement membrane; collecting vessels add smooth muscle and valves, resembling thin veins."
+          },
+          {
+            "k": "Distribution",
+            "v": "Present in nearly every tissue except the central nervous system parenchyma, cartilage, cornea, bone marrow and epidermis; the brain instead drains through perivascular glymphatic pathways — one of the newest concepts in neurophysiology."
+          },
+          {
+            "k": "Function detail",
+            "v": "Return of 2-4 liters of capillary filtrate daily, protein recovery from the interstitium, immune-cell trafficking, dietary-fat transport as chylomicrons through intestinal lacteals, and interstitial-pressure regulation — edema surveillance is the unifying thread."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Lymphedema after axillary node dissection follows breast-cancer surgery; sentinel-node technique exists precisely to spare unnecessary node removal.",
+          "Bioimpedance spectroscopy detects subclinical arm lymphedema before it is visible — instrumentation catching disease at its earliest stage.",
+          "Compression gradients and pneumatic pump design apply fluid-mechanics principles to lymph drainage — classical bioengineering at the bedside."
+        ]
+      },
+      "tags": [
+        "lymphatic",
+        "drainage",
+        "edema",
+        "valves",
+        "immunity"
+      ],
+      "relatedIds": [
+        "thoracic-duct",
+        "lymph-nodes",
+        "skin",
+        "small-intestine"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "bone-marrow",
+      "name": {
+        "en": "Bone marrow"
+      },
+      "latin": {
+        "en": "Medulla ossium"
+      },
+      "region": "whole-body",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The primary lymphoid organ where B cells are born — and the factory of every blood cell in the body."
+      },
+      "function": {
+        "en": "Red marrow is where hematopoiesis happens: pluripotent stem cells divide and differentiate into red cells, granulocytes, monocytes, platelets, and the lymphocyte lineages. B lymphocytes complete their entire education here — assembling antigen receptors, deleting the self-reactive clones — before being released to patrol. In adults the active red marrow is confined to the flat and proximal bones (pelvis, sternum, ribs, vertebrae, femoral heads), which is exactly where a marrow biopsy is taken. Yellow marrow in the long-bone shafts is a fat reserve that can convert back to red if the body demands sustained blood production."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Primary role",
+            "v": "B-cell genesis and education (self-tolerance check) plus all blood cell production."
+          },
+          {
+            "k": "Locations",
+            "v": "Adults: pelvis, sternum, ribs, vertebrae, proximal femur and humerus; children: nearly all bones."
+          },
+          {
+            "k": "Stroma",
+            "v": "The niche — osteoblasts, fibroblasts and sinusoids — houses and cues the stem cells."
+          },
+          {
+            "k": "Clinical",
+            "v": "Mature B cells recirculate to marrow after activation; it is a sanctuary site in leukemia."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A bone marrow aspirate from the posterior iliac crest reads the whole blood system in one place — used to diagnose leukemias, lymphoma staging and marrow failure.",
+          "After chemotherapy wipes the marrow, transplanted stem cells home back to it by chemical signals — the basis of autologous bone-marrow rescue."
+        ]
+      },
+      "tags": [
+        "primary-lymphoid",
+        "hematopoiesis",
+        "b-cells"
+      ],
+      "relatedIds": [
+        "thymus",
+        "lymph-nodes"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "peyer-patches",
+      "name": {
+        "en": "Peyer's patches"
+      },
+      "latin": {
+        "en": "Plaques Peyerianae"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "Lymphoid follicle clusters in the ileum wall — the gut's immune sampling stations."
+      },
+      "function": {
+        "en": "Peyer's patches are aggregated lymphoid follicles — dozens of them — embedded in the ileum's wall, where the gut meets its densest bacterial traffic. Specialized M cells overlying each patch sample particles from the lumen and hand them to antigen-presenting cells below, launching either an IgA response that coats the flora in tolerance or a full immune attack on a pathogen. Together with tonsils, appendix patches and other MALT, they form the body's largest immune organ — most of the immune system's day-to-day work happens in the gut wall, not in the nodes. Their B cells home back to intestinal mucosa as IgA plasma cells, seeding local defense wherever they land."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Structure",
+            "v": "Dome, follicle and corona zones; overlaid by M cells (microfold cells) that transcytose luminal antigen."
+          },
+          {
+            "k": "Location",
+            "v": "Ileum, concentrated in the antimesenteric wall; largest and most numerous in early adulthood."
+          },
+          {
+            "k": "Function",
+            "v": "Inductive site of gut immunity: secretory IgA induction and oral tolerance."
+          },
+          {
+            "k": "Clinical",
+            "v": "Hyperplastic patches can intussuscept in children — the classic toddler bowel obstruction."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Enlarged Peyer's patches are the leading point of childhood intussusception — a swollen patch drags the bowel into itself like a telescope.",
+          "Typhoid Salmonella targets M cells to cross the gut wall — the patches that sample the lumen are also the pathogen's gate in."
+        ]
+      },
+      "tags": [
+        "malt",
+        "gut-immunity",
+        "iga"
+      ],
+      "relatedIds": [
+        "tonsils",
+        "lymph-nodes",
+        "small-intestine"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "right-lymphatic-duct",
+      "name": {
+        "en": "Right Lymphatic Duct"
+      },
+      "latin": {
+        "en": "Ductus lymphaticus dexter"
+      },
+      "region": "thorax",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "A short vessel at the root of the neck that returns lymph from the body’s upper-right quadrant — right head, neck, arm and chest — into the right subclavian vein."
+      },
+      "function": {
+        "en": "Lymph everywhere ends in blood, and it has exactly two doorways. The right lymphatic duct is the smaller one: a centimetre-long vessel formed where the right jugular, right subclavian and right bronchomediastinal trunks converge at the right venous angle — the junction of the right internal jugular and subclavian veins. It drains only the body’s upper-right quadrant: the right half of the head and neck, the right arm, and the right thorax including the right lung and the heart’s right side. Everything else — both legs, the whole abdomen, the left chest and the left head and arm — travels the thoracic duct instead. Like all lymphatic vessels the duct is valved so flow is strictly one-way, riding the arterial pulse, venous pulse and breathing to deliver roughly a litre of lymph to the bloodstream each day, together with the immune cells and immunoglobulins the lymph nodes loaded into it."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Territory",
+            "v": "Right head and neck, right upper limb, right thorax — about one-sixth of the body’s lymph."
+          },
+          {
+            "k": "Tributaries",
+            "v": "Right jugular, right subclavian and right bronchomediastinal trunks."
+          },
+          {
+            "k": "Termination",
+            "v": "Empties into the junction of the right internal jugular and right subclavian veins — the right venous angle."
+          },
+          {
+            "k": "Flow",
+            "v": "Valved, one-way; driven by vessel smooth muscle, skeletal-muscle pumping and intrathoracic pressure swings."
+          },
+          {
+            "k": "Companion",
+            "v": "Everything else drains through the thoracic duct; between them they return ~1–2 L of lymph to blood daily."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "A patient develops massive right-arm swelling after surgery and radiotherapy for right-sided breast cancer. Removing axillary nodes blocks the only lymphatic escape from the arm — the right upper quadrant’s drainage has no detour, so protein-rich fluid accumulates as lymphedema.",
+          "A central venous catheter is placed at the right subclavian vein and lymph leaks into the right chest cavity. The needle’s landing zone shares the right venous angle with the right lymphatic duct’s mouth — the anatomical cost of a convenient injection site.",
+          "A newborn with right-sided facial swelling improves spontaneously over months. Congenital hypoplasia of the right jugular lymphatic trunk slows drainage of the right head and neck — the duct’s small territory makes for small, often self-limiting defects."
+        ]
+      },
+      "tags": [
+        "lymph",
+        "drainage",
+        "subclavian"
+      ],
+      "relatedIds": [
+        "thoracic-duct",
+        "lymphatic-vessels",
+        "lymph-nodes"
+      ],
+      "diagram": "lymphatic-map",
+      "reviewStatus": "generated",
+      "source": {
+        "file": "openstax-ap2e",
+        "chapter": "ch. 21"
+      }
+    },
+    {
+      "id": "lymph",
+      "name": {
+        "en": "Lymph"
+      },
+      "latin": {
+        "en": "Lympha"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The interstitial fluid once inside lymphatic vessels — the immune system's bloodstream."
+      },
+      "function": {
+        "en": "Lymph is the fluid picked up by lymphatic capillaries: interstitial fluid enriched by escaped plasma proteins, immune cells and — in the gut's lacteals — chylomicron-laden fat. Its composition reflects its origin: it is the plasma minus what the capillaries reabsorbed, plus what the tissues added. It flows one way, through nodes that filter and add lymphocytes, returning about 3 litres per day to the venous system."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Source",
+            "v": "Interstitial fluid that entered blind lymphatic capillaries."
+          },
+          {
+            "k": "Volume",
+            "v": "About 3 L/day returns to the blood via the thoracic and right ducts."
+          },
+          {
+            "k": "Content",
+            "v": "Escaped proteins, antigens, lymphocytes, dendritic cells; fat as chyle."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In filariasis, parasites plug the lymphatics and protein-rich lymph backs up — the brawny elephantiasis of the limb."
+        ]
+      },
+      "tags": [
+        "lymphatic-vessels",
+        "immunity",
+        "fluid-balance"
+      ],
+      "relatedIds": [
+        "lymphatic-vessels",
+        "plasma"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "lymphatic-capillaries",
+      "name": {
+        "en": "Lymphatic capillaries"
+      },
+      "latin": {
+        "en": "Capillae lymphaticae"
+      },
+      "region": "whole-body",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The blind-ended, valve-flapped vessels that harvest interstitial fluid and antigen."
+      },
+      "function": {
+        "en": "Lymphatic capillaries are slightly larger than blood capillaries, blind-ended, and held open by anchoring filaments to the matrix. Their overlapping endothelial cells form flap valves that open when interstitial pressure rises — fluid and particles up to the size of cells enter but cannot leave. This unidirectional harvest gathers escaped protein, antigen-bearing dendritic cells and bacteria, feeding them to nodes."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Structure",
+            "v": "Blind-ended, overlapping endothelial flaps; anchoring filaments."
+          },
+          {
+            "k": "Valve action",
+            "v": "One-way entry when interstitial pressure exceeds luminal."
+          },
+          {
+            "k": "Capacity",
+            "v": "Admits particles as large as cells — including migrating dendritic cells."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Tumours exploit this drainage: sentinel-node biopsy traces a breast tumour's first lymphatic station because metastasis follows capillary flow.",
+          "Axillary node clearance scars lymph capillary drainage: the swollen, protein-rich arm breeds recurrent cellulitis (erysipelas), and complete decongestive therapy - massage, bandaging, compression - is the mainstay."
+        ]
+      },
+      "tags": [
+        "lymphatic-vessels",
+        "drainage",
+        "immunity"
+      ],
+      "relatedIds": [
+        "lymph",
+        "lymphatic-vessels",
+        "lymph-nodes"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "cisterna-chyli",
+      "name": {
+        "en": "Cisterna chyli"
+      },
+      "latin": {
+        "en": "Cisterna chyli"
+      },
+      "region": "abdomen",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The saccular origin of the thoracic duct, receiving intestinal and lower-body lymph."
+      },
+      "function": {
+        "en": "The cisterna chyli is a dilated sac at the L1-L2 level, anterior to the vertebral bodies, where intestinal, lumbar and intercostal lymph trunks merge. Milky chyle from intestinal lacteals meets the clear lymph of the legs and pelvis here before the whole load enters the thoracic duct. Its wall has the same smooth muscle and valves that drive lymph onward centrally."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Level",
+            "v": "L1-L2, right of the aorta — the thoracic duct's beginning."
+          },
+          {
+            "k": "Tributaries",
+            "v": "Intestinal trunk (chyle) plus lumbar trunks."
+          },
+          {
+            "k": "Mixing point",
+            "v": "Where dietary fat meets the systemic lymph return."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Chylothorax after thoracic surgery is cisterna-thoracic-duct injury: litres of chyle can be lost daily, starving the patient of fat, protein and lymphocytes.",
+          "The cisterna chyli feeds the thoracic duct's 1-2 liters of chyle a day; a chest tube draining milky fluid after thoracic surgery means the duct is torn, and persistent leaks need octreotide, medium-chain triglycerides, or ligation."
+        ]
+      },
+      "tags": [
+        "lymphatic-vessels",
+        "thoracic-duct",
+        "digestion-link"
+      ],
+      "relatedIds": [
+        "thoracic-duct",
+        "lymph"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "mucosa-associated-lymphoid-tissue",
+      "name": {
+        "en": "Mucosa-associated lymphoid tissue (MALT)"
+      },
+      "latin": {
+        "en": "Textus lymphoideus adjunctus mucosae"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The unencapsulated lymphoid aggregates guarding the body's mucosal frontiers."
+      },
+      "function": {
+        "en": "MALT is the diffuse network of lymphoid follicles, T-cell zones and plasma-cell populations embedded in mucosae — the gut (Peyer patches, appendix), the airway (tonsils, adenoids, bronchus-associated tissue) and the urogenital tract. Its signature output is secretory IgA, which neutralises pathogens and toxins at the luminal surface without inflaming the wall. It is the largest lymphoid organ in the body by mass, and the site of most lymphomas."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Distribution",
+            "v": "Gut, airway and urogenital mucosae — unencapsulated."
+          },
+          {
+            "k": "Effector",
+            "v": "Dimeric secretory IgA; local plasma-cell populations."
+          },
+          {
+            "k": "Scale",
+            "v": "Larger by mass than spleen, thymus and nodes combined."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "MALT lymphoma of the stomach is driven by H. pylori — and antibiotic eradication can cure the lymphoma itself, a landmark of antigen-driven malignancy."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "malt",
+        "mucosa"
+      ],
+      "relatedIds": [
+        "peyer-patches",
+        "tonsils",
+        "lymph-nodes"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "t-lymphocytes",
+      "name": {
+        "en": "T lymphocytes"
+      },
+      "latin": {
+        "en": "Lymphocyti T"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The thymus-educated lymphocytes — the cellular arm of adaptive immunity."
+      },
+      "function": {
+        "en": "T lymphocytes mature in the thymus, where selection produces self-tolerant cells bearing the T-cell receptor that recognises peptide on major histocompatibility complex. Helper CD4 cells orchestrate (activating macrophages, B cells and cytotoxic cells via cytokines), cytotoxic CD8 cells kill infected or malignant cells with perforin and granzymes, and regulatory T cells restrain the response. Memory T cells persist for decades."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Education",
+            "v": "Thymic positive and negative selection — self-MHC restricted, self-tolerant."
+          },
+          {
+            "k": "Subsets",
+            "v": "CD4 helper, CD8 cytotoxic, Treg, memory."
+          },
+          {
+            "k": "Recognition",
+            "v": "Peptide-MHC only — never free antigen."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "HIV devastates CD4 cells; below 200 per microlitre the cellular arm fails and opportunists (Pneumocystis, cryptococcus, CMV) define AIDS.",
+          "HIV hunts CD4 T cells: counts below 200 per microliter open the AIDS-defining door to Pneumocystis pneumonia, toxoplasmosis, and cryptococcal meningitis, and set the threshold for starting prophylaxis.",
+          "Cell-mediated immunity is a type IV reaction read on the forearm: the tuberculin test's induration at 48-72 hours is memory T cells and macrophages gathering - which is why steroid therapy or AIDS flattens it."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "t-cells",
+        "adaptive"
+      ],
+      "relatedIds": [
+        "thymus",
+        "b-lymphocytes",
+        "lymph-nodes"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "b-lymphocytes",
+      "name": {
+        "en": "B lymphocytes"
+      },
+      "latin": {
+        "en": "Lymphocyti B"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The bone-marrow-educated lymphocytes — the humoral arm, destined to secrete antibody."
+      },
+      "function": {
+        "en": "B lymphocytes mature in the bone marrow, each bearing a unique surface immunoglobulin receptor. Antigen binding plus T-cell co-stimulation triggers clonal expansion: plasma-cell daughters secrete soluble antibody by the thousands per second, while memory cells persist. Class switching and somatic hypermutation in germinal centres refine affinity — the basis of vaccination's memory."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Maturation",
+            "v": "Bone marrow; self-reactive clones deleted before release."
+          },
+          {
+            "k": "Activation",
+            "v": "Antigen plus T-cell help — the germinal centre is the refinement school."
+          },
+          {
+            "k": "Output",
+            "v": "Plasma cells (antibody factories) and long-lived memory B cells."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Multiple myeloma is plasma-cell malignancy: monoclonal antibody floods blood, while the clone crowds marrow into anaemia, hypercalcaemia and lytic bone disease.",
+          "X-linked agammaglobulinemia (Bruton kinase deficiency) lacks mature B cells: after maternal IgG fades around 6 months, boys suffer recurrent encapsulated bacterial infections that IVIG replacement prevents."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "b-cells",
+        "adaptive"
+      ],
+      "relatedIds": [
+        "plasma-cells",
+        "t-lymphocytes",
+        "bone-marrow"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "natural-killer-cells",
+      "name": {
+        "en": "Natural killer cells"
+      },
+      "latin": {
+        "en": "Cellulae NK"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The innate cytotoxic lymphocytes — first responders to virus and tumour."
+      },
+      "function": {
+        "en": "Natural killer cells are large granular lymphocytes of innate immunity, active within hours without prior sensitisation. Their 'missing-self' logic triggers killing when a target cell's class-I MHC drops below threshold (a viral evasion tactic) while stress ligands rise. They kill with perforin-granzyme, secrete interferon-gamma to activate macrophages, and are tuned by a balance of activating and inhibitory receptors."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Logic",
+            "v": "Missing-self: kill cells that lack class-I MHC."
+          },
+          {
+            "k": "Speed",
+            "v": "Innate response — hours, not the days adaptive immunity takes."
+          },
+          {
+            "k": "Cytokine",
+            "v": "Interferon-gamma — macrophage activation, bridging to adaptive."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Some leukaemias shed class-I to escape cytotoxic T cells — and thereby walk into NK-cell killing: the two systems police each other's blind spot.",
+          "NK cells kill targets that drop MHC class I - the trick viruses and tumors use to hide from CD8 cells; cytomegalovirus answers by encoding decoy MHC molecules, an evolutionary arms race examiners love."
+        ]
+      },
+      "tags": [
+        "innate-immunity",
+        "immunity",
+        "natural-killer"
+      ],
+      "relatedIds": [
+        "t-lymphocytes",
+        "lymph"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "dendritic-cells",
+      "name": {
+        "en": "Dendritic cells"
+      },
+      "latin": {
+        "en": "Cellulae dendriticae"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The professional antigen presenters — immune scouts that prime T-cell responses."
+      },
+      "function": {
+        "en": "Dendritic cells patrol peripheral tissues as sentinels, engulfing antigen by macropinocytosis and phagocytosis. On maturation they migrate to draining lymph nodes, where they display peptide on abundant MHC alongside co-stimulation — the only cells able to prime naive T cells efficiently. They are the decision-makers of immunity: antigen presented without co-stimulation tolerises; with it, they launch responses."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Sentinel stage",
+            "v": "Peripheral tissue sampling by macropinocytosis."
+          },
+          {
+            "k": "Journey",
+            "v": "Maturation and migration via afferent lymph to nodes."
+          },
+          {
+            "k": "Primacy",
+            "v": "The most potent known activators of naive T cells."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Contact dermatitis is a dendritic-cell story: Langerhans cells carry nickel-modified peptide to nodes, priming the T cells that later assault the skin.",
+          "Langerhans cell histiocytosis is clonal dendritic-cell disease of bone: lytic skull lesions and diabetes insipidus from hypothalamic spread in children, with Birbeck tennis-racket granules on electron microscopy."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "antigen-presentation"
+      ],
+      "relatedIds": [
+        "langerhans-cells",
+        "t-lymphocytes",
+        "lymph-nodes"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "plasma-cells",
+      "name": {
+        "en": "Plasma cells"
+      },
+      "latin": {
+        "en": "Cellulae plasmaticae"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The antibody factories — terminally differentiated B cells secreting immunoglobulin."
+      },
+      "function": {
+        "en": "Plasma cells are the effector end-state of B-cell activation: oval cells with eccentric nuclei and cytoplasm packed with rough endoplasmic reticulum, each secreting up to 2,000 antibody molecules per second for a lifespan of days to (for long-lived marrow plasma cells) decades. They secrete the antibody specificity their parent B cell bore — clonal purity, hence the specificity of humoral immunity."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Output",
+            "v": "Up to 2,000 immunoglobulin molecules per second per cell."
+          },
+          {
+            "k": "Lifespan",
+            "v": "Days in a germinal centre, decades as long-lived marrow plasma cells."
+          },
+          {
+            "k": "Morphology",
+            "v": "Eccentric clock-face nucleus, luxuriant rough ER."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Intravenous immunoglobulin therapy is pooled plasma-cell product from thousands of donors — passive antibody en masse for immune-deficient and autoimmune patients alike.",
+          "Multiple myeloma is clonal plasma cells: a monoclonal spike on electrophoresis plus the CRAB picture - hyperCalcemia, Renal failure, Anemia, and lytic Bone lesions - with punched-out skull holes on X-ray."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "antibodies",
+        "b-cells"
+      ],
+      "relatedIds": [
+        "b-lymphocytes",
+        "antibodies"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "antibodies",
+      "name": {
+        "en": "Antibodies (immunoglobulins)"
+      },
+      "latin": {
+        "en": "Immunoglobulina"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The soluble antigen-binding proteins — five classes, one Y-shaped architecture."
+      },
+      "function": {
+        "en": "Antibodies are Y-shaped proteins of two heavy and two light chains, each arm carrying a variable antigen-binding site of enormous diversity (built by VDJ recombination and hypermutation). The five classes divide the labour: IgM (early, complement-fixing pentamer), IgG (opsonisation, placental transfer), IgA (dimeric secretory defense), IgE (mast-cell arming, allergy) and IgD (B-cell receptor). Effector functions — complement, opsonisation, ADCC — live in the constant region."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Architecture",
+            "v": "Two heavy plus two light chains; two identical binding sites."
+          },
+          {
+            "k": "Classes",
+            "v": "IgM, IgG, IgA, IgE, IgD — function follows the heavy chain."
+          },
+          {
+            "k": "Diversity",
+            "v": "VDJ recombination plus hypermutation yields ~10^11 specificities."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Passive maternal IgG protects the newborn for months — and causes haemolytic disease of the newborn when it is anti-Rh and the fetus is Rh-positive."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "antibodies",
+        "adaptive"
+      ],
+      "relatedIds": [
+        "plasma-cells",
+        "b-lymphocytes"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "OpenStax Anatomy & Physiology (CC BY 4.0), Betts et al. 2013",
+        "chapter": "Ch 21 — The Lymphatic and Immune System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "red-pulp",
+      "name": {
+        "en": "Red pulp"
+      },
+      "latin": {
+        "en": "Pulpa rubra"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The spleen's blood-filtering majority — a labyrinth of cords and sinuses that inspects, recycles and disposes of aged red blood cells."
+      },
+      "function": {
+        "en": "Red pulp is most of the spleen's volume: a three-dimensional lattice of splenic cords separated by venous sinuses, through which blood takes a gauntlet course. Macrophages lining the cords inspect passing erythrocytes; old, stiff cells that cannot squeeze from cord to sinus are eaten, their hemoglobin split into iron for reuse and bilirubin for the liver to excrete. The same gauntlet clears antibody-coated cells and parasites, pits nuclear remnants out of young red cells, and holds a reserve of platelets. It is quality control at the level of the single cell: the spleen filters blood the way lymph nodes filter lymph."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Fills the spleen's periphery and everything that is not white pulp; cords and sinuses drain ultimately to trabecular veins and the splenic vein."
+          },
+          {
+            "k": "Structure",
+            "v": "Splenic cords (of Billroth) of reticular fibers packed with macrophages and blood cells, alternating with fenestrated venous sinuses whose slit walls test every red cell's flexibility."
+          },
+          {
+            "k": "Histology",
+            "v": "'Open circulation' — most capillaries spill their blood into the cords, and only cells supple enough to re-enter through sinus slits survive the pass."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Central arterioles of the white pulp branch into penicillar arterioles whose capillaries end in the red pulp matrix; the spleen receives several percent of cardiac output at rest."
+          },
+          {
+            "k": "Innervation",
+            "v": "Sympathetic fibers constrict capsule and vessels; in humans the spleen's reservoir function is modest compared with some other species."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Red pulp is not 'old blood sitting in a bag' — it is an active filter doing continuous single-cell quality control; and the spleen is not essential to life, but it is essential to clean blood."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (macrophages at work); Erythropoiesis & Iron - Building Two Million Cells a Second (iron recycling from culled cells)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "After splenectomy, red cells carrying nuclear crumbs (Howell-Jolly bodies) appear on the smear — the pitting machine is gone; patients need vaccination against encapsulated bacteria.",
+          "Hereditary spherocytosis and malaria both jam the filter: stiff or parasitized cells are culled so avidly the spleen enlarges and hurts.",
+          "Sickle-cell crisis can infarct the pulp into 'auto-splenectomy' — a shrunken, scarred organ by adulthood."
+        ]
+      },
+      "tags": [
+        "spleen",
+        "blood-filter",
+        "macrophages",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "white-pulp",
+        "spleen",
+        "bone-marrow",
+        "erythrocytes",
+        "dendritic-cells"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems - The Spleen"
+      },
+      "partOf": "spleen",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "white-pulp",
+      "name": {
+        "en": "White pulp"
+      },
+      "latin": {
+        "en": "Pulpa alba"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The spleen's immune tissue — sleeves of lymphocytes wrapped around central arterioles, mounting responses to blood-borne antigens."
+      },
+      "function": {
+        "en": "White pulp is the spleen's lymphoid compartment: cylindrical sheaths of lymphocytes wrapped around arteries like cuffs on a sleeve. Each central arteriole carries a periarteriolar lymphoid sheath of T cells with B-cell follicles strung along it; when blood-borne antigen arrives — encapsulated bacteria, parasites, immune complexes — dendritic cells and macrophages present it here, and germinal centers light up in the follicles. The arrangement is deliberate: it puts lymphocytes in direct contact with the blood they police, so filtration (red pulp's job) and immunosurveillance (white pulp's job) happen in a single pass through one organ."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Islands and sheaths within the red pulp, following the branching central arterioles; the marginal zone between the pulps is the frontier where particulate antigen is sequestered."
+          },
+          {
+            "k": "Structure",
+            "v": "Periarteriolar lymphoid sheath (T-cell territory) around each arteriole, B-cell follicles at its edge, and marginal-zone macrophages as customs officers screening the blood."
+          },
+          {
+            "k": "Histology",
+            "v": "Diffuse lymphoid tissue on a reticular-fiber scaffold, with germinal centers forming in follicles on activation — a lymph node turned inside out around its vessels."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Central arterioles branch from trabecular arteries; white pulp is each vessel's own immune cloak, and blood then flows on to the red pulp."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "White pulp does not filter blood — that is red pulp's work; white pulp decides what the immune system should answer, and the two trade intelligence through the marginal zone."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (activation in a secondary lymphoid organ); The Leukocyte Response - Innate to Adaptive Timing (antigen presentation to T and B cells)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Overwhelming post-splenectomy infection is the disease of missing white pulp — pneumococcus and meningococcus sepsis in asplenic patients, which is why they are vaccinated and taught to fear fever.",
+          "In lymphomas, white pulp architecture is overrun — massive splenomegaly can develop silently, sometimes found only on imaging."
+        ]
+      },
+      "tags": [
+        "spleen",
+        "immunity",
+        "lymphocytes",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "red-pulp",
+        "spleen",
+        "germinal-center",
+        "t-lymphocytes",
+        "b-lymphocytes"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems - The Spleen"
+      },
+      "partOf": "spleen",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "thymic-cortex",
+      "name": {
+        "en": "Thymic cortex"
+      },
+      "latin": {
+        "en": "Cortex thymi"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The densely packed outer zone of the thymus where immature T cells are tested — and almost all of them die — before earning their way inward."
+      },
+      "function": {
+        "en": "The thymic cortex is the outer, dark-staining region of each thymic lobule, packed with immature T lymphocytes (thymocytes) plus the cortical epithelial cells that educate them. Every thymocyte receives a randomly assembled T-cell receptor; in the cortex comes the first exam, positive selection: only cells whose receptor can recognize the body's own MHC molecules survive, and the rest — the overwhelming majority, over 95% — die by apoptosis where they stand. It is a brutal admissions filter run at industrial scale inside a blood-thymus barrier that keeps developing cells from meeting antigen before their education is complete. Survivors migrate inward to the medulla for the second exam."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Outer zone of each thymic lobule beneath the capsule and trabeculae; darker than the medulla on stains because thymocytes are packed more densely."
+          },
+          {
+            "k": "Structure",
+            "v": "Cortical epithelial cells form a nurse-cell meshwork cradling thymocytes; macrophages and dendritic cells sweep up the apoptotic failures."
+          },
+          {
+            "k": "Histology",
+            "v": "A dense 'dark zone' of lymphocytes on an epithelial scaffold; tingible-body macrophages stuffed with dead-cell debris are its histologic signature."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Arterioles enter along the trabeculae and feed capillaries sealed by the blood-thymus barrier, which shields developing cells from circulating antigen."
+          },
+          {
+            "k": "Innervation",
+            "v": "Autonomic and peptidergic fibers modulate thymocyte development; the cortex has no sensory function of its own."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The cortex does not attack foreign cells — it culls the body's own mis-made receptors; and T cells do not mature in lymph nodes or the spleen: this cortex is their only school."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (where T cells come from); The Leukocyte Response - Innate to Adaptive Timing (self-MHC restriction as the ticket into adaptive immunity)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "DiGeorge syndrome — failure of the third and fourth pharyngeal pouches — leaves no thymic cortex: T cells never mature and children face viral and fungal infections.",
+          "Thymoma arises from thymic epithelial cells and can crowd the cortex; its classic companion, myasthenia gravis, attacks the neuromuscular junction instead.",
+          "SCID — no functional T-cell development — is the purest demonstration of what this cortex does."
+        ]
+      },
+      "tags": [
+        "thymus",
+        "t-cells",
+        "selection",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "thymic-medulla",
+        "thymus",
+        "t-lymphocytes",
+        "bone-marrow"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems - The Thymus"
+      },
+      "partOf": "thymus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "thymic-medulla",
+      "name": {
+        "en": "Thymic medulla"
+      },
+      "latin": {
+        "en": "Medulla thymi"
+      },
+      "region": "thorax",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The inner thymus where positively selected T cells face their second exam — deletion of self-reactive clones — before release to patrol the body."
+      },
+      "function": {
+        "en": "The thymic medulla is the inner, pale zone of each thymic lobule that survivors of cortical selection enter. Here medullary epithelial cells do something unique: they express the body's otherwise tissue-specific proteins — insulin, myelin proteins, retinal antigens — under the control of the AIRE gene, spreading a molecular catalog of 'self' before the maturing T cells. Any thymocyte that reacts strongly to these self antigens is deleted: negative selection, the basis of central tolerance. Graduates then exit through venules and lymphatics into blood and lymph nodes — naive, self-tolerant, and equipped to wait decades for their cognate antigen."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Center of each thymic lobule, continuous between adjacent lobules; lighter-staining than the cortex because thymocytes are sparser there."
+          },
+          {
+            "k": "Structure",
+            "v": "Medullary epithelial cells plus dendritic cells and mature thymocytes; Hassall's corpuscles — concentric keratinized whorls — are its landmark."
+          },
+          {
+            "k": "Histology",
+            "v": "More epithelium, fewer lymphocytes than the cortex; dendritic cells here present self antigens for deletion of self-reactive clones."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Medullary vessels include the postcapillary venules through which mature T cells emigrate into the bloodstream."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Negative selection does not make tolerance absolute — it removes the worst self-reactive clones, and peripheral tolerance mechanisms police the escapees; Hassall's corpuscles are architecture, not disease."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (tolerance before response); The Leukocyte Response - Innate to Adaptive Timing."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "AIRE gene failure (autoimmune polyglandular syndrome type 1) breaks negative selection — the immune system attacks parathyroids, adrenals and candida defenses.",
+          "Type 1 diabetes begins when a self-reactive clone that slipped this filter finds pancreatic beta cells: tolerance is a filter, not a wall."
+        ]
+      },
+      "tags": [
+        "thymus",
+        "t-cells",
+        "tolerance",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "thymic-cortex",
+        "thymus",
+        "t-lymphocytes",
+        "high-endothelial-venules"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems - The Thymus"
+      },
+      "partOf": "thymus",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "germinal-center",
+      "name": {
+        "en": "Germinal center"
+      },
+      "latin": {
+        "en": "Centrum germinale"
+      },
+      "region": "trunk",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The cloning school that blooms inside a lymph follicle during an immune response — where B cells divide, mutate their receptors and are graded for affinity."
+      },
+      "function": {
+        "en": "A germinal center is the dark, proliferating heart of a B-cell follicle, formed when a lymph node or the spleen's white pulp answers antigen. Here B lymphocytes divide every 6-12 hours — among the fastest cell cycles in the body — while simultaneously mutating the antigen-binding genes of their receptors (somatic hypermutation). Follicular helper T cells then grade each mutant: bind antigen better and you receive survival signals and class-switching to IgG or IgA; bind worse and you die. This Darwinian cycle, affinity maturation, is why antibodies a week into an infection are mediocre and a month later are exquisite — and it seeds the long-lived memory and plasma cells that keep the lesson."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Inside B-cell follicles of lymph nodes, spleen white pulp, tonsils and Peyer's patches; a follicle bearing one is a 'secondary follicle', the badge of an active response."
+          },
+          {
+            "k": "Structure",
+            "v": "Zoned like a factory floor: dark zone of proliferation and mutation, light zone of selection by follicular helper T cells and dendritic cells, mantle zone of resting B cells at the rim."
+          },
+          {
+            "k": "Histology",
+            "v": "Mitotic figures, apoptotic bodies in tingible macrophages, and large pale centroblasts distinguish it from the quiet primary follicle."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Fed by the node's own vessels; the raw material of the reaction arrives in the lymph, carried by dendritic cells from tissues."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Germinal centers are not permanent anatomy — they form and dissolve with each immune response; and nodes swell during illness largely because these centers and the sinuses congest, not because they fill with bacteria."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (clonal selection in action); The Leukocyte Response - Innate to Adaptive Timing (why antibody quality improves over days)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Germinal-center B cells give rise to the commonest lymphomas — follicular and Burkitt lymphoma are runaway clones of the mutation school.",
+          "Hyper-IgM syndrome breaks class switching: centers form but cannot graduate IgG, so infections and opportunists follow.",
+          "Vaccine boosters are germinal-center engineering — each re-exposure runs another cycle of affinity maturation."
+        ]
+      },
+      "tags": [
+        "lymph-nodes",
+        "b-cells",
+        "immunity",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "lymph-nodes",
+        "white-pulp",
+        "b-lymphocytes",
+        "plasma-cells",
+        "memory-lymphocytes",
+        "peyer-patches"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems - Lymph Nodes"
+      },
+      "partOf": "lymph-nodes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "high-endothelial-venules",
+      "name": {
+        "en": "High endothelial venules"
+      },
+      "latin": {
+        "en": "Venulae endothelio alto"
+      },
+      "region": "trunk",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The plump, door-like venules of lymph nodes — the specialized exit ramps through which circulating lymphocytes leave the blood to patrol tissues."
+      },
+      "function": {
+        "en": "High endothelial venules (HEVs) are the lymph node's entry gates: postcapillary venules whose lining has grown unusually tall, plump endothelial cells instead of the usual flat ones. Circulating lymphocytes home to these walls, bind through selectins and integrins to addressin molecules on the endothelium, roll, halt, and squeeze between the cells into the node's parenchyma. This is how naive lymphocytes — which almost never meet antigen in the bloodstream — get delivered to the one place antigen is on display. Recirculation never stops: each lymphocyte completes the full blood-to-lymph circuit roughly once or twice a day, so the whole repertoire sweeps the body's checkpoints daily."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Predominantly in the paracortex (T-cell zones) of lymph nodes; similar venules appear in Peyer's patches, tonsils and chronically inflamed tissues."
+          },
+          {
+            "k": "Structure",
+            "v": "Cuboidal endothelium on a basement membrane, with a luminal glycocalyx of tissue-specific addressins — molecular postal codes such as MAdCAM-1 in gut lymphoid tissue."
+          },
+          {
+            "k": "Histology",
+            "v": "Plump, pale endothelial cells that look almost glandular in cross-section; lymphocytes are routinely caught mid-transmigration between them."
+          },
+          {
+            "k": "Blood supply",
+            "v": "They are venules downstream of the nodal capillary bed; blood flow through them is modest, but the lymphocyte traffic is enormous."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Lymphocytes do not enter nodes through the lymph — that route is for antigen and dendritic cells; they enter from the blood through HEVs, which are normal anatomy, not inflammation."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (lymphocyte trafficking to where antigen waits); The Leukocyte Response - Innate to Adaptive Timing (neutrophil rolling versus lymphocyte homing)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "The anti-integrin drug natalizumab blocks exactly this homing — brilliant for multiple sclerosis, but immune surveillance gets trapped outside the brain and JC virus can reactivate.",
+          "Chronically inflamed tissues, like rheumatoid synovium, induce HEV-like vessels with the wrong addressins — one way autoimmunity recruits lymphocytes to the wrong organ."
+        ]
+      },
+      "tags": [
+        "lymph-nodes",
+        "lymphocyte-trafficking",
+        "endothelium",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "lymph-nodes",
+        "lymphatic-vessels",
+        "memory-lymphocytes",
+        "endothelium",
+        "germinal-center"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems - Lymph Nodes"
+      },
+      "partOf": "lymph-nodes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "complement-proteins",
+      "name": {
+        "en": "Complement proteins"
+      },
+      "latin": {
+        "en": "Systema complementi"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "A team of roughly 30 plasma proteins that cascade onto microbial surfaces — punching membrane holes, flagging invaders and calling immune cells."
+      },
+      "function": {
+        "en": "The complement system is a set of about 30 proteins riding inactive in blood plasma, named for how they 'complement' antibodies. Detection flips the cascade on: the classical pathway starts when antibody binds antigen, the alternative pathway starts spontaneously on microbial surfaces lacking protective chemistry, and the lectin pathway starts with mannose-binding lectin. All converge on C3, whose cleavage floods the target in C3b — an opsonin flagging it for phagocytes — and triggers C5 through C9 to assemble the membrane attack complex, a molecular drill that opens holes in the invader's membrane. Spillover fragments (C3a, C5a) summon phagocytes and stir inflammation. Within minutes, a tagged bacterium is opsonized, leaking and surrounded."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Blood plasma — synthesized mostly by the liver — and deposited on the nearest microbial surface; fragments bathe sites of infection."
+          },
+          {
+            "k": "Structure",
+            "v": "A zymogen cascade: each component is an inactive precursor until proteolytically clipped, then becomes an enzyme activating many molecules of the next step — exponential amplification."
+          },
+          {
+            "k": "Pathways",
+            "v": "Classical (antigen-antibody), alternative (spontaneous on pathogen surfaces) and lectin (mannose-binding lectin) — three ignition switches, one engine at C3."
+          },
+          {
+            "k": "Outcomes",
+            "v": "C3b opsonization, C5b-9 membrane attack complex lysis, C3a/C5a anaphylatoxins and chemotaxis, immune-complex clearance, and B-cell co-stimulation through CR2."
+          },
+          {
+            "k": "Heat lability",
+            "v": "Complement is destroyed by heating serum to 56°C for 30 minutes — the classic laboratory trick that separates antibody activity from complement activity."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "'Complement' is not one protein, nor a synonym for antibody — it is a self-amplifying enzyme team of innate immunity that antibodies learned to command."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (the innate cascade antibody commands); The Leukocyte Response - Innate to Adaptive Timing (opsonization and chemotaxis)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "C1-inhibitor deficiency causes hereditary angioedema — recurrent face and airway swelling that does not respond to antihistamines or epinephrine.",
+          "Deficiency of the late components (C5-C9) leaves patients defenseless against Neisseria — recurrent meningococcal disease is the classic presentation.",
+          "In lupus, complement is consumed as fast as it is made: falling C3 and C4 levels are read as meters of disease activity."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "complement",
+        "innate",
+        "plasma-proteins"
+      ],
+      "relatedIds": [
+        "antibodies",
+        "plasma-cells",
+        "b-lymphocytes",
+        "leukocytes",
+        "dendritic-cells"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.2",
+        "topic": "Barrier Defenses and the Innate Immune Response - The Complement System"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "memory-lymphocytes",
+      "name": {
+        "en": "Memory lymphocytes"
+      },
+      "latin": {
+        "en": "Lymphocyti memoriae"
+      },
+      "region": "whole-body",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The long-lived B and T cells left behind after an infection — a standing army that answers a second encounter faster and harder than the first."
+      },
+      "function": {
+        "en": "When an infection clears, most of the expanded lymphocyte army dies back, but a fraction persists as memory cells — memory B cells, central and effector memory T cells, and long-lived plasma cells parked in the marrow. Compared with their naive ancestors they are more numerous, more sensitive and faster: on re-exposure, memory T cells respond almost immediately and memory B cells proliferate and differentiate within days, producing a secondary response that peaks sooner, reaches titers 10-100 times higher, and favors high-affinity IgG. This anamnestic — remembering — response is why childhood measles protects for life, and why vaccination with a harmless antigen can train the same system without paying the price of disease."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Central memory cells circulate through lymph nodes; effector memory cells patrol barrier tissues of skin, gut and lung; memory plasma cells settle in bone marrow, secreting antibody for years."
+          },
+          {
+            "k": "Structure",
+            "v": "The same lymphocyte architecture with altered surface markers (CD45 isoforms), B cells carrying germinal-center-refined high-affinity receptors, and lower activation thresholds."
+          },
+          {
+            "k": "Lifespan",
+            "v": "Survive years to decades on slow homeostatic division driven by IL-7 and IL-15 — memory to measles and smallpox outlasts half a century."
+          },
+          {
+            "k": "Formation",
+            "v": "Germinal centers manufacture the B-cell arm during the primary response; memory T cells descend from the effector pool's survivors."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Memory cells are not antibody — circulating antibody fades within months while memory cells stand ready to regenerate it; 'immunity' to most viruses means memory, not sterilizing antibody alone."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (primary versus secondary response kinetics); The Leukocyte Response - Innate to Adaptive Timing (why the second encounter is faster)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Vaccination schedules are memory-cell engineering: spacing doses lets each germinal-center cycle mature affinity further.",
+          "HIV and immunosuppressive drugs hit memory T cells hard — varicella-zoster reactivating as shingles is the clinical signature of lost memory.",
+          "Passive antibody given after RSV exposure protects infants by borrowing immunity while their own memory has not yet formed."
+        ]
+      },
+      "tags": [
+        "immunity",
+        "memory-cells",
+        "vaccination",
+        "adaptive"
+      ],
+      "relatedIds": [
+        "b-lymphocytes",
+        "t-lymphocytes",
+        "plasma-cells",
+        "germinal-center"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.3",
+        "topic": "The Adaptive Immune Response - Immunological Memory"
+      },
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "splenic-cords",
+      "name": {
+        "en": "Splenic cords (cords of Billroth)"
+      },
+      "latin": {
+        "en": "Chordae splenicae"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The red pulp's cellular gauntlet — reticular cords packed with macrophages that every red blood cell must squeeze past to prove it is still fit for service."
+      },
+      "function": {
+        "en": "Splenic cords are the tissue of the red pulp that lies between the venous sinuses: a three-dimensional lattice of reticular fibers crowded with fixed macrophages, plasma cells, lymphocytes and every blood cell in transit. Because most capillaries of the spleen end by spilling directly into these cords — the 'open circulation' — every passing erythrocyte must negotiate the cords and then re-enter a sinus through slits far narrower than its own 7-8 μm diameter. Old, stiff, parasitized or antibody-coated cells fail the squeeze and are eaten by cord macrophages, their iron recycled and their hemoglobin spun into bilirubin. The cords also pit inclusions — nuclear remnants — out of young red cells. It is quality control enforced at the single-cell level."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Fill the red pulp of the spleen between the venous sinuses, draining eventually into trabecular veins and the splenic vein."
+          },
+          {
+            "k": "Structure",
+            "v": "Reticular-fiber scaffolding loaded with macrophages, plasma cells and blood cells; named cords of Billroth after the pioneering abdominal surgeon."
+          },
+          {
+            "k": "Histology",
+            "v": "'Open circulation' — capillaries discharge into the cord substance, and cells must pass through sinus-wall slits narrower than a red cell to return to the circulation."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Penicillar arterioles of the splenic arterial tree end in the cords; the spleen receives several percent of resting cardiac output."
+          },
+          {
+            "k": "Function",
+            "v": "Culling and pitting — removing aged or antibody-coated cells and plucking Howell-Jolly nuclear crumbs from young erythrocytes; iron is recycled to the marrow."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The cords are not static sponge — macrophages here constantly phagocytose; the spleen is a filter doing continuous single-cell inspection, not a blood reservoir in humans."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (macrophage clearance); Erythropoiesis & Iron — Building Two Million Cells a Second (iron recycling)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "In warm autoimmune hemolytic anemia, IgG-coated red cells are trapped and eaten in the cords — the spleen becomes the organ of extravascular hemolysis, and splenectomy can end it.",
+          "Hereditary spherocytosis sends stiff, round cells that cannot pass the sinus slits; they are culled so avidly the spleen swells and removal cures the anemia.",
+          "After splenectomy the pitting service stops — Howell-Jolly bodies appear on blood smears, the telltale badge of a missing spleen."
+        ]
+      },
+      "tags": [
+        "spleen",
+        "red-pulp",
+        "macrophages",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "red-pulp",
+        "white-pulp",
+        "spleen",
+        "splenic-trabeculae"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems"
+      },
+      "partOf": "spleen",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "paracortex",
+      "name": {
+        "en": "Paracortex"
+      },
+      "latin": {
+        "en": "Paracortex nodi lymphoidei"
+      },
+      "region": "trunk",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The lymph node's T-cell territory — the deep cortex where dendritic cells present antigen to T lymphocytes arriving from the blood through high endothelial venules."
+      },
+      "function": {
+        "en": "The paracortex is the T-cell zone of the lymph node, lying between the B-cell follicles of the cortex and the medulla. It is packed with naive T lymphocytes and interdigitating dendritic cells, and it hosts the node's high endothelial venules — the specialized vessels through which lymphocytes leave the blood to patrol the node's interior. Antigen-loaded dendritic cells that have matured in the tissues arrive by afferent lymph and set up shop here, offering their antigens to streams of passing T cells; the matches made in the paracortex ignite cell-mediated immunity and help B cells in the follicles above. In viral infections the paracortex expands with proliferating T-cell blasts — the reason glands swell in mononucleosis — while its absence, as in DiGeorge syndrome, leaves the node defenseless against viruses and fungi."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Deep to the cortical follicles and superficial to the medulla of every lymph node — the thymus-dependent zone."
+          },
+          {
+            "k": "Structure",
+            "v": "Diffuse lymphoid tissue without follicles; populated chiefly by CD4 and CD8 T cells plus interdigitating dendritic cells."
+          },
+          {
+            "k": "Histology",
+            "v": "Naive T cells home here on chemokine signals through CCR7, entering from the blood at the high endothelial venules that stud the zone."
+          },
+          {
+            "k": "Function",
+            "v": "Antigen presentation to T lymphocytes — dendritic cells display captured antigen on MHC molecules, licensing T cells that then help B cells or kill infected targets."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Arterioles enter at the hilum and branch to the high endothelial venules, whose tall lining lets lymphocytes squeeze between its cells into the node."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Not all of a node is 'for antibodies' — B cells rule the follicles and medullary cords, but the paracortex is T-cell ground; a swollen gland's architecture tells which arm responded."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (T-cell activation); The Leukocyte Response — Innate to Adaptive Timing (dendritic-cell traffic)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "HIV homes to and destroys CD4 T cells in the paracortex — node architecture collapses over years and opportunistic infections follow.",
+          "In DiGeorge syndrome the thymus fails, so the paracortex is poorly populated: viral and fungal defenses crumble while antibody responses limp on.",
+          "Viral illnesses swell the paracortex with proliferating T blasts — the tender neck glands of infectious mononucleosis are this zone at work."
+        ]
+      },
+      "tags": [
+        "lymph-node",
+        "t-cells",
+        "immunity",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "lymph-nodes",
+        "high-endothelial-venules",
+        "t-lymphocytes",
+        "germinal-center"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems"
+      },
+      "partOf": "lymph-nodes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "afferent-lymphatics",
+      "name": {
+        "en": "Afferent lymphatic vessels"
+      },
+      "latin": {
+        "en": "Vasa lymphatica afferentia"
+      },
+      "region": "whole-body",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The several incoming pipes of each lymph node — valved vessels that dump unfiltered lymph, antigen and dendritic cells into the subcapsular sinus."
+      },
+      "function": {
+        "en": "Afferent lymphatic vessels are the multiple inflow channels entering a lymph node at its convex capsular surface — usually several per node, in deliberate contrast to the few efferent vessels leaving the hilum. Lymph flows in through them one way: valves prevent backflow, and the intrinsic pumping of lymphatic smooth muscle keeps it moving. Their cargo is raw — interstitial fluid, floating antigens, and dendritic cells that matured in the tissues and now migrate, guided by chemokine signals, to the node to present their antigen. All of it pours first into the subcapsular sinus, the node's shallow receiving lake, where the first macrophages begin filtering. Because flow slows as many afferents narrow to fewer outlets, the node has time to do its work — and tumor cells exploiting the same route make these vessels a highway for metastasis."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Enter at the convex surface of every lymph node, scattered around the capsule away from the hilum; a node typically has several."
+          },
+          {
+            "k": "Structure",
+            "v": "Thin-walled valved vessels with lymphatic muscle units that contract in waves; their valves give lymph its one-way ticket."
+          },
+          {
+            "k": "Histology",
+            "v": "Endothelium with anchoring filaments upstream in the capillary bed; walls thin enough that inflammatory fluid distends them visibly."
+          },
+          {
+            "k": "Function",
+            "v": "Delivery of unfiltered lymph, free antigen and migrating dendritic cells from tissues to the node — the inflow side of immune surveillance."
+          },
+          {
+            "k": "Flow dynamics",
+            "v": "Many afferents into few efferents slow transit through the node, raising the odds that antigen meets its matching lymphocyte."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Afferent does not mean 'to the blood' — it means toward the node; efferent vessels carry the filtered lymph onward, and only the ducts finally reach blood."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Lymph Flow - the One-Way Drain (valves and propulsion); From Barrier to Antibody: The Immune Response (dendritic-cell migration)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Sentinel node biopsy works because dye or tracer injected at a tumor site follows the afferent vessels to the first draining node — the staging hinge for melanoma and breast cancer.",
+          "Tumor cells invade afferent lymph and land in the subcapsular sinus first, which is why pathologists scrutinize that zone for micrometastases.",
+          "Streptococcal lymphangitis raises red streaks up the limb — infected lymph racing along afferent vessels toward the draining nodes."
+        ]
+      },
+      "tags": [
+        "lymph-vessels",
+        "lymph-node",
+        "drainage",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "lymphatic-vessels",
+        "lymph-nodes",
+        "subcapsular-sinus",
+        "lymphatic-capillaries"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems"
+      },
+      "partOf": "lymph-nodes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "efferent-lymphatics",
+      "name": {
+        "en": "Efferent lymphatic vessels"
+      },
+      "latin": {
+        "en": "Vasa lymphatica efferentia"
+      },
+      "region": "whole-body",
+      "layer": 3,
+      "paired": false,
+      "summary": {
+        "en": "The few outflow pipes at each node's hilum — carrying filtered, antibody-enriched lymph and freshly made lymphocytes onward toward the ducts and blood."
+      },
+      "function": {
+        "en": "Efferent lymphatic vessels leave the lymph node at its hilum, alongside the blood vessels, usually far fewer than the afferent vessels feeding it. The lymph they carry has been transformed by its passage: debris and bacteria have been phagocytosed, antigens have met their receptors, and the fluid now carries newly secreted antibody and an army of effector and memory lymphocytes headed back to the blood. From successive nodes the efferent vessels coalesce into lymph trunks and finally the thoracic duct or right lymphatic duct, which empty into the subclavian veins — returning both fluid and the lymphocytes that recirculate lifelong between blood and tissues. When surgery removes nodes or scars their outflow, the backed-up system weeps into the tissues as lymphedema."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Emerge at the concave hilum of each node alongside artery and vein; fewer than the afferent vessels by design."
+          },
+          {
+            "k": "Structure",
+            "v": "Valved lymphatic vessels whose walls gain smooth muscle and a thicker intima as they merge toward trunks and ducts."
+          },
+          {
+            "k": "Histology",
+            "v": "Continuous endothelium with valves; larger downstream trunks add longitudinal muscle and fibrous coats for sustained propulsion."
+          },
+          {
+            "k": "Function",
+            "v": "Exit route for filtered lymph, immunoglobulins and effector cells — the return leg of immune surveillance and fluid balance."
+          },
+          {
+            "k": "Termination",
+            "v": "Efferent vessels merge into lumbar, intestinal and other trunks; the thoracic duct returns roughly 2-4 liters of lymph to the venous blood each day."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Filtered lymph is not spent — it is enriched: antibody titers and lymphocyte counts in efferent lymph exceed those of the afferent side during a response."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "Lymph Flow - the One-Way Drain (return to the bloodstream); From Barrier to Antibody: The Immune Response (antibody export)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Axillary lymph node dissection scars the efferent pathways — lymphedema swells the arm in up to a fifth of treated breast cancer patients; sentinel biopsy spares most.",
+          "The thoracic duct, the largest efferent channel, can leak chyle after neck or chest surgery — a chylothorax milky with fat-laden lymph.",
+          "Lymphoma spreads along efferent channels to contiguous node groups — the mapping of lymphatic drainage still guides radiotherapy fields."
+        ]
+      },
+      "tags": [
+        "lymph-vessels",
+        "lymph-node",
+        "drainage",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "lymphatic-vessels",
+        "lymph-nodes",
+        "medullary-cords",
+        "thoracic-duct"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems"
+      },
+      "partOf": "lymph-nodes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "splenic-trabeculae",
+      "name": {
+        "en": "Splenic trabeculae"
+      },
+      "latin": {
+        "en": "Trabeculae splenis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The spleen's fibromuscular beams — inward extensions of a thin capsule that compartment the organ and carry its trabecular arteries and veins."
+      },
+      "function": {
+        "en": "Splenic trabeculae are branching beams of connective tissue — with scattered smooth-muscle cells in humans — that extend inward from the spleen's delicate capsule at the hilum, partitioning the organ into communicating compartments. Unlike the tough capsule of a lymph node, the spleen's investing tissues are famously fragile, which is why the organ bursts so readily under blunt trauma. Along each trabecula travel the named branches of the splenic artery and the trabecular veins that return blood to the splenic vein, stepping down in caliber until central arterioles leave the beams and enter the white pulp's lymphoid sleeves. The trabeculae therefore serve as both scaffold and conduit — the organ's girders and its plumbing runs in one."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Project inward from the capsule at the splenic hilum, branching through the organ's interior between pulp compartments."
+          },
+          {
+            "k": "Structure",
+            "v": "Fibromuscular beams of collagen and elastin with sparse smooth muscle in humans; thicker near the hilum, tapering peripherally."
+          },
+          {
+            "k": "Histology",
+            "v": "Dense connective tissue continuous with capsule and with the fibrous sleeve around the hilar vessels; the spleen lacks a truly robust capsule."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Splenic artery branches become trabecular arteries within the beams, then central arterioles in white pulp; trabecular veins return the flow."
+          },
+          {
+            "k": "Contrast",
+            "v": "Where a lymph node is a tough capsule plus trabeculae filtering slow lymph, the spleen's thin capsule and trabeculae wrap fast-flowing blood — hence its fragility."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The trabeculae are not the reticular mesh of the pulp — they are coarse macroscopic beams; the fine filtering lattice lives between them."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (the pulp's work); Lymph Flow - the One-Way Drain (splenic drainage to the portal vein)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Blunt abdominal trauma shatters the thin capsule and trabeculae — the spleen is the most frequently injured abdominal organ, and rupture bleeds briskly into the peritoneum.",
+          "Blood irritating the left hemidiaphragm refers pain to the left shoulder — Kehr's sign — a classic clue to splenic rupture.",
+          "Attempts at splenic salvage — mesh wraps, partial splenectomy or embolization of trabecular arteries — now spare many patients total splenectomy."
+        ]
+      },
+      "tags": [
+        "spleen",
+        "capsule",
+        "structure",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "spleen",
+        "red-pulp",
+        "white-pulp",
+        "splenic-cords"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems"
+      },
+      "partOf": "spleen",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "marginal-zone",
+      "name": {
+        "en": "Marginal zone"
+      },
+      "latin": {
+        "en": "Zona marginalis splenis"
+      },
+      "region": "abdomen",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The frontier between the spleen's white and red pulp — where blood-borne antigens are netted and marginal-zone B cells fire fast, antibody-first responses."
+      },
+      "function": {
+        "en": "The marginal zone is the rim of lymphoid tissue wrapping each white-pulp sleeve of the spleen, the boundary district where circulating blood first meets splenic immunity. Its capillaries and small sinuses spill blood into the open circulation here, and specialized macrophages stand sentinel, netting particulate antigens — fragments of bacteria, parasites and debris — and handing them to lymphocytes. The zone's signature residents are marginal-zone B cells: innate-like lymphocytes pre-armed with IgM that respond within hours to blood-borne carbohydrate antigens, such as the capsules of pneumococcus, without waiting for T-cell help. They are the body's rapid-reaction force against sepsis from encapsulated bacteria, and their loss explains why removing the spleen can turn a bacteremia into a fulminant, lethal infection."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "At the interface of white pulp and red pulp, encircling each periarteriolar lymphoid sheath and follicle of the spleen."
+          },
+          {
+            "k": "Structure",
+            "v": "Loose lymphoid tissue with specialized macrophage populations and marginal sinuses — the first open-circulation spillway for blood leaving central arterioles."
+          },
+          {
+            "k": "Histology",
+            "v": "Marginal-zone macrophages with pattern-recognition receptors trap particulates; MZ B cells carry IgM and self-renew in the niche."
+          },
+          {
+            "k": "Function",
+            "v": "Antigen interception and T-independent response — IgM bursts against encapsulated bacteria within hours, bridging innate and adaptive immunity."
+          },
+          {
+            "k": "Blood supply",
+            "v": "Penicillar arterioles and capillary loops dump into the marginal sinuses; everything the spleen filters must cross this zone first."
+          },
+          {
+            "k": "Development",
+            "v": "The zone matures after birth as microbial exposure shapes its B-cell pool — it is functionally incomplete in early infancy."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Not all splenic antibody response is 'slow adaptive immunity' — the marginal zone mounts fast T-independent IgM defense that buys time for germinal centers."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (T-independent responses); The Leukocyte Response — Innate to Adaptive Timing (speed layers of defense)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "After splenectomy the marginal zone is gone with it — overwhelming postsplenectomy sepsis with encapsulated bacteria mandates vaccination and sometimes antibiotic prophylaxis.",
+          "Splenic marginal-zone lymphoma, a slow B-cell tumor of this zone, is linked to chronic hepatitis C and malaria-driven stimulation in different regions.",
+          "In sickle-cell disease repeated infarction scars the zone away by adulthood — functional asplenia with the same sepsis risk as surgical removal."
+        ]
+      },
+      "tags": [
+        "spleen",
+        "b-cells",
+        "immunity",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "white-pulp",
+        "red-pulp",
+        "spleen",
+        "dendritic-cells"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems"
+      },
+      "partOf": "spleen",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "medullary-cords",
+      "name": {
+        "en": "Medullary cords"
+      },
+      "latin": {
+        "en": "Chordae medullares"
+      },
+      "region": "trunk",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The branched cords of a lymph node's core — dense with plasma cells that pour freshly made antibody straight into the medullary sinuses."
+      },
+      "function": {
+        "en": "Medullary cords are the branching strands of lymphoid tissue that interleave with the wide medullary sinuses at the core of a lymph node. Their dominant citizens are plasma cells — antibody factories descended from B cells that were selected and class-switched in the germinal centers of the cortex — together with B lymphocytes, macrophages and some T cells. The cords are where humoral immunity is packaged for export: immunoglobulins secreted by cord plasma cells dissolve directly into the medullary sinuses, so the lymph leaving the node through its efferent vessels is measurably richer in antibody than the lymph that entered. In chronic inflammation the cords swell with plasma cells, and the node's outflow becomes a broth of specific antibody bound for the bloodstream."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "The medulla at the lymph node's core, between the hilum and the paracortex, interleaved with the medullary sinuses."
+          },
+          {
+            "k": "Structure",
+            "v": "Branched cords of lymphoid tissue separated by open sinuses; plasma cells, B cells and macrophages predominate, with scattered T cells."
+          },
+          {
+            "k": "Histology",
+            "v": "Plasma cells with clock-face chromatin and prominent Golgi; their secreted immunoglobulin drains into the sinuses en route to efferent lymph."
+          },
+          {
+            "k": "Function",
+            "v": "Terminal plasma-cell station — antibodies made here are exported in lymph to the blood, arming distant tissues within hours."
+          },
+          {
+            "k": "Cell traffic",
+            "v": "Plasma-cell precursors arrive from cortical germinal centers after affinity maturation and class switching — the cords are the factory floor, not the design studio."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "Antibody production is not confined to the germinal center — selection happens there, but bulk secretion happens in the medullary cords and marrow."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (plasma-cell output); Lymph Flow - the One-Way Drain (antibody export in efferent lymph)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Reactive plasmacytosis packs the cords in rheumatoid arthritis and chronic infection — draining nodes enlarge and their efferent lymph carries the antibody load.",
+          "In multiple myeloma, malignant plasma cells overrun the marrow, but biopsy of involved nodes shows cord architecture replaced by uniform plasma-cell sheets.",
+          "Enlarged medullary cords and sinuses give chronically inflamed nodes their firm, rubbery feel on palpation — a bedside clue to longstanding inflammation."
+        ]
+      },
+      "tags": [
+        "lymph-node",
+        "plasma-cells",
+        "antibodies",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "lymph-nodes",
+        "efferent-lymphatics",
+        "plasma-cells",
+        "germinal-center"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems"
+      },
+      "partOf": "lymph-nodes",
+      "reviewStatus": "generated"
+    },
+    {
+      "id": "subcapsular-sinus",
+      "name": {
+        "en": "Subcapsular sinus"
+      },
+      "latin": {
+        "en": "Sinus subcapsularis"
+      },
+      "region": "trunk",
+      "layer": 4,
+      "paired": false,
+      "summary": {
+        "en": "The flat lymph lake just beneath a node's capsule — the first filter every drop of incoming lymph must cross, macrophages standing in the shallows."
+      },
+      "function": {
+        "en": "The subcapsular sinus is the broad, flat channel lying immediately beneath the capsule of a lymph node, receiving every drop of lymph from the afferent vessels. Its walls are a discontinuous lining of sinus cells crisscrossed by reticular fibers, and its waters are patrolled by macrophages and dendritic cells — the node's first line of filtration. Bacteria, debris and tumor cells arriving in the lymph slow down here, and macrophages begin engulfing at once while dendritic cells survey for antigen to carry deeper. From this rim the lymph flows inward along trabecular sinuses toward the medullary sinuses and the efferent vessels, picking up antibody and lymphocytes as it goes. It is also the classic landing zone of metastatic tumor cells, which lodge in the sinus before invading the node proper."
+      },
+      "deepRef": {
+        "en": [
+          {
+            "k": "Location",
+            "v": "Immediately deep to the capsule, encircling the node's convexity wherever afferent vessels enter."
+          },
+          {
+            "k": "Structure",
+            "v": "A flattened sinus spanned by reticular fibers and a leaky lining; continuous with the trabecular sinuses that radiate toward the medulla."
+          },
+          {
+            "k": "Histology",
+            "v": "Littoral cells form an incomplete wall; resident macrophages and dendritic cells stud the space, giving it a moth-eaten look in reactive nodes."
+          },
+          {
+            "k": "Function",
+            "v": "Primary filtration and antigen sampling — particulates are phagocytosed here while dendritic cells shuttle antigen to T cells in the paracortex."
+          },
+          {
+            "k": "Flow",
+            "v": "Lymph enters here from afferent vessels, percolates through trabecular sinuses, and exits via medullary sinuses to the efferent vessels at the hilum."
+          },
+          {
+            "k": "Common misconceptions",
+            "v": "The sinus is not an empty pipe — it is packed with cells and fibers; 'sinus' in anatomy means a channel or bay, not a hollow cavity."
+          },
+          {
+            "k": "Related physiology labs",
+            "v": "From Barrier to Antibody: The Immune Response (antigen entry and capture); The Leukocyte Response — Innate to Adaptive Timing (macrophage first responders)."
+          }
+        ]
+      },
+      "clinical": {
+        "en": [
+          "Tumor cells arriving by afferent lymph first distend the subcapsular sinus — pathologists call the earliest deposits 'sinusoidal' involvement, the first sign of micrometastasis.",
+          "Sinus histiocytosis — macrophages swelling the sinus — is common in nodes draining cancers and chronic irritation, and shifts the node's texture on palpation.",
+          "Whole-node dissection for cancer staging reads this sinus first: a clear subcapsular sinus on serial sections is the pathologist's best early reassurance."
+        ]
+      },
+      "tags": [
+        "lymph-node",
+        "sinus",
+        "filtration",
+        "lymphatic"
+      ],
+      "relatedIds": [
+        "lymph-nodes",
+        "afferent-lymphatics",
+        "dendritic-cells",
+        "paracortex"
+      ],
+      "diagram": "lymphatic-map",
+      "source": {
+        "file": "AnatomyAndPhysiology-LR.pdf",
+        "chapter": "21.1",
+        "topic": "Anatomy of the Lymphatic and Immune Systems"
+      },
+      "partOf": "lymph-nodes",
+      "reviewStatus": "generated"
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+{
+ "topic": "gastric-acid",
+ "title": {
+  "en": "Gastric Acid — The Parietal Cell and Its pH"
+ },
+ "system": "digestive",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "digestion-path-diagram",
+ "summary": {
+  "en": "The parietal cell drives a million-fold proton gradient from blood pH 7.4 to lumen pH 1.5 — the most aggressive chemistry in the body, contained by a mucus-bicarbonate layer millimetres thick. This lab pumps the proton, titrates the meal, and shows how H. pylori, NSAIDs and PPIs each move the same equilibrium."
+ },
+ "objectives": {
+  "en": [
+   "Explain the H+/K+-ATPase and its three drivers: gastrin, histamine, acetylcholine.",
+   "Quantify the acid load a meal must neutralise and the bicarbonate price.",
+   "Map ulcer pathogenesis: barrier failure versus acid excess."
+  ]
+ },
+ "params": [
+  {
+   "id": "gastrin",
+   "label": {
+    "en": "Gastrin drive"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "id": "histamine",
+   "label": {
+    "en": "Histamine (ECL) drive"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "id": "vagal",
+   "label": {
+    "en": "Vagal drive"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "id": "barrier",
+   "label": {
+    "en": "Mucosal barrier integrity"
+   },
+   "unit": "%",
+   "min": 10,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    70,
+    100
+   ]
+  },
+  {
+   "id": "meal-buffer",
+   "label": {
+    "en": "Meal buffering"
+   },
+   "unit": "x",
+   "min": 0.3,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.6,
+    1.4
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "pump",
+   "label": {
+    "en": "The proton pump"
+   },
+   "narration": {
+    "en": "The parietal cell's H+/K+-ATPase exchanges luminal potassium for cytoplasmic protons, powered by ATP. Carbonic anhydrase supplies the H+ (hydrating CO2 to carbonic acid) and dumps bicarbonate into blood — the alkaline tide. The pump can secrete against a gradient of a million to one; nothing else in physiology comes close."
+   },
+   "duration": 7,
+   "highlight": [
+    "parietal-cells",
+    "stomach",
+    "gastric-body"
+   ],
+   "diagram": [
+    "digestion-path-diagram"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.5
+  },
+  {
+   "id": "drivers",
+   "label": {
+    "en": "Three accelerators, one pump"
+   },
+   "narration": {
+    "en": "Gastrin (from antral G cells, feeding back on luminal pH), histamine (from ECL cells, the cAMP amplifier) and acetylcholine (vagal, the calcium signal) converge on the same pump. Hence the three-drug pharmacology: H2 blockers cut histamine, anticholinergics cut vagal tone, and PPIs bind the pump itself irreversibly — strongest, because it ignores all three inputs."
+   },
+   "duration": 7,
+   "highlight": [
+    "parietal-cells",
+    "gastric-antrum",
+    "chief-cells"
+   ],
+   "diagram": [
+    "digestion-path-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "barrier",
+   "label": {
+    "en": "The barrier that contains it"
+   },
+   "narration": {
+    "en": "A millimetre of mucus gel with bicarbonate trapped in it holds a pH gradient from 2 at its luminal face to 7 at the epithelium. Mucous neck cells renew it constantly; prostaglandins command the whole defense — bicarbonate, mucus and mucosal blood flow. NSAIDs strip prostaglandins and the acid finds bare epithelium within hours; H. pylori rides in under the mucus and attacks from inside the fortress."
+   },
+   "duration": 7,
+   "highlight": [
+    "stomach",
+    "rugae",
+    "gastric-body"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "ph",
+   "label": {
+    "en": "Titrating the meal"
+   },
+   "narration": {
+    "en": "Fasting gastric pH runs 1.5-2; a meal buffers it up to 5-6 and the parietal cells claw it back down over an hour, ending below 3. Pepsinogen activates below pH 5 — the meal must fall before protein digestion begins. Acid also sterilises: most swallowed pathogens die at pH 2, which is why chronic PPI therapy trades reflux comfort for enteric infection risk."
+   },
+   "duration": 6,
+   "highlight": [
+    "chief-cells",
+    "stomach"
+   ],
+   "diagram": [
+    "digestion-path-diagram"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.7
+  },
+  {
+   "id": "duodenum",
+   "label": {
+    "en": "The duodenal handshake"
+   },
+   "narration": {
+    "en": "Chyme at pH 2 hits the duodenum; enteroendocrine S cells release secretin, which tells the ductal pancreas and biliary tree to pour bicarbonate. The meal's acid load is titrated to pH 6-7 within centimetres — a litre of pancreatic juice at pH 8 for every significant acid excursion. This is the forgotten half of acid physiology: production is only half the story, neutralisation the other."
+   },
+   "duration": 6,
+   "highlight": [
+    "duodenum",
+    "pancreas",
+    "pancreatic-acini"
+   ],
+   "diagram": [
+    "digestion-path-diagram"
+   ],
+   "flow": "chyme",
+   "flowRate": 0.8
+  },
+  {
+   "id": "ulcer",
+   "label": {
+    "en": "Two roads to an ulcer"
+   },
+   "narration": {
+    "en": "Duodenal ulcer: acid excess with an intact barrier — nocturnal pain, food relieves, gastrin-driven. Gastric ulcer: barrier failure with normal acid — food worsens, malignancy lurks. H. pylori underlies the great majority of both (it raises gastrin and injures the barrier), and NSAIDs most of the rest. Eradication and prostaglandin protection are the two curative strategies; acid suppression buys healing time."
+   },
+   "duration": 7,
+   "highlight": [
+    "stomach",
+    "duodenum",
+    "parietal-cells"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "ph-gradient",
+   "expr": {
+    "en": "\\frac{[H^+]_{\\text{lumen}}}{[H^+]_{\\text{blood}}} \\approx 10^{6}"
+   },
+   "note": {
+    "en": "The steepest gradient in human physiology, contained by mucus-bicarbonate millimetres thick Lumen pH 1.5–2 against blood pH 7.4 — a million-fold proton gradient."
+   },
+   "vars": [
+    {
+     "k": "Gradient",
+     "v": {
+      "en": "proton concentration ratio"
+     }
+    },
+    {
+     "k": "Energy",
+     "v": {
+      "en": "ATP per proton pumped"
+     }
+    }
+   ],
+   "calc": {
+    "result": "gradient",
+    "inputs": {},
+    "expr": "pow(10, 7.4 - 1.5)",
+    "unit": "fold",
+    "digits": 0
+   }
+  },
+  {
+   "id": "acid-output",
+   "expr": {
+    "en": "AO_{\\text{basal}} \\approx 1\\text{--}5 \\ll AO_{\\max} \\approx 20\\text{--}30"
+   },
+   "note": {
+    "en": "Gastrin, histamine and vagal input summate on the pump; pentagastrin-stimulated output tests capacity Units: acid output in mmol/h."
+   },
+   "vars": [
+    {
+     "k": "BAO/MAO",
+     "v": {
+      "en": "basal/maximal acid output ratio < 0.6 normal)"
+     }
+    },
+    {
+     "k": "Pentagastrin",
+     "v": {
+      "en": "the stimulation test agent"
+     }
+    }
+   ],
+   "calc": {
+    "result": "mao",
+    "inputs": {
+     "gastrin": "@gastrin",
+     "histamine": "@histamine",
+     "vagal": "@vagal"
+    },
+    "expr": "min(30, 2 + 10 * (gastrin + histamine + vagal) / 3)",
+    "unit": "mmol/h",
+    "digits": 1,
+    "normal": [
+     1,
+     30
+    ]
+   }
+  },
+  {
+   "id": "alkaline-tide",
+   "expr": {
+    "en": "HCO_3^{-} \\to \\text{blood} \\Rightarrow pH_{\\text{venous}} \\uparrow"
+   },
+   "note": {
+    "en": "The parietal cell's exhaust — measurable as post-prandial alkalosis in physiology's classic experiments."
+   },
+   "vars": [
+    {
+     "k": "Alkaline tide",
+     "v": {
+      "en": "post-meal bicarbonate surge in gastric venous blood)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pepsin-window",
+   "expr": {
+    "en": "A_{\\text{pepsin}} > 0 \\ (pH < 5);\\quad A_{\\text{pepsin}} \\approx 0\\ (pH > 7)"
+   },
+   "note": {
+    "en": "Why pH control IS protein digestion control; the duodenum shuts pepsin off with bicarbonate."
+   },
+   "vars": [
+    {
+     "k": "Pepsinogen",
+     "v": {
+      "en": "zymogen activated by acid)"
+     }
+    },
+    {
+     "k": "pH 5",
+     "v": {
+      "en": "activation threshold)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "secretin-eq",
+   "expr": {
+    "en": "Acid in duodenum → secretin → pancreatic HCO3−"
+   },
+   "note": {
+    "en": "The negative-feedback titration: pH below 4.5 in the bulb calls the bicarbonate response."
+   },
+   "vars": [
+    {
+     "k": "Secretin",
+     "v": {
+      "en": "S-cell hormone)"
+     }
+    },
+    {
+     "k": "HCO3−",
+     "v": {
+      "en": "~100 mM pancreatic juice)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ulcer-equation",
+   "expr": {
+    "en": "\\text{ulcer} \\Leftrightarrow \\text{aggressive factors} > \\text{defensive factors}"
+   },
+   "note": {
+    "en": "Acid + pepsin + H. pylori + NSAIDs versus mucus + bicarbonate + blood flow + prostaglandins."
+   },
+   "vars": [
+    {
+     "k": "Aggressive",
+     "v": {
+      "en": "acid, pepsin, H. pylori, NSAIDs, smoking"
+     }
+    },
+    {
+     "k": "Defensive",
+     "v": {
+      "en": "mucus, bicarbonate, prostaglandin, blood flow"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "ppi-q",
+   "label": {
+    "en": "A duodenal ulcer patient starts a PPI. Why does pain resolve"
+   },
+   "values": {
+    "gastrin": 1.6,
+    "histamine": 1.5,
+    "vagal": 1.3,
+    "barrier": 75,
+    "meal-buffer": 1
+   },
+   "question": {
+    "en": "A duodenal ulcer patient starts a PPI. Why does pain resolve in days while H. pylori eradication prevents recurrence?"
+   },
+   "options": {
+    "en": [
+     "The PPI removes the acid from the equation immediately, but the cause — H. pylori — must be eradicated to stop relapse",
+     "The PPI kills H. pylori directly",
+     "PPIs heal by numbing the stomach",
+     "Acid is irrelevant to ulcers"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Ulcer therapy is two-track: suppress the aggressive factor now (PPI heals by removing acid from the wound), then remove the cause (triple therapy for H. pylori) — or the ulcer returns within a year in most patients. Symptomatic relief and cure are different endpoints."
+   },
+   "structure": "parietal-cells"
+  },
+  {
+   "id": "nsaid-q",
+   "label": {
+    "en": "How do NSAIDs cause gastric ulcers without touching acid sec"
+   },
+   "values": {
+    "gastrin": 1,
+    "histamine": 1,
+    "vagal": 1,
+    "barrier": 30,
+    "meal-buffer": 1
+   },
+   "question": {
+    "en": "How do NSAIDs cause gastric ulcers without touching acid secretion?"
+   },
+   "options": {
+    "en": [
+     "Cyclooxygenase inhibition strips prostaglandin-dependent mucus, bicarbonate and blood-flow defence",
+     "They are acids themselves",
+     "They stimulate gastrin directly",
+     "They activate pepsinogen in blood"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The barrier, not the pump, fails: prostaglandins maintain every limb of mucosal defence, and COX-1 inhibition switches all of them off at once. Acid then attacks unprotected epithelium. Misoprostol (a prostaglandin analogue) or COX-2 selectivity restores the balance."
+   },
+   "structure": "stomach"
+  },
+  {
+   "id": "zollinger-q",
+   "label": {
+    "en": "Gastrin 1,200 pg/mL with recurrent ulcers and diarrhoea. Wha"
+   },
+   "values": {
+    "gastrin": 3,
+    "histamine": 1.8,
+    "vagal": 1,
+    "barrier": 90,
+    "meal-buffer": 1.2
+   },
+   "question": {
+    "en": "Gastrin 1,200 pg/mL with recurrent ulcers and diarrhoea. What is the source?"
+   },
+   "options": {
+    "en": [
+     "A gastrinoma — a neuroendocrine tumour (Zollinger-Ellison), often duodenal or pancreatic",
+     "The antral G cells alone",
+     "Excess histamine from allergy",
+     "The parietal cells themselves"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "A gastrinoma drives the parietal cell directly, out of reach of the usual antral feedback: massive acid output overwhelms the duodenal bicarbonate, causing multiple, distal, refractory ulcers and a fat malabsorption from inactivated lipase. Secretin paradoxically raises gastrin — the diagnostic quirk — and the MEN-1 screen comes next."
+   },
+   "structure": "gastric-antrum"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "ga-1",
+   "question": {
+    "en": "Which drug class binds the H+/K+-ATPase irreversibly?"
+   },
+   "options": {
+    "en": [
+     "Proton pump inhibitors (omeprazole)",
+     "H2 receptor blockers",
+     "Antacids",
+     "Sucralfate"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "PPIs are activated by acid in the canaliculus and covalently bind the pump; the parietal cell must synthesise new pumps — hence the slow onset and the need to dose before meals. H2 blockers are competitive and reversible; antacids only buffer what is already secreted."
+   }
+  },
+  {
+   "id": "ga-2",
+   "question": {
+    "en": "Why does the stomach not digest itself?"
+   },
+   "options": {
+    "en": [
+     "The mucus-bicarbonate barrier holds a pH gradient, plus rapid epithelial renewal every 3-5 days",
+     "The stomach has no protein",
+     "Acid is neutralised by food always",
+     "The lining is keratinised"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Two defences: a millimetre of gel holding bicarbonate at the epithelial face (pH 7 under, pH 2 over), and relentless epithelial replacement. Both are prostaglandin-dependent — which is why NSAIDs and the barrier share a pharmacological story."
+   }
+  },
+  {
+   "id": "ga-3",
+   "question": {
+    "en": "Why do H2 blockers lose effectiveness over weeks?"
+   },
+   "options": {
+    "en": [
+     "Receptor up-regulation and compensatory pathways (gastrin rises as pH climbs)",
+     "They are metabolised permanently",
+     "The parietal cell dies",
+     "Histamine stores exhaust"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The acid-pancreas axis adapts: blocked histamine receptors up-regulate, and the achlorhydria-driven gastrin rise re-stimulates via other pathways (and ECL hyperplasia). PPIs avoid tolerance because they act distal to all receptors, on the pump itself."
+   }
+  },
+  {
+   "id": "ga-4",
+   "question": {
+    "en": "What is the acid's contribution to nutrient absorption?"
+   },
+   "options": {
+    "en": [
+     "It activates pepsin, releases food-bound B12 from protein, and solubilises iron for uptake",
+     "It digests fat directly",
+     "It absorbs glucose",
+     "It is purely destructive"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Gastric chemistry is digestive prep: pepsin starts protein cleavage, acid liberates B12 from food proteins (why achlorhydria mimics gastrectomy) and converts dietary ferric iron to the absorbable ferrous form — the reason long-term PPI users drift toward B12 and iron deficiency."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "One pump, three drivers, a million-fold gradient — and a barrier that must never blink.",
+   "Ulcers are an imbalance equation: aggression (acid, H. pylori, NSAIDs) against defence (mucus, bicarbonate, prostaglandins).",
+   "Neutralisation is half the story: secretin's bicarbonate tide meets the acid load centimetre by centimetre."
+  ]
+ }
+}

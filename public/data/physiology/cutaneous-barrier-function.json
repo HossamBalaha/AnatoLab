@@ -1,0 +1,509 @@
+{
+ "topic": "cutaneous-barrier-function",
+ "title": {
+  "en": "Epidermal Barrier Function — TEWL, pH & the Lipid Matrix"
+ },
+ "system": "integumentary",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "skin-layers",
+ "summary": {
+  "en": "The stratum corneum is a brick-and-mortar composite: dead keratin bricks sealed by a lamellar lipid mortar. This lab measures the barrier the way dermatology does — transepidermal water loss (TEWL), surface pH and lipid processing — then breaks the barrier three ways (low humidity, atopic lipids, alkaline soap) and watches the water meter climb."
+ },
+ "objectives": {
+  "en": [
+   "Explain how corneocytes plus lamellar lipids make the stratum corneum a competent barrier.",
+   "Compute transepidermal water loss from the vapor-pressure gradient and barrier integrity.",
+   "Predict how pH, humidity and lipid synthesis failures raise TEWL and dry the skin."
+  ]
+ },
+ "params": [
+  {
+   "id": "barrier-integrity",
+   "label": {
+    "en": "Barrier integrity"
+   },
+   "unit": "fraction",
+   "min": 0.2,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.95,
+   "normal": [
+    0.8,
+    1
+   ]
+  },
+  {
+   "id": "lipid-synthesis",
+   "label": {
+    "en": "Lipid synthesis"
+   },
+   "unit": "×",
+   "min": 0.4,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1.1
+   ]
+  },
+  {
+   "id": "ambient-humidity",
+   "label": {
+    "en": "Ambient humidity"
+   },
+   "unit": "%",
+   "min": 20,
+   "max": 95,
+   "step": 5,
+   "default": 50,
+   "normal": [
+    30,
+    60
+   ]
+  },
+  {
+   "id": "skin-ph",
+   "label": {
+    "en": "Skin surface pH"
+   },
+   "unit": "pH",
+   "min": 3.5,
+   "max": 9,
+   "step": 0.1,
+   "default": 5.5,
+   "normal": [
+    4.5,
+    5.8
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "bricks-and-mortar",
+   "label": {
+    "en": "The bricks and the mortar"
+   },
+   "narration": {
+    "en": "Corneocytes — flattened, enucleated keratinocytes packed with keratin and natural moisturizing factor — are the bricks. Between them lies the mortar: a lamellar lipid matrix of ceramides, cholesterol and free fatty acids secreted by lamellar bodies at the stratum granulosum. Fifteen to twenty layers of this composite, thinner than a plastic film, hold roughly 300 mL of water inside you every day. Tape-strip a single layer off and TEWL already jumps — this is a structure whose physics is layers deep."
+   },
+   "duration": 5,
+   "highlight": [
+    "stratum-corneum",
+    "epidermis"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "lipid-processing",
+   "label": {
+    "en": "Lipid processing at pH 5.5"
+   },
+   "narration": {
+    "en": "The lipids are secreted as precursors — glucosylceramides and phospholipids — and processed into their barrier-active forms by enzymes that work best slightly acidic: β-glucocerebrosidase and acidic sphingomyelinase peak near pH 5.5. Alkalinize the surface and the enzymes stall; poorly processed lipids assemble into defective, leaky lamellae. This is why the acid mantle is not cosmetic: it is the reaction condition the barrier's own biochemistry is tuned to."
+   },
+   "duration": 5,
+   "highlight": [
+    "stratum-granulosum",
+    "sebaceous-glands"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "acid-mantle",
+   "label": {
+    "en": "The acid mantle"
+   },
+   "narration": {
+    "en": "Surface pH sits at 4.5–5.5, built from lactic acid and amino acids of sweat plus protons pumped by sodium–proton exchangers, with filaggrin breakdown adding urocanic acid. The mantle holds microbes in check and keeps the lipid enzymes on the left of their optimum. Wash with alkaline soap at pH 9–10 and the surface takes hours to re-acidify — in that window the enzymes idle, lipid processing falters, and TEWL creeps up."
+   },
+   "duration": 5,
+   "highlight": [
+    "sweat-glands",
+    "stratum-corneum",
+    "keratinocytes"
+   ],
+   "diagram": [
+    "sweat-glands"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "tewl-fick",
+   "label": {
+    "en": "TEWL — water down the gradient"
+   },
+   "narration": {
+    "en": "Transepidermal water loss is pure Fickian diffusion: water vapor at the skin surface (about 37 mmHg of saturated pressure at 32 °C) diffuses down to the drier room air. Healthy forearm TEWL runs 4–10 g per square metre per hour. Strip the lipids — tape, solvent, eczema — and the same gradient now crosses a leakier membrane: readings of 25–40 g/m²/h are routine in atopic dermatitis. The evaporimeter reads the gradient; the barrier writes the number."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "skin",
+    "stratum-corneum"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "barrier-repair",
+   "label": {
+    "en": "Barrier repair kinetics"
+   },
+   "narration": {
+    "en": "After acute insult the epidermis repairs in two waves: existing lamellar bodies dump their content within the first hours, and the stratum granulosum up-regulates lipid and cornified-envelope synthesis so lamellar secretion recovers within 12–24 hours. Calcium is the conductor — a damaged barrier leaks calcium, the gradient flattens, and secretion is triggered. This is why moisturizers earn their keep in the window: they slow evaporation while the mortar is re-laid."
+   },
+   "duration": 5,
+   "highlight": [
+    "stratum-basale",
+    "epidermis"
+   ],
+   "diagram": [
+    "epidermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "clinical-synthesis",
+   "label": {
+    "en": "Clinical synthesis"
+   },
+   "narration": {
+    "en": "Run the failures: filaggrin mutations hand atopic patients a thin mortar; low winter humidity steepens the gradient; alkaline cleansers blunt the enzymes; retinoids and solvents strip the lipids directly. Every route converges on the evaporimeter: TEWL up, hydration down, itch and xerosis follow. Barrier repair — emollients, mildly acidic cleansers, topical steroids to cut the inflammation that itself degrades the barrier — is the treatment that treats the meter, not just the symptom."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "skin",
+    "sweat-glands"
+   ],
+   "diagram": [
+    "dermis"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  }
+ ],
+ "formulas": [
+  {
+   "id": "tewl",
+   "expr": {
+    "en": "TEWL = k \\times (P_{skin} - P_{amb}) \\times [1 + 8\\,(1 - B)]"
+   },
+   "note": {
+    "en": "The evaporimeter equation: the vapor-pressure gradient drives diffusion, and barrier integrity B throttles it. Intact skin (B ≈ 0.95) reads 5–10 g/m²/h; the same gradient through an atopic barrier reads three to five times higher."
+   },
+   "vars": [
+    {
+     "k": "TEWL",
+     "v": {
+      "en": "transepidermal water loss (g/m²/h)"
+     }
+    },
+    {
+     "k": "P_skin",
+     "v": {
+      "en": "saturated vapor pressure at skin ≈ 37 mmHg"
+     }
+    },
+    {
+     "k": "P_amb",
+     "v": {
+      "en": "ambient vapor pressure (≈ 21 mmHg × RH)"
+     }
+    },
+    {
+     "k": "B",
+     "v": {
+      "en": "effective barrier integrity (0–1)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "TEWL",
+    "inputs": {
+     "K": 0.18,
+     "PSKIN": 37.7,
+     "B": "@barrier-integrity",
+     "LIP": "@lipid-synthesis",
+     "RH": "@ambient-humidity",
+     "PAMB": "21 * RH / 100",
+     "BEFF": "min(1, B * (0.7 + 0.3 * LIP))"
+    },
+    "expr": "K * (PSKIN - PAMB) * (1 + 8 * (1 - BEFF))",
+    "unit": "g/m²/h",
+    "normal": [
+     4,
+     15
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "enzyme-activity",
+   "expr": {
+    "en": "A_{lipid} = e^{-\\frac{(pH - 5.5)^2}{2.5}}"
+   },
+   "note": {
+    "en": "β-glucocerebrosidase activity as a function of surface pH — the enzyme peaks at the acid mantle's own pH. At pH 7.4 it keeps only a fifth of its activity; at pH 9 almost none."
+   },
+   "vars": [
+    {
+     "k": "A",
+     "v": {
+      "en": "lipid-processing activity (fraction of optimum)"
+     }
+    },
+    {
+     "k": "pH",
+     "v": {
+      "en": "skin surface pH"
+     }
+    }
+   ],
+   "calc": {
+    "result": "A",
+    "inputs": {
+     "PH": "@skin-ph"
+    },
+    "expr": "exp(-pow(PH - 5.5, 2) / 2.5)",
+    "unit": "×",
+    "normal": [
+     0.7,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "moisture-retention",
+   "expr": {
+    "en": "R = \\frac{1}{1 + TEWL/25}"
+   },
+   "note": {
+    "en": "The retained-moisture fraction falls as TEWL climbs: a corneometer's partner to the evaporimeter. Healthy skin retains ~80%; a barrier at TEWL 30 g/m²/h retains under half."
+   },
+   "vars": [
+    {
+     "k": "R",
+     "v": {
+      "en": "fraction of epidermal moisture retained"
+     }
+    }
+   ],
+   "calc": {
+    "result": "R",
+    "inputs": {
+     "K": 0.18,
+     "PSKIN": 37.7,
+     "B": "@barrier-integrity",
+     "LIP": "@lipid-synthesis",
+     "RH": "@ambient-humidity",
+     "PAMB": "21 * RH / 100",
+     "BEFF": "min(1, B * (0.7 + 0.3 * LIP))",
+     "TEWL": "K * (PSKIN - PAMB) * (1 + 8 * (1 - BEFF))"
+    },
+    "expr": "1 / (1 + TEWL / 25)",
+    "unit": "fraction",
+    "normal": [
+     0.7,
+     0.95
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "fick-lamellar",
+   "expr": {
+    "en": "J = \\frac{D \\, K_{lipid} \\, \\Delta C}{h}"
+   },
+   "note": {
+    "en": "Fick's law for the membrane: flux J, partition K, diffusivity D over thickness h. The intact stratum corneum is 10–30 µm of lipid-mortar laminate — the body's rate-limiting layer. Strip the mortar and D × K jumps orders of magnitude; h barely matters."
+   },
+   "vars": [
+    {
+     "k": "J",
+     "v": {
+      "en": "water flux through the membrane"
+     }
+    },
+    {
+     "k": "h",
+     "v": {
+      "en": "stratum corneum thickness (µm)"
+     }
+    },
+    {
+     "k": "ΔC",
+     "v": {
+      "en": "difference in water content across the layer (mg/cm³)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "atopic-flare",
+   "label": {
+    "en": "Atopic dermatitis — leaky mortar"
+   },
+   "values": {
+    "barrier-integrity": 0.35,
+    "lipid-synthesis": 0.6,
+    "ambient-humidity": 35,
+    "skin-ph": 6.8
+   },
+   "question": {
+    "en": "A child with active atopic dermatitis (barrier 0.35, lipid synthesis 60%) is measured with an evaporimeter. What does it read?"
+   },
+   "options": {
+    "en": [
+     "Around 25–30 g/m²/h — three to four times the healthy 5–10",
+     "About 6 g/m²/h — the gradient is unchanged",
+     "Zero — eczema blocks water loss entirely",
+     "It depends only on ambient humidity, not the barrier"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The vapor gradient is barely different from normal skin, but the membrane is not: with effective barrier integrity near 0.3 and defective lamellar lipids, TEWL climbs to roughly 25–30 g/m²/h. Elevated TEWL is a functional biomarker of atopic barrier failure — and it tracks even in clinically normal skin of atopic patients."
+   },
+   "structure": "stratum-corneum"
+  },
+  {
+   "id": "winter-xerosis",
+   "label": {
+    "en": "Winter air — the steepened gradient"
+   },
+   "values": {
+    "barrier-integrity": 0.9,
+    "lipid-synthesis": 1,
+    "ambient-humidity": 20,
+    "skin-ph": 5.5
+   },
+   "question": {
+    "en": "Indoor heating drops the humidity to 20% with an intact barrier. What happens to TEWL and the skin?"
+   },
+   "options": {
+    "en": [
+     "TEWL rises modestly and xerosis follows — a bigger gradient through a good membrane",
+     "Nothing changes — the barrier fully compensates",
+     "TEWL falls because cold air holds less water",
+     "The barrier integrity itself collapses within minutes"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 20% humidity the ambient vapor pressure falls to ~4 mmHg, widening the gradient from ~27 to ~33 mmHg — TEWL climbs roughly 20–25% through an intact barrier. Dry winter air cannot be out-barriered forever: the stratum corneum desiccates, natural moisturizing factor concentrates and crystallizes, and the surface cracks — hence the winter itch and the case for humidifiers and emollients."
+   },
+   "structure": "skin"
+  },
+  {
+   "id": "alkaline-soap",
+   "label": {
+    "en": "Alkaline soap — pH 9 wash"
+   },
+   "values": {
+    "barrier-integrity": 0.85,
+    "lipid-synthesis": 1,
+    "ambient-humidity": 50,
+    "skin-ph": 8.5
+   },
+   "question": {
+    "en": "A pH 9 soap wash leaves the surface at pH 8.5. What is the direct biochemical consequence?"
+   },
+   "options": {
+    "en": [
+     "Lipid-processing enzymes stall — barrier-active lipids are not made, TEWL rises",
+     "Only the microbiome is affected, the lipids are pH-blind",
+     "Sweat glands stop secreting permanently",
+     "Corneocytes immediately dissolve"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "β-glucocerebrosidase loses most of its activity above pH 7 — the calculator puts ~5% activity at pH 8.5. Precursor lipids still load into the stratum corneum but fail to convert to ceramides, so the lamellae assemble leaky. The surface takes hours to re-acidify, which is the argument for syndet cleansers near pH 5.5 in barrier-compromised skin."
+   },
+   "structure": "sebaceous-glands"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-b1",
+   "question": {
+    "en": "Which layer of the epidermis seals the barrier by secreting the lipid precursors?"
+   },
+   "options": {
+    "en": [
+     "Stratum granulosum — lamellar bodies are extruded here",
+     "Stratum corneum — dead cells secrete the lipids",
+     "Stratum basale — the dividing layer exports lipids upward",
+     "Dermis — sebaceous glands are the only lipid source"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The granulosum is the boundary between living and dead: its lamellar bodies (Odland bodies) dump glucosylceramides, cholesterol and fatty acids into the intercellular space, where processing enzymes convert them into the mature lamellar mortar."
+   }
+  },
+  {
+   "id": "sc-b2",
+   "question": {
+    "en": "A healthy TEWL on the forearm measured with an open-chamber evaporimeter is closest to:"
+   },
+   "options": {
+    "en": [
+     "4–10 g/m²/h",
+     "40–60 g/m²/h",
+     "0.1–0.5 g/m²/h",
+     "500–1000 g/m²/h"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Normal forearm TEWL sits around 4–10 g per square metre per hour (site-dependent: palm and face run higher). Numbers beyond ~15 flag barrier damage — eczema, tape stripping, irritant dermatitis."
+   }
+  },
+  {
+   "id": "sc-b3",
+   "question": {
+    "en": "Why does the acid mantle matter for the barrier's own construction?"
+   },
+   "options": {
+    "en": [
+     "The lipid-processing enzymes (β-glucocerebrosidase) are tuned to pH ~5.5",
+     "Acid prevents all water evaporation directly",
+     "Low pH hardens keratin chemically",
+     "It has no mechanical role — it only repels bacteria"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The acid mantle is the reaction condition of the barrier's biochemistry: precursor-to-ceramide conversion peaks near pH 5.5 and collapses in alkali. Microbial defence is a bonus, not the mechanism of water retention."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "The stratum corneum is a laminate: corneocyte bricks plus a lamellar lipid mortar — and the mortar is the load-bearing part.",
+   "TEWL is a gradient through a membrane: the evaporimeter reads the gradient, the barrier writes the number.",
+   "pH 5.5 is not cosmetic — it is the optimum of the enzymes that build the barrier itself."
+  ]
+ }
+}

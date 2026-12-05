@@ -1,0 +1,554 @@
+{
+ "topic": "thyroid-axis",
+ "title": {
+  "en": "The Thyroid Axis — TSH, T4 and the Feedback Loop"
+ },
+ "system": "endocrine",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "endocrine-axis-diagram",
+ "summary": {
+  "en": "The hypothalamus whispers TRH, the pituitary answers TSH, and the thyroid follicle — the only gland that stores months of product — releases T4, the prohormone that peripheral tissues convert to the active T3. This lab runs the loop under every clinical condition: Graves' antibodies driving the gland from outside, primary failure raising TSH, pituitary disease failing to answer, and the sick-euthyroid state that fools every test."
+ },
+ "objectives": {
+  "en": [
+   "Place TRH, TSH, T4, T3 in one negative-feedback circuit with correct gains.",
+   "Localise thyroid disease by the TSH-T4 pattern: primary, secondary, or override.",
+   "Explain why T4 is the transport hormone and T3 the nuclear signal — and where conversion fails."
+  ]
+ },
+ "params": [
+  {
+   "id": "trh",
+   "label": {
+    "en": "TRH drive"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "tsh",
+   "label": {
+    "en": "TSH"
+   },
+   "unit": "mU/L",
+   "min": 0.01,
+   "max": 100,
+   "step": 0.1,
+   "default": 2,
+   "normal": [
+    0.4,
+    4
+   ]
+  },
+  {
+   "id": "ft4",
+   "label": {
+    "en": "Free T4"
+   },
+   "unit": "pmol/L",
+   "min": 1,
+   "max": 60,
+   "step": 0.5,
+   "default": 15,
+   "normal": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "conversion",
+   "label": {
+    "en": "T4→T3 conversion"
+   },
+   "unit": "x",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.7,
+    1.3
+   ]
+  },
+  {
+   "id": "tsi",
+   "label": {
+    "en": "TSH-receptor antibody drive"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "default": 0,
+   "normal": [
+    0,
+    0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "axis",
+   "label": {
+    "en": "The loop and its gains"
+   },
+   "narration": {
+    "en": "TRH from the hypothalamus reaches the anterior pituitary through the private portal system and drives TSH; TSH drives the thyroid follicle to trap iodide, build thyroglobulin and release T4. T4 feeds back on both stations above it — the classic negative loop, but with a twist: the thyroid holds months of stored colloid, so its output changes over days, not minutes. Thyroid disease is slow-motion endocrinology."
+   },
+   "duration": 7,
+   "highlight": [
+    "thyroid",
+    "anterior-pituitary",
+    "hypothalamus"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "follicle",
+   "label": {
+    "en": "Inside the follicle"
+   },
+   "narration": {
+    "en": "The follicle is a sphere of thyrocytes around a colloid core. TSH makes the basolateral membrane trap iodide via the NIS symporter (the same transporter the imaging isotope rides), pendrin releases it into colloid, and thyroid peroxidase organifies and couples it onto tyrosine residues of thyroglobulin. Stored hormone waits in the colloid until TSH commands pinocytosis and lysosomal cleavage. Propylthiouracil and carbimazole block peroxidase; lithium and iodide excess block release."
+   },
+   "duration": 7,
+   "highlight": [
+    "thyroid-follicles",
+    "thyroid"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "conversion",
+   "label": {
+    "en": "T4 the courier, T3 the key"
+   },
+   "narration": {
+    "en": "The thyroid releases mostly T4 — a long-half-life courier bound tightly to thyroxine-binding globulin. Tissues convert it to T3 via deiodinase type 2, and T3 is the ligand that enters the nucleus and turns on the metabolic gene program. Type 3 deiodinase makes the inactive reverse T3 instead. In starvation and critical illness, conversion shifts to reverse T3: the body deliberately down-regulates its own thermostat — the sick-euthyroid pattern."
+   },
+   "duration": 7,
+   "highlight": [
+    "thyroid-follicles",
+    "thyroid"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "action",
+   "label": {
+    "en": "What thyroid hormone does"
+   },
+   "narration": {
+    "en": "T3 raises the basal metabolic rate of nearly every tissue: more Na/K pumps, more mitochondria, more beta receptors (sensitising the heart to its own catecholamines), faster gut, faster bone turnover. In the developing brain it is not a tuner but a builder — the cretinism of iodine deficiency is architecture missing its foreman. This is why newborn screening for TSH is universal, and why replacement in pregnancy is checked every trimester."
+   },
+   "duration": 6,
+   "highlight": [
+    "thyroid",
+    "myocardium",
+    "bone-marrow"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "primary",
+   "label": {
+    "en": "Primary failure: the shouting pituitary"
+   },
+   "narration": {
+    "en": "When the follicles fail (autoimmune destruction, iodine deficiency, thyroidectomy), T4 falls and TSH rises without restraint — 50, 100 mU/L or more. The pattern TSH-high/T4-low names the gland as the culprit; the cause is usually Hashimoto's. Treatment is replacement, and the TSH becomes the dose-finding compass: aim for the reference range, adjusting every six-to-eight weeks — the loop's own time constant."
+   },
+   "duration": 6,
+   "highlight": [
+    "thyroid",
+    "anterior-pituitary"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "graves",
+   "label": {
+    "en": "Graves': the antibody in the driver's seat"
+   },
+   "narration": {
+    "en": "In Graves' disease, TSH-receptor antibodies bind the follicle's TSH receptor and stimulate it directly — the pituitary's feedback brake is disconnected because the antibody ignores it. TSH is suppressed to nothing while T4 soars; the gland is uniformly overactive and the orbit develops its own fibroblast disease. The pattern TSH-low/T4-high with diffuse uptake is the antibody's signature; a hot nodule mimics it from one lobe."
+   },
+   "duration": 7,
+   "highlight": [
+    "thyroid",
+    "anterior-pituitary"
+   ],
+   "diagram": [
+    "endocrine-axis-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "t4-t3",
+   "expr": {
+    "en": "T_3 \\approx 3\\text{--}4 \\times T_4\\ (\\text{receptor potency})"
+   },
+   "note": {
+    "en": "T4 is the prohormone reservoir; local deiodination sets tissue exposure to the active ligand."
+   },
+   "vars": [
+    {
+     "k": "T3",
+     "v": {
+      "en": "triiodothyronine — active"
+     }
+    },
+    {
+     "k": "T4",
+     "v": {
+      "en": "thyroxine — transported reservoir"
+     }
+    },
+    {
+     "k": "Deiodinase 2",
+     "v": {
+      "en": "activating conversion enzyme"
+     }
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "expr": {
+    "en": "TSH = f(TRH) \\times \\frac{1}{(T_4)^{g}}"
+   },
+   "note": {
+    "en": "Log-linear negative feedback: a 2x T4 change swings TSH roughly 100-fold — the pituitary is a sensitive T4 meter."
+   },
+   "vars": [
+    {
+     "k": "Gain",
+     "v": {
+      "en": "feedback slope — why TSH is the most sensitive thyroid test"
+     }
+    },
+    {
+     "k": "Free T4",
+     "v": {
+      "en": "the unbound 0.03% that matters"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tsh-index",
+   "expr": {
+    "en": "Pattern: TSH ↑ + T4 ↓ = primary · TSH ↓ + T4 ↑ = override · TSH ↓/N + T4 ↓ = secondary"
+   },
+   "note": {
+    "en": "Read the pair, localise the lesion: gland, antibody, or pituitary."
+   },
+   "vars": [
+    {
+     "k": "Primary",
+     "v": {
+      "en": "thyroid gland failure"
+     }
+    },
+    {
+     "k": "Secondary",
+     "v": {
+      "en": "pituitary failure"
+     }
+    },
+    {
+     "k": "Override",
+     "v": {
+      "en": "autonomous stimulation — Graves', hot nodule"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ft4-index",
+   "expr": {
+    "en": "T_4^{\\text{free}} \\approx 0.03\\% \\times T_4^{\\text{total}}"
+   },
+   "note": {
+    "en": "Only the unbound fraction crosses membranes; binding proteins (TBG) change TOTAL but not FREE."
+   },
+   "vars": [
+    {
+     "k": "Free fraction",
+     "v": {
+      "en": "the biologically available hormone"
+     }
+    },
+    {
+     "k": "TBG",
+     "v": {
+      "en": "thyroxine-binding globulin — raised by pregnancy, oestrogen"
+     }
+    }
+   ],
+   "calc": {
+    "result": "freeT4",
+    "inputs": {
+     "totalT4": 100
+    },
+    "expr": "totalT4 * 0.0003 * 1000",
+    "unit": "pmol/L",
+    "digits": 1
+   }
+  },
+  {
+   "id": "replacement",
+   "expr": {
+    "en": "D \\approx 1.6 \\times m"
+   },
+   "note": {
+    "en": "Weight-based starting dose; titrate to TSH every 6-8 weeks — the loop's half-life Units: full-replacement levothyroxine ≈ 1.6 micrograms per kilogram per day."
+   },
+   "vars": [
+    {
+     "k": "Dose",
+     "v": {
+      "en": "daily T4 replacement (µg/kg)"
+     }
+    },
+    {
+     "k": "TSH",
+     "v": {
+      "en": "the compass for titration"
+     }
+    }
+   ],
+   "calc": {
+    "result": "lt4",
+    "inputs": {
+     "weightKg": 70
+    },
+    "expr": "1.6 * weightKg",
+    "unit": "µg/day",
+    "digits": 0
+   }
+  },
+  {
+   "id": "turnover",
+   "expr": {
+    "en": "N_{\\text{store}} \\gg N_{\\text{daily}}"
+   },
+   "note": {
+    "en": "Why antithyroid drugs take weeks and why withdrawal causes weeks of drift — the gland is a warehouse Units: the colloid stores ≈ 2–3 months of hormone."
+   },
+   "vars": [
+    {
+     "k": "Store",
+     "v": {
+      "en": "colloid thyroglobulin-bound T4/T3"
+     }
+    },
+    {
+     "k": "Weeks",
+     "v": {
+      "en": "the time constant of thyroid disease"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "hashimoto-q",
+   "label": {
+    "en": "TSH 68 mU/L, free T4 6 pmol/L. Where is the lesion and what "
+   },
+   "values": {
+    "tsh": 68,
+    "ft4": 6,
+    "trh": 1.2,
+    "conversion": 1,
+    "tsi": 0
+   },
+   "question": {
+    "en": "TSH 68 mU/L, free T4 6 pmol/L. Where is the lesion and what is the likely cause?"
+   },
+   "options": {
+    "en": [
+     "Primary thyroid failure — Hashimoto's thyroiditis at the top of the list",
+     "Pituitary failure",
+     "Graves' disease",
+     "Sick-euthyroid syndrome"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The pituitary is shouting (TSH 68) at a gland that cannot answer (T4 low): the fault is the follicle itself. Autoimmune destruction is the commonest cause in iodine-replete countries — look for anti-thyroid peroxidase antibodies and a firm goitre."
+   },
+   "structure": "thyroid"
+  },
+  {
+   "id": "pituitary-q",
+   "label": {
+    "en": "TSH 0.8 mU/L, free T4 7 pmol/L, with fatigue and amenorrhoea"
+   },
+   "values": {
+    "tsh": 0.8,
+    "ft4": 7,
+    "trh": 0.4,
+    "conversion": 1,
+    "tsi": 0
+   },
+   "question": {
+    "en": "TSH 0.8 mU/L, free T4 7 pmol/L, with fatigue and amenorrhoea. What must you check next?"
+   },
+   "options": {
+    "en": [
+     "The rest of the anterior pituitary — this is secondary (central) hypothyroidism",
+     "Thyroid antibodies only",
+     "A thyroid uptake scan",
+     "Repeat in one year"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "An inappropriately NORMAL-or-low TSH beside a low T4 means the pituitary itself is failing: the feedback loop's sensor is broken. Check the other pituitary axes (ACTH/cortisol, gonadotrophins, GH, prolactin) and image the sella — cortisol must be replaced BEFORE thyroid or adrenal crisis follows."
+   },
+   "structure": "anterior-pituitary"
+  },
+  {
+   "id": "graves-q",
+   "label": {
+    "en": "TSH < 0.01 mU/L, free T4 42 pmol/L, diffuse uptake on scan, "
+   },
+   "values": {
+    "tsh": 0.01,
+    "ft4": 42,
+    "trh": 0.9,
+    "conversion": 1,
+    "tsi": 2.5
+   },
+   "question": {
+    "en": "TSH < 0.01 mU/L, free T4 42 pmol/L, diffuse uptake on scan, proptosis. What drives the gland?"
+   },
+   "options": {
+    "en": [
+     "TSH-receptor stimulating immunoglobulin — Graves' disease",
+     "An autonomous hot nodule",
+     "Excess TRH secretion",
+     "Thyroid hormone ingestion"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Only an antibody can drive the follicle while TSH is undetectable: the receptor is stimulated from outside the loop. Diffuse uptake separates Graves' from a solitary hot nodule, and the orbitopathy belongs to the same antibody acting on orbital fibroblasts."
+   },
+   "structure": "thyroid-follicles"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "ta-1",
+   "question": {
+    "en": "Why is TSH the most sensitive single thyroid test?"
+   },
+   "options": {
+    "en": [
+     "The pituitary integrates T4 feedback on a log-linear slope — tiny T4 changes swing TSH hugely",
+     "TSH is the active hormone",
+     "T4 is not measurable",
+     "TSH is easier to assay"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Because the feedback curve is steep: a halving of T4 raises TSH ten-to-a-hundred-fold long before T4 leaves its reference range. The pituitary acts as a sensitive T4 meter, which is exactly why TSH leads every thyroid panel and why it moves first in every disease."
+   }
+  },
+  {
+   "id": "ta-2",
+   "question": {
+    "en": "Why does pregnancy change thyroid testing?"
+   },
+   "options": {
+    "en": [
+     "Oestrogen raises thyroxine-binding globulin — total T4 rises while FREE T4 (the real signal) does not",
+     "The fetus consumes all T4",
+     "TSH becomes unmeasurable",
+     "The thyroid stops working"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Oestrogen glycosylates TBG and slows its clearance, doubling binding protein and therefore TOTAL hormone — but the free fraction, set by equilibrium, stays put. Measuring free T4 (or using trimester-specific ranges) avoids misdiagnosing thyrotoxicosis in every pregnancy."
+   }
+  },
+  {
+   "id": "ta-3",
+   "question": {
+    "en": "In critical illness, T3 falls, reverse T3 rises, TSH stays normal. What is this?"
+   },
+   "options": {
+    "en": [
+     "Sick-euthyroid (non-thyroidal illness) — an adaptive down-regulation, not gland failure",
+     "Central hypothyroidism needing treatment",
+     "Graves' disease",
+     "Iodine deficiency"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Starvation and illness shift deiodination from T3 toward inactive reverse T3 and suppress the axis centrally. It is the body deliberately lowering its metabolic rate under stress — treating it with T3 has repeatedly failed to help, and the pattern resolves with recovery."
+   }
+  },
+  {
+   "id": "ta-4",
+   "question": {
+    "en": "Why do thyroid hormone changes take weeks to months, not minutes?"
+   },
+   "options": {
+    "en": [
+     "The follicle stores months of hormone in colloid, and T4's half-life is about a week",
+     "The pituitary stores TSH for months",
+     "Iodine takes months to absorb",
+     "T3 is destroyed instantly"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The colloid warehouse buffers output — antithyroid drugs must drain existing stores (weeks), and levothyroxine titration follows the ~7-day T4 half-life (6-8 week intervals). Thyroidology is endocrinology in slow motion."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "One loop, three stations: hypothalamus, pituitary, follicle — read TSH against T4 to find which one failed.",
+   "T4 is the reservoir, T3 the signal: peripheral deiodination is a regulatory step in its own right.",
+   "Only an antibody can stimulate a gland whose TSH is suppressed — the paradox that names Graves'."
+  ]
+ }
+}

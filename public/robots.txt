@@ -1,0 +1,10 @@
+# AnatoLab — a static study site; nothing sensitive is served.
+# Default: allow indexing. The in-app "Allow search indexing" toggle
+# (Settings → Search & sharing) only rewrites the runtime robots meta tag —
+# to block crawlers at the hosting level, edit this file and sitemap.xml
+# when you deploy (SET-05).
+User-agent: *
+Allow: /
+
+# Update the host to your deployment root (GitHub Pages, custom domain, …)
+Sitemap: https://anatolab.example/sitemap.xml

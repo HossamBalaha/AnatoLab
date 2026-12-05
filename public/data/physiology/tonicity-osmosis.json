@@ -1,0 +1,940 @@
+{
+ "topic": "tonicity-osmosis",
+ "title": {
+  "en": "Tonicity and Osmosis - Water Follows Solutes"
+ },
+ "system": "overview",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "cell-tonicity",
+ "summary": {
+  "en": "Osmolarity counts every dissolved particle; tonicity asks which ones the membrane holds back - only those drag water. Fill the beaker with 0.9 percent saline, 5 percent dextrose or 3 percent saline, compute serum osmolality from the chemistry panel, and watch red cells swell, hold or shrink as water crosses their membranes. Then apply it at the bedside: the marathon over-drinker, the hyperosmolar diabetic, and the IV bag you are about to hang."
+ },
+ "objectives": {
+  "en": [
+   "Distinguish osmolarity from tonicity using permeant and impermeant solutes.",
+   "Compute serum osmolality and the osmolar gap from Na, glucose and BUN.",
+   "Predict cell volume change for each class of IV fluid."
+  ]
+ },
+ "params": [
+  {
+   "id": "serum-na",
+   "label": {
+    "en": "Serum sodium"
+   },
+   "unit": "mmol/L",
+   "min": 100,
+   "max": 170,
+   "step": 1,
+   "default": 140,
+   "normal": [
+    135,
+    145
+   ]
+  },
+  {
+   "id": "serum-glucose",
+   "label": {
+    "en": "Glucose"
+   },
+   "unit": "mg/dL",
+   "min": 40,
+   "max": 1000,
+   "step": 10,
+   "default": 90,
+   "normal": [
+    70,
+    110
+   ]
+  },
+  {
+   "id": "serum-bun",
+   "label": {
+    "en": "Urea (BUN)"
+   },
+   "unit": "mg/dL",
+   "min": 2,
+   "max": 120,
+   "step": 1,
+   "default": 14,
+   "normal": [
+    7,
+    20
+   ]
+  },
+  {
+   "id": "measured-osm",
+   "label": {
+    "en": "Measured osmolality"
+   },
+   "unit": "mOsm/kg",
+   "min": 250,
+   "max": 360,
+   "step": 1,
+   "default": 290,
+   "normal": [
+    275,
+    295
+   ]
+  },
+  {
+   "id": "iv-osm",
+   "label": {
+    "en": "IV fluid osmolarity"
+   },
+   "unit": "mOsm/L",
+   "min": 0,
+   "max": 1100,
+   "step": 2,
+   "default": 308,
+   "normal": [
+    275,
+    310
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "definitions",
+   "label": {
+    "en": "Osmolarity vs tonicity - the membrane decides"
+   },
+   "narration": {
+    "en": "Osmolarity counts every dissolved particle per litre; tonicity asks which particles the cell membrane holds back. Urea crosses membranes freely - it raises osmolarity without dragging water. Sodium (with its anions) and insulin-starved glucose stay outside - they drag water. Plasma runs about 290 mOsm/kg; only the effective osmoles set cell volume."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes",
+    "plasma"
+   ],
+   "diagram": [
+    "osmosis-rule",
+    "water-balance"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "iv-buckets",
+   "label": {
+    "en": "Three bags on the ward"
+   },
+   "narration": {
+    "en": "The ward pharmacy stocks the whole tonicity spectrum. 0.9 percent saline: 154 mmol/L of sodium plus 154 of chloride - 308 mOsm, isotonic, stays in the extracellular space. 5 percent dextrose: 278 mOsm in the bag, but once insulin disposes of the glucose only water remains - a hypotonic drink in disguise, distributing across every compartment. 3 percent saline: 1026 mOsm, hypertonic, reserved for the swollen brain of symptomatic hyponatraemia."
+   },
+   "duration": 7,
+   "highlight": [
+    "plasma"
+   ],
+   "diagram": [
+    "isotonic-cell"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "hypotonic-cell",
+   "label": {
+    "en": "Hypotonic - the swelling cell"
+   },
+   "narration": {
+    "en": "Drop extracellular osmolarity and water rushes in along its gradient. The red cell swells from biconcave disc toward sphere; at roughly 1.4 to 1.6 times its normal volume the membrane tears - haemolysis. Free haemoglobin spills into plasma (pink serum, raised LDH, absent haptoglobin) and into urine. The same physics in the brain is cerebral oedema: the skull does not forgive swelling."
+   },
+   "duration": 7,
+   "highlight": [
+    "erythrocytes",
+    "hemoglobin"
+   ],
+   "diagram": [
+    "hypotonic-cell",
+    "cell-swelling"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "hypertonic-cell",
+   "label": {
+    "en": "Hypertonic - the crenated cell"
+   },
+   "narration": {
+    "en": "Raise extracellular osmolarity and water leaves: the red cell shrivels into a spiky crenated burr. Clinically that is 3 percent saline pulling water out of swollen astrocytes, or uncontrolled diabetes with glucose at 600 dragging intracellular water into the vessels - cells shrink, and the resulting osmotic diuresis drains the whole body."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes"
+   ],
+   "diagram": [
+    "hypertonic-cell",
+    "cell-shrinkage"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "osmolar-gap",
+   "label": {
+    "en": "The calculated panel and the hidden osmoles"
+   },
+   "narration": {
+    "en": "From a basic chemistry panel you can compute expected osmolality: 2 x Na + glucose/18 + BUN/2.8 - about 290 mOsm/kg. The lab measures the real thing by freezing-point depression. Subtract: a gap over 10 mOsm/kg means unmeasured solutes - ethanol, methanol, ethylene glycol, mannitol - hiding in a cheap test."
+   },
+   "duration": 7,
+   "highlight": [
+    "plasma",
+    "kidney"
+   ],
+   "diagram": [
+    "water-balance"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "bedside-cases",
+   "label": {
+    "en": "Two patients, one principle"
+   },
+   "narration": {
+    "en": "The marathon drinker: six litres of water against salty sweat - sodium 121, brain cells swelling into seizure; rescue with 100-150 mL of 3 percent saline, never more free water. The hyperosmolar diabetic: glucose 600, cells shrivelled and urine flooding out; start 0.9 percent saline and insulin. Correction discipline applies to both: sodium must not move faster than 8-10 mmol/L per day."
+   },
+   "duration": 8,
+   "highlight": [
+    "cerebrum",
+    "erythrocytes"
+   ],
+   "diagram": [
+    "cell-swelling",
+    "cell-shrinkage"
+   ],
+   "flow": "none",
+   "flowRate": 0.6
+  }
+ ],
+ "formulas": [
+  {
+   "id": "osmolality-calc",
+   "expr": {
+    "en": "Osm = 2 \\times [Na] + \\frac{G}{18} + \\frac{BUN}{2.8}"
+   },
+   "note": {
+    "en": "The bedside formula: sodium counts twice because each cation drags an anion; glucose and urea convert from mg/dL to mmol/L through their molar masses. Expected plasma osmolality is 275-295 mOsm/kg."
+   },
+   "vars": [
+    {
+     "k": "Osm",
+     "v": {
+      "en": "calculated plasma osmolality (mOsm/kg)"
+     }
+    },
+    {
+     "k": "Na",
+     "v": {
+      "en": "serum sodium (mmol/L)"
+     }
+    },
+    {
+     "k": "glucose",
+     "v": {
+      "en": "mg/dL divided by 18 to mmol/L"
+     }
+    },
+    {
+     "k": "BUN",
+     "v": {
+      "en": "urea nitrogen mg/dL divided by 2.8"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Osm",
+    "inputs": {
+     "Na": "@serum-na",
+     "Glu": "@serum-glucose",
+     "Bun": "@serum-bun"
+    },
+    "expr": "2 * Na + Glu / 18 + Bun / 2.8",
+    "unit": "mOsm/kg",
+    "digits": 0,
+    "normal": [
+     275,
+     295
+    ]
+   }
+  },
+  {
+   "id": "osmolar-gap",
+   "expr": {
+    "en": "Gap = Osm_{\\text{measured}} - Osm_{\\text{calc}}"
+   },
+   "note": {
+    "en": "Measured (freezing-point) minus calculated. A gap over 10 mOsm/kg means solutes the panel cannot see - in the toxicology world that means ethanol, methanol or ethylene glycol until proven otherwise."
+   },
+   "vars": [
+    {
+     "k": "Gap",
+     "v": {
+      "en": "osmolar gap (mOsm/kg)"
+     }
+    },
+    {
+     "k": "Osm_measured",
+     "v": {
+      "en": "laboratory osmometry result"
+     }
+    },
+    {
+     "k": "Osm_calc",
+     "v": {
+      "en": "panel-derived expectation"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Gap",
+    "inputs": {
+     "Measured": "@measured-osm",
+     "Na": "@serum-na",
+     "Glu": "@serum-glucose",
+     "Bun": "@serum-bun"
+    },
+    "expr": "Measured - (2 * Na + Glu / 18 + Bun / 2.8)",
+    "unit": "mOsm/kg",
+    "digits": 0,
+    "normal": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "id": "effective-osmolality",
+   "expr": {
+    "en": "T = 2 \\times [Na] + \\frac{G}{18}"
+   },
+   "note": {
+    "en": "Urea is a permeant, ineffective osmole: it raises measured osmolality but crosses into cells and drags its water with it. A uraemic patient can be hyperosmolar yet perfectly isotonic - the distinction the whole lab turns on."
+   },
+   "vars": [
+    {
+     "k": "Tonicity",
+     "v": {
+      "en": "effective osmolality (mOsm/kg)"
+     }
+    },
+    {
+     "k": "Na",
+     "v": {
+      "en": "serum sodium (mmol/L)"
+     }
+    },
+    {
+     "k": "glucose",
+     "v": {
+      "en": "effective when insulin is absent"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Tonicity",
+    "inputs": {
+     "Na": "@serum-na",
+     "Glu": "@serum-glucose"
+    },
+    "expr": "2 * Na + Glu / 18",
+    "unit": "mOsm/kg",
+    "digits": 0,
+    "normal": [
+     275,
+     295
+    ]
+   }
+  },
+  {
+   "id": "saline-09",
+   "expr": {
+    "en": "0.9\\% \\Rightarrow 308"
+   },
+   "note": {
+    "en": "Nine grams of salt per litre makes 154 mmol/L each of sodium and chloride - 308 mOsm, the classic isotonic expander. The chloride excess over plasma (154 vs 102) is why high-volume saline tips patients into hyperchloraemic acidosis Units: 9 g/L ÷ 58.5 × 2 ≈ 308 mOsm/L."
+   },
+   "vars": [
+    {
+     "k": "9 g/L",
+     "v": {
+      "en": "grams of NaCl per litre"
+     }
+    },
+    {
+     "k": "58.5",
+     "v": {
+      "en": "molar mass of NaCl (g/mol)"
+     }
+    },
+    {
+     "k": "x 2",
+     "v": {
+      "en": "sodium plus chloride both count"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Osm",
+    "inputs": {
+     "Grams": 9,
+     "Mw": 58.5
+    },
+    "expr": "2 * 1000 * Grams / Mw",
+    "unit": "mOsm/L",
+    "digits": 0,
+    "normal": [
+     275,
+     320
+    ]
+   }
+  },
+  {
+   "id": "dextrose-5",
+   "expr": {
+    "en": "5\\% \\Rightarrow 278"
+   },
+   "note": {
+    "en": "Fifty grams of glucose per litre is 278 mOsm in the bag - nearly isotonic. But insulin metabolises the sugar, leaving pure water that distributes across the total body water: less than a tenth of each litre stays in the vasculature Units: 50 g/L ÷ 180 ≈ 278 mOsm/L — free water in disguise."
+   },
+   "vars": [
+    {
+     "k": "50 g/L",
+     "v": {
+      "en": "grams of dextrose per litre"
+     }
+    },
+    {
+     "k": "180",
+     "v": {
+      "en": "molar mass of glucose (g/mol)"
+     }
+    },
+    {
+     "k": "after metabolism",
+     "v": {
+      "en": "only water remains"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Osm",
+    "inputs": {
+     "Grams": 50,
+     "Mw": 180
+    },
+    "expr": "1000 * Grams / Mw",
+    "unit": "mOsm/L",
+    "digits": 0,
+    "normal": [
+     275,
+     285
+    ]
+   }
+  },
+  {
+   "id": "saline-3",
+   "expr": {
+    "en": "3\\% \\Rightarrow 1026"
+   },
+   "note": {
+    "en": "Three times saltier than plasma: each litre pulls water out of cells, including swollen astrocytes. The rescue bolus for seizing hyponatraemia is 100-150 mL, carefully metered Units: 30 g/L × 2 ≈ 1026 mOsm/L."
+   },
+   "vars": [
+    {
+     "k": "30 g/L",
+     "v": {
+      "en": "grams of NaCl per litre"
+     }
+    },
+    {
+     "k": "1026",
+     "v": {
+      "en": "mOsm per litre"
+     }
+    },
+    {
+     "k": "bolus",
+     "v": {
+      "en": "100-150 mL in seizure"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Osm",
+    "inputs": {
+     "Grams": 30,
+     "Mw": 58.5
+    },
+    "expr": "2 * 1000 * Grams / Mw",
+    "unit": "mOsm/L",
+    "digits": 0,
+    "normal": [
+     900,
+     1100
+    ]
+   }
+  },
+  {
+   "id": "water-shift-direction",
+   "expr": {
+    "en": "Osm_{ECF} \\downarrow \\Rightarrow \\text{water} \\to \\text{cells};\\quad Osm_{ECF} \\uparrow \\Rightarrow \\text{water} \\leftarrow \\text{cells}"
+   },
+   "note": {
+    "en": "The direction rule: water always flows toward the higher concentration of impermeant solute. Sodium and (in insulin deficiency) glucose are the impermeant players; urea and ethanol are tourists."
+   },
+   "vars": [
+    {
+     "k": "ECF",
+     "v": {
+      "en": "extracellular fluid"
+     }
+    },
+    {
+     "k": "ICF",
+     "v": {
+      "en": "intracellular fluid"
+     }
+    },
+    {
+     "k": "impermeant",
+     "v": {
+      "en": "membrane-restricted solutes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rbc-critical-volume",
+   "expr": {
+    "en": "V_{\\text{lysis}} \\approx 1.4\\text{--}1.6 \\times V_0"
+   },
+   "note": {
+    "en": "The osmotic fragility fact: normal erythrocytes begin to haemolyse in about 0.45-0.50 percent saline and are gone by 0.30-0.35 percent. Spherocytes, with too little membrane for their volume, burst earlier - the laboratory signature of hereditary spherocytosis."
+   },
+   "vars": [
+    {
+     "k": "critical volume",
+     "v": {
+      "en": "~1.4-1.6 times normal"
+     }
+    },
+    {
+     "k": "0.45% saline",
+     "v": {
+      "en": "where haemolysis begins"
+     }
+    },
+    {
+     "k": "spherocytes",
+     "v": {
+      "en": "fragile - haemolysis earlier"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cell-volume-response",
+   "expr": {
+    "en": "V_{\\text{cell}} = V_0 \\times \\frac{Osm_{\\text{plasma}}}{Osm_{\\text{fluid}}}"
+   },
+   "note": {
+    "en": "For impermeant solutes, volume scales inversely with external tonicity: bathe cells in 513 mOsm and they surrender half their water; in 154 mOsm they approach their rupture volume. Move the IV-fluid slider and read the red cell's fate."
+   },
+   "vars": [
+    {
+     "k": "V_cell",
+     "v": {
+      "en": "cell volume as percent of normal"
+     }
+    },
+    {
+     "k": "V0",
+     "v": {
+      "en": "normal cell volume"
+     }
+    },
+    {
+     "k": "Osm_plasma",
+     "v": {
+      "en": "~290 mOsm/kg inside"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Volume",
+    "inputs": {
+     "Fluid": "@iv-osm",
+     "Plasma": 290
+    },
+    "expr": "100 * Plasma / Fluid",
+    "unit": "% of normal",
+    "digits": 0,
+    "normal": [
+     85,
+     115
+    ]
+   }
+  },
+  {
+   "id": "tbw-split",
+   "expr": {
+    "en": "42 L total = 28 L ICF (2/3) + 14 L ECF (1/3)"
+   },
+   "note": {
+    "en": "The water map of a 70-kg adult. The plasma is only three of those litres - which is why litres of water excess barely dilute sodium, and why oedema collects in the interstitial space, not the vessels."
+   },
+   "vars": [
+    {
+     "k": "TBW",
+     "v": {
+      "en": "total body water, ~60 percent of mass"
+     }
+    },
+    {
+     "k": "ICF",
+     "v": {
+      "en": "intracellular two-thirds"
+     }
+    },
+    {
+     "k": "ECF",
+     "v": {
+      "en": "extracellular one-third"
+     }
+    }
+   ],
+   "calc": {
+    "result": "EcfShare",
+    "inputs": {
+     "Tbw": 42,
+     "Ecf": 14
+    },
+    "expr": "100 * Ecf / Tbw",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     30,
+     36
+    ]
+   }
+  },
+  {
+   "id": "free-water-deficit",
+   "expr": {
+    "en": "Deficit = TBW x (Na / 140 - 1)"
+   },
+   "note": {
+    "en": "How far behind on water a hypernatraemic patient runs: at sodium 160 in a 42-litre body, about six litres. Replace over 48-72 hours - the brain re-adapts slowly."
+   },
+   "vars": [
+    {
+     "k": "Deficit",
+     "v": {
+      "en": "free water deficit (L)"
+     }
+    },
+    {
+     "k": "TBW",
+     "v": {
+      "en": "total body water (L)"
+     }
+    },
+    {
+     "k": "Na",
+     "v": {
+      "en": "serum sodium (mmol/L)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Deficit",
+    "inputs": {
+     "Na": "@serum-na",
+     "Tbw": 42
+    },
+    "expr": "Tbw * (Na / 140 - 1)",
+    "unit": "L",
+    "digits": 1,
+    "normal": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "id": "na-correction-cap",
+   "expr": {
+    "en": "|\\Delta [Na]| \\leq 8\\text{--}10"
+   },
+   "note": {
+    "en": "The speed limit of sodium correction: chronic adaptation means overshooting risks osmotic demyelination of the pons. Symptomatic seizures buy a faster first few mmol/L, then the brake goes on Units: the correction rate is capped at 8–10 mmol/L per 24 h."
+   },
+   "vars": [
+    {
+     "k": "delta Na",
+     "v": {
+      "en": "daily change (mmol/L per day)"
+     }
+    },
+    {
+     "k": "odm",
+     "v": {
+      "en": "osmotic demyelination risk"
+     }
+    }
+   ],
+   "calc": {
+    "result": "DeltaNa",
+    "inputs": {
+     "Na": 122,
+     "Target": 130
+    },
+    "expr": "Target - Na",
+    "unit": "mmol/L",
+    "digits": 0,
+    "normal": [
+     4,
+     10
+    ]
+   }
+  },
+  {
+   "id": "dka-hyperosmolar",
+   "expr": {
+    "en": "G \\approx 600,\\ [Na]_{\\text{corrected}} \\approx 152 \\Rightarrow T \\approx 337"
+   },
+   "note": {
+    "en": "In diabetic ketoacidosis glucose is a full effective osmole: it drags water out of cells and drags sodium down dilutionally - correct about 1.6 mmol/L of Na upward for every 100 mg/dL of glucose above 100. True tonicity climbs toward the 330s while the measured sodium lies low Units: a DKA-scale example — glucose 600 mg/dL, corrected sodium 152, tonicity 337 mOsm/kg."
+   },
+   "vars": [
+    {
+     "k": "glucose",
+     "v": {
+      "en": "mg/dL above normal"
+     }
+    },
+    {
+     "k": "corrected Na",
+     "v": {
+      "en": "Na + 1.6 per 100 mg/dL glucose"
+     }
+    },
+    {
+     "k": "tonicity",
+     "v": {
+      "en": "effective osmolality, often > 320 in DKA"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corrected-sodium",
+   "expr": {
+    "en": "Corrected Na = Na + 1.6 x (glucose - 100) / 100"
+   },
+   "note": {
+    "en": "The classic bedside correction for hyperglycaemic dilution. At glucose 600 a measured sodium of 134 is really about 140 - the patient is isotonic, not hyponatraemic, which changes the entire fluid plan."
+   },
+   "vars": [
+    {
+     "k": "Corrected Na",
+     "v": {
+      "en": "glucose-adjusted sodium (mmol/L)"
+     }
+    },
+    {
+     "k": "1.6",
+     "v": {
+      "en": "correction per 100 mg/dL"
+     }
+    },
+    {
+     "k": "glucose",
+     "v": {
+      "en": "measured mg/dL"
+     }
+    }
+   ],
+   "calc": {
+    "result": "NaCorr",
+    "inputs": {
+     "Na": "@serum-na",
+     "Glu": "@serum-glucose"
+    },
+    "expr": "Na + 1.6 * (Glu - 100) / 100",
+    "unit": "mmol/L",
+    "digits": 0,
+    "normal": [
+     135,
+     145
+    ]
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "marathon-hyponatremia",
+   "label": {
+    "en": "The collapsed runner"
+   },
+   "values": {
+    "serum-na": 121,
+    "serum-glucose": 90,
+    "serum-bun": 10,
+    "measured-osm": 252,
+    "iv-osm": 278
+   },
+   "question": {
+    "en": "Four hours into a marathon a runner seizes after drinking six litres of water. Sodium is 121 mmol/L. Which fluid is running in her veins, and which way is water moving?"
+   },
+   "options": {
+    "en": [
+     "Her plasma is hypotonic - water is entering brain cells; treat with 3 percent saline, never more free water",
+     "Her plasma is hypertonic - give 5 percent dextrose",
+     "No shift - her cells are indifferent to sodium",
+     "Give normal saline and let her drink ad libitum"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Exercise-associated hyponatraemia: water intake outruns sweat salt loss, extracellular osmolality falls, and neurons swell inside a fixed skull. Computed osmolality here is about 249. The rescue is 100-150 mL boluses of 3 percent saline, with correction capped to spare the pons."
+   },
+   "structure": "erythrocytes"
+  },
+  {
+   "id": "dka-hyperosmolar-scenario",
+   "label": {
+    "en": "The dry, breathing-fast diabetic"
+   },
+   "values": {
+    "serum-na": 134,
+    "serum-glucose": 640,
+    "serum-bun": 28,
+    "measured-osm": 328,
+    "iv-osm": 308
+   },
+   "question": {
+    "en": "A dehydrated diabetic arrives with glucose 640 and calculated osmolality near 330. What is happening to his cells, and which fluid starts treatment?"
+   },
+   "options": {
+    "en": [
+     "Cells swell - start 5 percent dextrose",
+     "Cells shrink as glucose drags water out; start 0.9 percent saline with insulin and potassium",
+     "Nothing shifts - glucose is permeant",
+     "Cells crenate permanently - give 3 percent saline"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Insulin-starved glucose is an effective osmole: it holds water in the extracellular space and pulls it out of cells, while osmotic diuresis drains total body water. Corrected sodium (~144) reveals near-normal tonicity per salt - the deficit is water and potassium. Saline first, insulin second, potassium throughout."
+   },
+   "structure": "plasma"
+  },
+  {
+   "id": "osmolar-gap-tox",
+   "label": {
+    "en": "Confusion with a clean chemistry panel"
+   },
+   "values": {
+    "serum-na": 142,
+    "serum-glucose": 100,
+    "serum-bun": 12,
+    "measured-osm": 332,
+    "iv-osm": 308
+   },
+   "question": {
+    "en": "A confused patient has measured osmolality 332 but a calculated value near 292. What does the gap of 40 mean?"
+   },
+   "options": {
+    "en": [
+     "Overhydration - repeat the sodium only",
+     "The anion gap must therefore be normal",
+     "A free water deficit of ten litres - give D5W",
+     "Unmeasured osmoles - ethanol, methanol or ethylene glycol until proven otherwise"
+    ]
+   },
+   "answer": 3,
+   "explanation": {
+    "en": "Freezing-point osmometry counts every particle, the formula only three solutes. A gap above 10 mOsm/kg is hidden osmoles: toxic alcohols head the list, and their metabolites bring anion-gap acidosis, retinal toxicity (methanol) and crystal nephropathy (ethylene glycol). Fomepizole and dialysis wait for no one."
+   },
+   "structure": "plasma"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-to-1",
+   "question": {
+    "en": "Which IV fluid is isotonic in the bag but hypotonic in the vein?"
+   },
+   "options": {
+    "en": [
+     "0.9 percent saline",
+     "3 percent saline",
+     "5 percent dextrose",
+     "Lactated Ringer's"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "5 percent dextrose infuses at 278 mOsm, but insulin metabolises the glucose - leaving free water that crosses every membrane. Less than a tenth of each litre remains intravascular; it is a thirst in a bag."
+   }
+  },
+  {
+   "id": "sc-to-2",
+   "question": {
+    "en": "Urea raises osmolality but not tonicity because:"
+   },
+   "options": {
+    "en": [
+     "It carries no charge",
+     "It crosses cell membranes freely - an ineffective osmole",
+     "It binds water chemically",
+     "The kidney removes it within seconds"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Urea equilibrates across membranes, so it drags its own water wherever it goes and generates no sustained gradient. Sodium and glucose (without insulin) stay outside cells - those are the effective osmoles that move water."
+   }
+  },
+  {
+   "id": "sc-to-3",
+   "question": {
+    "en": "A patient's sodium is 160 mmol/L with a total body water of 42 L. The free water deficit is approximately:"
+   },
+   "options": {
+    "en": [
+     "6 L - 42 x (160/140 - 1)",
+     "1 L",
+     "12 L",
+     "0.5 L"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "42 litres times 160/140 minus one is 6 litres - the water shortfall behind the hypernatraemia. Replace over 48-72 hours: the brain's osmolyte re-adaptation, not the arithmetic, sets the pace."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Osmolarity counts particles; tonicity counts only the ones the membrane holds back.",
+   "2 x Na + glucose/18 + BUN/2.8 is about 290 - and a gap over 10 means hidden solutes.",
+   "Cells swell in hypotonic plasma and crenate in hypertonic - the red cell is the assay."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "26.1 + 26.2",
+  "topic": "Fluid Compartments and Water Balance"
+ }
+}

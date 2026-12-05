@@ -1,0 +1,603 @@
+{
+  "$comment": "Real anatomical figures served by AnatoLab — all from Wikimedia Commons with open licenses; per-figure credit shown in-app (About > Sources).",
+  "figures": [
+    {
+      "id": "fig-cardio-heart",
+      "file": "figures/fig-cardio-heart.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray493.png",
+      "title": "Heart, anterior view — Gray 1918",
+      "systems": [
+        "cardiovascular"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray’s Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray493.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray493.png"
+    },
+    {
+      "id": "fig-cardio-vessels",
+      "file": "figures/fig-cardio-vessels.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray490.png",
+      "title": "Heart and great vessels — Gray 1918",
+      "systems": [
+        "cardiovascular"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray’s Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray490.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray490.png"
+    },
+    {
+      "id": "fig-digestive-system",
+      "file": "figures/fig-digestive-system.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0316_DigestiveSystem.png",
+      "title": "Digestive system — Blausen Medical",
+      "systems": [
+        "digestive"
+      ],
+      "license": "CC BY 3.0",
+      "credit": "BruceBlausen, Blausen Medical, via Wikimedia Commons",
+      "sourceName": "Blausen 0316 DigestiveSystem.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blausen_0316_DigestiveSystem.png"
+    },
+    {
+      "id": "fig-endocrine-system",
+      "file": "figures/fig-endocrine-system.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Endocrine_English.svg",
+      "title": "Endocrine system — OpenStax",
+      "systems": [
+        "endocrine"
+      ],
+      "license": "CC BY-SA 4.0",
+      "credit": "OpenStax, Tomáš Kebert & umimeto.org, via Wikimedia Commons",
+      "sourceName": "Endocrine English.svg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Endocrine_English.svg"
+    },
+    {
+      "id": "fig-lymphatic-system",
+      "file": "figures/fig-lymphatic-system.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0623_LymphaticSystem_Female.png",
+      "title": "Lymphatic system — Blausen Medical",
+      "systems": [
+        "lymphatic"
+      ],
+      "license": "CC BY 3.0",
+      "credit": "BruceBlausen, Blausen Medical, via Wikimedia Commons",
+      "sourceName": "Blausen 0623 LymphaticSystem Female.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blausen_0623_LymphaticSystem_Female.png"
+    },
+    {
+      "id": "fig-muscular-plate",
+      "file": "figures/fig-muscular-plate.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Grays_Anatomy_1893_Chest_Abdomen_Muscle_Plate.jpg",
+      "title": "Muscles of the chest and abdomen — Gray 1893 plate",
+      "systems": [
+        "muscular"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Gray, Anatomy (1893 plate), via Wikimedia Commons",
+      "sourceName": "Grays Anatomy 1893 Chest Abdomen Muscle Plate.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grays_Anatomy_1893_Chest_Abdomen_Muscle_Plate.jpg"
+    },
+    {
+      "id": "fig-nervous-brain",
+      "file": "figures/fig-nervous-brain.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray726.png",
+      "title": "Lateral surface of the cerebrum — Gray 1918",
+      "systems": [
+        "nervous"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray’s Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray726.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray726.png"
+    },
+    {
+      "id": "fig-nervous-system",
+      "file": "figures/fig-nervous-system.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/TE-Nervous_system_diagram.svg",
+      "title": "Nervous system overview",
+      "systems": [
+        "nervous"
+      ],
+      "license": "CC BY 3.0",
+      "credit": "Via Wikimedia Commons",
+      "sourceName": "TE-Nervous system diagram.svg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:TE-Nervous_system_diagram.svg"
+    },
+    {
+      "id": "fig-repro-female",
+      "file": "figures/fig-repro-female.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Female_reproductive_system_lateral_1.png",
+      "title": "Female pelvis, sagittal section",
+      "systems": [
+        "reproductive"
+      ],
+      "license": "CC BY-SA 4.0",
+      "credit": "Redrawn from Tsaitgaist, via Wikimedia Commons",
+      "sourceName": "Female reproductive system lateral 1.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Female_reproductive_system_lateral_1.png"
+    },
+    {
+      "id": "fig-repro-male",
+      "file": "figures/fig-repro-male.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Male_anatomy_1.png",
+      "title": "Male pelvis, sagittal section",
+      "systems": [
+        "reproductive"
+      ],
+      "license": "CC BY-SA 4.0",
+      "credit": "Redrawn from Tsaitgaist, via Wikimedia Commons",
+      "sourceName": "Male anatomy 1.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male_anatomy_1.png"
+    },
+    {
+      "id": "fig-repro-uterus",
+      "file": "figures/fig-repro-uterus.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1161.png",
+      "title": "Uterus and broad ligament — Gray 1918",
+      "systems": [
+        "reproductive"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray’s Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1161.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1161.png"
+    },
+    {
+      "id": "fig-resp-bronchi",
+      "file": "figures/fig-resp-bronchi.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray962.png",
+      "title": "Bronchial tree — Gray 1918",
+      "systems": [
+        "respiratory"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray’s Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray962.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray962.png"
+    },
+    {
+      "id": "fig-resp-pleura",
+      "file": "figures/fig-resp-pleura.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray965.png",
+      "title": "Lungs and pleura in situ — Gray 1918",
+      "systems": [
+        "respiratory"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray’s Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray965.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray965.png"
+    },
+    {
+      "id": "fig-skeletal-skeleton",
+      "file": "figures/fig-skeletal-skeleton.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Human-Skeleton.jpg",
+      "title": "Human skeleton — museum specimen",
+      "systems": [
+        "skeletal"
+      ],
+      "license": "CC0 1.0",
+      "credit": "Sklmsta (Wikimedia Commons)",
+      "sourceName": "Human-Skeleton.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Human-Skeleton.jpg"
+    },
+    {
+      "id": "fig-skin-epidermis",
+      "file": "figures/fig-skin-epidermis.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray941.png",
+      "title": "Section of the epidermis — Gray 1918",
+      "systems": [
+        "integumentary"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray’s Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray941.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray941.png"
+    },
+    {
+      "id": "fig-urinary-kidneys",
+      "file": "figures/fig-urinary-kidneys.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1123.png",
+      "title": "Posterior surfaces of the kidneys — Gray 1918",
+      "systems": [
+        "urinary"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray’s Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1123.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1123.png"
+    },
+    {
+      "id": "fig-urinary-tract",
+      "file": "figures/fig-urinary-tract.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Urinary_system.svg",
+      "title": "Urinary tract — J. March",
+      "systems": [
+        "urinary"
+      ],
+      "license": "CC BY-SA 3.0",
+      "credit": "Jordi March i Nogué, via Wikimedia Commons",
+      "sourceName": "Urinary system.svg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Urinary_system.svg"
+    },
+    {
+      "id": "fig-digestive-liver",
+      "file": "figures/fig-digestive-liver.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1089.png",
+      "title": "The hepatic lobule, internal structure — Gray 1918",
+      "systems": [
+        "digestive"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1089.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1089.png"
+    },
+    {
+      "id": "fig-digestive-stomach",
+      "file": "figures/fig-digestive-stomach.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1050.png",
+      "title": "The stomach, sectional view — Gray 1918",
+      "systems": [
+        "digestive"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1050.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1050.png"
+    },
+    {
+      "id": "fig-digestive-pancreas",
+      "file": "figures/fig-digestive-pancreas.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1100.png",
+      "title": "Pancreas and duodenum — Gray 1918",
+      "systems": [
+        "digestive"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1100.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1100.png"
+    },
+    {
+      "id": "fig-lymphatic-spleen",
+      "file": "figures/fig-lymphatic-spleen.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1188.png",
+      "title": "The spleen — Gray 1918",
+      "systems": [
+        "lymphatic"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1188.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1188.png"
+    },
+    {
+      "id": "fig-resp-lungs",
+      "file": "figures/fig-resp-lungs.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray973.png",
+      "title": "Left lung, medial surface with cardiac notch — Gray 1918",
+      "systems": [
+        "respiratory"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray973.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray973.png"
+    },
+    {
+      "id": "fig-urinary-kidney-section",
+      "file": "figures/fig-urinary-kidney-section.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1128.png",
+      "title": "The nephron and its tubules — Gray 1918",
+      "systems": [
+        "urinary"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1128.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1128.png"
+    },
+    {
+      "id": "fig-nervous-eye",
+      "file": "figures/fig-nervous-eye.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray875.png",
+      "title": "Interior of the eyeball, posterior view — Gray 1918",
+      "systems": [
+        "nervous"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray875.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray875.png"
+    },
+    {
+      "id": "fig-nervous-ear",
+      "file": "figures/fig-nervous-ear.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray911.png",
+      "title": "The middle ear and auditory ossicles — Gray 1918",
+      "systems": [
+        "nervous"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray911.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray911.png"
+    },
+    {
+      "id": "fig-nervous-spinalcord",
+      "file": "figures/fig-nervous-spinalcord.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray675.png",
+      "title": "Spinal cord and nerve roots, cross-section — Gray 1918",
+      "systems": [
+        "nervous"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray675.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray675.png"
+    },
+    {
+      "id": "fig-skeletal-skull-anterior",
+      "file": "figures/fig-skeletal-skull-anterior.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray190.png",
+      "title": "The skull, anterior view — Gray 1918",
+      "systems": [
+        "skeletal"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray190.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray190.png"
+    },
+    {
+      "id": "fig-skeletal-hand",
+      "file": "figures/fig-skeletal-hand.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray220.png",
+      "title": "Bones of the hand — Gray 1918",
+      "systems": [
+        "skeletal"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray220.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray220.png"
+    },
+    {
+      "id": "fig-skeletal-foot",
+      "file": "figures/fig-skeletal-foot.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray289.png",
+      "title": "Bones of the foot, ossification — Gray 1918",
+      "systems": [
+        "skeletal"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray289.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray289.png"
+    },
+    {
+      "id": "fig-endocrine-pituitary",
+      "file": "figures/fig-endocrine-pituitary.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1180.png",
+      "title": "Hypothalamus and pituitary — Gray 1918",
+      "systems": [
+        "endocrine"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1180.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1180.png"
+    },
+    {
+      "id": "fig-endocrine-adrenal",
+      "file": "figures/fig-endocrine-adrenal.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1183.png",
+      "title": "The adrenal (suprarenal) glands — Gray 1918",
+      "systems": [
+        "endocrine"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1183.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1183.png"
+    },
+    {
+      "id": "fig-urinary-bladder",
+      "file": "figures/fig-urinary-bladder.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray1140.png",
+      "title": "The urinary bladder, interior with trigone — Gray 1918",
+      "systems": [
+        "urinary"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray1140.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1140.png"
+    },
+    {
+      "id": "fig-cardio-fetal",
+      "file": "figures/fig-cardio-fetal.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray502.png",
+      "title": "Fetal circulation — Gray 1918",
+      "systems": [
+        "cardiovascular"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray502.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray502.png"
+    },
+    {
+      "id": "fig-lymphatic-duct",
+      "file": "figures/fig-lymphatic-duct.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray599.png",
+      "title": "The thoracic duct and lymphatics of the trunk — Gray 1918",
+      "systems": [
+        "lymphatic"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray599.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray599.png"
+    },
+    {
+      "id": "fig-muscular-anterior",
+      "file": "figures/fig-muscular-anterior.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Muscles_anterior_labeled.png",
+      "title": "Superficial muscles, anterior view — labeled",
+      "systems": [
+        "muscular"
+      ],
+      "license": "Public domain",
+      "credit": "Mikael Häggström (collage of Gray's Anatomy plates), via Wikimedia Commons",
+      "sourceName": "Muscles anterior labeled.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muscles_anterior_labeled.png"
+    },
+    {
+      "id": "fig-muscular-posterior",
+      "file": "figures/fig-muscular-posterior.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Muscle_posterior_labeled.png",
+      "title": "Superficial muscles, posterior view — labeled",
+      "systems": [
+        "muscular"
+      ],
+      "license": "Public domain",
+      "credit": "Mikael Häggström (collage of Gray's Anatomy plates), via Wikimedia Commons",
+      "sourceName": "Muscle posterior labeled.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muscle_posterior_labeled.png"
+    },
+    {
+      "id": "fig-muscular-views",
+      "file": "figures/fig-muscular-views.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1105_Anterior_and_Posterior_Views_of_Muscles.jpg",
+      "title": "Muscles of the body, anterior and posterior views — OpenStax",
+      "systems": [
+        "muscular"
+      ],
+      "license": "CC BY 4.0",
+      "credit": "OpenStax, via Wikimedia Commons",
+      "sourceName": "1105 Anterior and Posterior Views of Muscles.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1105_Anterior_and_Posterior_Views_of_Muscles.jpg"
+    },
+    {
+      "id": "fig-skin-layers",
+      "file": "figures/fig-skin-layers.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skin_layers.png",
+      "title": "Layers of the skin — epidermis, dermis and hypodermis",
+      "systems": [
+        "integumentary"
+      ],
+      "license": "CC BY-SA 3.0",
+      "credit": "Madhero88, via Wikimedia Commons",
+      "sourceName": "Skin layers.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skin_layers.png"
+    },
+    {
+      "id": "fig-skin-section",
+      "file": "figures/fig-skin-section.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray940.png",
+      "title": "Diagrammatic sectional view of the skin — Gray 1918",
+      "systems": [
+        "integumentary"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray940.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray940.png"
+    },
+    {
+      "id": "fig-skin-3d",
+      "file": "figures/fig-skin-3d.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/3D_medical_animation_skin_layers.jpg",
+      "title": "Skin layers — 3D medical illustration",
+      "systems": [
+        "integumentary"
+      ],
+      "license": "CC BY-SA 4.0",
+      "credit": "Scientific Animations, via Wikimedia Commons",
+      "sourceName": "3D medical animation skin layers.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D_medical_animation_skin_layers.jpg"
+    },
+    {
+      "id": "fig-cardio-heart-anterior",
+      "file": "figures/fig-cardio-heart-anterior.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0451_Heart_Anterior.png",
+      "title": "Superficial anatomy of the heart, anterior view — Blausen Medical",
+      "systems": [
+        "cardiovascular"
+      ],
+      "license": "CC BY 3.0",
+      "credit": "Blausen Medical Communications, via Wikimedia Commons",
+      "sourceName": "Blausen 0451 Heart Anterior.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blausen_0451_Heart_Anterior.png"
+    },
+    {
+      "id": "fig-cardio-heart-section",
+      "file": "figures/fig-cardio-heart-section.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0457_Heart_SectionalAnatomy.png",
+      "title": "Sectional anatomy of the heart with blood flow — Blausen Medical",
+      "systems": [
+        "cardiovascular"
+      ],
+      "license": "CC BY 3.0",
+      "credit": "Blausen Medical Communications, via Wikimedia Commons",
+      "sourceName": "Blausen 0457 Heart SectionalAnatomy.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blausen_0457_Heart_SectionalAnatomy.png"
+    },
+    {
+      "id": "fig-resp-system",
+      "file": "figures/fig-resp-system.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0770_RespiratorySystem_02.png",
+      "title": "The respiratory system — Blausen Medical",
+      "systems": [
+        "respiratory"
+      ],
+      "license": "CC BY 3.0",
+      "credit": "BruceBlausen, Blausen Medical, via Wikimedia Commons",
+      "sourceName": "Blausen 0770 RespiratorySystem 02.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blausen_0770_RespiratorySystem_02.png"
+    },
+    {
+      "id": "fig-skeletal-thorax",
+      "file": "figures/fig-skeletal-thorax.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray112.png",
+      "title": "Bones of the thorax, anterior view — Gray 1918",
+      "systems": [
+        "skeletal"
+      ],
+      "license": "Public domain",
+      "credit": "Henry Vandyke Carter, Gray's Anatomy (1918), via Wikimedia Commons",
+      "sourceName": "Gray112.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray112.png"
+    },
+    {
+      "id": "fig-urinary-kidney-anatomy",
+      "file": "figures/fig-urinary-kidney-anatomy.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0592_KidneyAnatomy_01.png",
+      "title": "Kidney anatomy — Blausen Medical",
+      "systems": [
+        "urinary"
+      ],
+      "license": "CC BY 3.0",
+      "credit": "BruceBlausen, Blausen Medical, via Wikimedia Commons",
+      "sourceName": "Blausen 0592 KidneyAnatomy 01.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01.png"
+    },
+    {
+      "id": "fig-nervous-neuron",
+      "file": "figures/fig-nervous-neuron.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Complete_neuron_cell_diagram_en.svg",
+      "title": "The neuron — complete cell diagram",
+      "systems": [
+        "nervous"
+      ],
+      "license": "Public domain",
+      "credit": "LadyofHats, via Wikimedia Commons",
+      "sourceName": "Complete neuron cell diagram en.svg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_en.svg"
+    }
+  ]
+}

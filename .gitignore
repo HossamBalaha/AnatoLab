@@ -1,0 +1,82 @@
+# ——— dependencies ———
+node_modules
+
+# ——— build output ———
+dist
+.next
+out
+coverage
+
+# the generated Sphinx docs build (docs/ itself is committed)
+docs/_build/
+
+# electron-builder output (the packaged desktop apps)
+dist-desktop/
+
+# ——— IDEs & editors (PyCharm/IntelliJ, VS Code, fleet…) ———
+.idea
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# ——— sandbox & runtime infra (z.ai workspace — never publish) ———
+.zscripts
+Caddyfile
+db
+prisma
+examples
+mini-services
+tests-database-runtime-build.sh
+upload
+download
+skills
+.z-ai-config
+.claude
+
+# ——— env ———
+.env*
+!.env.example
+
+# ——— python caches ———
+__pycache__/
+*.pyc
+
+# ——— logs & os ———
+*.log
+dev.log
+dev.out.log
+server.log
+.DS_Store
+Thumbs.db
+*.pem
+*.tsbuildinfo
+
+# ——— agent asset factory scratch output (final assets are emitted to
+#    public/assets and committed) ———
+agent/output
+agent/tmp
+
+# ——— misc ———
+local-*
+prompt
+
+# ——— workspace dev scripts (not part of the shipped app) ———
+scripts/
+tool-results/
+
+# ——— NIH 3D / HRA specimen pipeline ———
+# the specimens are downloaded ON THE RUN by the browser from the HRA
+# library's CORS-enabled host (raw.githubusercontent.com) and cached in the
+# browser's Cache API — no GLB is stored in the repository at all
+# (public/models/nih stays empty except its keep-file)
+public/models/nih/*
+!public/models/nih/.gitkeep
+
+# agent-run artifacts (screenshots, DOM-verify traces) — the scripts stay,
+# the outputs do not
+agents/shots/
+test-results/
+playwright-report/

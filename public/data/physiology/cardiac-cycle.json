@@ -1,0 +1,510 @@
+{
+ "topic": "cardiac-cycle",
+ "title": {
+  "en": "Cardiac Cycle — the Wiggers Story"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "wiggers",
+ "summary": {
+  "en": "Systole, diastole, and the two moments every valve decision hangs on. Drive the Wiggers diagram step by step, then open the lab and move heart rate, contractility and preload — watch the PV loop and stroke volume answer in real time."
+ },
+ "objectives": {
+  "en": [
+   "Name the five phases of the cardiac cycle and the valve state in each.",
+   "Predict how heart rate, contractility and preload reshape the PV loop.",
+   "Explain why diastole shortens faster than systole as heart rate climbs."
+  ]
+ },
+ "params": [
+  {
+   "id": "hr",
+   "label": {
+    "en": "Heart rate"
+   },
+   "unit": "bpm",
+   "min": 45,
+   "max": 180,
+   "step": 5,
+   "default": 72,
+   "normal": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "inotropy",
+   "label": {
+    "en": "Contractility"
+   },
+   "unit": "×",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.9,
+    1.1
+   ]
+  },
+  {
+   "id": "preload-ml",
+   "label": {
+    "en": "Preload (LVEDV)"
+   },
+   "unit": "mL",
+   "min": 70,
+   "max": 150,
+   "step": 5,
+   "default": 120,
+   "normal": [
+    80,
+    140
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "atrial-kick",
+   "label": {
+    "en": "Atrial systole"
+   },
+   "narration": {
+    "en": "The last 20% of ventricular filling: the atria contract, adding the ‘a-wave’ kick. On the Wiggers strip this is the small atrial pressure bump just before the big climb. S1 — the closing of the mitral and tricuspid valves — is about to sound."
+   },
+   "duration": 4.5,
+   "highlight": [
+    "right-atrium",
+    "left-atrium"
+   ],
+   "diagram": [
+    "atrial-systole"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 0.7
+  },
+  {
+   "id": "ivc",
+   "label": {
+    "en": "Isovolumic contraction"
+   },
+   "narration": {
+    "en": "The ventricle starts squeezing with every exit closed. Pressure rockets while volume cannot change — the flat vertical rise of the PV loop. Both AV valves are shut (S1) and the semilunars cannot open until LV pressure beats aortic diastolic pressure. First heart sound lands here."
+   },
+   "duration": 4,
+   "highlight": [
+    "mitral-valve",
+    "tricuspid-valve",
+    "left-ventricle"
+   ],
+   "diagram": [
+    "ivc"
+   ],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "ejection",
+   "label": {
+    "en": "Ejection"
+   },
+   "narration": {
+    "en": "Aortic valve pops open: rapid ejection, then reduced. Volume slides down the ESPVR line from ~120 mL to ~50 mL. The aortic pressure trace rides just above LV pressure. S2 will sound the instant LV pressure falls below aortic — watch the Wiggers curves converge."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "left-ventricle",
+    "aortic-valve",
+    "aorta",
+    "coronary-arteries"
+   ],
+   "diagram": [
+    "ejection"
+   ],
+   "flow": "systemic",
+   "flowRate": 1.4
+  },
+  {
+   "id": "ivr",
+   "label": {
+    "en": "Isovolumic relaxation"
+   },
+   "narration": {
+    "en": "Everything closes again. The second heart sound (aortic and pulmonary valves snapping shut) opens this window. Pressure falls with volume fixed — the second flat segment of the loop. Diastole, the perfusion phase for the coronaries, is about to begin."
+   },
+   "duration": 3.5,
+   "highlight": [
+    "aortic-valve",
+    "left-ventricle",
+    "coronary-arteries"
+   ],
+   "diagram": [
+    "ivd"
+   ],
+   "flow": "none",
+   "flowRate": 0.2
+  },
+  {
+   "id": "filling",
+   "label": {
+    "en": "Rapid filling + diastasis"
+   },
+   "narration": {
+    "en": "The mitral valve opens and the elastic recoil of the ventricle actively SUCKS blood in — the Y-descent on venous traces. Most of the stroke volume enters in the first third of diastole. This is also when the coronaries fill — remember: the heart feeds itself while it rests. Cranking HR shortens exactly this phase — why tachycardia starves the myocardium."
+   },
+   "duration": 6,
+   "highlight": [
+    "mitral-valve",
+    "left-ventricle",
+    "coronary-arteries"
+   ],
+   "diagram": [
+    "rapid-filling"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 0.9
+  }
+ ],
+ "formulas": [
+  {
+   "id": "cardiac-output",
+   "expr": {
+    "en": "CO = HR \\times SV"
+   },
+   "note": {
+    "en": "≈ 5 L/min. Raising HR trades filling time for beats — past ~180 bpm, SV falls faster than HR climbs."
+   },
+   "vars": [
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min)"
+     }
+    },
+    {
+     "k": "HR",
+     "v": {
+      "en": "heart rate"
+     }
+    },
+    {
+     "k": "SV",
+     "v": {
+      "en": "stroke volume"
+     }
+    }
+   ],
+   "calc": {
+    "result": "CO",
+    "inputs": {
+     "HR": "@hr",
+     "SV": "min(110,max(15,(68+(PRE-120)*0.55)*INO))",
+     "PRE": "@preload-ml",
+     "INO": "@inotropy"
+    },
+    "expr": "HR * SV / 1000",
+    "unit": "L/min",
+    "normal": [
+     4,
+     8
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "ejection-fraction",
+   "expr": {
+    "en": "EF = \\frac{SV}{EDV} \\times 100\\%"
+   },
+   "note": {
+    "en": "≥ 55% is normal; < 40% flags a systolic-failure workup."
+   },
+   "vars": [
+    {
+     "k": "EF",
+     "v": {
+      "en": "ejection fraction — the pump-out share (55–70% healthy)"
+     }
+    },
+    {
+     "k": "SV",
+     "v": {
+      "en": "stroke volume"
+     }
+    },
+    {
+     "k": "EDV",
+     "v": {
+      "en": "end-diastolic volume"
+     }
+    }
+   ],
+   "calc": {
+    "result": "EF",
+    "inputs": {
+     "EDV": "@preload-ml",
+     "SV": "min(110,max(15,(68+(PRE-120)*0.55)*INO))",
+     "PRE": "@preload-ml",
+     "INO": "@inotropy"
+    },
+    "expr": "100 * SV / EDV",
+    "unit": "%",
+    "normal": [
+     55,
+     70
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "stroke-work",
+   "expr": {
+    "en": "W = P_{mean} × SV"
+   },
+   "note": {
+    "en": "Stroke work ≈ the area of the pressure–volume loop — the bioengineering currency of valve sizing."
+   },
+   "vars": [
+    {
+     "k": "W",
+     "v": {
+      "en": "external stroke work (≈ 1 J per beat)"
+     }
+    },
+    {
+     "k": "P_mean",
+     "v": {
+      "en": "mean ventricular pressure during ejection"
+     }
+    },
+    {
+     "k": "SV",
+     "v": {
+      "en": "stroke volume"
+     }
+    }
+   ]
+  },
+  {
+   "id": "filling-equation",
+   "expr": {
+    "en": "SV = EDV - ESV \\approx 120 - 50 = 70"
+   },
+   "note": {
+    "en": "Typical rest values — preload (EDV) minus the contractility leftover (ESV) Units: typical resting volumes — EDV ≈ 120 mL, ESV ≈ 50 mL, SV ≈ 70 mL."
+   },
+   "vars": [
+    {
+     "k": "SV",
+     "v": {
+      "en": "stroke volume"
+     }
+    },
+    {
+     "k": "EDV",
+     "v": {
+      "en": "end-diastolic volume (~120 mL)"
+     }
+    },
+    {
+     "k": "ESV",
+     "v": {
+      "en": "end-systolic volume (~50 mL)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cycle-time",
+   "expr": {
+    "en": "T_{systole} + T_{diastole} = \\frac{60}{HR}"
+   },
+   "note": {
+    "en": "At 72 beats/min the whole cycle is ~0.83 s: ~0.32 s contracting, ~0.51 s filling. Speed the heart up and diastole — the coronary perfusion and filling window — shrinks far faster than systole. That asymmetry is why tachycardia starves both the muscle and the filling."
+   },
+   "vars": [
+    {
+     "k": "T_systole",
+     "v": {
+      "en": "contraction time (s)"
+     }
+    },
+    {
+     "k": "T_diastole",
+     "v": {
+      "en": "filling time (s)"
+     }
+    },
+    {
+     "k": "HR",
+     "v": {
+      "en": "heart rate (beats/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "T",
+    "inputs": {
+     "HR": "@hr"
+    },
+    "expr": "60 / HR",
+    "unit": "s",
+    "normal": [
+     0.33,
+     1
+    ],
+    "digits": 2
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "exercise",
+   "label": {
+    "en": "Exercise — HR 150, contractility up"
+   },
+   "values": {
+    "hr": 150,
+    "inotropy": 1.35,
+    "preload-ml": 130
+   },
+   "question": {
+    "en": "The runner's heart rate hits 150 bpm with sympathetic inotropy. What happens to stroke volume?"
+   },
+   "options": {
+    "en": [
+     "It rises — contractility and preload more than offset the shorter filling",
+     "It collapses to near zero — there is no time to fill",
+     "It stays exactly the same",
+     "It falls by half because systole is so short"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "At 150 bpm filling time shrinks, but the venous return pump (muscle squeeze) raises preload and sympathetic drive boosts contractility, so SV holds or rises. CO roughly doubles. Only past ~180 bpm does filling fail faster than rate compensates."
+   },
+   "structure": "left-ventricle"
+  },
+  {
+   "id": "supraventricular-tachycardia",
+   "label": {
+    "en": "SVT — HR 180, no compensation"
+   },
+   "values": {
+    "hr": 180,
+    "inotropy": 1,
+    "preload-ml": 75
+   },
+   "question": {
+    "en": "A patient in SVT at 180 bpm without sympathetic backup of contractility. Cardiac output will…"
+   },
+   "options": {
+    "en": [
+     "Fall — diastolic filling is starved and SV drops faster than rate rises",
+     "Rise linearly, because more beats always means more output",
+     "Double, because HR doubled",
+     "Stay constant — the heart autoregulates"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Above roughly 160–180 bpm the abbreviated diastole cuts EDV hard. With flat contractility, SV falls faster than HR climbs, so CO — and coronary perfusion — decline. This is why sustained SVT can decompensate into shock."
+   },
+   "structure": "sa-node"
+  },
+  {
+   "id": "bradycardia",
+   "label": {
+    "en": "Athlete's bradycardia — HR 45"
+   },
+   "values": {
+    "hr": 45,
+    "inotropy": 1,
+    "preload-ml": 120
+   },
+   "question": {
+    "en": "A trained athlete rests at 45 bpm. What keeps resting cardiac output normal?"
+   },
+   "options": {
+    "en": [
+     "A large stroke volume from a long, complete diastole",
+     "A higher heart rate during sleep",
+     "Increased vascular resistance",
+     "Reduced metabolic demand only"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Long diastole fills a bigger, compliant ventricle — Starling's law delivers a proportionally larger stroke volume. CO ≈ 45 × 100 mL ≈ 4.5 L/min, right on target for rest."
+   },
+   "structure": "sa-node"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "S1, the first heart sound, marks the closing of which valves?"
+   },
+   "options": {
+    "en": [
+     "Aortic and pulmonary",
+     "Mitral and tricuspid",
+     "Mitral and aortic",
+     "Tricuspid and pulmonary"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "S1 is the atrioventricular valves (mitral + tricuspid) shutting at the start of ventricular systole; S2 is the semilunar valves (aortic + pulmonary) at the start of diastole."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "At rest, roughly what share of ventricular filling arrives before the atria contract at all?"
+   },
+   "options": {
+    "en": [
+     "About 20%",
+     "About 50%",
+     "About 70–80%",
+     "None — the atria do all the filling"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "The atrial kick tops up the last ~20–30% of end-diastolic volume. In atrial fibrillation that boost is lost — usually tolerated at rest, felt during exercise."
+   }
+  },
+  {
+   "id": "sc-s3",
+   "question": {
+    "en": "Raise HR from 72 to 150 bpm. Which phase gives up the most time?"
+   },
+   "options": {
+    "en": [
+     "Isovolumic contraction",
+     "Ejection",
+     "Diastasis / rapid filling",
+     "All phases equally"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Systole shortens modestly; diastole is squeezed hardest. That is why tachycardia threatens the myocardium — the coronaries fill during diastole."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "The PV loop is the heart's business card: width = stroke volume, height = pressure work, area = external work.",
+   "Diastole is the vulnerable phase — it shortens first when rate rises, starving both filling and coronary flow.",
+   "Valve decisions are pure hydraulics: they open and close whenever the pressure gradient across them flips."
+  ]
+ }
+}

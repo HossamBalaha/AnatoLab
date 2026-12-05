@@ -1,0 +1,926 @@
+{
+ "topic": "lymph-flow-drainage",
+ "title": {
+  "en": "Lymph Flow - the One-Way Drain"
+ },
+ "system": "lymphatic",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "lymphatic-map",
+ "summary": {
+  "en": "Capillaries leak all day; lymphatics are the return pipe. Compute the Starling balance at the capillary wall, see why the ten percent that never returns must be pumped home by muscle squeezes, valves and breaths, and follow it from cisterna chyli up the thoracic duct to the left subclavian vein - chyle and all. Then break the system two ways, venous congestion and node dissection, and read the two very different oedemas each produces."
+ },
+ "objectives": {
+  "en": [
+   "Compute net filtration pressure from the four Starling forces.",
+   "List the pumps that drive lymph and the territories of the two ducts.",
+   "Separate venous from lymphatic oedema and explain sentinel-node logic."
+  ]
+ },
+ "params": [
+  {
+   "id": "capillary-pressure",
+   "label": {
+    "en": "Capillary hydrostatic pressure"
+   },
+   "unit": "mmHg",
+   "min": 10,
+   "max": 60,
+   "step": 1,
+   "default": 30,
+   "normal": [
+    28,
+    35
+   ]
+  },
+  {
+   "id": "plasma-oncotic",
+   "label": {
+    "en": "Plasma oncotic pressure"
+   },
+   "unit": "mmHg",
+   "min": 10,
+   "max": 35,
+   "step": 0.5,
+   "default": 25,
+   "normal": [
+    23,
+    28
+   ]
+  },
+  {
+   "id": "interstitial-oncotic",
+   "label": {
+    "en": "Interstitial oncotic pressure"
+   },
+   "unit": "mmHg",
+   "min": 0,
+   "max": 20,
+   "step": 0.5,
+   "default": 5,
+   "normal": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "interstitial-pressure",
+   "label": {
+    "en": "Interstitial hydrostatic pressure"
+   },
+   "unit": "mmHg",
+   "min": -10,
+   "max": 10,
+   "step": 0.5,
+   "default": -3,
+   "normal": [
+    -6,
+    0
+   ]
+  },
+  {
+   "id": "lymph-flow-factor",
+   "label": {
+    "en": "Lymph flow"
+   },
+   "unit": "x normal",
+   "min": 0.5,
+   "max": 20,
+   "step": 0.5,
+   "default": 1,
+   "normal": [
+    0.5,
+    3
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "starling-balance",
+   "label": {
+    "en": "The leaky wall - Starling's balance"
+   },
+   "narration": {
+    "en": "Four forces argue across every capillary wall. Hydrostatic pressure - about 35 mmHg at the arteriolar end, 17 at the venular - pushes water out. Interstitial fluid pressure (slightly negative, about -3 mmHg) pushes back. Plasma proteins, mainly albumin, pull water back with about 25 mmHg of oncotic suction; interstitial proteins pull out with about 5. Filtration wins at the arteriolar end, reabsorption at the venular - and roughly ten percent of the filtered volume never returns to the blood at all. That is lymph's whole business."
+   },
+   "duration": 8,
+   "highlight": [
+    "capillaries",
+    "plasma"
+   ],
+   "diagram": [
+    "lymphatic-capillaries",
+    "lymph"
+   ],
+   "flow": "systemic",
+   "flowRate": 1
+  },
+  {
+   "id": "lymphatic-intake",
+   "label": {
+    "en": "The one-way intake port"
+   },
+   "narration": {
+    "en": "Lymphatic capillaries are blind-ended tubes built of overlapping oak-leaf endothelial cells - a collar of one-way flaps. When interstitial pressure rises, the anchoring filaments pull the flaps open and fluid pours in; when it falls, the flaps seal. Nothing about the design lets it back out. In the villi of the small intestine these capillaries are called lacteals, and after a fatty meal they run milky with chylomicrons - chyle."
+   },
+   "duration": 7,
+   "highlight": [
+    "lymphatic-capillaries",
+    "peyer-patches"
+   ],
+   "diagram": [
+    "lymphatic-capillaries"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 1
+  },
+  {
+   "id": "pumps-without-a-heart",
+   "label": {
+    "en": "Pumps without a heart"
+   },
+   "narration": {
+    "en": "Collecting lymphatics have smooth muscle in their walls and bicuspid valves every few millimetres: they peristalse, and the valves make backflow impossible. But most of the drive is borrowed - the skeletal muscle pump squeezes vessels with every step, arterial pulsations massage the lymphatics riding beside them, and every inspiration drops intrathoracic pressure and sucks lymph up the great ducts while abdominal pressure rises. Flow can multiply tenfold and more during exercise."
+   },
+   "duration": 7,
+   "highlight": [
+    "lymphatic-vessels",
+    "diaphragm"
+   ],
+   "diagram": [
+    "lymphatic-vessels"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 1.2
+  },
+  {
+   "id": "two-ducts",
+   "label": {
+    "en": "Two ducts, two territories"
+   },
+   "narration": {
+    "en": "All lymph converges on two endpoints. The thoracic duct begins as the cisterna chyli in front of the first two lumbar vertebrae, climbs through the diaphragm and drains into the left subclavian vein at its junction with the internal jugular - carrying everything below the diaphragm plus the left head, neck, chest and arm, about three-quarters of the body. The right lymphatic duct handles the remaining right-sided quarter. Two litres to four litres a day return to the bloodstream this way."
+   },
+   "duration": 7,
+   "highlight": [
+    "thoracic-duct",
+    "cisterna-chyli",
+    "right-lymphatic-duct",
+    "subclavian-vein"
+   ],
+   "diagram": [
+    "thoracic-duct",
+    "cisterna-chyli",
+    "right-lymphatic-duct"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 1.5
+  },
+  {
+   "id": "nodes-sentinel",
+   "label": {
+    "en": "Filter stations and the sentinel node"
+   },
+   "narration": {
+    "en": "Hundreds of lymph nodes - 400 to 700 - sit at the drain points: cervical, axillary, inguinal, mesenteric. Lymph slows through their sinuses while dendritic cells present antigen and lymphocytes survey; that is where immune responses begin. A tumour's first station is its sentinel node: inject blue dye or technetium at the lesion and the node that lights up is biopsied first - clean means the dissection can often be skipped, positive means the cancer has a road map."
+   },
+   "duration": 8,
+   "highlight": [
+    "lymph-nodes",
+    "spleen"
+   ],
+   "diagram": [
+    "lymph-nodes"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 1
+  },
+  {
+   "id": "two-oedemas",
+   "label": {
+    "en": "When the drain fails - two oedemas"
+   },
+   "narration": {
+    "en": "Raise capillary pressure - heart failure, DVT, venous insufficiency - and the whole capillary filters: protein-POOR transudate accumulates, pitting at the ankle by evening. Block the lymphatics - node dissection, radiation, filariasis - and the fluid is protein-RICH: the protein itself holds water and eventually fibroses the tissue into the non-pitting, elephantiasis limb. The safety factors - lymph flow up to ten-odd times baseline, protein washdown, low interstitial compliance - buy about 17 mmHg of slack before anything visibly swells."
+   },
+   "duration": 8,
+   "highlight": [
+    "lymph-nodes",
+    "lymphatic-vessels",
+    "capillaries"
+   ],
+   "diagram": [
+    "lymphatic-vessels",
+    "lymph-nodes"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 0.8
+  }
+ ],
+ "formulas": [
+  {
+   "id": "nfp-four-force",
+   "expr": {
+    "en": "NFP = (Pc - Pi) - (pic - pii)"
+   },
+   "note": {
+    "en": "The full four-force Starling balance: positive means filtration, negative means reabsorption. The default settings sit at the arteriolar end; drop capillary pressure toward 15 and watch the sign flip - that is the venular half of the capillary doing its reclaim work."
+   },
+   "vars": [
+    {
+     "k": "NFP",
+     "v": {
+      "en": "net filtration pressure (mmHg)"
+     }
+    },
+    {
+     "k": "Pc",
+     "v": {
+      "en": "capillary hydrostatic pressure"
+     }
+    },
+    {
+     "k": "Pi",
+     "v": {
+      "en": "interstitial hydrostatic pressure"
+     }
+    },
+    {
+     "k": "pic",
+     "v": {
+      "en": "plasma oncotic pressure"
+     }
+    },
+    {
+     "k": "pii",
+     "v": {
+      "en": "interstitial oncotic pressure"
+     }
+    }
+   ],
+   "calc": {
+    "result": "NFP",
+    "inputs": {
+     "Pc": "@capillary-pressure",
+     "Pi": "@interstitial-pressure",
+     "Pic": "@plasma-oncotic",
+     "Pii": "@interstitial-oncotic"
+    },
+    "expr": "(Pc - Pi) - (Pic - Pii)",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     -7,
+     13
+    ]
+   }
+  },
+  {
+   "id": "filtration-budget",
+   "expr": {
+    "en": "20 \\approx 17 + 2\\text{--}4"
+   },
+   "note": {
+    "en": "The daily ledger of the capillary bed: the 10-15 percent that never re-enters the venous end must be pumped home by lymphatics. Stop the pump and the ledger tips visibly within a day Units: litres per day — about 20 filtered, 17 reabsorbed, 2–4 returned as lymph."
+   },
+   "vars": [
+    {
+     "k": "filtered",
+     "v": {
+      "en": "total capillary filtration (L/day)"
+     }
+    },
+    {
+     "k": "reabsorbed",
+     "v": {
+      "en": "venular reuptake (L/day)"
+     }
+    },
+    {
+     "k": "lymph",
+     "v": {
+      "en": "the remainder that must drain (L/day)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Lymph",
+    "inputs": {
+     "Filtered": 20,
+     "Reabsorbed": 17.2
+    },
+    "expr": "Filtered - Reabsorbed",
+    "unit": "L/day",
+    "digits": 1,
+    "normal": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "venular-nfp",
+   "expr": {
+    "en": "NFP_{\\text{venular}} = (15 - (-3)) - (25 - 5) = -2"
+   },
+   "note": {
+    "en": "The reabsorption end of the bed: venular pressure near 15 lets oncotic pull win and fluid returns. Raise central venous pressure and this minus sign flips - the whole capillary becomes a filter, which is congestive heart failure written in Starling symbols Units: pressures in mmHg."
+   },
+   "vars": [
+    {
+     "k": "15",
+     "v": {
+      "en": "venular-end capillary pressure (mmHg)"
+     }
+    },
+    {
+     "k": "-2",
+     "v": {
+      "en": "typical venular NFP (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VenNFP",
+    "inputs": {
+     "Pc": 15,
+     "Pi": "@interstitial-pressure",
+     "Pic": "@plasma-oncotic",
+     "Pii": "@interstitial-oncotic"
+    },
+    "expr": "(Pc - Pi) - (Pic - Pii)",
+    "unit": "mmHg",
+    "digits": 1,
+    "normal": [
+     -7,
+     2
+    ]
+   }
+  },
+  {
+   "id": "edema-safety-factor",
+   "expr": {
+    "en": "SF \\approx 3 + 7 + 7 = 17"
+   },
+   "note": {
+    "en": "Why ankles do not swell at the first sign of trouble: interstitial compliance in the negative-pressure range buys about 3 mmHg, the lymph flow reserve another 7, and washdown of interstitial protein another 7. Capillary pressure must climb roughly 17 mmHg above normal before pitting appears Units: the edema safety factor is about 17 mmHg."
+   },
+   "vars": [
+    {
+     "k": "compliance",
+     "v": {
+      "en": "low-tension interstitial buffer, ~3 mmHg"
+     }
+    },
+    {
+     "k": "lymph reserve",
+     "v": {
+      "en": "up to 10-50x flow, ~7 mmHg"
+     }
+    },
+    {
+     "k": "washdown",
+     "v": {
+      "en": "protein carried away, ~7 mmHg"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Safety",
+    "inputs": {
+     "Compliance": 3,
+     "Lymph": 7,
+     "Washdown": 7
+    },
+    "expr": "Compliance + Lymph + Washdown",
+    "unit": "mmHg",
+    "digits": 0,
+    "normal": [
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "id": "lymph-pressure-flow",
+   "expr": {
+    "en": "Q_{\\text{lymph}} \\nearrow P_{\\text{interstitial}} \\Rightarrow \\text{saturating}"
+   },
+   "note": {
+    "en": "The pump's pressure-flow curve runs nearly linear until the collectors max out; every millilitre filtered beyond that point is oedema. When the safety factor says 17 mmHg, this saturation is the underlying graph."
+   },
+   "vars": [
+    {
+     "k": "lymph flow",
+     "v": {
+      "en": "up to ~10-50 times baseline"
+     }
+    },
+    {
+     "k": "saturation",
+     "v": {
+      "en": "the pump's ceiling"
+     }
+    },
+    {
+     "k": "Pi",
+     "v": {
+      "en": "interstitial hydrostatic pressure"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Flow",
+    "inputs": {
+     "Base": 120,
+     "F": "@lymph-flow-factor"
+    },
+    "expr": "Base * F",
+    "unit": "mL/h",
+    "digits": 0,
+    "normal": [
+     60,
+     300
+    ]
+   }
+  },
+  {
+   "id": "daily-lymph-volume",
+   "expr": {
+    "en": "Q_{\\text{lymph}} \\approx 2\\text{--}4 \\approx 120"
+   },
+   "note": {
+    "en": "Matches the Starling leftover exactly. Fasting, lymph runs clear like plasma diluted; after a fatty meal the thoracic duct runs white and creamy - the chyle the lacteals collected Units: 2–4 L/day of lymph return — about 120 mL/h at rest."
+   },
+   "vars": [
+    {
+     "k": "120 mL/h",
+     "v": {
+      "en": "typical resting flow"
+     }
+    },
+    {
+     "k": "2-4 L",
+     "v": {
+      "en": "daily return to the subclavian veins"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Daily",
+    "inputs": {
+     "PerHour": 120
+    },
+    "expr": "PerHour * 24 / 1000",
+    "unit": "L/day",
+    "digits": 1,
+    "normal": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "duct-territories",
+   "expr": {
+    "en": "f_{\\text{thoracic duct}} \\approx 0.75;\\quad f_{\\text{right duct}} \\approx 0.25"
+   },
+   "note": {
+    "en": "The left-sided watershed: everything below the diaphragm plus the left head, neck, chest and arm rides one vessel - which is why thoracic duct injury (neck and chest surgery, central lines) floods the chest with chyle."
+   },
+   "vars": [
+    {
+     "k": "thoracic duct",
+     "v": {
+      "en": "lower body plus left upper quadrant"
+     }
+    },
+    {
+     "k": "right duct",
+     "v": {
+      "en": "right head, neck, chest, arm"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Coverage",
+    "inputs": {
+     "Thoracic": 75,
+     "Right": 25
+    },
+    "expr": "Thoracic + Right",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "chyle-routing",
+   "expr": {
+    "en": "\\text{long-chain fats} \\to \\text{lacteals};\\quad \\text{medium-chain} \\to \\text{portal vein}"
+   },
+   "note": {
+    "en": "Triglycerides re-esterified into chylomicrons are too big for capillaries, so they tour the lymphatics first - a slow route that dumps dietary fat into the great veins near the heart. Medium-chain fatty acids skip the queue straight into portal blood, the trick behind MCT diets for chylothorax and lymphatic disorders."
+   },
+   "vars": [
+    {
+     "k": "chylomicrons",
+     "v": {
+      "en": "too large for blood capillaries"
+     }
+    },
+    {
+     "k": "lacteals",
+     "v": {
+      "en": "villar lymphatic capillaries"
+     }
+    },
+    {
+     "k": "MCT",
+     "v": {
+      "en": "medium-chain fats go portal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "protein-recovery",
+   "expr": {
+    "en": "\\text{escaped plasma protein} \\to \\text{lymph only}"
+   },
+   "note": {
+    "en": "Capillaries leak albumin constantly and only lymphatics return it: ligate an animal's limb lymphatics and the limb swells with protein-rich fluid - the classic physiological proof. Without the drain, interstitial oncotic pressure climbs and the oedema feeds itself."
+   },
+   "vars": [
+    {
+     "k": "albumin leak",
+     "v": {
+      "en": "continuous, small"
+     }
+    },
+    {
+     "k": "lymph return",
+     "v": {
+      "en": "the one-way recovery"
+     }
+    },
+    {
+     "k": "ligation proof",
+     "v": {
+      "en": "swollen, protein-rich limb"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lymph-protein-content",
+   "expr": {
+    "en": "P_{\\text{lymph}} \\approx 20\\text{--}30 \\ll P_{\\text{plasma}} \\approx 70"
+   },
+   "note": {
+    "en": "About a third to half of plasma concentration - enough to make lymph clot in a test tube and enough to make lymphoedema fluid a protein bath that eventually fibroses tissue. Liver lymph is the outlier, running near plasma levels Units: protein in g/L."
+   },
+   "vars": [
+    {
+     "k": "20-30 g/L",
+     "v": {
+      "en": "typical lymph protein"
+     }
+    },
+    {
+     "k": "70 g/L",
+     "v": {
+      "en": "plasma protein"
+     }
+    },
+    {
+     "k": "liver lymph",
+     "v": {
+      "en": "the rich exception"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ProteinShare",
+    "inputs": {
+     "Lymph": 25,
+     "Plasma": 70
+    },
+    "expr": "100 * Lymph / Plasma",
+    "unit": "% of plasma",
+    "digits": 0,
+    "normal": [
+     25,
+     45
+    ]
+   }
+  },
+  {
+   "id": "ecf-budget",
+   "expr": {
+    "en": "14 L ECF = 3 L plasma + 11 L interstitial"
+   },
+   "note": {
+    "en": "The interstitium is the warehouse; plasma is the shopfront. A two-litre lymph failure is a two-litre interstitial surplus - invisible in the veins, obvious at the ankles."
+   },
+   "vars": [
+    {
+     "k": "ECF",
+     "v": {
+      "en": "extracellular fluid, a third of body water"
+     }
+    },
+    {
+     "k": "plasma",
+     "v": {
+      "en": "3 L of it"
+     }
+    },
+    {
+     "k": "interstitial",
+     "v": {
+      "en": "11 L of it"
+     }
+    }
+   ],
+   "calc": {
+    "result": "ECF",
+    "inputs": {
+     "Plasma": 3,
+     "Interstitial": 11
+    },
+    "expr": "Plasma + Interstitial",
+    "unit": "L",
+    "digits": 0,
+    "normal": [
+     13,
+     15
+    ]
+   }
+  },
+  {
+   "id": "sentinel-logic",
+   "expr": {
+    "en": "\\text{sentinel} = \\text{first station};\\quad \\text{negative} \\Rightarrow \\text{spares dissection}"
+   },
+   "note": {
+    "en": "Blue dye plus technetium maps the first node a tumour drains to. Identification above 95 percent in experienced hands, false-negative rate around 5-10 percent: the node that is clean lets most breast-cancer and melanoma patients keep the rest of their axilla - and their lymphatic drainage."
+   },
+   "vars": [
+    {
+     "k": "sentinel",
+     "v": {
+      "en": "the first-echelon node"
+     }
+    },
+    {
+     "k": "identification",
+     "v": {
+      "en": ">95 percent"
+     }
+    },
+    {
+     "k": "false negative",
+     "v": {
+      "en": "~5-10 percent"
+     }
+    }
+   ],
+   "calc": {
+    "result": "Identified",
+    "inputs": {
+     "N": 100,
+     "Found": 96
+    },
+    "expr": "100 * Found / N",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     90,
+     99
+    ]
+   }
+  },
+  {
+   "id": "filariasis-elephantiasis",
+   "expr": {
+    "en": "\\text{worms block the drain} \\Rightarrow \\text{elephantiasis}"
+   },
+   "note": {
+    "en": "Wuchereria bancrofti, delivered by mosquito, nests in lymphatic vessels; recurrent lymphangitis plus lifetime protein-rich stasis fibroses the limb into the massive non-pitting elephantiasis of late disease - the extreme demonstration that drainage, not filtration, is the failing function."
+   },
+   "vars": [
+    {
+     "k": "Wuchereria",
+     "v": {
+      "en": "the filarial worm"
+     }
+    },
+    {
+     "k": "recurrent lymphangitis",
+     "v": {
+      "en": "repeated inflammatory flares"
+     }
+    },
+    {
+     "k": "elephantiasis",
+     "v": {
+      "en": "fibrotic, non-pitting, enormous"
+     }
+    }
+   ]
+  },
+  {
+   "id": "respiratory-pump",
+   "expr": {
+    "en": "P_{\\text{thoracic}} \\downarrow \\Rightarrow Q_{\\text{thoracic duct}} \\uparrow"
+   },
+   "note": {
+    "en": "Negative intrathoracic pressure on each breath draws lymph centrally while the abdominal pressure rise pushes it from below - a pump that runs twenty thousand times a day. It is why deep breathing and walking are prescribed after node dissection, and why lymph flow stalls when breathing becomes shallow."
+   },
+   "vars": [
+    {
+     "k": "inspiration",
+     "v": {
+      "en": "negative intrathoracic pressure"
+     }
+    },
+    {
+     "k": "abdominal pressure",
+     "v": {
+      "en": "rises with the diaphragm"
+     }
+    },
+    {
+     "k": "20,000",
+     "v": {
+      "en": "pump cycles per day"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "chf-venous-oedema",
+   "label": {
+    "en": "Right heart failure - the whole capillary filters"
+   },
+   "values": {
+    "capillary-pressure": 45,
+    "plasma-oncotic": 24,
+    "interstitial-oncotic": 5,
+    "interstitial-pressure": 1,
+    "lymph-flow-factor": 6
+   },
+   "question": {
+    "en": "Venous congestion pushes capillary pressure to 45 mmHg throughout the bed. What happens to net filtration, and what oedema results?"
+   },
+   "options": {
+    "en": [
+     "NFP stays negative - no oedema forms",
+     "NFP swings positive along the entire capillary - protein-poor transudate, pitting ankle and sacral oedema despite 6x lymph flow",
+     "Protein-rich non-pitting lymphoedema appears immediately",
+     "Only plasma volume is lost - the interstitium is unaffected"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Elevated venous pressure is transmitted straight to the capillary: even the venular end filters. The 17 mmHg of safety factors - lymph at six times baseline, protein washdown, interstitial buffering - is spent, and the overflow accumulates as a low-protein transudate in dependent tissue. Treat the pump: diuresis, afterload, salt restriction."
+   },
+   "structure": "capillaries"
+  },
+  {
+   "id": "post-mastectomy-lymphedema",
+   "label": {
+    "en": "After the axillary nodes come out"
+   },
+   "values": {
+    "capillary-pressure": 30,
+    "plasma-oncotic": 25,
+    "interstitial-oncotic": 8,
+    "interstitial-pressure": 2,
+    "lymph-flow-factor": 0.5
+   },
+   "question": {
+    "en": "Node dissection halves an arm's lymph drainage; interstitial protein and pressure creep upward. What kind of oedema, and what actually helps?"
+   },
+   "options": {
+    "en": [
+     "Protein-poor transudate - diuretics will cure it",
+     "Lymphoedema: protein-rich, initially pitting, later fibrotic and non-pitting - compression garments, manual lymphatic drainage, exercise",
+     "Purely cosmetic swelling with no functional risk",
+     "Nothing helps once nodes are removed"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Halve the drain and the lymph's daily 2-4 L return backs up: protein accumulates, interstitial oncotic pressure rises and holds more water - a self-feeding loop that eventually fibroses. Diuretics do nothing for protein; compression and massage move fluid through collaterals, exercise runs the muscle pump, and early physiotherapy prevents the fibrotic stage. Sentinel-node technique exists precisely to spare most patients this."
+   },
+   "structure": "lymph-nodes"
+  },
+  {
+   "id": "nephrotic-oedema",
+   "label": {
+    "en": "Albumin pouring into the urine"
+   },
+   "values": {
+    "capillary-pressure": 30,
+    "plasma-oncotic": 14,
+    "interstitial-oncotic": 5,
+    "interstitial-pressure": -3,
+    "lymph-flow-factor": 8
+   },
+   "question": {
+    "en": "Nephrotic syndrome drops plasma oncotic pressure to 14 mmHg while capillary pressure stays normal. What happens to the Starling balance?"
+   },
+   "options": {
+    "en": [
+     "Reabsorption wins everywhere - the patient dehydrates",
+     "Nothing changes - oncotic pressure is irrelevant to filtration",
+     "Only the kidneys themselves swell",
+     "The oncotic brake fails: NFP turns positive along the whole capillary - generalised oedema despite lymph running at 8x"
+    ]
+   },
+   "answer": 3,
+   "explanation": {
+    "en": "Albumin loss guts the suction that reclaims fluid at the venular end: with only 14 mmHg of oncotic pull, even low capillary pressures filter. Lymph maxes out at about eight times baseline and still cannot keep pace - the periorbital puffiness of the morning (recumbent) and dependent oedema by evening. The treatment is the protein loss, not the water."
+   },
+   "structure": "plasma"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-ly-1",
+   "question": {
+    "en": "Which force pulls fluid BACK into the capillary?"
+   },
+   "options": {
+    "en": [
+     "Capillary hydrostatic pressure",
+     "Plasma oncotic pressure from albumin",
+     "Interstitial hydrostatic pressure",
+     "Interstitial oncotic pressure"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Plasma proteins - albumin foremost - generate about 25 mmHg of inward suction. Interstitial oncotic pulls outward; both hydrostatic pressures push (the interstitial one only weakly, from about -3 mmHg)."
+   }
+  },
+  {
+   "id": "sc-ly-2",
+   "question": {
+    "en": "The thoracic duct drains:"
+   },
+   "options": {
+    "en": [
+     "Only the left arm",
+     "Everything below the diaphragm plus the left head, neck, chest and arm",
+     "Only the right chest",
+     "Only the liver and gut"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "About three-quarters of the body rides one vessel, from the cisterna chyli to the left subclavian-jugular junction. The right lymphatic duct handles the right-sided remainder - head, neck, chest and arm."
+   }
+  },
+  {
+   "id": "sc-ly-3",
+   "question": {
+    "en": "Lymphoedema differs from venous oedema mainly by:"
+   },
+   "options": {
+    "en": [
+     "It is always painless",
+     "It is always bilateral",
+     "Its higher protein content and eventual fibrosis - non-pitting",
+     "Its reliable response to diuretics"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "Venous oedema is a protein-poor transudate that pits and responds to diuresis. Lymphoedema is trapped, protein-rich fluid: the protein holds water and stimulates fibrosis, which is why the limb eventually hardens and diuretics only dehydrate the patient."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "NFP = (Pc - Pi) - (pic - pii): the ten percent leftover is lymph's whole business.",
+   "Lymph has no heart - muscle, arteries and inspiration pump it through one-way valves.",
+   "Venous oedema is protein-poor and pits; lymphoedema is protein-rich and fibroses."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "21.1 + 20.3",
+  "topic": "Anatomy of the Lymphatic System - Capillary Exchange"
+ }
+}

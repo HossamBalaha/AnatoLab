@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 214" role="img" aria-labelledby="t d" class="al-diagram">
+<title id="t">Tonicity and cell volume</title>
+<desc id="d">Tonicity and cell volume</desc>
+<style>
+  .al-bg { fill: none; }
+  .al-soft { fill: var(--al-diag-soft, #ece7db); }
+  .al-line { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .al-thin { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 3 4; }
+  .al-ink { fill: var(--al-diag-ink, #3a423b); }
+  .al-mut { fill: var(--al-diag-muted, #8b958c); }
+  .al-cap { font: 600 9px var(--font-sans, system-ui); fill: var(--al-diag-muted, #8b958c); letter-spacing: 0.06em; }
+  [data-struct] { fill: var(--al-diag-struct, #cfe8e4); stroke: var(--al-diag-struct-line, #0e8f86); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+  [data-struct]:hover { fill: var(--al-diag-struct-hot, #a8ddd6); }
+  .al-a { fill: var(--al-diag-art, #e2b3ad); stroke: var(--al-diag-art-line, #c25b52); }
+  .al-v { fill: var(--al-diag-ven, #b9c4e4); stroke: var(--al-diag-ven-line, #5a77c9); }
+  .al-bone { fill: var(--al-diag-bone, #f0e9d8); stroke: var(--al-diag-bone-line, #c9bfa5); }
+  .al-mus { fill: var(--al-diag-mus, #e7c1bb); stroke: var(--al-diag-mus-line, #c25b52); }
+  .al-ner { fill: var(--al-diag-ner, #f2e3b8); stroke: var(--al-diag-ner-line, #c1a23a); }
+  .al-org { fill: var(--al-diag-org, #ecd7d2); stroke: var(--al-diag-org-line, #b97a72); }
+  .al-lung { fill: var(--al-diag-lung, #f3d9dd); stroke: var(--al-diag-lung-line, #d69aa4); }
+  .al-liv { fill: var(--al-diag-liv, #d9b8a9); stroke: var(--al-diag-liv-line, #a6765f); }
+  .al-bra { fill: var(--al-diag-bra, #ecd9c9); stroke: var(--al-diag-bra-line, #b98d73); }
+</style>
+<text x="14" y="18" class="al-cap" text-anchor="start">TONICITY — WHAT WATER DOES TO A CELL</text><text x="30" y="40" class="al-cap" text-anchor="start">HYPOTONIC (&lt; 280 mOsm)</text><text x="190" y="40" class="al-cap" text-anchor="start">ISOTONIC (~ 300 mOsm)</text><text x="350" y="40" class="al-cap" text-anchor="start">HYPERTONIC (&gt; 320 mOsm)</text><g data-struct="hypotonic-cell" role="button" aria-label="Hypotonic bath — water rushes IN, the cell swells" tabindex="0"><g ><ellipse cx="70" cy="108" rx="40" ry="44" class="al-lung" /><ellipse cx="70" cy="108" rx="22" ry="24" class="al-soft" /><path d="M96 92 C104 100, 106 112, 102 122" class="al-thin" /></g></g><g data-struct="cell-swelling" role="button" aria-label="Swelling — the membrane strains toward bursting (hemolysis)" tabindex="0"><g ><path d="M40 70 C46 62, 56 60, 64 64" class="al-ner" /><path d="M76 58 C84 52, 94 52, 100 58" class="al-ner" /><text x="26" y="54" class="" text-anchor="start">water in</text></g></g><g data-struct="isotonic-cell" role="button" aria-label="Isotonic bath — influx equals efflux, volume holds" tabindex="0"><g ><ellipse cx="240" cy="110" rx="32" ry="36" class="al-lung" /><ellipse cx="240" cy="110" rx="17" ry="19" class="al-soft" /></g></g><g data-struct="water-balance" role="button" aria-label="Water balance — net flux zero; the cell is at peace" tabindex="0"><g ><path d="M212 110 C222 106, 226 106, 234 110" class="al-ner" /><path d="M268 110 C276 114, 280 114, 288 110" class="al-ner" /><text x="206" y="100" class="" text-anchor="start">in = out</text></g></g><g data-struct="hypertonic-cell" role="button" aria-label="Hypertonic bath — water leaves, the cell shrivels (crenation)" tabindex="0"><g ><ellipse cx="420" cy="110" rx="26" ry="30" class="al-lung" /><ellipse cx="420" cy="110" rx="13" ry="15" class="al-soft" /><path d="M447 110 L452 110" class="al-thin" /><path d="M433.5 136.8467875173176 L436 141.1769145362398" class="al-thin" /><path d="M406.5 136.8467875173176 L404 141.1769145362398" class="al-thin" /><path d="M393 110 L388 110" class="al-thin" /><path d="M406.5 83.1532124826824 L404 78.82308546376021" class="al-thin" /><path d="M433.5 83.1532124826824 L436 78.82308546376021" class="al-thin" /></g></g><g data-struct="cell-shrinkage" role="button" aria-label="Crenation — the membrane scallops as volume drops" tabindex="0"><g ><path d="M452 92 C460 98, 462 108, 458 118" class="al-ner" /><text x="440" y="84" class="" text-anchor="start">water out</text></g></g><g data-struct="osmosis-rule" role="button" aria-label="Osmosis rule — water follows solute; tonicity is what solute does to cell volume" tabindex="0"><g ><rect x="14" y="168" width="492" height="34" rx="6" class="al-soft" /><text x="24" y="182" class="" text-anchor="start">OSMOSIS: water flows from the dilute side to the concentrated side —</text><text x="24" y="194" class="" text-anchor="start">toward the higher solute concentration, until osmotic pressure balances.</text></g></g>
+</svg>

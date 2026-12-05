@@ -1,0 +1,523 @@
+{
+ "topic": "membrane-transport",
+ "title": {
+  "en": "Membrane Transport — the Selective Gate"
+ },
+ "system": "overview",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "cell-tonicity",
+ "summary": {
+  "en": "How anything crosses the lipid bilayer: simple diffusion down a Fick's-law gradient, carriers and channels that saturate, the 3:2 Na⁺/K⁺ pump that pays in ATP, secondary transporters that ride its gradient, and osmosis through aquaporins — ending at the Nernst idea: every concentration gradient is voltage waiting to happen."
+ },
+ "objectives": {
+  "en": [
+   "Contrast simple diffusion, facilitated diffusion and active transport by energy source and saturation.",
+   "Explain how the 3:2 Na⁺/K⁺ pump builds the gradients that every other transporter spends.",
+   "Use Fick's law and the Nernst equation to predict flux and membrane voltage."
+  ]
+ },
+ "params": [
+  {
+   "id": "na-out",
+   "label": {
+    "en": "Extracellular Na⁺"
+   },
+   "unit": "mM",
+   "min": 120,
+   "max": 160,
+   "step": 1,
+   "default": 145,
+   "normal": [
+    135,
+    145
+   ]
+  },
+  {
+   "id": "k-in",
+   "label": {
+    "en": "Intracellular K⁺"
+   },
+   "unit": "mM",
+   "min": 100,
+   "max": 160,
+   "step": 1,
+   "default": 140,
+   "normal": [
+    130,
+    150
+   ]
+  },
+  {
+   "id": "glucose-out",
+   "label": {
+    "en": "External glucose"
+   },
+   "unit": "mM",
+   "min": 0,
+   "max": 30,
+   "step": 0.5,
+   "default": 5,
+   "normal": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "pump-density",
+   "label": {
+    "en": "Na⁺/K⁺ pump density"
+   },
+   "unit": "pumps/µm²",
+   "min": 100,
+   "max": 2000,
+   "step": 50,
+   "default": 800,
+   "normal": [
+    400,
+    1200
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "bilayer-barrier",
+   "label": {
+    "en": "The bilayer barrier"
+   },
+   "narration": {
+    "en": "Every membrane is a selective doorman. The oily core of the lipid bilayer is a dielectric fortress — small, non-polar molecules such as O₂, CO₂ and steroid hormones slip straight through, but ions, sugars and water crawl at a snail's pace; sodium's permeability is orders of magnitude below oxygen's. So the cell staffs the barrier with proteins — channels, carriers and pumps — each an admission policy. Transport is not one process but a portfolio: passive, facilitated or active. The membrane's whole job is deciding which solute crosses, in which direction, at what price in ATP."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "erythrocytes",
+    "capillaries"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "simple-diffusion",
+   "label": {
+    "en": "Simple diffusion — Fick"
+   },
+   "narration": {
+    "en": "For the molecules the bilayer tolerates, traffic obeys Fick's first law: flux scales with the gradient, the exchange area, and a permeability factor D/L set by thickness and solubility. No ATP, no protein, no saturation — just the steepness of the chemical gradient doing the work, always downhill. This is how O₂ leaves capillary blood for the mitochondria and how CO₂ returns: the bigger the partial-pressure difference, the faster the flux. Double the distance and you halve the flow — the reason a thickened alveolar membrane suffocates quietly."
+   },
+   "duration": 5,
+   "highlight": [
+    "capillaries",
+    "erythrocytes",
+    "hemoglobin"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.2
+  },
+  {
+   "id": "facilitated-diffusion",
+   "label": {
+    "en": "Facilitated diffusion"
+   },
+   "narration": {
+    "en": "Glucose cannot cross the bare bilayer, so it books a carrier. GLUT uniporters — GLUT1 on red cells — bind glucose on one side, rock over, and release it on the other, always down the concentration gradient. Channels are the second route: ion-selective pores gated by voltage or ligand that pass millions of ions per second. Both are passive, but both are proteins — so both saturate. There is a transport maximum (Tm) once every carrier is busy. That is why renal glucose reabsorption overflows once plasma climbs past roughly 180–200 mg/dL: the proximal tubule carriers hit Tm and glucose spills into the urine."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes",
+    "small-intestine"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "primary-active",
+   "label": {
+    "en": "Primary active — the pump"
+   },
+   "narration": {
+    "en": "The Na⁺/K⁺ ATPase is the housekeeper that pays in ATP. Each cycle hydrolyses one ATP to export 3 Na⁺ and import 2 K⁺ — a 3:2 stoichiometry that is inherently electrogenic, exporting one net positive charge and contributing a few millivolts of the resting potential. It runs against both gradients, endlessly, consuming roughly 20–30% of a resting cell's ATP budget — up to about 70% in a busy neuron. Ouabain and digoxin block it. Every gradient this pump builds is currency the next mechanism will spend."
+   },
+   "duration": 6,
+   "highlight": [
+    "kidney",
+    "nephron"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.3
+  },
+  {
+   "id": "secondary-active",
+   "label": {
+    "en": "Secondary active — riding the Na⁺ gradient"
+   },
+   "narration": {
+    "en": "Why spend ATP twice when one gradient can be re-spent? Secondary active transporters couple the downhill rush of Na⁺ to the uphill haul of another solute. SGLT1, a symport on the apical enterocyte membrane, drags 2 Na⁺ and 1 glucose together out of the gut lumen — glucose accumulates inside the cell even against its own gradient, gratis. The Na⁺/Ca²⁺ exchanger of cardiac muscle is an antiport: 3 Na⁺ in for 1 Ca²⁺ out. Neither touches ATP directly — and both would stop dead the moment the pump-poisoned Na⁺ gradient runs flat. One pump, one gradient, a whole economy of coupled transport."
+   },
+   "duration": 6,
+   "highlight": [
+    "small-intestine",
+    "enterocytes",
+    "proximal-tubule"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.4
+  },
+  {
+   "id": "osmosis-aquaporins",
+   "label": {
+    "en": "Osmosis & aquaporins"
+   },
+   "narration": {
+    "en": "Water follows solute — that is osmosis. AQP1 channels in the red-cell membrane let water cross orders of magnitude faster, each passing on the order of a billion molecules per second, so cells swell or shrink within seconds as surrounding tonicity shifts. Hypotonic plasma: water in, hemolysis. Hypertonic plasma: crenation. Transporting epithelia exploit this ruthlessly — SGLT1 hauls Na⁺ and glucose, water follows through aquaporins and the paracellular route, and the gut quietly absorbs liters per day. Every solute you move across a membrane is a water decision made one second later."
+   },
+   "duration": 5.5,
+   "highlight": [
+    "erythrocytes",
+    "capillaries",
+    "plasma"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "nernst-idea",
+   "label": {
+    "en": "The Nernst idea — gradients are voltage"
+   },
+   "narration": {
+    "en": "Store an ion on one side of a membrane and its concentration gradient becomes a battery. The Nernst equation prices each ion's equilibrium potential: about −92 mV for K⁺ at body concentrations, +60 to +67 mV for Na⁺. The resting membrane sits near −70 mV because K⁺ leak channels dominate the permeability — the Goldman equation weights each ion by how leaky the membrane is to it and lands on the classic number. The mitochondrion runs the same physics on protons at roughly −180 mV. A gradient is voltage, waiting to be spent on a nerve impulse, ATP synthesis or secretion."
+   },
+   "duration": 6,
+   "highlight": [
+    "sciatic-nerve",
+    "capillaries"
+   ],
+   "diagram": [],
+   "flow": "impulse",
+   "flowRate": 1.2
+  }
+ ],
+ "formulas": [
+  {
+   "id": "ficks-law",
+   "name": {
+    "en": "Fick's first law"
+   },
+   "expr": {
+    "en": "J = -D \\frac{A}{L}(C_2 - C_1)"
+   },
+   "note": {
+    "en": "Flux scales with gradient, area and D/L — the universal arithmetic of passive transport. Model: a 0.1 cm² sheet of cells 10 µm thick, D ≈ 10⁻⁶ cm²/s, intracellular glucose 4 mM. Drag the glucose slider and watch J answer."
+   },
+   "vars": [
+    {
+     "k": "J",
+     "v": {
+      "en": "net flux (nmol/s in the model sheet)"
+     }
+    },
+    {
+     "k": "D",
+     "v": {
+      "en": "diffusion coefficient (cm²/s)"
+     }
+    },
+    {
+     "k": "A",
+     "v": {
+      "en": "membrane area (cm²)"
+     }
+    },
+    {
+     "k": "L",
+     "v": {
+      "en": "membrane thickness (cm)"
+     }
+    },
+    {
+     "k": "C_1, C_2",
+     "v": {
+      "en": "solute concentration on each side (mM)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "J",
+    "inputs": {
+     "D": 0.000001,
+     "A": 0.1,
+     "L": 0.001,
+     "C1": 4,
+     "C2": "@glucose-out"
+    },
+    "expr": "1000 * D * A * (C2 - C1) / L",
+    "unit": "nmol/s",
+    "normal": [
+     0.1,
+     1
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "nernst-potential",
+   "name": {
+    "en": "Nernst equation"
+   },
+   "expr": {
+    "en": "E_K = \\frac{RT}{zF} \\ln \\frac{[K^+]_o}{[K^+]_i}"
+   },
+   "note": {
+    "en": "The voltage at which K⁺ flux is exactly zero — at 37 °C, 26.7 mV × ln of the ratio, ≈ −92 mV with 4.5 outside and 140 inside. K⁺ leak channels drag the resting potential toward this value; letting intracellular K⁺ fall depolarises it."
+   },
+   "vars": [
+    {
+     "k": "E_K",
+     "v": {
+      "en": "potassium equilibrium potential (mV)"
+     }
+    },
+    {
+     "k": "RT/zF",
+     "v": {
+      "en": "26.7 mV per ln unit at 37 °C"
+     }
+    },
+    {
+     "k": "[K^+]_o",
+     "v": {
+      "en": "extracellular K⁺ (≈ 4.5 mM)"
+     }
+    },
+    {
+     "k": "[K^+]_i",
+     "v": {
+      "en": "intracellular K⁺ (≈ 140 mM)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "E_K",
+    "inputs": {
+     "RTF": 26.73,
+     "KOUT": 4.5,
+     "KIN": "@k-in"
+    },
+    "expr": "RTF * log(KOUT / KIN)",
+    "unit": "mV",
+    "normal": [
+     -95,
+     -85
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "ghk-equation",
+   "name": {
+    "en": "Goldman–Hodgkin–Katz"
+   },
+   "expr": {
+    "en": "V_m = \\frac{RT}{F} \\ln \\frac{P_K[K^+]_o + P_{Na}[Na^+]_o}{P_K[K^+]_i + P_{Na}[Na^+]_i}"
+   },
+   "note": {
+    "en": "The resting potential is a permeability-weighted average of the Nernst potentials. With P_Na ≈ 4% of P_K the answer lands near −70 mV — the classic resting potential. Extracellular Na⁺ contributes little to the number but everything to excitability."
+   },
+   "vars": [
+    {
+     "k": "V_m",
+     "v": {
+      "en": "resting membrane potential (mV)"
+     }
+    },
+    {
+     "k": "P_K, P_{Na}",
+     "v": {
+      "en": "membrane permeability to each ion (P_Na ≈ 0.04 × P_K)"
+     }
+    },
+    {
+     "k": "[Na^+]_i",
+     "v": {
+      "en": "intracellular Na⁺ (≈ 12 mM)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "V_m",
+    "inputs": {
+     "RTF": 26.73,
+     "PK": 1,
+     "PNA": 0.04,
+     "KOUT": 4.5,
+     "NAIN": 12,
+     "KIN": "@k-in",
+     "NAOUT": "@na-out"
+    },
+    "expr": "RTF * log((PK * KOUT + PNA * NAOUT) / (PK * KIN + PNA * NAIN))",
+    "unit": "mV",
+    "normal": [
+     -85,
+     -55
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "pump-stoichiometry",
+   "name": {
+    "en": "Na⁺/K⁺ ATPase stoichiometry"
+   },
+   "expr": {
+    "en": "3\\,Na^+_{in} + 2\\,K^+_{out} + ATP \\rightarrow 3\\,Na^+_{out} + 2\\,K^+_{in} + ADP + P_i"
+   },
+   "note": {
+    "en": "Electrogenic — one net positive charge leaves per cycle, worth roughly 3–5 mV of the resting potential. The pump consumes ~20–30% of a resting cell's ATP and up to ~70% in firing neurons: the tax collector of every gradient in this lab."
+   },
+   "vars": [
+    {
+     "k": "P_i",
+     "v": {
+      "en": "inorganic phosphate released with ADP"
+     }
+    },
+    {
+     "k": "3:2",
+     "v": {
+      "en": "three Na⁺ exported per two K⁺ imported, per ATP"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "cholera-ors",
+   "label": {
+    "en": "Cholera — the glucose rescue"
+   },
+   "values": {
+    "na-out": 145,
+    "k-in": 140,
+    "glucose-out": 25,
+    "pump-density": 800
+   },
+   "question": {
+    "en": "Oral rehydration solution contains both glucose and salt. Why must the glucose be there?"
+   },
+   "options": {
+    "en": [
+     "SGLT1 cotransports glucose with Na⁺ — and water follows across the gut wall",
+     "Glucose crosses the bilayer faster than Na⁺ by simple diffusion",
+     "Glucose directly fuels the Na⁺/K⁺ ATPase at the brush border",
+     "Glucose pulls water out of the blood by osmosis, diluting the toxin"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Cholera kills by secreting Cl⁻ and water into the gut. ORS works because SGLT1 is a Na⁺/glucose symport that keeps working on the inflamed brush border: every 2 Na⁺ hauled in drags one glucose with it, and the absorbed solute pulls water across — litre-for-litre replacement without a needle. Salt alone or sugar alone would not engage the transporter; the couple is the therapy."
+   },
+   "structure": "small-intestine"
+  },
+  {
+   "id": "digoxin",
+   "label": {
+    "en": "Digoxin — a partial pump blockade"
+   },
+   "values": {
+    "na-out": 155,
+    "k-in": 120,
+    "glucose-out": 5,
+    "pump-density": 200
+   },
+   "question": {
+    "en": "Digoxin partially inhibits the cardiac Na⁺/K⁺ ATPase. What follows?"
+   },
+   "options": {
+    "en": [
+     "Intracellular Na⁺ rises, the Na⁺/Ca²⁺ exchanger slows, Ca²⁺ accumulates — stronger beats",
+     "The resting potential immediately hyperpolarises toward E_K",
+     "K⁺ floods out of the cell and the heart arrests in diastole",
+     "Glucose transport across the sarcolemma stops entirely"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "A partially poisoned pump lets intracellular Na⁺ creep up. The Na⁺/Ca²⁺ exchanger — secondary active transport riding the Na⁺ gradient — loses driving force, Ca²⁺ extrusion slows, and more Ca²⁺ is loaded into the SR for every beat: a positive inotropy. That is digitalis pharmacology in one sentence — gradient economics, not receptor binding."
+   },
+   "structure": "myocardium"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-crossing",
+   "question": {
+    "en": "Which pair crosses a bare lipid bilayer fastest, with no membrane protein at all?"
+   },
+   "options": {
+    "en": [
+     "O₂ and CO₂",
+     "Na⁺ and K⁺",
+     "Glucose and amino acids",
+     "Lactate and phosphate"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Small non-polar gases dissolve in the oily core and diffuse straight through. Ions are charge-blocked, glucose needs a GLUT carrier, and water's protein-free crossing is real but slow — aquaporins speed it up by an order of magnitude or more."
+   }
+  },
+  {
+   "id": "sc-stoichiometry",
+   "question": {
+    "en": "Per ATP hydrolysed, what does the Na⁺/K⁺ ATPase move?"
+   },
+   "options": {
+    "en": [
+     "3 Na⁺ out, 2 K⁺ in",
+     "2 Na⁺ out, 3 K⁺ in",
+     "3 Na⁺ out, 3 K⁺ in",
+     "2 Na⁺ out, 2 K⁺ in"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The classic 3:2 — one ATP buys three sodium exports and two potassium imports, exporting one net positive charge per cycle. That electrogenicity keeps the inside negative and helps hold the resting potential."
+   }
+  },
+  {
+   "id": "sc-saturation",
+   "question": {
+    "en": "A transport process plateaus — a transport maximum — as solute concentration climbs. What does that prove?"
+   },
+   "options": {
+    "en": [
+     "A carrier protein with saturable binding sites is involved",
+     "The process is simple diffusion",
+     "The solute must be a small non-polar gas",
+     "The membrane is leakier than expected"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Only protein-mediated transport saturates: once every binding site is occupied, extra solute cannot raise the rate. Fick diffusion never plateaus — it climbs linearly with the gradient forever. The renal glucose threshold is the classic Tm exam question."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Three price tiers, one bilayer: diffusion needs only a gradient, carriers need a gradient and a protein, pumps need ATP.",
+   "The Na⁺/K⁺ ATPase's 3:2 cycle is the economy's central bank — every secondary transporter spends the gradient it prints.",
+   "Concentration gradients are batteries: the Nernst equation converts them into millivolts, and excitable cells cash them in."
+  ]
+ }
+}

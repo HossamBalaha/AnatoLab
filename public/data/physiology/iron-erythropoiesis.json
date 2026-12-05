@@ -1,0 +1,558 @@
+{
+ "topic": "iron-erythropoiesis",
+ "title": {
+  "en": "Erythropoiesis & Iron — Building Two Million Cells a Second"
+ },
+ "system": "cardiovascular",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "heart-flow-diagram",
+ "summary": {
+  "en": "The marrow makes 2.4 million red cells every second, each stuffed with 270 million haemoglobin molecules assembled from iron that the body recycles almost perfectly. This lab follows iron from duodenal absorption (hepcidin's gate) through marrow incorporation to the splenic graveyard, and shows how the three anaemias of practice — iron loss, B12 failure and chronic disease — each break a different step of the same production line."
+ },
+ "objectives": {
+  "en": [
+   "Trace the iron cycle: absorption, transport, storage, recycling (and the hepcidin brake).",
+   "Walk a reticulocyte from stem cell to circulation in seven days.",
+   "Separate microcytic, macrocytic and normocytic anaemia by mechanism and marker."
+  ]
+ },
+ "params": [
+  {
+   "id": "epo",
+   "label": {
+    "en": "Erythropoietin"
+   },
+   "unit": "x",
+   "min": 0.1,
+   "max": 5,
+   "step": 0.1,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.5
+   ]
+  },
+  {
+   "id": "iron-store",
+   "label": {
+    "en": "Iron stores (ferritin)"
+   },
+   "unit": "µg/L",
+   "min": 2,
+   "max": 400,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    30,
+    300
+   ]
+  },
+  {
+   "id": "b12",
+   "label": {
+    "en": "B12/folate sufficiency"
+   },
+   "unit": "%",
+   "min": 5,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "normal": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "blood-loss",
+   "label": {
+    "en": "Blood loss"
+   },
+   "unit": "mL/day",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "default": 0,
+   "normal": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "inflammation",
+   "label": {
+    "en": "Inflammation (hepcidin)"
+   },
+   "unit": "x",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 0,
+   "normal": [
+    0,
+    0.3
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "pipeline",
+   "label": {
+    "en": "Two million a second"
+   },
+   "narration": {
+    "en": "A haematopoietic stem cell commits to the erythroid line; over about seven days it divides, shrinks, haemoglobinises, ejects its nucleus and enters the blood as a reticulocyte — the marrow's final draft, still carrying a mesh of RNA. Two million finished cells per second, two hundred billion per day, each life expectancy four months. EPO's job is speed-setting: it saves erythroid progenitors from apoptosis and shortens the production line."
+   },
+   "duration": 7,
+   "highlight": [
+    "bone-marrow",
+    "erythrocytes"
+   ],
+   "diagram": [
+    "heart-flow-diagram"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.6
+  },
+  {
+   "id": "iron-journey",
+   "label": {
+    "en": "Iron's closed loop"
+   },
+   "narration": {
+    "en": "There is no excretory route for iron — the body guards and recycles it. Dietary iron is absorbed at the duodenum through DMT1, loaded onto transferrin, and either goes to the marrow or into ferritin storage. Aged red cells are phagocytosed in the spleen; their iron is re-exported by ferroportin onto transferrin again. Total loss is ~1-2 mg/day (skin, gut slough); heavy menstrual loss or a bleeding tumour dwarfs any dietary adjustment."
+   },
+   "duration": 7,
+   "highlight": [
+    "small-intestine",
+    "spleen",
+    "bone-marrow"
+   ],
+   "diagram": [
+    "heart-flow-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "hepcidin",
+   "label": {
+    "en": "Hepcidin: the iron gate"
+   },
+   "narration": {
+    "en": "The liver's hepcidin is the master hormone of iron: it binds ferroportin and internalises it, welding the exit gates shut — iron traps inside enterocytes and macrophages. Inflammation (interleukin-6) raises hepcidin powerfully: this is anaemia of chronic disease, iron locked away despite full stores, ferritin high, transferrin low. The hereditary haemochromatoses are the mirror — hepcidin deficiency with the gates rusted open."
+   },
+   "duration": 7,
+   "highlight": [
+    "liver",
+    "kupffer-cells",
+    "spleen"
+   ],
+   "diagram": [],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "b12",
+   "label": {
+    "en": "The B12 relay"
+   },
+   "narration": {
+    "en": "B12 needs intrinsic factor from gastric parietal cells and a terminal-ileum receptor — two dependencies that fail in pernicious anaemia, ileal resection and Crohn's. Without it, DNA synthesis stumbles while RNA proceeds: nuclear maturation lags cytoplasmic growth, producing big, oval, fragile macrocytes and a marrow of giant metamyelocytes. Neurological damage (dorsal columns, lateral corticospinal tracts) precedes or accompanies the anaemia — treat before the cord pays."
+   },
+   "duration": 7,
+   "highlight": [
+    "parietal-cells",
+    "ileum",
+    "bone-marrow"
+   ],
+   "diagram": [
+    "heart-flow-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "microcytic",
+   "label": {
+    "en": "The small red cell"
+   },
+   "narration": {
+    "en": "Microcytosis means haemoglobinisation failed: iron deficiency (no raw material), thalassaemia (no globin chain), or chronic disease (locked stores). The red-cell distribution width separates the first two — iron deficiency is heterogeneous (high RDW), thalassaemia uniformly small (normal RDW). Ferritin is the storehouse audit; soluble transferrin receptor rises when the marrow is starving for iron."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes",
+    "hemoglobin"
+   ],
+   "diagram": [
+    "heart-flow-diagram"
+   ],
+   "flow": "systemic",
+   "flowRate": 0.5
+  },
+  {
+   "id": "retic",
+   "label": {
+    "en": "The reticulocyte readout"
+   },
+   "narration": {
+    "en": "The reticulocyte count is the marrow's answer to any anaemia — high means the line is running (loss or haemolysis); low means it has failed (production problem). It is the single most informative number on a full blood count and the cheapest. In iron deficiency the reticulocyte response to iron therapy arrives within a week — the first proof the diagnosis was right."
+   },
+   "duration": 6,
+   "highlight": [
+    "erythrocytes",
+    "bone-marrow"
+   ],
+   "diagram": [],
+   "flow": "systemic",
+   "flowRate": 0.7
+  }
+ ],
+ "formulas": [
+  {
+   "id": "rbc-rate",
+   "expr": {
+    "en": "R_{\\text{production}} \\approx 2.4 \\times 10^{6} \\approx 2 \\times 10^{11}"
+   },
+   "note": {
+    "en": "Each cell: 270 million Hb molecules x 4 haem groups — 1x10^18 iron atoms daily Units: ≈ 2.4 million cells per second ≈ 200 billion per day."
+   },
+   "vars": [
+    {
+     "k": "Rate",
+     "v": {
+      "en": "erythropoietic output"
+     }
+    },
+    {
+     "k": "Lifespan",
+     "v": {
+      "en": "120 days — the decay constant of the system"
+     }
+    }
+   ]
+  },
+  {
+   "id": "iron-balance",
+   "expr": {
+    "en": "\\text{absorbed} \\approx \\text{lost} \\approx 1\\text{--}2"
+   },
+   "note": {
+    "en": "No regulated iron excretion exists — balance is set at absorption, by hepcidin Units: 1–2 mg/day absorbed matches the 1–2 mg/day lost."
+   },
+   "vars": [
+    {
+     "k": "Absorption",
+     "v": {
+      "en": "duodenal DMT1 uptake"
+     }
+    },
+    {
+     "k": "Loss",
+     "v": {
+      "en": "sloughed cells, menses (0.5 mg/day extra on average)"
+     }
+    },
+    {
+     "k": "Hepcidin",
+     "v": {
+      "en": "the master gate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ferritin-tibc",
+   "expr": {
+    "en": "\\text{deficiency}\\colon \\downarrow \\text{ferritin},\\ \\uparrow TIBC;\\quad \\text{chronic disease}\\colon \\uparrow \\text{ferritin},\\ \\downarrow TIBC"
+   },
+   "note": {
+    "en": "The two-line table that solves most iron panels."
+   },
+   "vars": [
+    {
+     "k": "Ferritin",
+     "v": {
+      "en": "storage iron (acute-phase reactant — misleading in inflammation)"
+     }
+    },
+    {
+     "k": "TIBC",
+     "v": {
+      "en": "total iron-binding capacity, rises when iron is scarce"
+     }
+    }
+   ]
+  },
+  {
+   "id": "retic-index",
+   "expr": {
+    "en": "R_{\\text{corrected}} = R\\ \\times \\frac{hct}{45}"
+   },
+   "note": {
+    "en": "Reticulocyte production index: >2 = marrow responding; <2 = marrow failing."
+   },
+   "vars": [
+    {
+     "k": "RPI",
+     "v": {
+      "en": "reticulocyte production index"
+     }
+    },
+    {
+     "k": "Hct",
+     "v": {
+      "en": "haematocrit vs normal 45%"
+     }
+    }
+   ],
+   "calc": {
+    "result": "rpi",
+    "inputs": {
+     "retic": 2.5,
+     "hct": 30
+    },
+    "expr": "retic * (hct / 45)",
+    "unit": "index",
+    "digits": 1
+   }
+  },
+  {
+   "id": "transferrin-sat",
+   "expr": {
+    "en": "TSAT = \\frac{\\text{serum iron}}{TIBC} \\times 100\\%"
+   },
+   "note": {
+    "en": "Below 20% starves the marrow (deficiency or blockade); above 45% suggests overload."
+   },
+   "vars": [
+    {
+     "k": "TSAT",
+     "v": {
+      "en": "transferrin saturation (%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "tsat",
+    "inputs": {
+     "iron": 14,
+     "tibc": 32
+    },
+    "expr": "iron / tibc * 100",
+    "unit": "%",
+    "digits": 0,
+    "normal": [
+     20,
+     45
+    ]
+   }
+  },
+  {
+   "id": "epo-curve",
+   "expr": {
+    "en": "\\ln EPO \\propto \\text{anaemia severity}"
+   },
+   "note": {
+    "en": "Renal EPO doubles for each ~10 g/L Hb fall — until renal disease removes the sensor."
+   },
+   "vars": [
+    {
+     "k": "EPO",
+     "v": {
+      "en": "erythropoietin (mU/mL)"
+     }
+    },
+    {
+     "k": "Hb",
+     "v": {
+      "en": "haemoglobin fall"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "ida-q",
+   "label": {
+    "en": "Ferritin 4 µg/L, MCV 71 fL, RDW high, reticulocytes low. What is the mechanism and next move?"
+   },
+   "name": {
+    "en": "Iron deficiency"
+   },
+   "values": {
+    "iron-store": 4,
+    "epo": 2.5,
+    "b12": 100,
+    "blood-loss": 12,
+    "inflammation": 0.1
+   },
+   "question": {
+    "en": "Ferritin 4 µg/L, MCV 71 fL, RDW high, reticulocytes low. What is the mechanism and next move?"
+   },
+   "options": {
+    "en": [
+     "Absolute iron deficiency — find the source of loss (endoscopy in adults), then replace",
+     "Anaemia of chronic disease — anti-inflammatories",
+     "Thalassaemia — haemoglobin electrophoresis",
+     "B12 deficiency — injections"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Empty stores (ferritin 4) with heterogeneous small cells is textbook deficiency. In men and postmenopausal women, gastrointestinal blood loss is the default assumption until excluded — replace iron AND hunt the source; microcytosis resolves over weeks but the finding that matters is the caecal cancer found early."
+   },
+   "structure": "erythrocytes"
+  },
+  {
+   "id": "acd-q",
+   "label": {
+    "en": "Ferritin 340, TSAT 9%, Hb 96, CRP high, in rheumatoid arthritis. Why is the marrow starving?"
+   },
+   "name": {
+    "en": "Chronic disease"
+   },
+   "values": {
+    "inflammation": 2.5,
+    "iron-store": 340,
+    "epo": 1.2,
+    "b12": 100,
+    "blood-loss": 0
+   },
+   "question": {
+    "en": "Ferritin 340, TSAT 9%, Hb 96, CRP high, in rheumatoid arthritis. Why is the marrow starving?"
+   },
+   "options": {
+    "en": [
+     "IL-6-driven hepcidin has locked iron inside macrophages — blockade, not shortage",
+     "Dietary iron absorption collapsed",
+     "The marrow is fibrotic",
+     "EPO is absent"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Anaemia of chronic disease: inflammation raises hepcidin, ferroportin is internalised, and recycling iron cannot leave macrophages or enterocytes. Ferritin (an acute-phase reactant) is high while functional iron (TSAT) is low. Treat the disease; iron therapy helps only when the blockade lifts."
+   },
+   "structure": "kupffer-cells"
+  },
+  {
+   "id": "b12-q",
+   "label": {
+    "en": "Hb 82, MCV 125 fL, hypersegmented neutrophils, paraesthesia of the feet. What is the first move?"
+   },
+   "name": {
+    "en": "B12 failure"
+   },
+   "values": {
+    "b12": 15,
+    "epo": 3,
+    "iron-store": 120,
+    "blood-loss": 0,
+    "inflammation": 0.1
+   },
+   "question": {
+    "en": "Hb 82, MCV 125 fL, hypersegmented neutrophils, paraesthesia of the feet. What is the first move?"
+   },
+   "options": {
+    "en": [
+     "Measure and immediately replace B12 (before folate alone) — neurology is at stake",
+     "Give iron",
+     "Transfuse two units",
+     "Start EPO"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Macrocytic anaemia with neurological signs is B12 deficiency until proven otherwise; giving folate alone will fix the blood picture while the cord degenerates. B12 first, always. Look for pernicious anaemia (anti-intrinsic factor antibodies), ileal disease or metformin use."
+   },
+   "structure": "parietal-cells"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "ie-1",
+   "question": {
+    "en": "Why is ferritin misleading during inflammation?"
+   },
+   "options": {
+    "en": [
+     "It is an acute-phase reactant — inflammation raises it independent of stores",
+     "Ferritin is destroyed by cytokines",
+     "It falls with CRP",
+     "It measures iron, not stores"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Ferritin is both a storage protein and an acute-phase reactant: interleukin-6 drives its synthesis, so a 'normal' ferritin in inflammation may sit on empty stores. Pair it with TSAT and CRP; a soluble transferrin receptor or hepcidin level settles hard cases."
+   }
+  },
+  {
+   "id": "ie-2",
+   "question": {
+    "en": "How much dietary iron is absorbed, and where?"
+   },
+   "options": {
+    "en": [
+     "Duodenum: ~1-2 mg of the 10-20 mg eaten (10-15%), set by hepcidin",
+     "Colon: all of it",
+     "Stomach: 50%",
+     "Jejunum: 90%"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Absorption is the regulated step because excretion is impossible. Haem iron absorbs more efficiently than inorganic iron; vitamin C reduces ferric to ferrous to help, tea chelates it away. Hepcidin closes the ferroportin gate when stores are full."
+   }
+  },
+  {
+   "id": "ie-3",
+   "question": {
+    "en": "Why does EPO therapy fail in anaemia of chronic kidney disease over time?"
+   },
+   "options": {
+    "en": [
+     "Iron blockade and inflammation blunt the erythroid response despite adequate EPO",
+     "EPO receptors vanish",
+     "The marrow fibroses permanently",
+     "Red cells live longer"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Dialysis patients lose iron, retain inflammatory cytokines and develop functional iron deficiency. EPO can only build cells with available iron — intravenous iron often rescues the response, and EPO-sparing protocols pair the two."
+   }
+  },
+  {
+   "id": "ie-4",
+   "question": {
+    "en": "Which anaemia shows a HIGH reticulocyte count?"
+   },
+   "options": {
+    "en": [
+     "Haemolytic anaemia — the marrow running fast to replace destroyed cells",
+     "Iron deficiency",
+     "Aplastic anaemia",
+     "Renal anaemia"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Reticulocytosis means the production line is working — which happens when cells are being lost or destroyed (haemolysis, acute blood loss once iron is available). Production anaemias (iron, B12, marrow failure, EPO lack) all show LOW reticulocytes."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Iron has no excretory path: hepcidin's gate at ferroportin sets the whole economy.",
+   "The reticulocyte count splits every anaemia into 'marrow responding' vs 'marrow failing' — read it first.",
+   "Ferritin audits stores, TSAT audits availability; inflammation lies with the first and starves the second."
+  ]
+ }
+}

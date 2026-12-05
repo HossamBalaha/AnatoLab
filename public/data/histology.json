@@ -1,0 +1,536 @@
+{
+  "$comment": "AnatoLab histology slide library — virtual-microscopy plates for the deepRef microanatomy cards. Every slide hot-links straight from its original website (Wikimedia Commons Special:FilePath, width-capped at 1600 px for study bandwidth); nothing is stored in the repo. Per-slide credit + license shown in-app. ageSensitive slides (the reproductive plates) hide under a non-adult confirmed age, mirroring the atlas age gate.",
+  "version": 1,
+  "slides": [
+    {
+      "id": "hist-skin",
+      "title": "Thick skin — epidermis, dermis and hypodermis",
+      "stain": "H&E",
+      "magnification": "low power",
+      "systems": [
+        "integumentary"
+      ],
+      "structures": [
+        "skin",
+        "epidermis",
+        "dermis",
+        "hypodermis",
+        "stratum-corneum",
+        "stratum-basale",
+        "keratinocytes",
+        "melanocytes"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thick_Skin_Histological_Section_%28epidermis,_dermis_and_hypodermis%29.jpg?width=1600",
+      "credit": "Iceclanl, via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceName": "Thick_Skin_Histological_Section_(epidermis,_dermis_and_hypodermis).jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thick_Skin_Histological_Section_(epidermis,_dermis_and_hypodermis).jpg",
+      "width": 1536,
+      "height": 1644
+    },
+    {
+      "id": "hist-compact-bone",
+      "title": "Compact bone — osteons in cross-section",
+      "stain": "H&E",
+      "magnification": "high power",
+      "systems": [
+        "skeletal"
+      ],
+      "structures": [
+        "compact-bone",
+        "femur",
+        "osteon",
+        "osteocytes",
+        "osteoclasts"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Compact_bone_histology_2014.jpg?width=1600",
+      "credit": "Athikhun.suw, via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceName": "Compact_bone_histology_2014.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Compact_bone_histology_2014.jpg",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "id": "hist-hyaline-cartilage",
+      "title": "Hyaline cartilage — chondrocytes in lacunae",
+      "stain": "H&E",
+      "magnification": "high power",
+      "systems": [
+        "skeletal"
+      ],
+      "structures": [
+        "articular-cartilage",
+        "costal-cartilages"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Human_hyaline_cartilage_tissue.jpg?width=1600",
+      "credit": "Naz Amann, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "sourceName": "Human_hyaline_cartilage_tissue.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Human_hyaline_cartilage_tissue.jpg",
+      "width": 1600,
+      "height": 1680
+    },
+    {
+      "id": "hist-bone-marrow",
+      "title": "Bone marrow smear — haematopoiesis",
+      "stain": "May-Grünwald–Giemsa",
+      "magnification": "oil immersion",
+      "systems": [
+        "lymphatic",
+        "skeletal"
+      ],
+      "structures": [
+        "bone-marrow",
+        "b-lymphocytes",
+        "t-lymphocytes"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bone_marrow_smear_with_May_Gr%C3%BCnwald%E2%80%93Giemsa_staining.png?width=1600",
+      "credit": "Yukari Sakurai, Naohisa Toriumi, Takeo Sarashina, Toru Ishioka, Marino Kudo, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "sourceName": "Bone_marrow_smear_with_May_Grünwald–Giemsa_staining.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bone_marrow_smear_with_May_Grünwald–Giemsa_staining.png",
+      "width": 685,
+      "height": 975
+    },
+    {
+      "id": "hist-skeletal-muscle",
+      "title": "Skeletal muscle — longitudinal section, striations",
+      "stain": "H&E",
+      "magnification": "high power",
+      "systems": [
+        "muscular"
+      ],
+      "structures": [
+        "skeletal-muscle-tissue",
+        "biceps-brachii",
+        "muscle-spindle",
+        "sarcomere",
+        "actin-myofilaments",
+        "motor-unit"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skeletal_muscle_-_longitudinal_section.jpg?width=1600",
+      "credit": "Via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceName": "Skeletal_muscle_-_longitudinal_section.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skeletal_muscle_-_longitudinal_section.jpg",
+      "width": 696,
+      "height": 522
+    },
+    {
+      "id": "hist-cardiac-muscle",
+      "title": "Cardiac muscle — branching striated fibres, intercalated discs",
+      "stain": "H&E",
+      "magnification": "400×",
+      "systems": [
+        "muscular",
+        "cardiovascular"
+      ],
+      "structures": [
+        "myocardium",
+        "heart",
+        "papillary-muscles"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cardiac_muscle_histology_400x.jpg?width=1600",
+      "credit": "Alexander G. Cheroske, via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceName": "Cardiac_muscle_histology_400x.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiac_muscle_histology_400x.jpg",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "hist-cerebellum",
+      "title": "Cerebellum — molecular, Purkinje and granular layers",
+      "stain": "H&E",
+      "magnification": "low–medium power",
+      "systems": [
+        "nervous"
+      ],
+      "structures": [
+        "cerebellum"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cerebellum_histology_1.jpg?width=1600",
+      "credit": "Netha Hussain, via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceName": "Cerebellum_histology_1.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cerebellum_histology_1.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "hist-motor-neuron",
+      "title": "Motor neuron — spinal cord anterior horn",
+      "stain": "Nissl",
+      "magnification": "high power",
+      "systems": [
+        "nervous"
+      ],
+      "structures": [
+        "spinal-cord"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nervous_Tissue_Spinal_Cord_Motor_Neuron_%2841850850692%29.jpg?width=1600",
+      "credit": "Berkshire Community College Bioscience Image Library, via Wikimedia Commons",
+      "license": "CC0",
+      "sourceName": "Nervous_Tissue_Spinal_Cord_Motor_Neuron_(41850850692).jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nervous_Tissue_Spinal_Cord_Motor_Neuron_(41850850692).jpg",
+      "width": 1600,
+      "height": 902
+    },
+    {
+      "id": "hist-blood-smear",
+      "title": "Peripheral blood smear — erythrocytes and leukocytes",
+      "stain": "May-Grünwald",
+      "magnification": "high power",
+      "systems": [
+        "cardiovascular"
+      ],
+      "structures": [
+        "erythrocytes",
+        "plasma",
+        "leukocytes",
+        "hemoglobin"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Human_peripheral_blood_smear,_May-Gr%C3%BCnwald_stain.jpg?width=1600",
+      "credit": "Bondarev.gal, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "sourceName": "Human_peripheral_blood_smear,_May-Grünwald_stain.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Human_peripheral_blood_smear,_May-Gr%C3%BCnwald_stain.jpg",
+      "width": 1600,
+      "height": 1197
+    },
+    {
+      "id": "hist-aorta",
+      "title": "Aorta wall — tunica intima, media and adventitia",
+      "stain": "H&E / elastin",
+      "magnification": "medium power",
+      "systems": [
+        "cardiovascular"
+      ],
+      "structures": [
+        "aorta",
+        "arterioles",
+        "tunica-media"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aorta_histo.jpg?width=1600",
+      "credit": "Via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceName": "Aorta_histo.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aorta_histo.jpg",
+      "width": 725,
+      "height": 544
+    },
+    {
+      "id": "hist-alveolus",
+      "title": "Lung — alveolar walls and capillary bed",
+      "stain": "H&E",
+      "magnification": "high power",
+      "systems": [
+        "respiratory"
+      ],
+      "structures": [
+        "alveoli",
+        "alveolar-sac",
+        "respiratory-membrane",
+        "alveolar-macrophages",
+        "surfactant",
+        "type-i-pneumocytes"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alveolus.jpg?width=1600",
+      "credit": "Cruithne9, via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceName": "Alveolus.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alveolus.jpg",
+      "width": 952,
+      "height": 592
+    },
+    {
+      "id": "hist-stomach",
+      "title": "Stomach fundus — gastric pits and glands",
+      "stain": "H&E",
+      "magnification": "medium power",
+      "systems": [
+        "digestive"
+      ],
+      "structures": [
+        "stomach",
+        "parietal-cells",
+        "chief-cells"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82.%20%D0%94%D0%BD%D0%BE_%D0%B6%D0%B5%D0%BB%D1%83%D0%B4%D0%BA%D0%B0.jpg?width=1600",
+      "credit": "Alexander Klepnev, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "sourceName": "Гистологический препарат. Дно желудка.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82._%D0%94%D0%BD%D0%BE_%D0%B6%D0%B5%D0%BB%D1%83%D0%B4%D0%BA%D0%B0.jpg",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "id": "hist-small-intestine",
+      "title": "Small intestine — villi and epithelial lining",
+      "stain": "H&E",
+      "magnification": "medium power",
+      "systems": [
+        "digestive"
+      ],
+      "structures": [
+        "small-intestine",
+        "intestinal-villi",
+        "intestinal-crypts",
+        "goblet-cells"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Histological_section_of_small_intestine_epithelial_tissue,_zoom.jpg?width=1600",
+      "credit": "Otávio Astor Vaz Costa, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "sourceName": "Histological_section_of_small_intestine_epithelial_tissue,_zoom.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Histological_section_of_small_intestine_epithelial_tissue,_zoom.jpg",
+      "width": 1600,
+      "height": 1478
+    },
+    {
+      "id": "hist-colon",
+      "title": "Large intestine — crypts of Lieberkühn",
+      "stain": "H&E",
+      "magnification": "medium power",
+      "systems": [
+        "digestive"
+      ],
+      "structures": [
+        "large-intestine",
+        "ascending-colon",
+        "transverse-colon",
+        "descending-colon",
+        "sigmoid-colon",
+        "anal-columns"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Histological_section_of_the_large_intestine_%28colon%29.jpg?width=1600",
+      "credit": "Otávio Astor Vaz Costa, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "sourceName": "Histological_section_of_the_large_intestine_(colon).jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Histological_section_of_the_large_intestine_(colon).jpg",
+      "width": 1600,
+      "height": 1501
+    },
+    {
+      "id": "hist-liver",
+      "title": "Liver — hepatocyte plates and sinusoids",
+      "stain": "H&E",
+      "magnification": "medium power",
+      "systems": [
+        "digestive"
+      ],
+      "structures": [
+        "liver",
+        "kupffer-cells",
+        "hepatic-portal-vein"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Liver-H%26E.jpg?width=1600",
+      "credit": "Paulo Abrahamsohn, via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceName": "Liver-H&E.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liver-H%26E.jpg",
+      "width": 354,
+      "height": 350
+    },
+    {
+      "id": "hist-kidney",
+      "title": "Kidney cortex — glomeruli and tubules",
+      "stain": "H&E",
+      "magnification": "medium power",
+      "systems": [
+        "urinary"
+      ],
+      "structures": [
+        "kidney",
+        "nephron",
+        "glomerulus",
+        "bowman-capsule",
+        "proximal-tubule",
+        "loop-of-henle"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Benign_kidney_--_intermed_mag.jpg?width=1600",
+      "credit": "Nephron, via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceName": "Benign_kidney_--_intermed_mag.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benign_kidney_--_intermed_mag.jpg",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "id": "hist-thyroid",
+      "title": "Thyroid — follicles with colloid",
+      "stain": "H&E",
+      "magnification": "medium power",
+      "systems": [
+        "endocrine"
+      ],
+      "structures": [
+        "thyroid",
+        "thyroid-follicles",
+        "thyroid-colloid"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Histology_of_Thyroid_gland.jpg?width=1600",
+      "credit": "Bhavya akula, via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceName": "Histology_of_Thyroid_gland.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Histology_of_Thyroid_gland.jpg",
+      "width": 720,
+      "height": 728
+    },
+    {
+      "id": "hist-adrenal",
+      "title": "Adrenal gland — cortex and medulla",
+      "stain": "H&E",
+      "magnification": "low power",
+      "systems": [
+        "endocrine"
+      ],
+      "structures": [
+        "adrenal-glands",
+        "adrenal-cortex",
+        "adrenal-medulla"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Histology_slide_of_the_suprarenal_gland_with_H_%26_E_staining.jpg?width=1600",
+      "credit": "AmonNonza, via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceName": "Histology_slide_of_the_suprarenal_gland_with_H_&_E_staining.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Histology_slide_of_the_suprarenal_gland_with_H_&_E_staining.jpg",
+      "width": 760,
+      "height": 1128
+    },
+    {
+      "id": "hist-pancreas",
+      "title": "Pancreas — acini and an islet of Langerhans",
+      "stain": "H&E",
+      "magnification": "medium power",
+      "systems": [
+        "endocrine",
+        "digestive"
+      ],
+      "structures": [
+        "pancreas"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pancreas_histology.jpg?width=1600",
+      "credit": "SGnanadeep, via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceName": "Pancreas_histology.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pancreas_histology.jpg",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "hist-lymph-node",
+      "title": "Lymph node — cortex, germinal centres and medulla",
+      "stain": "H&E",
+      "magnification": "low power",
+      "systems": [
+        "lymphatic"
+      ],
+      "structures": [
+        "lymph-nodes",
+        "b-lymphocytes",
+        "t-lymphocytes",
+        "lymphatic-vessels"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lymph_node_histology.jpg?width=1600",
+      "credit": "Netha Hussain, via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceName": "Lymph_node_histology.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lymph_node_histology.jpg",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "id": "hist-tonsil",
+      "title": "Palatine tonsil — lymphoid follicles",
+      "stain": "H&E",
+      "magnification": "low power",
+      "systems": [
+        "lymphatic"
+      ],
+      "structures": [
+        "tonsils",
+        "mucosa-associated-lymphoid-tissue",
+        "memory-lymphocytes"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Histology_of_palatine_tonsil.jpg?width=1600",
+      "credit": "Bhuvana Syama, via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceName": "Histology_of_palatine_tonsil.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Histology_of_palatine_tonsil.jpg",
+      "width": 1600,
+      "height": 1031
+    },
+    {
+      "id": "hist-testis",
+      "title": "Testis — seminiferous tubules in cross-section",
+      "stain": "H&E / PAS",
+      "magnification": "medium power",
+      "systems": [
+        "reproductive"
+      ],
+      "structures": [
+        "testes",
+        "seminiferous-tubules",
+        "spermatogonia",
+        "sertoli-cells",
+        "leydig-cells"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Morphology_of_the_human_testis._A._Cross_section_of_the_human_testes.png?width=1600",
+      "credit": "Dusan Zivkovic, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "sourceName": "Morphology_of_the_human_testis._A._Cross_section_of_the_human_testes.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morphology_of_the_human_testis._A._Cross_section_of_the_human_testes.png",
+      "width": 1600,
+      "height": 879,
+      "ageSensitive": true
+    },
+    {
+      "id": "hist-ovary",
+      "title": "Ovary — Graafian follicle with cumulus oophorus",
+      "stain": "H&E",
+      "magnification": "low power",
+      "systems": [
+        "reproductive"
+      ],
+      "structures": [
+        "ovaries",
+        "ovarian-follicle",
+        "granulosa-cells",
+        "corpus-luteum",
+        "theca-cells"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Graafian_Follicle,_Human_Ovary_%283595010317%29.jpg?width=1600",
+      "credit": "Ed Uthman, via Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "sourceName": "Graafian_Follicle,_Human_Ovary_(3595010317).jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Graafian_Follicle,_Human_Ovary_(3595010317).jpg",
+      "width": 1600,
+      "height": 1331,
+      "ageSensitive": true
+    },
+    {
+      "id": "hist-endometrium",
+      "title": "Endometrium — proliferative glands and stroma",
+      "stain": "H&E",
+      "magnification": "high power",
+      "systems": [
+        "reproductive"
+      ],
+      "structures": [
+        "uterus",
+        "endometrium",
+        "myometrium",
+        "spiral-arteries"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Endometrium_with_hormone_effect_--_high_mag.jpg?width=1600",
+      "credit": "Nephron, via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceName": "Endometrium_with_hormone_effect_--_high_mag.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Endometrium_with_hormone_effect_--_high_mag.jpg",
+      "width": 1600,
+      "height": 1066,
+      "ageSensitive": true
+    }
+  ]
+}

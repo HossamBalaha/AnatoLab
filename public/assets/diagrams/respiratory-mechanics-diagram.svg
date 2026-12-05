@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" role="img" aria-labelledby="t d" class="al-diagram">
+<title id="t">Respiratory mechanics — the bellows</title>
+<desc id="d">Respiratory mechanics — the bellows</desc>
+<style>
+  .al-bg { fill: none; }
+  .al-soft { fill: var(--al-diag-soft, #ece7db); }
+  .al-line { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .al-thin { stroke: var(--al-diag-line, #b9b2a2); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 3 4; }
+  .al-ink { fill: var(--al-diag-ink, #3a423b); }
+  .al-mut { fill: var(--al-diag-muted, #8b958c); }
+  .al-cap { font: 600 9px var(--font-sans, system-ui); fill: var(--al-diag-muted, #8b958c); letter-spacing: 0.06em; }
+  [data-struct] { fill: var(--al-diag-struct, #cfe8e4); stroke: var(--al-diag-struct-line, #0e8f86); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+  [data-struct]:hover { fill: var(--al-diag-struct-hot, #a8ddd6); }
+  .al-a { fill: var(--al-diag-art, #e2b3ad); stroke: var(--al-diag-art-line, #c25b52); }
+  .al-v { fill: var(--al-diag-ven, #b9c4e4); stroke: var(--al-diag-ven-line, #5a77c9); }
+  .al-bone { fill: var(--al-diag-bone, #f0e9d8); stroke: var(--al-diag-bone-line, #c9bfa5); }
+  .al-mus { fill: var(--al-diag-mus, #e7c1bb); stroke: var(--al-diag-mus-line, #c25b52); }
+  .al-ner { fill: var(--al-diag-ner, #f2e3b8); stroke: var(--al-diag-ner-line, #c1a23a); }
+  .al-org { fill: var(--al-diag-org, #ecd7d2); stroke: var(--al-diag-org-line, #b97a72); }
+  .al-lung { fill: var(--al-diag-lung, #f3d9dd); stroke: var(--al-diag-lung-line, #d69aa4); }
+  .al-liv { fill: var(--al-diag-liv, #d9b8a9); stroke: var(--al-diag-liv-line, #a6765f); }
+  .al-bra { fill: var(--al-diag-bra, #ecd9c9); stroke: var(--al-diag-bra-line, #b98d73); }
+</style>
+<text x="14" y="18" class="al-cap" text-anchor="start">BELLOWS MODEL — PRESSURE DRIVES FLOW</text><rect x="60" y="40" width="200" height="140" rx="10" class="al-line" /><text x="276" y="52" class="al-cap" text-anchor="start">atmosphere</text><g data-struct="air" role="button" aria-label="Airway — flow = ΔP / R" tabindex="0"><line x1="260" y1="60" x2="160" y2="60" class="al-line" stroke-width="2.4"/></g><g data-struct="alveoli" role="button" aria-label="Alveoli — where the pressure swing happens" tabindex="0"><g ><ellipse cx="160" cy="110" rx="44" ry="36" class="" /><path d="M120 110 C130 100, 150 100, 160 108" class="al-thin" /></g></g><g data-struct="diaphragm" role="button" aria-label="Diaphragm — the piston" tabindex="0"><g ><rect x="80" y="168" width="160" height="10" rx="5" class="" /><line x1="160" y1="178" x2="160" y2="196" class="al-thin" /><circle cx="160" cy="200" r="6" class="" /></g></g><g data-struct="inspiration" role="button" aria-label="Inspiration — active (needs work)" tabindex="0"><g ><path d="M300 60 C340 44, 380 44, 420 60" class="al-a" stroke-width="2.4"/><text x="300" y="40" class="al-cap" text-anchor="start">INSPIRATION</text><text x="300" y="84" class="al-cap" text-anchor="start">diaphragm flattens → thorax</text><text x="300" y="98" class="al-cap" text-anchor="start">volume up → P_pl more negative</text><text x="300" y="112" class="al-cap" text-anchor="start">→ air rushes IN (P_alv &lt; P_atm)</text></g></g><g data-struct="expiration" role="button" aria-label="Quiet expiration — passive recoil" tabindex="0"><g ><path d="M300 130 C340 146, 380 146, 420 130" class="al-v" stroke-width="2.4"/><text x="300" y="122" class="al-cap" text-anchor="start">EXPIRATION</text><text x="300" y="158" class="al-cap" text-anchor="start">diaphragm relaxes → recoil</text><text x="300" y="172" class="al-cap" text-anchor="start">→ passive outflow (P_alv &gt; P_atm)</text></g></g><g data-struct="pleural" role="button" aria-label="Pleural pressure — the negative tether" tabindex="0"><g ><circle cx="470" cy="110" r="30" class="al-thin" stroke-dasharray="5 4"/><text x="470" y="112" class="" text-anchor="middle">P_pl</text><text x="470" y="152" class="" text-anchor="middle">−5 → −8 cmH2O</text></g></g>
+</svg>

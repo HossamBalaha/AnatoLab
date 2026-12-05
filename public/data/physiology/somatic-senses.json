@@ -1,0 +1,513 @@
+{
+  "topic": "somatic-senses",
+  "title": {
+    "en": "Somatic Senses & Pain — the Body's Alarm System"
+  },
+  "system": "nervous",
+  "modes": [
+    "narrated",
+    "lab",
+    "diagram"
+  ],
+  "diagram": "somatic-senses-diagram",
+  "summary": {
+    "en": "Touch, temperature and pain begin in receptors stacked through the skin. Walk the five receptor families, watch adaptation switch a signal off, then follow fast and slow pain up the cord — and close the gate the way endorphins do. The bench moves skin temperature across the real response bands: cold, warm, and the two pain edges at 10 °C and 45 °C."
+  },
+  "objectives": {
+    "en": [
+      "Classify the five receptor families and the three groups of somatic senses.",
+      "Explain sensory adaptation, and why nociceptors adapt very little.",
+      "Trace fast and slow pain to the thalamus and cortex, and describe how the dorsal horn gates them."
+    ]
+  },
+  "params": [
+    {
+      "id": "skin-temp",
+      "label": {
+        "en": "Skin temperature"
+      },
+      "unit": "°C",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "default": 33,
+      "normal": [
+        30,
+        36
+      ]
+    },
+    {
+      "id": "stim-hz",
+      "label": {
+        "en": "Receptor firing"
+      },
+      "unit": "Hz",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 8,
+      "normal": [
+        2,
+        20
+      ]
+    },
+    {
+      "id": "adapt-rate",
+      "label": {
+        "en": "Adaptation rate"
+      },
+      "unit": "×",
+      "min": 0.1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1,
+      "normal": [
+        0.5,
+        1.5
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "receptor-basics",
+      "label": {
+        "en": "Stimulus → sensation → perception"
+      },
+      "narration": {
+        "en": "Everything the brain knows about the world arrives through sensory receptors — specialized cells or multicellular structures that collect information and drive afferent fibres. A SENSATION is the brain becoming aware of the impulse; PERCEPTION is the brain's interpretation of it. Receptor is the transducer, sensation is the awareness, perception is the meaning."
+      },
+      "duration": 6,
+      "highlight": [
+        "skin",
+        "spinal-cord"
+      ],
+      "diagram": [
+        "receptor-basics"
+      ],
+      "flow": "impulse",
+      "flowRate": 0.6
+    },
+    {
+      "id": "receptor-types",
+      "label": {
+        "en": "Five receptor families"
+      },
+      "narration": {
+        "en": "Receptors sort by stimulus: CHEMORECEPTORS track chemical concentration, NOCICEPTORS answer the chemicals of tissue damage, THERMORECEPTORS follow temperature, MECHANORECEPTORS respond to touch, stretch and pressure, and PHOTORECEPTORS catch light. General senses spread these widely through skin, organs and joints; the special senses confine them to the head — eyes, ears, nose and mouth."
+      },
+      "duration": 6,
+      "highlight": [
+        "skin",
+        "eye"
+      ],
+      "diagram": [
+        "receptor-types"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "adaptation",
+      "label": {
+        "en": "Sensory adaptation"
+      },
+      "narration": {
+        "en": "A constant stimulus stops shouting. PERIPHERAL adaptation happens in the receptor itself; CENTRAL adaptation happens along the CNS pathways to the cortex. Either way the impulses become less frequent and may cease — a stronger stimulus is then needed to fire them again. You feel your shirt when you put it on, not all day: the mechanoreceptors went quiet."
+      },
+      "duration": 6,
+      "highlight": [
+        "skin"
+      ],
+      "diagram": [
+        "adaptation"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "somatic-groups",
+      "label": {
+        "en": "Three somatic groups"
+      },
+      "narration": {
+        "en": "Somatic senses serve skin, muscles, joints and viscera in three groups. EXTEROCEPTIVE senses read the body surface — touch, pressure, temperature, pain. VISCEROCEPTIVE senses read the viscera — blood pressure stretching vessels, a meal filling the stomach. PROPRIOCEPTIVE senses read muscles, tendons and joints — the body's position sense that never sleeps."
+      },
+      "duration": 6,
+      "highlight": [
+        "skin",
+        "spinal-cord"
+      ],
+      "diagram": [
+        "somatic-groups"
+      ],
+      "flow": "impulse",
+      "flowRate": 0.8
+    },
+    {
+      "id": "touch-pressure",
+      "label": {
+        "en": "Touch & pressure receptors"
+      },
+      "narration": {
+        "en": "Depth codes modality. FREE NERVE ENDINGS — the simplest receptors — thread through epithelium and sense itch. MEISSNER CORPUSCLES crowd the hairless skin of fingertips and lips, catching fine touch and texture. DEEP in subcutaneous tissue, tendons and ligaments, PACINIAN CORPUSCLES answer heavy pressure and vibration. Same skin, three instruments."
+      },
+      "duration": 6,
+      "highlight": [
+        "skin",
+        "dermis"
+      ],
+      "diagram": [
+        "touch-pressure"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "temperature",
+      "label": {
+        "en": "Warm, cold — and the pain edges"
+      },
+      "narration": {
+        "en": "Thermoreceptors guard two bands. WARM receptors fire above 25 °C and go silent above 45 °C. COLD receptors fire between 10 °C and 20 °C. Beyond both bands pain takes over: below 10 °C and above 45 °C the stimulus is no longer temperature information — it is tissue threat, and nociceptors answer. Move the skin-temperature slider across the bands and watch who fires."
+      },
+      "duration": 7,
+      "highlight": [
+        "skin"
+      ],
+      "diagram": [
+        "temperature-bands"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "referred-pain",
+      "label": {
+        "en": "Visceral & referred pain"
+      },
+      "narration": {
+        "en": "In the viscera, pain receptors are the ONLY receptors whose stimulation produces sensation — and visceral pain localizes badly. Worse, it may FEEL as if it comes from somewhere else: the skin that shares the spinal segment with the viscus. That is referred pain — the classic example is a heart attack felt in the left shoulder and arm."
+      },
+      "duration": 6,
+      "highlight": [
+        "spinal-cord"
+      ],
+      "diagram": [
+        "referred-pain"
+      ],
+      "flow": "none",
+      "flowRate": 0.3
+    },
+    {
+      "id": "fast-slow",
+      "label": {
+        "en": "Fast vs slow pain"
+      },
+      "narration": {
+        "en": "Pain travels two roads. FAST pain rides myelinated A-DELTA fibres at up to 30 metres per second — sharp, well localized, and it stops when the stimulus stops. SLOW pain rides unmyelinated C fibres at up to 2 metres per second — dull, aching, hard to pinpoint, and it keeps firing after the stimulus is gone. First the sting, then the throb."
+      },
+      "duration": 7,
+      "highlight": [
+        "sciatic-nerve",
+        "spinal-cord"
+      ],
+      "diagram": [
+        "fast-slow"
+      ],
+      "flow": "impulse",
+      "flowRate": 2.2
+    },
+    {
+      "id": "gate-control",
+      "label": {
+        "en": "Regulating pain — the gate"
+      },
+      "narration": {
+        "en": "Pain is processed in the dorsal horn's gray matter, then conducted to the THALAMUS — where the sensation begins — and on to the CORTEX, which judges intensity, locates the source and adds the emotional and motor responses. But the system can close its own gate: ENKEPHALINS and SEROTONIN inhibit pain impulses in the cord, and ENDORPHINS descend from the brain. Rubbing a bump works — mechanoreceptor traffic inhibits the pain shares the same dorsal horn."
+      },
+      "duration": 7,
+      "highlight": [
+        "spinal-cord",
+        "thalamus"
+      ],
+      "diagram": [
+        "gate-control"
+      ],
+      "flow": "impulse",
+      "flowRate": 1.2
+    }
+  ],
+  "formulas": [
+    {
+      "id": "weber-fechner",
+      "expr": {
+        "en": "S = k \\log \\frac{I}{I_0}"
+      },
+      "note": {
+        "en": "Weber-Fechner law: perceived intensity grows with the LOGARITHM of stimulus intensity — each doubling of the stimulus adds a roughly constant step of sensation. This is why a 2× weight feels noticeably heavier, while a concert is only 'a bit' louder than a party."
+      },
+      "vars": [
+        {
+          "k": "S",
+          "v": {
+            "en": "perceived sensation magnitude"
+          }
+        },
+        {
+          "k": "k",
+          "v": {
+            "en": "proportionality constant (per modality)"
+          }
+        },
+        {
+          "k": "I",
+          "v": {
+            "en": "stimulus intensity"
+          }
+        },
+        {
+          "k": "I_0",
+          "v": {
+            "en": "reference (threshold) intensity"
+          }
+        }
+      ],
+      "calc": {
+        "result": "S",
+        "inputs": {
+          "k": 1,
+          "I": "@stim-hz",
+          "I0": 1
+        },
+        "expr": "k * log(I / I0)",
+        "unit": "×",
+        "digits": 2
+      }
+    },
+    {
+      "id": "adaptation-decay",
+      "expr": {
+        "en": "R(t) = R_0 \\, e^{-t / \\tau}"
+      },
+      "note": {
+        "en": "Adapting receptors decay exponentially: firing rate falls toward baseline with time constant τ. The half-time of the response is τ·ln 2 — set the adaptation-rate slider and read how long the receptor keeps half its signal. Nociceptors stretch τ toward infinity: protective signals must not fade."
+      },
+      "vars": [
+        {
+          "k": "R(t)",
+          "v": {
+            "en": "firing rate at time t"
+          }
+        },
+        {
+          "k": "R_0",
+          "v": {
+            "en": "initial firing rate (Hz)"
+          }
+        },
+        {
+          "k": "\\tau",
+          "v": {
+            "en": "adaptation time constant (s)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "t½",
+        "inputs": {
+          "ar": "@adapt-rate",
+          "tau": "10 / ar"
+        },
+        "expr": "log(2) * tau",
+        "unit": "s",
+        "digits": 2
+      }
+    },
+    {
+      "id": "conduction-time",
+      "expr": {
+        "en": "t = \\frac{d}{v}"
+      },
+      "note": {
+        "en": "Conduction time is distance over velocity. Over a 1 m limb, an A-delta fibre at 30 m/s delivers the sharp first pain in ~33 ms; a C fibre at 2 m/s needs 500 ms for the dull ache — which is why the throb arrives after the sting."
+      },
+      "vars": [
+        {
+          "k": "t",
+          "v": {
+            "en": "conduction time"
+          }
+        },
+        {
+          "k": "d",
+          "v": {
+            "en": "distance to the spinal cord (m)"
+          }
+        },
+        {
+          "k": "v",
+          "v": {
+            "en": "fibre conduction velocity (m/s)"
+          }
+        }
+      ],
+      "calc": {
+        "result": "t",
+        "inputs": {
+          "d": 1,
+          "v": 30
+        },
+        "expr": "1000 * d / v",
+        "unit": "ms",
+        "digits": 1,
+        "normal": [
+          20,
+          60
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hot-mug",
+      "label": {
+        "en": "48 °C mug — heat edge"
+      },
+      "values": {
+        "skin-temp": 48,
+        "stim-hz": 18
+      },
+      "question": {
+        "en": "You grab a mug at 48 °C. Which receptors are firing?"
+      },
+      "options": {
+        "en": [
+          "Warm receptors, faster than usual",
+          "Nociceptors — warm receptors have gone silent above 45 °C",
+          "Cold receptors, paradoxically",
+          "Meissner corpuscles only"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Above 45 °C warm receptors stop responding and pain receptors take over — tissue-damaging heat is not temperature information any more, it is threat. Between 25 °C and 45 °C warmth is graded; past the edge, it hurts."
+      },
+      "structure": "skin"
+    },
+    {
+      "id": "ice-bath",
+      "label": {
+        "en": "8 °C ice bath — cold edge"
+      },
+      "values": {
+        "skin-temp": 8,
+        "stim-hz": 14
+      },
+      "question": {
+        "en": "A hand held in water at 8 °C reports…"
+      },
+      "options": {
+        "en": [
+          "Cold receptors only",
+          "Nothing — below the cold band is silence",
+          "Pain receptors — cold receptors only cover 10–20 °C",
+          "Proprioceptors of the wrist"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Cold receptors fire between 10 °C and 20 °C. Below 10 °C the stimulus crosses into tissue-threat territory and nociceptors answer — which is why ice water does not feel merely 'very cold', it hurts."
+      },
+      "structure": "skin"
+    },
+    {
+      "id": "rub-the-shin",
+      "label": {
+        "en": "Rub the bumped shin — gate"
+      },
+      "values": {
+        "stim-hz": 24,
+        "adapt-rate": 0.4
+      },
+      "question": {
+        "en": "Why does rubbing a bumped shin genuinely reduce the pain?"
+      },
+      "options": {
+        "en": [
+          "Friction destroys the nociceptors temporarily",
+          "It warms the skin past 45 °C, confusing the thermoreceptors",
+          "Mechanoreceptor traffic inhibits pain impulses in the dorsal horn — the gate closes",
+          "It speeds up C fibres so the pain finishes sooner"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Touch fibres and pain fibres meet in the same dorsal-horn gray matter, and mechanical input inhibits the pain pathway — the same place enkephalins and serotonin act from the cord, and endorphins from the brain. Rubbing is endogenous analgesia you can operate by hand."
+      },
+      "structure": "spinal-cord"
+    }
+  ],
+  "selfCheck": [
+    {
+      "id": "sc-somatic-1",
+      "question": {
+        "en": "Which receptor type adapts very little, if at all?"
+      },
+      "options": {
+        "en": [
+          "Meissner corpuscles",
+          "Pacinian corpuscles",
+          "Nociceptors",
+          "Warm receptors"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Pain receptors adapt very little, if at all — an alarm that switches itself off would defeat its purpose. Touch and pressure receptors adapt fast, which is why you stop feeling your clothes."
+      }
+    },
+    {
+      "id": "sc-somatic-2",
+      "question": {
+        "en": "Warm receptors become unresponsive at skin temperatures above…"
+      },
+      "options": {
+        "en": [
+          "25 °C",
+          "37 °C",
+          "45 °C",
+          "10 °C"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Warm receptors fire above 25 °C but stop responding above 45 °C, where pain receptors take over. The 'comfort band' of graded warmth sits between those edges."
+      }
+    },
+    {
+      "id": "sc-somatic-3",
+      "question": {
+        "en": "Sharp, well-localized pain that stops with the stimulus travels in…"
+      },
+      "options": {
+        "en": [
+          "Unmyelinated C fibres at up to 2 m/s",
+          "Myelinated A-delta fibres at up to 30 m/s",
+          "The dorsal columns",
+          "The sympathetic chain"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Fast pain rides myelinated A-delta fibres (up to 30 m/s) — sharp and well localized. Slow pain rides unmyelinated C fibres (up to 2 m/s) — dull, aching, and persistent after the stimulus."
+      }
+    }
+  ],
+  "takeaways": {
+    "en": [
+      "Pain is the viscera's only sensation — and it refers to the skin sharing its spinal segment.",
+      "A-delta fibres carry the sharp 'where'; C fibres carry the dull 'how long'.",
+      "The dorsal horn is a gate — rubbing, enkephalins, serotonin and endorphins all close it."
+    ]
+  }
+}

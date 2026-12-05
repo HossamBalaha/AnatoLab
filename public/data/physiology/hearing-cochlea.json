@@ -1,0 +1,370 @@
+{
+ "topic": "hearing-cochlea",
+ "title": {
+  "en": "From Sound Wave to Nerve Impulse"
+ },
+ "system": "nervous",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "hearing-path",
+ "summary": {
+  "en": "Air barely moves water — so the ear is built as a transformer. Ride a pressure wave through the ear canal, feel the eardrum drum, get levered by the ossicles, then watch the basilar membrane sort frequencies by place. The bench sweeps the travelling-wave peak up and down the cochlea like a frequency map you can touch."
+ },
+ "objectives": {
+  "en": [
+   "Follow sound from pinna to hair cell and name each transformer stage.",
+   "Explain tonotopy: why the cochlea maps frequency onto place.",
+   "Read the travelling-wave envelope and locate its peak."
+  ]
+ },
+ "params": [
+  {
+   "id": "frequency-hz",
+   "label": {
+    "en": "Tone frequency"
+   },
+   "unit": "Hz",
+   "min": 100,
+   "max": 8000,
+   "step": 50,
+   "default": 440,
+   "normal": [
+    250,
+    8000
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "outer-ear",
+   "label": {
+    "en": "Outer ear: funnel"
+   },
+   "narration": {
+    "en": "Sound is a pressure wave travelling about 343 metres per second in air. The auricle's folds catch and roughly localize the wave; the 2.5 cm canal funnels it onto the eardrum and resonates around 3.5 kHz — boosting exactly the band that carries speech consonants. Ceruminous glands wax the canal to keep the skin water-tight."
+   },
+   "duration": 6,
+   "highlight": [
+    "inner-ear"
+   ],
+   "diagram": [
+    "outer-ear"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "tympanic",
+   "label": {
+    "en": "Eardrum & ossicles"
+   },
+   "narration": {
+    "en": "The tympanic membrane is a one-centimetre cone that moves with the air; the smallest bones in the body — malleus, incus, stapes — carry that motion to the oval window. Two tricks live here: the lever action of the ossicles (×1.3) and the area ratio of eardrum to oval window (×17). Together they boost pressure about twentyfold, which matters because sound passing straight from air into fluid would lose over 99 percent of its energy to reflection."
+   },
+   "duration": 8,
+   "highlight": [
+    "inner-ear"
+   ],
+   "diagram": [
+    "tympanic",
+    "ossicles",
+    "oval-window"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "fluids",
+   "label": {
+    "en": "Cochlear fluids"
+   },
+   "narration": {
+    "en": "The cochlea is a snail of two and a half turns, filled with incompressible fluid and split lengthwise by three ducts. A stapes push sends a wave up the scala vestibuli, across the apex and back down the scala tympani to the round window, which bulges outward to give the fluid somewhere to go. Bony labyrinth holds perilymph; the middle cochlear duct holds endolymph with a uniquely high potassium concentration — the battery for hearing."
+   },
+   "duration": 7,
+   "highlight": [
+    "inner-ear"
+   ],
+   "diagram": [
+    "cochlea",
+    "round-window"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "basilar",
+   "label": {
+    "en": "Basilar membrane: the map"
+   },
+   "narration": {
+    "en": "The basilar membrane varies along its length: stiff and narrow at the base, wide and floppy at the apex. Each frequency therefore peaks at its own place — high tones at the base, low tones near the apex. Sweep the dial on the bench and watch the travelling-wave peak slide along the membrane: this is tonotopy, the cochlea as a live spectrum analyzer."
+   },
+   "duration": 7,
+   "highlight": [],
+   "diagram": [
+    "organ-of-corti"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "hair-cells",
+   "label": {
+    "en": "Hair cells: transduction"
+   },
+   "narration": {
+    "en": "Riding the membrane is the organ of Corti: one row of inner hair cells, three of outer, their stereocilia leaning against an overhanging tectorial membrane. When the membrane moves, the hairs bend — and bending opens mechanically gated potassium channels. Potassium floods in from the endolymph, the cell depolarizes, calcium entry triggers glutamate release, and the auditory nerve fires. Outer hair cells do something stranger: they contract to sharpen the peak, an active amplifier."
+   },
+   "duration": 8,
+   "highlight": [],
+   "diagram": [
+    "organ-of-corti"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  },
+  {
+   "id": "nerve-path",
+   "label": {
+    "en": "To the cortex"
+   },
+   "narration": {
+    "en": "Some thirty thousand nerve fibres carry the signal through cochlear nuclei in the brainstem, up the lateral lemniscus, through the inferior colliculus and the thalamus's medial geniculate body, to the auditory cortex. The place-map survives every relay — you hear pitch as position. Loudness rides firing rate; timing differences between the two ears are computed in the brainstem to localize sound."
+   },
+   "duration": 6,
+   "highlight": [
+    "inner-ear",
+    "brainstem",
+    "thalamus",
+    "cerebrum"
+   ],
+   "diagram": [
+    "auditory-nerve"
+   ],
+   "flow": "none",
+   "flowRate": 1
+  }
+ ],
+ "formulas": [
+  {
+   "id": "sound-speed",
+   "expr": {
+    "en": "f = \\frac{v}{\\lambda}"
+   },
+   "note": {
+    "en": "A 440 Hz tone (concert A) has a wavelength near 78 cm in air; the ear-canal resonance near 3.5 kHz has a wavelength of about 10 cm — a quarter of it fits the canal."
+   },
+   "vars": [
+    {
+     "k": "f",
+     "v": {
+      "en": "frequency (Hz)"
+     }
+    },
+    {
+     "k": "v",
+     "v": {
+      "en": "speed of sound in air ≈ 343 m/s"
+     }
+    },
+    {
+     "k": "λ",
+     "v": {
+      "en": "wavelength (m)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "λ",
+    "inputs": {
+     "f": "@frequency-hz"
+    },
+    "expr": "343000 / f",
+    "unit": "mm",
+    "digits": 1
+   }
+  },
+  {
+   "id": "spl",
+   "expr": {
+    "en": "SPL = 20 \\log_{10}\\left( \\frac{p}{p_0} \\right)"
+   },
+   "note": {
+    "en": "Sound pressure level: whisper ≈ 30 dB, conversation ≈ 60 dB, nightclub ≈ 110 dB. Because the scale is logarithmic, +20 dB means ten times the pressure — and 85 dB for 8 hours is the occupational damage threshold Units: sound pressure level in dB."
+   },
+   "vars": [
+    {
+     "k": "SPL",
+     "v": {
+      "en": "sound pressure level (decibels)"
+     }
+    },
+    {
+     "k": "p",
+     "v": {
+      "en": "measured sound pressure (Pa)"
+     }
+    },
+    {
+     "k": "p_0",
+     "v": {
+      "en": "reference pressure = 20 µPa (hearing threshold at 1 kHz)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "middle-ear-gain",
+   "expr": {
+    "en": "G = \\frac{A_{TM}}{A_{OW}} \\times \\ell_{lever} \\approx 17 \\times 1.3 \\approx 22"
+   },
+   "note": {
+    "en": "The middle-ear transformer: concentrating the eardrum's area onto the tiny oval window and adding the ossicular lever recovers ~25 dB that physics would otherwise reflect away at the air-water boundary. This is why conductive hearing loss follows ossicle damage — and why the reflex is called the acoustic reflex."
+   },
+   "vars": [
+    {
+     "k": "A_TM",
+     "v": {
+      "en": "tympanic membrane area ≈ 55 mm²"
+     }
+    },
+    {
+     "k": "A_OW",
+     "v": {
+      "en": "oval-window (stapes footplate) area ≈ 3.2 mm²"
+     }
+    },
+    {
+     "k": "ℓ_lever",
+     "v": {
+      "en": "ossicular lever ratio ≈ 1.3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "impedance-mismatch",
+   "expr": {
+    "en": "R = \\left(\\frac{Z_2 - Z_1}{Z_2 + Z_1}\\right)^2"
+   },
+   "note": {
+    "en": "Fraction of wave energy reflected at any boundary. From air to cochlear fluid directly: over 99.9% bounces back (a ~30 dB loss). The middle-ear transformer is the ear's impedance-matching network — biology's version of a camera's anti-reflection coating."
+   },
+   "vars": [
+    {
+     "k": "R",
+     "v": {
+      "en": "reflected energy fraction (0–1)"
+     }
+    },
+    {
+     "k": "Z_1, Z_2",
+     "v": {
+      "en": "acoustic impedances of the two media (air ≈ 415, water ≈ 1.5 M rayl)"
+     }
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "high-tone",
+   "label": {
+    "en": "6 kHz tone — base"
+   },
+   "values": {
+    "frequency-hz": 6000
+   },
+   "question": {
+    "en": "A 6 kHz tone peaks where on the basilar membrane?"
+   },
+   "options": {
+    "en": [
+     "Near the stiff, narrow base — high frequencies stop early",
+     "At the floppy apex",
+     "Uniformly everywhere",
+     "In the middle ear only"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The membrane is stiff and narrow at the base, floppy and wide at the apex. Stiff regions resonate high — so 6 kHz lands near the oval window. This place map is why cochlear implants can work."
+   },
+   "structure": "inner-ear"
+  },
+  {
+   "id": "low-tone",
+   "label": {
+    "en": "200 Hz tone — apex"
+   },
+   "values": {
+    "frequency-hz": 200
+   },
+   "question": {
+    "en": "A 200 Hz tone travels how far before peaking?"
+   },
+   "options": {
+    "en": [
+     "Nearly the full membrane length to the apex",
+     "It stops at the base like all tones",
+     "It never peaks",
+     "It bypasses the cochlea"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Low frequencies ride the travelling wave almost to the apex before finding their resonant place — von Békésy's observation that won the Nobel."
+   },
+   "structure": "inner-ear"
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "sc-s1",
+   "question": {
+    "en": "The middle ear's ossicle lever plus area ratio amplifies pressure about…"
+   },
+   "options": {
+    "en": [
+     "1.7×",
+     "17×",
+     "170×",
+     "0×"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "Eardrum-to-oval-window area ratio (~17:1 in effective terms with the lever arm) matches air impedance to cochlear fluid — without it, 99% of sound would bounce off."
+   }
+  },
+  {
+   "id": "sc-s2",
+   "question": {
+    "en": "Hearing hair cells sit…"
+   },
+   "options": {
+    "en": [
+     "On the tectorial membrane",
+     "On the basilar membrane, tips touching the tectorial membrane",
+     "In the ossicles",
+     "In the auditory nerve"
+    ]
+   },
+   "answer": 1,
+   "explanation": {
+    "en": "The organ of Corti rides the basilar membrane; shearing against the tectorial membrane bends the stereocilia and opens mechanoelectrical transduction channels."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "The cochlea is a frequency-to-place Fourier transformer.",
+   "The middle ear is an impedance-matching amplifier built from three bones.",
+   "Round window out, oval window in — the fluid needs somewhere to bulge."
+  ]
+ }
+}
