@@ -118,7 +118,7 @@ and the Furo theme, **light mode styled as the app's own Clinical palette**
 | Doc | Scope |
 | --- | --- |
 | [Getting started](https://anatolab.readthedocs.io/en/latest/getting-started/) | The live site, the local run, the desktop apps, the first five minutes |
-| [Feature guide](https://anatolab.readthedocs.io/en/latest/guide/overview/) | One page per workflow: the Study Hub tab & study tools, the 3D atlas, explorer · DICOM · plates, quizzes, physiology labs, lessons & plans & progress, classroom, clinical, appearance & accessibility & languages, offline & desktop & data |
+| [Feature guide](https://anatolab.readthedocs.io/en/latest/guide/overview/) | One page per workflow: the Study Hub tab & study tools, the 3D atlas, explorer · DICOM · plates, quizzes, physiology labs, lessons & plans & progress, classroom, clinical, appearance & accessibility & languages, ideas & licenses & IP, offline & desktop & data |
 | [Keyboard shortcuts](https://anatolab.readthedocs.io/en/latest/reference/shortcuts/) | Every key binding |
 | [The honest census](https://anatolab.readthedocs.io/en/latest/reference/numbers/) | Every count, checked against the shipped data — what is real, what is modelled, what is reference-only |
 | [Troubleshooting](https://anatolab.readthedocs.io/en/latest/reference/troubleshooting/) | WebGL, browsers, voice, offline |
@@ -212,20 +212,30 @@ as a "Cite this repository" button) or the BibTeX entry it carries.
 
 ## 🛡️ The ideas & the authorship
 
-The code is open (MIT) and the content is open (CC BY-SA) — but the **ideas
-are authored work**, and authorship travels with them. The pedagogical
-framework behind AnatoLab — the depth-ladder study model, the
-circuit-tracer and case-walk concepts, the way the atlas, quizzes, labs,
-lessons and classroom interlock into one curriculum — is the author's
-intellectual investment, disclosed here as prior art so it can never be
-patented out from under the project, and credited wherever it is built
-upon. The name **AnatoLab**, the easel-and-heart mark and the visual
-identity stay with this project; forks ship under their own name. The full
-statement — what the licenses grant, what authorship keeps, how to cite —
-is the [Ideas & authorship notice](LICENSE#ideas--authorship-notice) in
-`LICENSE` and the
-[license & ideas page](https://anatolab.readthedocs.io/en/latest/reference/license/)
-in the docs.
+To be precise and honest about authorship: the author of AnatoLab did
+**not** write the teaching content — the 3D anatomy is BodyParts3D and
+NIH 3D geometry, the illustrations are openly licensed medical art, the
+reference knowledge is paraphrased with full credits in
+`ATTRIBUTION.md`. What the author made is **the idea of the thing**: the
+concept of this integrated study environment, the architecture, and the
+merge design — the judgment of how each piece works together and what
+belongs where, from the depth ladder to the curriculum interlocking the
+atlas, quizzes, labs, lessons and classroom into one whole. That design
+is authored intellectual work, and authorship travels with it.
+
+The code is open (MIT) and the content is open (CC BY-SA) — but the
+**ideas are authored work**. The full statement — what the author made
+versus what was openly licensed, what the licenses grant, what
+authorship keeps, how to cite — lives in the
+[Ideas & intellectual property notice](IP_NOTICE.md) (`IP_NOTICE.md`),
+the [Ideas & authorship notice](LICENSE#ideas--authorship-notice) in
+`LICENSE`, and the
+[ideas & licenses page](https://anatolab.readthedocs.io/en/latest/guide/intellectual-property/)
+in the docs. In short: everything here is disclosed as prior art so it
+can never be patented out from under the project; build on the ideas
+with credit; the name **AnatoLab**, the easel-and-heart mark and the
+visual identity stay with this project, and forks ship under their own
+name.
 
 In one line: **take the code freely, take the content openly — and carry
 the ideas forward with the author's name on them.**

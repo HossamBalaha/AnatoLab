@@ -32,7 +32,13 @@ export default tseslint.config(
       'react-refresh': reactRefresh,
     },
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      // eslint-plugin-react-hooks 7 added the React-Compiler analysis rules
+      // (set-state-in-effect, refs, purity, immutability…); they flag 180+
+      // pre-existing working patterns, so the config keeps the classic v5
+      // contract (rules-of-hooks + exhaustive-deps) until a deliberate
+      // migration pass can address them one by one
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'react-refresh/only-export-components': 'off',
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': [

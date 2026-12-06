@@ -132,10 +132,15 @@ function tubeWithProfile(
 }
 
 function profileAt(radii: number[], t: number): number {
+  // a single radius is CONSTANT along the tube — the old formula floor'd
+  // into i = -1 (radii.length - 2 = -1) and multiplied radii[-1] = undefined
+  // into NaN, silently degenerating every single-number-radius tube (the
+  // small intestine coil was the live case: a fully NaN position buffer)
+  if (radii.length <= 1) return radii[0] ?? 0
   const f = t * (radii.length - 1)
   const i = Math.min(Math.floor(f), radii.length - 2)
   const k = f - i
-  return radii[i] * (1 - k) + radii[i + 1] * k
+  return radii[i]! * (1 - k) + radii[i + 1]! * k
 }
 
 /** Blob: organic closed surface through control points (organs, chambers).

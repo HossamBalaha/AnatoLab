@@ -251,6 +251,7 @@ guide/lessons.md
 guide/classroom.md
 guide/clinical.md
 guide/appearance.md
+guide/intellectual-property.md
 guide/offline-desktop.md
 ```
 

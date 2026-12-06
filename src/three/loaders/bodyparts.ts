@@ -609,8 +609,11 @@ const REAL_SEATS: Record<string, { min: [number, number, number]; max: [number, 
   'common-iliac-vein': { min: [-55, 800, 95], max: [55, 953, 130] },
   // the inner end rises to overlap the subclavian's lateral reach (y up
   // to ~1356): the bridge must READ continuous at the shoulder, not park
-  // beside it with a visible seam
-  'axillary-artery': { min: [-150, 1268, 78], max: [150, 1348, 105] },
+  // beside it with a visible seam. The lateral end (x ±168, z from 74) now
+  // lands ON the brachial's tucked shoulder end — the brachial's upper
+  // medial band rides the arm's own medial wall (the GLB vessel surgery),
+  // so the seat meets it there
+  'axillary-artery': { min: [-168, 1268, 74], max: [168, 1348, 105] },
   'popliteal-artery': { min: [-82, 240, 45], max: [82, 475, 112] },
   'brachiocephalic-veins': { min: [-30, 1310, 104], max: [30, 1345, 125] },
   'azygos-vein': { min: [-26, 940, 45], max: [-6, 1315, 110] },

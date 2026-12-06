@@ -1,8 +1,12 @@
 # License, ideas & authorship
 
 What is open in AnatoLab, what stays authored, and how to credit it —
-the plain-language companion to `LICENSE`, `ATTRIBUTION.md` and
-`CITATION.cff` in the repository root.
+the plain-language companion to `LICENSE`, `IP_NOTICE.md`,
+`ATTRIBUTION.md` and `CITATION.cff` in the repository root. The
+authorship statement — what the project's author made (the concept, the
+architecture, the merge design) versus what was openly licensed from
+its true sources — has its own reading page:
+{doc}`Ideas, licenses & intellectual property </guide/intellectual-property>`.
 
 ## What the licenses grant
 

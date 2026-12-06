@@ -25,7 +25,10 @@ SOFTWARE.
 Scope note: this MIT license applies to the CODE of AnatoLab. The CONTENT —
 all authored text, all generated diagrams/icons/brand assets, and the
 procedural 3D model definitions — is separately licensed CC BY-SA 4.0; see
-ATTRIBUTION.md.
+ATTRIBUTION.md. The full standalone statement of what the author made
+(the concept, the architecture, the merge design) versus what was openly
+licensed from its true sources — the citable form of the notice below —
+is IP_NOTICE.md.
 
 IDEAS & AUTHORSHIP NOTICE
 (Copyright (c) 2026 Hossam Magdy Balaha)

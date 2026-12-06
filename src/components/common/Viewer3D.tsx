@@ -143,8 +143,15 @@ export function Viewer3D({
   const [glBroken, setGlBroken] = useState(false)
   // WebGL context lost mid-session (GPU driver reset, device sleep, too many
   // contexts): the manager stops its loop — an affordance overlay replaces
-  // the silent frozen-canvas freeze (the error is breadcrumbed locally too)
+  // the silent frozen-canvas freeze (the error is breadcrumbed locally too).
+  // AUTO-RECOVERY: a lost context does not force a page reload — after a
+  // short grace window (the GPU process restart) the viewer remounts a
+  // FRESH SceneManager (a new WebGL context) and re-applies the same scene
+  // (glEpoch bumps the mount effect's key). Only when the recovery itself
+  // fails twice does the manual-reload overlay stay up.
   const [contextLost, setContextLost] = useState(false)
+  const [glEpoch, setGlEpoch] = useState(0)
+  const glRetriesRef = useRef(0)
   // WEBXR-01: the VR handoff — silent feature detection (the button only
   // appears when the device reports immersive-vr support) + the live flag
   const [vrSupported, setVrSupported] = useState(false)
@@ -343,16 +350,38 @@ export function Viewer3D({
         onContextLost: () => {
           logError('WebGL context lost — render loop stopped')
           setContextLost(true)
+          // the auto-recovery: one fresh context after the grace window;
+          // a second loss within the same session still auto-recovers once
+          // more, then the overlay stays (no reload loops under a dead GPU)
+          if (glRetriesRef.current < 2) {
+            glRetriesRef.current += 1
+            window.setTimeout(() => {
+              setContextLost(false)
+              setGlEpoch((n) => n + 1)
+            }, 800)
+          }
         },
       },
       nameOf,
       build,
     )
     if (!m) {
+      // context creation failed at MOUNT (the GPU momentarily exhausted
+      // after heavy pages, a driver hiccup): retry on a fresh epoch after a
+      // grace window before ever declaring the 3D view unavailable — the
+      // same auto-recovery contract as the mid-session context loss
+      if (glRetriesRef.current < 2) {
+        glRetriesRef.current += 1
+        window.setTimeout(() => setGlEpoch((n) => n + 1), 1000)
+        return
+      }
       setGlBroken(true)
       return
     }
     mgr.current = m
+    // a healthy mount re-arms the auto-recovery budget — a loss hours later
+    // still gets its fresh retry window (only REPEATED failures escalate)
+    glRetriesRef.current = 0
     // the mount effect applied this exact build's scene — the swap effect's
     // first run must NOT rebuild it (the double-load guard below)
     appliedBuildRef.current = build
@@ -384,9 +413,16 @@ export function Viewer3D({
       ro.disconnect()
       m.dispose()
       mgr.current = null
+      // the remount (glEpoch bump) re-applies this exact build's scene —
+      // null the guard so the swap effect's contract holds for the fresh
+      // manager too
+      appliedBuildRef.current = undefined
     }
+    // glEpoch: the context-loss AUTO-RECOVERY remounts a fresh SceneManager
+    // (a new WebGL context) with the same scene, build and preferences —
+    // the recovery only repeats while the GPU keeps killing contexts
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [glEpoch])
 
   // upgrade to the real-mesh scene when the GLB arrives (procedural shows meanwhile)
   useEffect(() => {
@@ -527,7 +563,7 @@ export function Viewer3D({
     // confirm-age-then-stuck-loading defect). A re-run reloads the real
     // mesh (the per-system caches make the second sweep cheap) and the
     // reveal choreography completes again.
-  }, [realFor, realBody, build, gate.attempt, nihEpoch])
+  }, [realFor, realBody, build, gate.attempt, nihEpoch, glEpoch])
 
   // whole-body mode: merge every system's real meshes into one scene
   useEffect(() => {
@@ -666,7 +702,7 @@ export function Viewer3D({
     // confirm-age-then-stuck-loading defect). The re-run also re-reads the
     // confirmed age, so the reproductive system and the female supplements
     // join the body the moment an adult age is confirmed.
-  }, [realBody, build, gate.attempt, nihEpoch])
+  }, [realBody, build, gate.attempt, nihEpoch, glEpoch])
 
   // NIH 3D model-source switcher (atlas viewport): swap the whole scene to
   // the picked public-domain NIH specimen, with the same skeleton
@@ -742,7 +778,7 @@ export function Viewer3D({
     return () => {
       alive = false
     }
-  }, [nih, nihActive, nihEpoch, gate.attempt])
+  }, [nih, nihActive, nihEpoch, gate.attempt, glEpoch])
 
   // scene swaps when the build fn identity changes
   const buildRef = useRef(build)
