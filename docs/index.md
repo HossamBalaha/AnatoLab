@@ -14,6 +14,7 @@ AnatoLab is a browser-and-desktop study environment for **anatomy & physiology**
   <a href="https://github.com/HossamBalaha/AnatoLab/releases"><img alt="Desktop apps" src="https://img.shields.io/badge/desktop-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-9FEAF9?logo=electron&logoColor=white"></a>
   <a href="https://hossambalaha.github.io/AnatoLab/"><img alt="PWA installable" src="https://img.shields.io/badge/PWA-installable-4671ea?logo=pwa"></a>
   <a href="https://github.com/HossamBalaha/AnatoLab/blob/main/CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen?logo=github"></a>
+  <a href="https://www.buymeacoffee.com/hossammbalaha"><img alt="Buy Me A Coffee" src="https://img.shields.io/badge/Buy_Me_A_Coffee-hossammbalaha-FFDD00?logo=buy-me-a-coffee&logoColor=black"></a>
 </p>
 ```
 

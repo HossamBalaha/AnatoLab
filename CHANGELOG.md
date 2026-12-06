@@ -1,77 +1,73 @@
 # Changelog
 
-This is the first public release of AnatoLab — one complete study
-environment, published as-is. Every notable change after this point will be
-documented here, newest first.
+All notable changes to **AnatoLab** will be documented in this file.
 
-## Post-release revision
+The format is based on [Keep a Changelog](https://keepachangelog.com),
+and this project adheres to [Semantic Versioning](https://semver.org).
 
-- **Cardiovascular 3D, recalculated against the measured body** — the
-  great saphenous vein and the superficial arm veins (cephalic, basilic,
-  median cubital) were rebuilt along courses measured from the real skin
-  envelope (the leg's medial line, the arm's lateral and medial lines);
-  the brachial artery's shoulder end was tucked out of the armpit gap
-  into the arm's own medial wall, the tibial artery's terminal tip lifted
-  onto the foot's dorsum, and the axillary bridge seat extended to meet
-  the tucked brachial. The containment audit now reads **all 38
-  cardiovascular parts inside the skin envelope**, every junction chain
-  welded.
-- **A latent NaN-geometry bug fixed** — a single-radius edge case in the
-  3D tube builder produced a fully-NaN position buffer for every
-  single-number-radius tube (the small intestine coil was the live case:
-  an invisible organ and a possible GPU-flicker source on some drivers).
-- **WebGL auto-recovery** — a lost 3D context (GPU driver reset, memory
-  pressure) no longer demands a page reload: the viewer remounts a fresh
-  context after a grace window and restores the same scene; a failed
-  context creation at mount retries before ever declaring the 3D view
-  unavailable.
-- **The dependency toolchain unblocked** — `package-lock.json` is
-  regenerated in sync with the bumped dependencies, and
-  `eslint-plugin-react-hooks` moved to ^7.1.1 (the first line supporting
-  ESLint 10), keeping `npm ci` green in CI.
-- **The ideas & intellectual property notice** — the authorship
-  statement ("the author made the idea — the concept, the architecture,
-  the merge design — not the content texts, which are openly licensed
-  from their true sources") now has its own citable form: `IP_NOTICE.md`,
-  plus the docs page *Ideas, licenses & intellectual property* and the
-  honest-voice section in the README.
-- **`CODE_OF_CONDUCT.md`** — the community conduct standard, adapted from
-  the Contributor Covenant.
+## [0.1.0] - 2026-12-06
 
-## The first public release
+### Added
 
-v0.1.0 — the complete study environment, as published:
+- **Procedurally generated Cardiovascular 3D model**: The entire vessel tree is now generated from a single procedural
+  baker (`"tools/bake-cardiovascular-glb.ts"`) instead of hand-patched GLB surgery. Every course (heart, aorta and arch
+  branches, carotids, subclavian to radial/ulnar chain, iliac to tibial chain, venous return, visceral service, coronary
+  tree, and conduction nodes) is authored against measured real-body anatomy. New real parts include the
+  interventricular septum and SA/AV conduction nodes. The containment audit confirms all 41 cardiovascular parts are
+  inside the skin envelope and all 36 junctions are continuous.
+- **Comprehensive 3D anatomical atlas**: Real-body meshes (BodyParts3D 4.0) streamed per system, featuring region cards,
+  a collapsible structure tree, whole-entity highlighting with part-of families, X-ray and cut views, pathology
+  overlays, a beating-heart pulse wave, and an interactive dermatome/myotome chart.
+- **Integrated study tools**: Every interactive study surface (guided tours, study path, circuit tracing, embryology
+  timeline, kinesiology lab, clinical case walks, and structure reading card) runs on the Study Hub tab beside its own
+  live 3D body, deep-linkable via `"?study=…"`.
+- **Whole-body overview and clinical corner**: Dedicated main tabs featuring a live 3D body, study tools, depth ladder,
+  live stats, and quick jumps on one side; and a bedside pearl reader (with viva self-test), walk-the-patient case desk,
+  and instructor case-authoring desk on the other.
+- **Five comprehensive quiz modes**: 3D identification, a 5,341-question MCQ bank, SM-2 flashcards, microanatomy rounds
+  over real histology slides, and timed mock exams. Includes printable worksheets with answer keys, a quiz studio, and
+  real Anki `".apkg"` export/import.
+- **81 interactive physiology labs**: Features live parameters, graphs, KaTeX equations with calculators,
+  predict-observe-explain scenarios, narration, an instructor lab-authoring editor, and printable worksheets.
+- **Lessons, lectures, and curriculum planning**: A complete theory layer, study plan generator, and progress ledger,
+  all stored locally for curriculum gap analysis.
+- **Classroom live mode**: Zero-config multi-device rooms with class codes, same-origin relay, join links, and QR codes.
+  Supports staged case walkthroughs, a typed class roster, and a grade ledger.
+- **Extended platform capabilities**: Includes an explorer, DICOM slice viewer, printable plate packs, WebXR support,
+  offline system packs, read-aloud functionality in every language, an installable PWA, and native desktop apps
+  (Electron + electron-builder).
+- **14-language interface and accessibility**: Fully translated content dictionaries and a comprehensive accessibility
+  self-audit (documented in `"A11Y_AUDIT.md"`).
+- **Intellectual property and community standards**: Added `"IP_NOTICE.md"` (detailing the authorship statement
+  regarding concept, architecture, and merge design versus openly licensed content texts), a dedicated docs page for
+  "Ideas, licenses & intellectual property", and a `"CODE_OF_CONDUCT.md"` adapted from the Contributor Covenant.
+- **Buy Me A Coffee badges**: Added support badges to both the README and the docs main page.
 
-- **The 3D atlas** — real-body meshes (BodyParts3D 4.0) streamed per system,
-  region cards, a collapsible structure tree, whole-entity highlighting with
-  part-of families, X-ray and cut views, pathology overlays, a beating-heart
-  pulse wave, and an interactive dermatome/myotome chart.
-- **The study tools** — every interactive study surface (guided tours, the
-  study path, circuit tracing, the embryology timeline, the kinesiology
-  lab, clinical case walks and the structure reading card) runs on the
- Study Hub tab, beside its own live 3D body, deep-linkable through
-  `?study=…`.
-- **The whole-body overview and the clinical corner** — each on its own main
-  tab: the live 3D body, the study tools, the depth ladder, live stats and
-  quick jumps on one side; the bedside pearl reader (with viva self-test),
-  the walk-the-patient case desk and the instructor case-authoring desk on
-  the other.
-- **Five quiz modes** — 3D identification, a 5,341-question MCQ bank,
-  SM-2 flashcards, microanatomy rounds over real histology slides, and timed
-  mock exams — plus printable worksheets with answer keys, a quiz studio and
-  a real Anki `.apkg` export/import.
-- **81 interactive physiology labs** — live parameters, graphs, KaTeX
-  equations with calculators, predict-observe-explain scenarios, narration,
-  an instructor lab-authoring editor and printable worksheets.
-- **Lessons & lectures, study plans, curriculum gap analysis** — the theory
-  layer, the plan generator and progress ledger, all stored locally.
-- **Classroom live mode** — zero-config multi-device rooms (a class code,
-  a same-origin relay, join links and QR), staged case walkthroughs, a typed
-  class roster and a grade ledger.
-- **Everything else** — the explorer, DICOM slice viewer, printable plate
-  packs, WebXR, offline system packs, read-aloud in every language, an
-  installable PWA and native desktop apps (Electron + electron-builder), a 14-language interface
-  with fully translated content dictionaries, and a full accessibility
-  self-audit (see `A11Y_AUDIT.md`).
+### Changed
 
-See [README.md](README.md) for the complete feature guide.
+- **Heart model resculpted for anatomical accuracy**: Features a blunt-apex LV cone with the apex at the fifth
+  intercostal space / midclavicular line, a larger RV crescent reading as a second ventricle, real-proportioned atria
+  seated on the fibrous base with their appendages, bigger valve annuli, and coronaries re-projected to ride proud of
+  the epicardial surface grooves (previously buried 3 mm).
+- **Cardiovascular 3D recalculated against the measured body**: The great saphenous vein and superficial arm veins
+  (cephalic, basilic, median cubital) were rebuilt along courses measured from the real skin envelope. The brachial
+  artery's shoulder end was tucked into the arm's medial wall, the tibial artery's terminal tip was lifted onto the
+  foot's dorsum, and the axillary bridge seat was extended to meet the tucked brachial.
+
+### Fixed
+
+- **GitHub Pages blank-page incident**: Hardened deployment by making icon/manifest links in `"index.html"` relative
+  (preventing 404s on project sub-paths). The service worker's fetch branches now degrade to a plain network fetch
+  instead of throwing (preventing `"NS_ERROR_CORRUPTED_CONTENT"`), and cache names were bumped to v4 to ensure the
+  activate pass sweeps previous generation caches.
+- **Latent NaN-geometry bug in 3D tube builder**: Resolved a single-radius edge case that previously produced a
+  fully-NaN position buffer for single-number-radius tubes (such as the small intestine coil), eliminating invisible
+  organs and potential GPU-flicker sources on certain drivers.
+
+### Housekeeping
+
+- **Dependency toolchain unblocked**: Regenerated `"package-lock.json"` in sync with bumped dependencies and updated
+  `"eslint-plugin-react-hooks"` to ^7.1.1 (the first version supporting ESLint 10), ensuring `"npm ci"` remains green in
+  CI pipelines.
+- **Documentation consolidation**: Merged post-release revision notes into the canonical v0.1.0 release block to
+  maintain a single source of truth for the initial public launch.

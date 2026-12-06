@@ -17,7 +17,7 @@
   <a href="#-whats-inside"><img alt="Labs" src="https://img.shields.io/badge/physiology_labs-81-2eab33"></a>
   <a href="#-whats-inside"><img alt="Quiz questions" src="https://img.shields.io/badge/quiz_questions-5%2C341-f59e0b"></a>
   <a href="#-whats-inside"><img alt="Languages" src="https://img.shields.io/badge/languages-14-14b8a6"></a>
-  <a href="https://github.com/HossamBalaha/AnatoLab/blob/main/CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen?logo=github"></a>
+  <a href="https://www.buymeacoffee.com/hossammbalaha"><img alt="Buy Me A Coffee" src="https://img.shields.io/badge/Buy_Me_A_Coffee-hossammbalaha-FFDD00?logo=buy-me-a-coffee&logoColor=black"></a>
 </p>
 
 </div>

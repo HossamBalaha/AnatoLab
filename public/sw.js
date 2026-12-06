@@ -8,8 +8,8 @@
  *   - navigations & runtime fetches: network-first, fall back to cache
  * After the first visit, everything you have seen works offline.
  */
-const CACHE_STATIC = 'anatolab-static-v3'
-const CACHE_PAGES = 'anatolab-pages-v3'
+const CACHE_STATIC = 'anatolab-static-v4'
+const CACHE_PAGES = 'anatolab-pages-v4'
 // the app-level caches the SW never owns but must never sweep: the opt-in
 // offline plate cache (PLATE-CACHE-01), the NIH 3D model cache and the
 // opt-in offline system-pack cache (systemPackCache.ts). Activate deletes
@@ -61,20 +61,23 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return
 
-  // hashed bundles: cache-first (immutable by construction)
+  // hashed bundles: cache-first (immutable by construction). Every branch
+  // is wrapped: a throwing handler breaks the page load with
+  // NS_ERROR_CORRUPTED_CONTENT (the live field report), while a handler
+  // that rejects its respondWith promise degrades to a plain network
+  // fetch — the page keeps working even when the cache is misbehaving.
   if (isHashedBundle(url.pathname)) {
     event.respondWith(
-      caches.open(CACHE_STATIC).then(async (cache) => {
-        const hit = await cache.match(req)
-        if (hit) return hit
-        try {
+      caches
+        .open(CACHE_STATIC)
+        .then(async (cache) => {
+          const hit = await cache.match(req)
+          if (hit) return hit
           const res = await fetch(req)
           if (res.ok) cache.put(req, res.clone())
           return res
-        } catch {
-          return hit ?? Response.error()
-        }
-      }),
+        })
+        .catch(() => fetch(req)),
     )
     return
   }
@@ -82,22 +85,25 @@ self.addEventListener('fetch', (event) => {
   // content assets: stale-while-revalidate — instant offline, fresh next visit
   if (isContentAsset(url.pathname)) {
     event.respondWith(
-      caches.open(CACHE_STATIC).then(async (cache) => {
-        const hit = await cache.match(req)
-        const refresh = fetch(req)
-          .then((res) => {
-            if (res.ok) cache.put(req, res.clone())
-            return res
-          })
-          .catch(() => null)
-        if (hit) {
-          // serve the cached copy now; the refresh lands for the next load
-          void refresh
-          return hit
-        }
-        const fresh = await refresh
-        return fresh ?? Response.error()
-      }),
+      caches
+        .open(CACHE_STATIC)
+        .then(async (cache) => {
+          const hit = await cache.match(req)
+          const refresh = fetch(req)
+            .then((res) => {
+              if (res.ok) cache.put(req, res.clone())
+              return res
+            })
+            .catch(() => null)
+          if (hit) {
+            // serve the cached copy now; the refresh lands for the next load
+            void refresh
+            return hit
+          }
+          const fresh = await refresh
+          return fresh ?? Response.error()
+        })
+        .catch(() => fetch(req)),
     )
     return
   }
@@ -119,7 +125,12 @@ self.addEventListener('fetch', (event) => {
           }
           return res
         })
-        .catch(() => caches.match(req).then((hit) => hit ?? caches.match('./'))),
+        .catch(() =>
+          caches
+            .match(req)
+            .then((hit) => hit ?? caches.match('./'))
+            .catch(() => fetch(req)),
+        ),
     )
   }
 })
