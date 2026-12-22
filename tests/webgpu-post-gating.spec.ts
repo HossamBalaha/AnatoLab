@@ -7,9 +7,10 @@
  * Run:
  *   npx vitest run tests/webgpu-post-gating.spec.ts
  */
-import { describe, expect, it } from "vitest"
-// three's WebGPU build reads the browser `self` global at evaluation — the
-// shim must land before src/three/webgpu (and its three/webgpu import) loads
+import { describe, expect, it, vi } from "vitest"
+// three's WebGPU build reads the browser `self` (GPUShaderStage) and
+// `navigator` (userAgent) globals at evaluation — the shim must land before
+// src/three/webgpu (and its three/webgpu import) loads
 import "./helpers/webgpuNodeShim"
 import {
   ProbeWebgpu,
@@ -89,5 +90,44 @@ describe("ProbeWebgpu / WebgpuSupported (the node fallback)", () => {
     await ProbeWebgpu()
     // after the probe settles, the synchronous verdict stays the honest false
     expect(WebgpuSupported()).toBe(false)
+  })
+})
+
+/* ——— the node shim itself (the CI Node 20 contract) ——— */
+
+describe("webgpuNodeShim (the CI Node 20 parity)", () => {
+  it("lands the globals three/webgpu reads at evaluation, so the suite runs on a Node without them", async () => {
+    // CI pins Node 20, which ships no `navigator` global (Node 21 added
+    // it): three r170's webgpu build evaluates `navigator.userAgent` at
+    // module scope (the WGSL pow()/diagnostic polyfill gates), so the
+    // import dies with ReferenceError before a single test can run — and
+    // a Node >= 21 dev host never sees it. Simulate the missing global
+    // here and hold the shim to its contract, so the gap fails a local
+    // run on any Node instead of hiding until CI (three.webgpu.js is
+    // native ESM: its first evaluation under the stub is exactly what the
+    // CI Node 20 runner does through the static import at the top).
+    const desc = Object.getOwnPropertyDescriptor(globalThis, "navigator")
+    if (desc && desc.configurable === false) {
+      // a host that pins a non-deletable navigator cannot simulate Node 20;
+      // the CI runner exercises the shim natively, and every host with a
+      // deletable navigator (all Node versions to date) takes the path below
+      return
+    }
+    if (desc) Reflect.deleteProperty(globalThis, "navigator")
+    try {
+      vi.resetModules()
+      await import("./helpers/webgpuNodeShim")
+      const fresh = await import("@/three/webgpu")
+      const stub = globalThis.navigator as unknown as { userAgent?: string; gpu?: unknown }
+      expect(typeof stub).toBe("object")
+      expect(typeof stub.userAgent).toBe("string")
+      // the stub must stay gpu-less: the probe keeps its honest node verdict
+      expect(stub.gpu).toBeUndefined()
+      expect(fresh.WebgpuSupported()).toBe(false)
+      expect((await fresh.ProbeWebgpu()).supported).toBe(false)
+    } finally {
+      // put the host's real navigator back (a no-op on Node 20)
+      if (desc) Object.defineProperty(globalThis, "navigator", desc)
+    }
   })
 })
