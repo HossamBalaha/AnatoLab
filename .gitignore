@@ -63,8 +63,10 @@ agent/tmp
 local-*
 prompt
 
-# ——— workspace dev scripts (not part of the shipped app) ———
-scripts/
+# ——— sandbox tooling output (not part of the shipped app) ———
+# scripts/ SHIPS with the repository: release.yml runs scripts/check-changelog.mjs
+# and the desktop-build helpers (gen-favicons.py, dereference-standalone.js)
+# live there — ignoring it made fresh clones fail the release Verify job.
 tool-results/
 
 # ——— NIH 3D / HRA specimen pipeline ———

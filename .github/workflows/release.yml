@@ -94,7 +94,7 @@ jobs:
           # CHANGELOG.md ("## [0.2.0] - 2026-12-21" down to the next
           # release heading), so the body never carries the whole history
           awk -v ver="$VERSION" '
-            $0 == "## [" ver "]" { inSection = 1; next }
+            $0 ~ "^## \\[" ver "\\]" { inSection = 1; next }
             /^## \[/ && inSection { inSection = 0 }
             inSection { print }
           ' CHANGELOG.md > release-notes.md

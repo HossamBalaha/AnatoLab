@@ -205,7 +205,7 @@
     "body"
    ],
    "flow": "systemic",
-   "flowRate": 5
+   "flowRate": 4
   },
   {
    "id": "failure-cascades",
