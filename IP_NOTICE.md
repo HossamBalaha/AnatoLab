@@ -118,7 +118,29 @@ is asserted through five commitments (the binding text lives in
    whole, custom deployments, partnerships) are a conversation with the
    author, not a conflict.
 
-## 4. Where every notice lives
+## 4. What a compliant fork looks like
+
+Forks are welcome under the licenses above, and this is what a compliant
+fork looks like in practice — the checklist a fork author can self-check:
+
+| Requirement | What it means concretely |
+| --- | --- |
+| Rebrand | A different application name, logo, icon, color identity and repository description — "AnatoLab", the easel-and-heart mark and the teal-tile brand suite do not travel with the code |
+| Keep the licenses | MIT for the code (with its copyright notice intact), CC BY-SA 4.0 for the authored content (credit preserved, adaptations share-alike) |
+| Keep the credits | `ATTRIBUTION.md`'s third-party credits (datasets, figures, meshes) travel unchanged — they are conditions of the upstream licenses |
+| Cite the origin | The README or an equivalent notice names this repository and its author as the upstream |
+| Do not imply endorsement | No claim that the fork is the original project, officially related, or endorsed by its author |
+
+## 5. Reporting misuse
+
+If you find an uncredited copy, a rebranded derivative, or a
+license-violating redistribution of this project's content, report it
+through the [security contact](SECURITY.md) (clearly marked as a
+licensing report) or open a repository issue with links. Takedown
+requests naming a specific third-party work claim a copyright or license
+violation are handled with the same route and are taken seriously.
+
+## 6. Where every notice lives
 
 | File | What it governs |
 | --- | --- |

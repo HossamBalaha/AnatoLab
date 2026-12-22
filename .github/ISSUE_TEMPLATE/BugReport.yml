@@ -1,0 +1,36 @@
+name: "Bug report"
+description: "Something in the app behaves wrong, crashes or looks broken."
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened?"
+      description: "What you did, what you expected, what happened instead."
+    validations:
+      required: true
+  - type: input
+    id: surface
+    attributes:
+      label: "Where (route or surface)?"
+      description: "e.g. /quiz/id3d/skeletal, the classroom presenter view, the Windows desktop app."
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Platform"
+      options:
+        - Browser (which one — say in the notes)
+        - Desktop app (Windows)
+        - Desktop app (Linux)
+        - Desktop app (macOS)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Notes"
+      description: "Console output, screenshots, anything else."
+    validations:
+      required: false

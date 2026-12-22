@@ -1,7 +1,7 @@
 # The 3D Atlas
 
 The atlas (`/atlas/body`, `/atlas/:system`) is the real-body study workspace:
-every system's **real meshes** (BodyParts3D, CC BY-SA — 230 real-mesh
+every system's **real meshes** (BodyParts3D, CC BY-SA — 240 real-mesh
 anatomical parts in all) stream over the whole-body stage, beside the
 structure tree, the reading panes and the 2D surfaces.
 
@@ -53,6 +53,16 @@ The region cards, and what each frames:
 | **Upper Limb** | shoulder girdle, arm, forearm and hand |
 | **Lower Limb** | hip, thigh, leg and foot — the weight-bearing limb |
 | **Whole body** | structures that span regions — skin, marrow, the trunk wall |
+
+The 707 structure reference cards by system (counted from the eleven
+anatomy files — see {doc}`the census </reference/numbers>`):
+
+```{figure} /_static/structures-by-system.png
+:alt: A bar chart of the 707 structure reference cards by system — skeletal 125, cardiovascular 90, nervous 90, down to lymphatic 35.
+:width: 100%
+Every system's deck size — the tree's sort orders and the quiz hubs all
+read the same counts.
+```
 
 ## The workspace
 
@@ -184,12 +194,18 @@ A solid bar BENEATH the 3D canvas — never floating over the anatomy:
 | --- | --- |
 | **Per-layer visibility switches** | Skin & hair / Superficial / Intermediate muscles / Deep / Organs — remove the skin to study the muscles, hide the organs to read the skeleton |
 | **Layer-depth peel slider** | the progressive depth peel, five classes in one sweep |
-| **Isolate / clip / transparency / X-ray** | isolate-mode dimming, the top-down clipping plane, organ transparency, X-ray |
+| **Isolate / clip / transparency / X-ray** | isolate-mode dimming, the cross-section console (axis + sweep + the live slice readout + pinned notes and calipers), organ transparency, X-ray |
 | **Render-quality ladder** | Auto / Low / Medium / High / Ultra plus the presentation-grade tiers **Extreme** (3× supersampling), **Cinematic** (3.5× + 8K shadow maps) and **Hyper** (4×) — applied live, no reload |
 | **Body-model switch** | female / male / both full-body models, camera pad, auto-rotate, labels, screenshot download |
+| **Proportions** (Adult / Child / Infant) | the demographic profile rescales the live meshes to illustrative pediatric proportions — teaching data, stated as such |
+| **Radiodensity view** | CT-aligned grayscale tissue shading (an HU-informed illustrative tint — never a diagnostic read) |
+| **Pathology** | the disease-state picker — Healthy · Atheroma · Hypertrophy — with the **Stage** slider that matures the staged disease 0–100 % |
+| **Trauma overlay** | the staged-injury picker — the intact body, the femoral midshaft fracture or the patellar ligament tear — with the **Healing stage** slider walking the four-phase arc |
+| **Custom labels** | your own persistent pins on any structure — text + colour, saved per profile, following every scene |
 | **The VR button** (WebXR) | appears only when the device reports immersive-vr support: one tap hands the canvas to the headset for the session; exiting VR from the headset restores the desktop view — unsupported devices see no button at all (no dead ends) |
 | **CT-style cross-section** | the plane axis selector (axial / coronal / sagittal) beside the sweep slider, with the live slice readout naming and depth-ordering the structures the plane passes through |
 | **The atlas caliper** | pick two structures, read the true nearest-point distance in millimetres and log the reading to the lab notebook |
+| **Report an anatomical error** | the errata reporter — a local correction draft tied to the live structure, exportable as JSON or one click from a prefilled GitHub issue |
 
 (atlas:framing)=
 ```{note} **The framing contract.** A focused structure fills roughly **a
@@ -207,10 +223,97 @@ Model → Camera speed).
   (atria, ventricles, valves) and sends a pulse wave down the welded arterial
   chains, each vessel dilating as the wave passes its height. Respects
   reduce-motion.
-- **Pathology overlays** — the disease-state picker: atheroma seeds lipid
-  plaques along the living arterial tree; hypertrophy holds the left
+- **Pathology overlays, staged** — the disease-state picker: atheroma seeds
+  lipid plaques along the living arterial tree; hypertrophy holds the left
   ventricle enlarged with a darker myocardium while the beat still runs.
-  Both rebuild on every scene swap and clear back to the healthy body.
+  Both rebuild on every scene swap and clear back to the healthy body — and
+  the **Stage** slider inside the picker now matures the staged disease
+  continuously from 0 to 100 %: the plaques grow and densify, the ventricle
+  widens, and the staged state reads at whatever severity the lesson needs.
+- **The trauma overlay** — one picker over: the intact body, a **femoral
+  midshaft fracture** (overriding fragments with the hematoma) or a
+  **patellar ligament tear** (the fiber-disrupted tube beside the intact
+  contralateral one). The **Healing stage** slider walks the documented
+  four-phase fracture-healing arc — inflammation → soft callus → hard
+  callus → remodeling — with the live phase named in the picker (the full
+  table lives on {doc}`the advanced overlays page </guide/advanced-atlas>`).
+- **Radiodensity view** — the CT-gray tissue shading toggle: an HU-informed,
+  illustrative alignment of the tissue palette onto the CT grayscale — the
+  hint says exactly what it is not (a diagnostic read).
+- **Proportions** — the Adult / Child / Infant segmented control rescales
+  the live meshes to illustrative pediatric proportion profiles; the hint
+  states they are teaching figures, not patient-specific growth data.
+
+## The advanced overlays
+
+The deeper study surfaces arm from the same toolbar and the search
+palette's Go-to list: the **fascial-plane explorer** (ten translucent
+sheets with their surgical corridors and the live corridor check), the
+**fetal-shunt animator** (the two fetal circulation streams as live bead
+trains, with the per-vessel flow calibration readout), the **lymphatic
+macro-view** (the eight node-station chains, each system's drainage, and
+the micro-lymphatic capillary sprays), the **anatomical-variations**
+picker (**thirteen** documented variants on the live model), the
+**cranial-nerve tracer** (a twelve-nerve walking panel with branching
+patterns, anastomoses and course variants), the **palpable-landmarks**
+overlay (**fourteen** clinical surface landmarks), the **natural
+asymmetry** notes, the **historical-instruments archive** (eight modeled
+instruments, with the true-scale toggle), the **block-face viewer** (the
+micro-CT-style stack bridge) and the **trauma overlay**. One table per
+overlay, on {doc}`the advanced overlays page </guide/advanced-atlas>`.
+
+## Custom labels — your own persistent 3D pins
+
+The toolbar's **Custom labels** popover pins a short note with a colour
+onto the currently selected structure: type the note, pick one of the
+swatches, press **Pin label**, and the pin anchors on the model beside
+the built-in callout labels. The pins persist per profile (the store
+survives reloads), re-anchor on every scene swap, and can be removed
+one-by-one, cleared in bulk, or hidden behind the master switch without
+dropping them — up to the cap the popover states.
+
+| control | where | what it does |
+| --- | --- | --- |
+| the composer | the **Custom labels** popover | note text + colour swatches + **Pin label**, on the live selection |
+| the pin list | the same popover | every pinned label with its structure name and a one-tap remove |
+| **Clear all** | the same popover | drops every pin in one click |
+| the master switch | the toolbar cell | hides the pins without deleting them |
+
+## Comparative anatomy & surgical guides on the Real Figures tab
+
+A system's **Real Figures** tab carries two study additions below the
+plates (see {doc}`the advanced overlays page </guide/advanced-atlas>` for
+the tables):
+
+- **the comparative-anatomy card** — the human baseline of the covered
+  system read against the three mammalian models of pre-clinical
+  bioengineering training (canine, feline, porcine), one trait table per
+  species tab (Trait · Human · Species · Why it matters) with the honest
+  scope note at the header; and
+- **the surgical procedure guides** — seven step-by-step landmark
+  walk-throughs, each tied to the fascial plane and the museum instruments
+  the atlas carries, with read-aloud per step, keyboard step-through and a
+  session checklist.
+
+## The community errata tool
+
+The toolbar's **Report an anatomical error** opens the errata reporter:
+any structure card or 3D mesh can carry a correction draft — the live
+selection pre-fills the structure, the note field describes the error,
+and drafts stay on the device until you choose to send them. The export
+paths are a JSON file (for the repository's issue tracker, email, a
+course forum) or **Open GitHub issue**, which opens the prefilled content
+issue in a new tab — nothing leaves the device until that button is
+pressed.
+
+```mermaid
+flowchart LR
+    A["Pick a structure<br/>(the live selection pre-fills it)"] --> B["Write the note<br/>(what is wrong + the correct fact)"]
+    B --> C["Save draft<br/>(stored on this device only)"]
+    C --> D{"How does it leave?"}
+    D -->|"Export JSON"| E["the file — attach it anywhere"]
+    D -->|"Open GitHub issue"| F["the prefilled issue<br/>opens in a new tab"]
+```
 
 ## Anatomical supplements & the female body
 

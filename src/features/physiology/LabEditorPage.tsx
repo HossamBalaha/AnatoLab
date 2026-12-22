@@ -18,7 +18,7 @@ import type { ReactElement } from "react"
 import { useTranslation } from "react-i18next"
 import { useNavigate, useParams } from "react-router-dom"
 import { toast } from "sonner"
-import { ArrowDown, ArrowLeft, ArrowUp, Copy, Eye, Plus, Save, Trash2 } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowUp, Copy, ExternalLink, Eye, FlaskConical, Plus, Save, Trash2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -26,19 +26,27 @@ import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { swalConfirm } from "@/lib/swal"
-import { pascalLabel, SYSTEMS, cn } from "@/lib/utils"
+import { asset, pascalLabel, SYSTEMS, cn } from "@/lib/utils"
+import { loadPhysio } from "@/content/loader"
+import { labAllowedByAge, useAgeGateStore } from "@/stores/ageGate"
+import { labCloneNoteLabel, useNotebookStore } from "@/stores/notebook"
+import type { PhysiologyFile } from "@/types/content"
 import { WorksheetDialog } from "./WorksheetDialog"
 import {
+  cloneTopicOf,
   deleteAuthoredLab,
   duplicateAuthoredLab,
   loadAuthoredLab,
   newAuthoredLabDraft,
+  newStudentCloneDraft,
   saveAuthoredLab,
   slugify,
   type AuthoredLab,
   type AuthoredLabParameter,
   type AuthoredLabQuestion,
   type AuthoredLabStep,
+  type StudentParamOverride,
+  type StudentScenarioCustom,
 } from "./labAuthoring"
 
 /** The shared textarea idiom (the Input look, but tall). */
@@ -153,7 +161,24 @@ function RowControls({
   )
 }
 
-/** LabEditorPage — the instructor editor for one authored lab. */
+/** A blank student draft — the clone picker's landing state: nothing picked
+ *  yet, the validation line points at the picker until a source lands. */
+function blankStudentCloneDraft(): AuthoredLab {
+  const now = new Date().toISOString()
+  return {
+    ...newAuthoredLabDraft(),
+    studentOwned: true,
+    paramOverrides: {},
+    scenarioCustom: [],
+    createdAt: now,
+    updatedAt: now,
+  }
+}
+
+/** LabEditorPage — the instructor editor for one authored lab, plus the
+ *  student clone mode (LAB-CLONE): "new-student" (or any stored studentOwned
+ *  clone) swaps the instructor form for the clone workbench — a shipped-lab
+ *  picker, the title, the parameter range overrides and the scenario texts. */
 export function LabEditorPage({
   labId,
   onSaved,
@@ -175,11 +200,43 @@ export function LabEditorPage({
   const routeLabId = typeof routeParams.labId === "string" ? routeParams.labId : undefined
   const resolvedId = labId ?? routeLabId
   const isNew = !resolvedId || resolvedId === "new"
+  // LAB-CLONE: "new-student" starts a fresh clone draft; an existing stored
+  // clone reveals the student workbench by its own studentOwned flag
+  const isStudentNew = resolvedId === "new-student"
+  const addNote = useNotebookStore((s) => s.add)
 
   const [draft, setDraft] = useState<AuthoredLab>(() =>
-    isNew ? newAuthoredLabDraft() : (loadAuthoredLab(resolvedId) ?? newAuthoredLabDraft()),
+    isStudentNew
+      ? blankStudentCloneDraft()
+      : isNew
+        ? newAuthoredLabDraft()
+        : (loadAuthoredLab(resolvedId) ?? newAuthoredLabDraft()),
   )
   const [previewOpen, setPreviewOpen] = useState(false)
+  const studentMode = isStudentNew || draft.studentOwned === true
+  // the picked source lab of the clone (loaded for the picker / param order)
+  const [sourceFile, setSourceFile] = useState<PhysiologyFile | null>(null)
+  // the shipped topic list for the clone picker (age-gated, honest)
+  const [cloneSources, setCloneSources] = useState<string[]>([])
+  const [sourceBusy, setSourceBusy] = useState(false)
+
+  // the clone picker's catalog: the shipped index topics, filtered by the
+  // live age gate — an age-sensitive lab can never be cloned by a minor
+  useEffect(() => {
+    let alive = true
+    fetch(asset("data/physiology/index.json"))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m: { topics?: string[] } | null) => {
+        const topics = (m?.topics ?? []).filter((tp) => labAllowedByAge(tp, useAgeGateStore.getState().age))
+        if (alive) setCloneSources(topics)
+      })
+      .catch(() => {
+        /* offline content — the picker stays empty and says so */
+      })
+    return () => {
+      alive = false
+    }
+  }, [])
 
   // Route-mount live reload: when the router moves this page between labs
   // (browser back/forward across /physiology/editor and /physiology/editor/:labId)
@@ -187,8 +244,85 @@ export function LabEditorPage({
   // its ?editor= key already remounts the component per lab.
   useEffect(() => {
     if (labId != null) return
-    setDraft(isNew ? newAuthoredLabDraft() : (loadAuthoredLab(resolvedId) ?? newAuthoredLabDraft()))
-  }, [labId, isNew, resolvedId])
+    setDraft(
+      isStudentNew
+        ? blankStudentCloneDraft()
+        : isNew
+          ? newAuthoredLabDraft()
+          : (loadAuthoredLab(resolvedId) ?? newAuthoredLabDraft()),
+    )
+     
+  }, [labId, isNew, isStudentNew, resolvedId])
+
+  // ——— the student clone workbench's own handlers (LAB-CLONE) ———
+
+  /** Pick a shipped lab to clone: the source's own params seed the override
+   *  map verbatim and the scenario texts seed the rewordable copies — an
+   *  already-typed custom title survives the switch. */
+  const pickCloneSource = async (topic: string) => {
+    setSourceBusy(true)
+    try {
+      const f = await loadPhysio(topic)
+      if (!f) {
+        toast.error(t("physio.hubError"))
+        return
+      }
+      setSourceFile(f)
+      setDraft((d) => newStudentCloneDraft(f, d.studentOwned === true && d.title.trim() !== "" ? d.title : undefined))
+    } finally {
+      setSourceBusy(false)
+    }
+  }
+
+  // an existing clone's source loads for the parameter order + scenario ids
+  useEffect(() => {
+    if (!studentMode || !draft.sourceTopic || sourceFile) return
+    let alive = true
+    loadPhysio(draft.sourceTopic)
+      .then((f) => {
+        if (alive) setSourceFile(f)
+      })
+      .catch(() => {
+        /* an unreachable source leaves the override table in id order */
+      })
+    return () => {
+      alive = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [studentMode, draft.sourceTopic])
+
+  /** One parameter override field. */
+  const setOverride = (pid: string, patch: Partial<StudentParamOverride>) =>
+    setDraft((d) => ({
+      ...d,
+      paramOverrides: {
+        ...d.paramOverrides,
+        [pid]: {
+          ...(d.paramOverrides?.[pid] ?? { min: 0, max: 10, step: 1, default: 0 }),
+          ...patch,
+        } as StudentParamOverride,
+      },
+    }))
+
+  /** One scenario text field. */
+  const setScenarioText = (id: string, patch: Partial<StudentScenarioCustom>) =>
+    setDraft((d) => ({
+      ...d,
+      scenarioCustom: (d.scenarioCustom ?? []).map((s) => (s.id === id ? { ...s, ...patch } : s)),
+    }))
+
+  // the override table's ordered ids — the source lab's own parameter order
+  // once the source is loaded, else the override map's key order
+  const overrideIds = useMemo(() => {
+    if (sourceFile) {
+      const ordered = sourceFile.params
+        .map((p) => p.id)
+        .filter((pid) => draft.paramOverrides?.[pid] != null)
+      if (ordered.length > 0) return ordered
+    }
+    return Object.keys(draft.paramOverrides ?? {})
+     
+  }, [sourceFile, draft.paramOverrides])
 
   /** one top-level field of the draft. */
   const set = <K extends keyof AuthoredLab>(k: K, v: AuthoredLab[K]) =>
@@ -252,10 +386,24 @@ export function LabEditorPage({
       return { ...d, questions }
     })
 
-  /** The honest validation report — every missing requirement, by name. */
+  /** The honest validation report — every missing requirement, by name. The
+   *  student clone validates against its own compact schema: a title, a
+   *  picked source, and every override a legal slider (min < max, positive
+   *  step, default inside the range). */
   const problems = useMemo(() => {
     const list: string[] = []
-    if (!draft.title.trim()) list.push(t("physio.edFTitle"))
+    if (!draft.title.trim()) {
+      list.push(studentMode ? t("physioLabs.cloneProblemTitle") : t("physio.edFTitle"))
+    }
+    if (studentMode) {
+      if (!draft.sourceTopic) list.push(t("physioLabs.cloneProblemSource"))
+      for (const [pid, o] of Object.entries(draft.paramOverrides ?? {})) {
+        const illegal =
+          !(o.min < o.max) || !(o.step > 0) || o.default < o.min || o.default > o.max
+        if (illegal) list.push(t("physioLabs.cloneProblemParam", { id: pid }))
+      }
+      return list
+    }
     if (!draft.topic.trim()) list.push(t("physio.edFTopic"))
     if (draft.steps.length === 0 || !draft.steps.some((s) => s.title.trim() && s.body.trim())) {
       list.push(t("physio.edFSteps"))
@@ -267,7 +415,8 @@ export function LabEditorPage({
       if (s.parameter && s.parameter.min > s.parameter.max) list.push(t("physio.edFParam", { n: i + 1 }))
     })
     return list
-  }, [draft, t])
+     
+  }, [draft, studentMode, t])
 
   const exit = () => {
     if (onExit) onExit()
@@ -280,11 +429,34 @@ export function LabEditorPage({
       const stored = saveAuthoredLab(draft)
       setDraft(stored)
       onSaved?.(stored.id)
-      toast.success(t("physio.edSaved"))
+      // the student clone's save logs its notebook entry under the SOURCE
+      // topic — the entry reads on the shipped lab's own session record
+      if (stored.studentOwned === true && stored.sourceTopic) {
+        const tuned = Object.values(stored.paramOverrides ?? {}).length
+        const reworded = (stored.scenarioCustom ?? []).filter((s) => s.question.trim() !== "").length
+        addNote(stored.sourceTopic, {
+          kind: "lab-clone",
+          label: labCloneNoteLabel(stored.title, stored.sourceTopic),
+          detail: t("physioLabs.cloneNotebookDetail", { n: tuned, m: reworded }),
+        })
+        toast.success(t("physioLabs.cloneSaved"))
+      } else {
+        toast.success(t("physio.edSaved"))
+      }
     } catch (err) {
       console.error("[anatolab] authored-lab save failed:", err)
-      toast.error(t("physio.edSaveError"))
+      toast.error(studentMode ? t("physioLabs.cloneSaveError") : t("physio.edSaveError"))
     }
+  }
+
+  /** LAB-CLONE: open the saved clone's bench in this tab (the hub mount
+   *  navigates through its own router; the route mount navigates itself). */
+  const openBench = () => {
+    if (!draft.id) {
+      toast(t("physioLabs.cloneNeedsSave"))
+      return
+    }
+    navigate(`/physiology/${cloneTopicOf(draft.id)}`)
   }
 
   /** Duplicate this lab — a detached copy under a fresh id, saved at once. */
@@ -331,34 +503,60 @@ export function LabEditorPage({
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
             <h1 className="truncate text-2xl font-black tracking-tight">
-              {isNew || !draft.title.trim() ? t("physio.edNewTitle") : draft.title}
+              {studentMode
+                ? draft.title.trim() || t("physioLabs.studentTitle")
+                : isNew || !draft.title.trim()
+                  ? t("physio.edNewTitle")
+                  : draft.title}
             </h1>
-            <Badge className="shrink-0" variant="amber">
-              {pascalLabel(draft.system)}
+            <Badge className="shrink-0" variant={studentMode ? "amber" : "default"}>
+              {studentMode ? (
+                <FlaskConical className="mr-1 size-3" aria-hidden />
+              ) : null}
+              {studentMode ? t("physioLabs.studentTitle") : pascalLabel(draft.system)}
             </Badge>
           </div>
-          <p className="pt-1 text-sm text-ink-soft">{t("physio.edSubtitle")}</p>
+          <p className="pt-1 text-sm text-ink-soft">
+            {studentMode ? t("physioLabs.studentHint") : t("physio.edSubtitle")}
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <EdTip label={t("physio.edSave")} hint={t("physio.edSaveHint")}>
+          <EdTip
+            label={studentMode ? t("physioLabs.saveToMyLabs") : t("physio.edSave")}
+            hint={studentMode ? t("physioLabs.saveToMyLabsHint") : t("physio.edSaveHint")}
+          >
             <Button onClick={save} disabled={problems.length > 0}>
               <Save className="size-4" aria-hidden />
-              {t("physio.edSave")}
+              {studentMode ? t("physioLabs.saveToMyLabs") : t("physio.edSave")}
             </Button>
           </EdTip>
-          <EdTip label={t("physio.edDuplicate")} hint={t("physio.edDuplicateHint")}>
-            <Button variant="outline" onClick={duplicate}>
-              <Copy className="size-4" aria-hidden />
-              {t("physio.edDuplicate")}
-            </Button>
-          </EdTip>
-          <EdTip label={t("physio.edPreview")} hint={t("physio.edPreviewHint")}>
-            <Button variant="soft" onClick={() => setPreviewOpen(true)}>
-              <Eye className="size-4" aria-hidden />
-              {t("physio.edPreview")}
-            </Button>
-          </EdTip>
-          <EdTip label={t("physio.edDelete")} hint={t("physio.edDeleteHint")}>
+          {studentMode ? (
+            <EdTip label={t("physioLabs.openInLabBench")} hint={t("physioLabs.openInLabBenchHint")}>
+              <Button variant="outline" onClick={openBench} disabled={!draft.id}>
+                <ExternalLink className="size-4" aria-hidden />
+                {t("physioLabs.openInLabBench")}
+              </Button>
+            </EdTip>
+          ) : (
+            <>
+              <EdTip label={t("physio.edDuplicate")} hint={t("physio.edDuplicateHint")}>
+                <Button variant="outline" onClick={duplicate}>
+                  <Copy className="size-4" aria-hidden />
+                  {t("physio.edDuplicate")}
+                </Button>
+              </EdTip>
+              <EdTip label={t("physio.edPreview")} hint={t("physio.edPreviewHint")}>
+                <Button variant="soft" onClick={() => setPreviewOpen(true)}>
+                  <Eye className="size-4" aria-hidden />
+                  {t("physio.edPreview")}
+                </Button>
+              </EdTip>
+            </>
+          )}
+          <EdTip
+            label={t(studentMode && !draft.studentOwned ? "physioLabs.cloneDeleteOnlyOwn" : "physio.edDelete")}
+            hint={t("physio.edDeleteHint")}
+          >
             <Button
               variant="outline"
               onClick={() => void remove()}
@@ -388,6 +586,225 @@ export function LabEditorPage({
           fixed height, every text area has its own minimum that the content
           fills dynamically. */}
       <div className="grid gap-5 pt-5">
+        {studentMode ? (
+          <>
+            {/* ——— the clone picker (LAB-CLONE) ——— */}
+            <Card className="al-in">
+              <CardHeader>
+                <CardTitle>{t("physioLabs.clonePicker")}</CardTitle>
+                <CardDescription>{t("physioLabs.clonePickerHint")}</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-3">
+                <select
+                  id="ed-clone-source"
+                  value={draft.sourceTopic ?? ""}
+                  disabled={sourceBusy}
+                  onChange={(e) => void pickCloneSource(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-ink focus:border-primary focus:outline-none"
+                >
+                  <option value="">
+                    {sourceBusy ? t("common.loading") : t("physioLabs.clonePicker")}
+                  </option>
+                  {cloneSources.map((tp) => (
+                    <option key={tp} value={tp}>
+                      {pascalLabel(tp)}
+                    </option>
+                  ))}
+                </select>
+                {sourceFile && (
+                  <p className="m-0 text-xs leading-relaxed text-ink-faint">
+                    {t("physioLabs.clonedFrom", { source: sourceFile.title.en })} · {sourceFile.params.length}{" "}
+                    {t("physio.paramsShort")}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* ——— the clone's own basics: title + summary ——— */}
+            <Card className="al-in">
+              <CardHeader>
+                <CardTitle>{t("physio.edBasics")}</CardTitle>
+                <CardDescription>{t("physioLabs.studentHint")}</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-4">
+                <div className="grid gap-1.5">
+                  <label htmlFor="ed-clone-title" className="text-xs font-bold text-ink-soft">
+                    {t("physio.edLTitle")}
+                  </label>
+                  <Input
+                    id="ed-clone-title"
+                    value={draft.title}
+                    placeholder={t("physio.edPTitle")}
+                    onChange={(e) => set("title", e.target.value)}
+                    onBlur={() => {
+                      if (!draft.topic.trim()) set("topic", slugify(draft.title))
+                    }}
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <label htmlFor="ed-clone-summary" className="text-xs font-bold text-ink-soft">
+                    {t("physio.edLSummary")}
+                  </label>
+                  <textarea
+                    id="ed-clone-summary"
+                    value={draft.summary}
+                    placeholder={t("physio.edPSummary")}
+                    onChange={(e) => set("summary", e.target.value)}
+                    className={cn(AREA, "min-h-16")}
+                  />
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* ——— the parameter overrides — the retuned slider ranges ——— */}
+            <Card className="al-in">
+              <CardHeader>
+                <CardTitle className="flex flex-wrap items-center gap-2">
+                  {t("physioLabs.overrideCard")}
+                  <Badge variant="outline" className="font-black tabular-nums">
+                    {Object.keys(draft.paramOverrides ?? {}).length}
+                  </Badge>
+                </CardTitle>
+                <CardDescription>{t("physioLabs.overrideCardHint")}</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-3">
+                {overrideIds.length === 0 && <p className="m-0 text-sm text-ink-faint">{t("physioLabs.myLabsEmpty")}</p>}
+                {overrideIds.map((pid) => {
+                  const o = draft.paramOverrides?.[pid]
+                  if (!o) return null
+                  const sourceParam = sourceFile?.params.find((p) => p.id === pid)
+                  const name = sourceParam ? `${sourceParam.label.en} (${sourceParam.unit})` : pid
+                  return (
+                    <div key={pid} className="rounded-2xl border border-line bg-surface p-3">
+                      <div className="grid gap-2 sm:grid-cols-2 minmax-0">
+                        <div className="grid gap-1">
+                          <label htmlFor={`ovr-label-${pid}`} className="text-[0.6875rem] font-bold text-ink-faint">
+                            {name}
+                          </label>
+                          <Input
+                            id={`ovr-label-${pid}`}
+                            value={o.label ?? ""}
+                            placeholder={name}
+                            aria-label={t("physioLabs.overrideLabel")}
+                            className="h-9"
+                            onChange={(e) => setOverride(pid, { label: e.target.value })}
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                          <div className="grid gap-1">
+                            <label htmlFor={`ovr-min-${pid}`} className="text-[0.6875rem] font-bold text-ink-faint">
+                              {t("physioLabs.overrideMin")}
+                            </label>
+                            <NumberField
+                              id={`ovr-min-${pid}`}
+                              value={o.min}
+                              ariaLabel={`${name} min`}
+                              className="h-9"
+                              onChange={(n) => setOverride(pid, { min: n })}
+                            />
+                          </div>
+                          <div className="grid gap-1">
+                            <label htmlFor={`ovr-max-${pid}`} className="text-[0.6875rem] font-bold text-ink-faint">
+                              {t("physioLabs.overrideMax")}
+                            </label>
+                            <NumberField
+                              id={`ovr-max-${pid}`}
+                              value={o.max}
+                              ariaLabel={`${name} max`}
+                              className="h-9"
+                              onChange={(n) => setOverride(pid, { max: n })}
+                            />
+                          </div>
+                          <div className="grid gap-1">
+                            <label htmlFor={`ovr-step-${pid}`} className="text-[0.6875rem] font-bold text-ink-faint">
+                              {t("physioLabs.overrideStep")}
+                            </label>
+                            <NumberField
+                              id={`ovr-step-${pid}`}
+                              value={o.step}
+                              ariaLabel={`${name} step`}
+                              className="h-9"
+                              onChange={(n) => setOverride(pid, { step: n })}
+                            />
+                          </div>
+                          <div className="grid gap-1">
+                            <label htmlFor={`ovr-default-${pid}`} className="text-[0.6875rem] font-bold text-ink-faint">
+                              {t("physioLabs.overrideDefault")}
+                            </label>
+                            <NumberField
+                              id={`ovr-default-${pid}`}
+                              value={o.default}
+                              ariaLabel={`${name} default`}
+                              className="h-9"
+                              onChange={(n) => setOverride(pid, { default: n })}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </CardContent>
+            </Card>
+
+            {/* ——— the reworded scenario texts ——— */}
+            <Card className="al-in">
+              <CardHeader>
+                <CardTitle className="flex flex-wrap items-center gap-2">
+                  {t("physioLabs.scenarioTextsCard")}
+                  <Badge variant="outline" className="font-black tabular-nums">
+                    {(draft.scenarioCustom ?? []).length}
+                  </Badge>
+                </CardTitle>
+                <CardDescription>{t("physioLabs.scenarioTextsHint")}</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-3">
+                {(draft.scenarioCustom ?? []).length === 0 && (
+                  <p className="m-0 text-sm text-ink-faint">{t("physioLabs.myLabsEmpty")}</p>
+                )}
+                {(draft.scenarioCustom ?? []).map((s) => (
+                  <div key={s.id} className="grid gap-2 rounded-2xl border border-line bg-surface p-4">
+                    <div className="flex items-center gap-2">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-soft text-xs font-black text-accent">
+                        {(draft.scenarioCustom ?? []).indexOf(s) + 1}
+                      </span>
+                      <Input
+                        value={s.label}
+                        aria-label={t("physioLabs.scenarioTextLabel")}
+                        placeholder={t("physioLabs.scenarioTextLabel")}
+                        className="h-9 min-w-40 flex-1"
+                        onChange={(e) => setScenarioText(s.id, { label: e.target.value })}
+                      />
+                    </div>
+                    <div className="grid gap-1">
+                      <label htmlFor={`sc-q-${s.id}`} className="text-[0.6875rem] font-bold text-ink-faint">
+                        {t("physioLabs.scenarioQuestionLabel")}
+                      </label>
+                      <textarea
+                        id={`sc-q-${s.id}`}
+                        value={s.question}
+                        onChange={(e) => setScenarioText(s.id, { question: e.target.value })}
+                        className={cn(AREA, "min-h-16")}
+                      />
+                    </div>
+                    <div className="grid gap-1">
+                      <label htmlFor={`sc-e-${s.id}`} className="text-[0.6875rem] font-bold text-ink-faint">
+                        {t("physioLabs.scenarioExplanationLabel")}
+                      </label>
+                      <textarea
+                        id={`sc-e-${s.id}`}
+                        value={s.explanation}
+                        onChange={(e) => setScenarioText(s.id, { explanation: e.target.value })}
+                        className={cn(AREA, "min-h-16")}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </>
+        ) : (
+          <>
         {/* ——— basics ——— */}
         <Card className="al-in">
           <CardHeader>
@@ -743,12 +1160,16 @@ export function LabEditorPage({
             </div>
           </CardContent>
         </Card>
+          </>
+        )}
       </div>
 
-      <p className="pt-4 text-xs text-ink-faint">{t("physio.edNote")}</p>
+      {!studentMode && <p className="pt-4 text-xs text-ink-faint">{t("physio.edNote")}</p>}
 
       {/* ——— the worksheet preview (the WorksheetDialog on the live draft) ——— */}
-      <WorksheetDialog lab={draft} open={previewOpen} onOpenChange={setPreviewOpen} />
+      {!studentMode && (
+        <WorksheetDialog lab={draft} open={previewOpen} onOpenChange={setPreviewOpen} />
+      )}
     </section>
   )
 }

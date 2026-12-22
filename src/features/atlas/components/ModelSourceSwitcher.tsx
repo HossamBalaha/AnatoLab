@@ -295,7 +295,7 @@ export function ModelSourceSwitcher({ system }: { system?: SystemId | null }) {
         <PopoverTrigger asChild>
           <button
             type="button"
-            aria-label={t('atlas.source.title')}
+            aria-label={`${t('atlas.source.title')} — ${atlasActive ? t('atlas.source.atlas') : t('atlas.source.nihActive')}`}
             aria-expanded={open}
             title={t('atlas.source.hint')}
             className={cn(

@@ -1,6 +1,8 @@
 # Keyboard shortcuts
 
-Press <kbd>?</kbd> anywhere for the in-app cheatsheet overlay.
+Press <kbd>?</kbd> anywhere for the in-app cheatsheet overlay — it also
+carries the keyboard-profile picker and the per-profile remapping rows
+(below).
 
 The whole keyboard map in one view — the same four groups the in-app
 cheatsheet carries (plus where each group lives):
@@ -94,10 +96,20 @@ shortcuts" button. This page stays in sync with both.
 ```
 
 ```{dropdown} Can I rebind or disable shortcuts?
-Not today — the map is fixed so the cheatsheet, the docs and the classroom
-instructions can all agree on one set. If a key collides with assistive
-tech you use, {doc}`appearance & accessibility </guide/appearance>` covers
-the switches that change how the app responds instead.
+Yes — the `?` cheatsheet overlay carries a **Keyboard profile** picker
+with three built-in profiles and a **Customize** row per action:
+
+| profile | what it changes |
+| --- | --- |
+| **Default** | the app's own bindings — `Ctrl/⌘+K`, `/`, `?`, the arrows, `Escape` |
+| **One right hand** | the palette moves to `Ctrl+;` and search focus to `'` — every global action reachable by one hand |
+| **Vim** | `:` opens the palette (`Ctrl/⌘+K` kept as an alternate), `h` / `l` walk the quiz cards beside the arrows |
+
+**Customize** listens for the next key press and remaps that one action
+(overrides persist on the device, stacked per profile, with a per-row and
+per-profile reset). The bindings resolve through one central registry, so
+the palette, the search, the cheatsheet and the quiz pages all follow the
+active profile together.
 ```
 
 ```{dropdown} Do the voice-navigation commands have keys too?

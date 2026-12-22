@@ -1,6 +1,6 @@
 {
   "name": "anatolab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "author": "Hossam Magdy Balaha (https://hossambalaha.github.io/)",
   "homepage": "https://github.com/HossamBalaha/AnatoLab",
@@ -23,9 +23,14 @@
     "e2e": "playwright test",
     "validate:content": "node tools/validate-content.mjs",
     "check:budgets": "node tools/check-budgets.mjs",
+    "gen:favicons": "python3 scripts/gen-favicons.py",
+    "dereference:standalone": "node scripts/dereference-standalone.js",
     "db:push": "echo \"[anatolab] db:push is a no-op (script kept for z.ai sandbox runtime compatibility)\"",
     "desktop:dev": "node desktop/dev.mjs",
-    "desktop:build": "vite build && electron-builder --publish never",
+    "desktop:build": "python3 scripts/gen-favicons.py && vite build && node scripts/dereference-standalone.js && electron-builder --publish never",
+    "desktop:build:win": "python3 scripts/gen-favicons.py && vite build && node scripts/dereference-standalone.js && electron-builder --win --publish never",
+    "desktop:build:linux": "python3 scripts/gen-favicons.py && vite build && node scripts/dereference-standalone.js && electron-builder --linux --publish never",
+    "desktop:build:mac": "python3 scripts/gen-favicons.py && vite build && node scripts/dereference-standalone.js && electron-builder --mac --publish never",
     "desktop:serve": "vite build && node desktop/serve.mjs",
     "postinstall": "node tools/strip-bootstrap-charset.mjs"
   },
@@ -69,6 +74,7 @@
     "zustand": "^5.0.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",

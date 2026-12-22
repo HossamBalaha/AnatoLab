@@ -24,7 +24,7 @@ const outDir = join(root, 'public', 'seo')
 
 /** Deployment root placeholder — the GitHub Pages deploy workflow rewrites
  *  this to the real base at deploy time (the same pattern sitemap.xml uses). */
-const SITE = 'https://anatolab.example'
+const SITE = 'https://hossambalaha.github.io/AnatoLab'
 
 const pages = []
 

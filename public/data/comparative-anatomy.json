@@ -1,0 +1,732 @@
+{
+  "$comment": "Authored comparative summaries — educational content, standard veterinary-anatomy knowledge, no external text copied. Ranges are the commonly cited clinical teaching values; always confirm against your curriculum's specimens.",
+  "entries": [
+    {
+      "id": "comparative-cardiovascular",
+      "system": "cardiovascular",
+      "title": { "en": "Cardiovascular — heart, rate and coronary pattern" },
+      "species": [
+        {
+          "id": "canine",
+          "label": "Canine",
+          "rows": [
+            {
+              "trait": "Heart chambers",
+              "human": "Four — two atria, two ventricles; the left ventricle forms the apex",
+              "species": "The same four chambers; the left ventricle likewise dominates the apex",
+              "note": "Chamber topology transfers directly across species, so echo windows learned on one model mostly translate — but the canine thorax is deeper and narrower, so imaging windows sit differently."
+            },
+            {
+              "trait": "Resting heart rate",
+              "human": "60–100 beats/min in adults",
+              "species": "About 70–120 beats/min at rest, higher in small breeds",
+              "note": "Rate scales with body mass; a dog at rest sits where a stressed human sits, so anesthesia monitoring reads rate against species-specific bands."
+            },
+            {
+              "trait": "Coronary supply",
+              "human": "Left coronary dominant in most people; right dominance in a minority",
+              "species": "Left coronary dominant, similar to the human pattern",
+              "note": "A canine infarct model maps onto human territory reasonably well, which is why perfusion studies translate."
+            },
+            {
+              "trait": "Heart position",
+              "human": "Oblique, between the lungs, resting on the diaphragm",
+              "species": "Lies between the 3rd and 6th rib pairs, angled similarly but in a quadruped's horizontal thorax",
+              "note": "The same pericardial coverings exist; radiographic silhouettes differ mainly because of posture, not anatomy."
+            },
+            {
+              "trait": "Aortic arch branches",
+              "human": "Brachiocephalic trunk, left common carotid and left subclavian arise independently",
+              "species": "Brachiocephalic trunk gives off both carotids; the left subclavian leaves the arch separately",
+              "note": "Vessel branching is the classic dissection-day surprise — compare branch patterns on the museum model before assuming the human pattern."
+            }
+          ]
+        },
+        {
+          "id": "feline",
+          "label": "Feline",
+          "rows": [
+            {
+              "trait": "Heart chambers",
+              "human": "Four — two atria, two ventricles; the left ventricle forms the apex",
+              "species": "The same four chambers; a proportionally thicker left ventricular wall",
+              "note": "Feline hypertrophic cardiomyopathy thickens the same ventricle it does in humans — the shared pathology is why the cat is the reference medical model for it."
+            },
+            {
+              "trait": "Resting heart rate",
+              "human": "60–100 beats/min in adults",
+              "species": "About 140–220 beats/min at rest",
+              "note": "A cat at rest already runs at what would be a human tachycardia — judge feline rhythm, not human-normal numbers."
+            },
+            {
+              "trait": "Coronary supply",
+              "human": "Left coronary dominant in most people",
+              "species": "Left coronary dominant, like the human and canine pattern",
+              "note": "Coronary anatomy translates across the small-animal models; vessel caliber limits what procedures can be rehearsed."
+            },
+            {
+              "trait": "Heart position",
+              "human": "Oblique, between the lungs, resting on the diaphragm",
+              "species": "More horizontal within the thorax between roughly the 4th and 6th rib pairs",
+              "note": "On a feline radiograph the heart silhouette reads differently than a canine's — practice species-specific silhouette reading."
+            }
+          ]
+        },
+        {
+          "id": "porcine",
+          "label": "Porcine",
+          "rows": [
+            {
+              "trait": "Heart chambers",
+              "human": "Four — two atria, two ventricles; the left ventricle forms the apex",
+              "species": "Four chambers in a very human-like size and proportion",
+              "note": "The pig heart is the standard large-animal cardiovascular model; its size lets devices (valves, stents, ventricular assist hardware) be trialed at human scale."
+            },
+            {
+              "trait": "Resting heart rate",
+              "human": "60–100 beats/min in adults",
+              "species": "About 55–86 beats/min at rest",
+              "note": "Pig and adult human rates overlap — one reason porcine hemodynamics data translates to clinical devices."
+            },
+            {
+              "trait": "Coronary supply",
+              "human": "Left coronary dominant in most people",
+              "species": "Similar coronary distribution to the human heart",
+              "note": "Coronary anatomy and the spiral (helical) myocardial architecture of the porcine heart track the human closely — the basis of surgical training on porcine hearts."
+            },
+            {
+              "trait": "Heart position",
+              "human": "Oblique, between the lungs, resting on the diaphragm",
+              "species": "A similar oblique position with a largely shared pericardial arrangement",
+              "note": "Pericardial access and exposure steps rehearsed on porcine donors map well onto human operative anatomy."
+            },
+            {
+              "trait": "Great vessels",
+              "human": "A left-sided aortic arch with the ductus/ligamentum running to the pulmonary trunk",
+              "species": "A left-sided aortic arch like the human, with a comparable ductus arteriosus course",
+              "note": "The matching arch sidedness is exactly why porcine hearts serve xenotransplant and transplant-surgery research."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparative-respiratory",
+      "system": "respiratory",
+      "title": { "en": "Respiratory — lobation, airways and posture" },
+      "species": [
+        {
+          "id": "canine",
+          "label": "Canine",
+          "rows": [
+            {
+              "trait": "Lung lobation",
+              "human": "Right lung 3 lobes (upper, middle, lower), left lung 2",
+              "species": "Right lung 4 lobes — cranial, middle, caudal and accessory; left lung 3 — cranial (itself partly split) and caudal",
+              "note": "The extra lobes change where aspirated material and secretions collect; never read a canine chest film with human lobe habits."
+            },
+            {
+              "trait": "Right cranial bronchus",
+              "human": "All lobar bronchi branch below the carina",
+              "species": "The right cranial lobe bronchus leaves the trachea above the carina, before the bifurcation",
+              "note": "An over-advanced endotracheal tube in a dog occludes this branch — a classic intubation-check fact."
+            },
+            {
+              "trait": "Trachea",
+              "human": "Short (about 10–12 cm) and relatively fixed in the neck",
+              "species": "Long, mobile and dorsally membranous; it moves with the neck",
+              "note": "Canine tracheal membrane is the surgical entry for tracheostomy models — the dorsal ligament is the palpable landmark."
+            },
+            {
+              "trait": "Resting respiratory rate",
+              "human": "12–20 breaths/min",
+              "species": "Roughly 15–30 breaths/min at rest",
+              "note": "Panting can replace breathing for heat in dogs — a cooling strategy humans do not share."
+            },
+            {
+              "trait": "Posture and gravity",
+              "human": "Upright thorax — dependent lung bases sit at the bottom",
+              "species": "Horizontal thorax — gravity pools secretions along the dependent ventral and cranial areas",
+              "note": "Recumbency choices during long procedures matter in quadrupeds; positioning changes where fluid gravitates."
+            }
+          ]
+        },
+        {
+          "id": "feline",
+          "label": "Feline",
+          "rows": [
+            {
+              "trait": "Lung lobation",
+              "human": "Right lung 3 lobes (upper, middle, lower), left lung 2",
+              "species": "Identical pattern to the dog — right 4 (cranial, middle, caudal, accessory), left 3",
+              "note": "Cats mirror dogs here; the surprise for students is that neither matches the human lobe count."
+            },
+            {
+              "trait": "Right cranial bronchus",
+              "human": "All lobar bronchi branch below the carina",
+              "species": "Separately branching right cranial lobe bronchus above the carina, as in the dog",
+              "note": "Small airway caliber makes tube depth checks more consequential — a millimeter matters in a cat."
+            },
+            {
+              "trait": "Trachea",
+              "human": "Short and relatively fixed",
+              "species": "Long and mobile, with a proportionally delicate membranous wall",
+              "note": "Feline tracheas bruise easily; intubation models for cats teach a lighter touch."
+            },
+            {
+              "trait": "Resting respiratory rate",
+              "human": "12–20 breaths/min",
+              "species": "Roughly 20–30 breaths/min at rest",
+              "note": "Feline respiratory rates trend higher than canine — a sleeping count above 40 warrants attention."
+            }
+          ]
+        },
+        {
+          "id": "porcine",
+          "label": "Porcine",
+          "rows": [
+            {
+              "trait": "Lung lobation",
+              "human": "Right lung 3 lobes (upper, middle, lower), left lung 2",
+              "species": "A canine-like pattern rather than a human one: right side with cranial, middle, accessory and caudal lobes; left side with cranial and caudal lobes",
+              "note": "Despite the porcine heart's human likeness, the lung lobation follows the quadruped pattern — compare both organs on one specimen."
+            },
+            {
+              "trait": "Right cranial bronchus",
+              "human": "All lobar bronchi branch below the carina",
+              "species": "The right cranial lobe bronchus arises from the trachea before the bifurcation, as in other domestic mammals",
+              "note": "Porcine airway anatomy supports respiratory-device and ventilation studies, but bronchial mapping is animal-pattern, not human."
+            },
+            {
+              "trait": "Trachea",
+              "human": "Short and relatively fixed",
+              "species": "Longer and more flexible than the human trachea, in proportion to the elongated neck",
+              "note": "Airway instrumentation on porcine models should anticipate the length discrepancy when translating to human patients."
+            },
+            {
+              "trait": "Resting respiratory rate",
+              "human": "12–20 breaths/min",
+              "species": "Roughly 15–25 breaths/min at rest",
+              "note": "Porcine respiratory mechanics data translate well because pig chest-wall and lung compliance sit close to human values."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparative-digestive",
+      "system": "digestive",
+      "title": { "en": "Digestive — stomach type, gut length and dentition" },
+      "species": [
+        {
+          "id": "canine",
+          "label": "Canine",
+          "rows": [
+            {
+              "trait": "Stomach type",
+              "human": "A simple, entirely glandular stomach (cardia, fundus, body, pylorus)",
+              "species": "A simple glandular stomach, essentially the same layout",
+              "note": "Gastric physiology (acid, pepsin) transfers well between dog and human despite very different diets."
+            },
+            {
+              "trait": "Dental formula",
+              "human": "32 adult teeth — 2 incisors, 1 canine, 2 premolars, 3 molars per quadrant",
+              "species": "42 adult teeth — upper: 3 incisors, 1 canine, 4 premolars, 2 molars; lower: 3 incisors, 1 canine, 4 premolars, 3 molars",
+              "note": "Carnassial shear teeth replace human grinding molars — tooth count and shape are quick ID checks on any skull."
+            },
+            {
+              "trait": "Intestinal length and transit",
+              "human": "Small intestine about 6–7 m; slow omnivorous transit measured in hours to a day",
+              "species": "A short, fast gut — an obligate-carnivore pattern with transit measured in hours",
+              "note": "Short transit suits meat processing; drug absorption windows differ accordingly."
+            },
+            {
+              "trait": "Cecum and colon",
+              "human": "A prominent cecum with an appendix; a long colon with haustra, taeniae and appendices epiploicae",
+              "species": "A short blind cecum with no appendix; a simple colon without taeniae or haustra",
+              "note": "No appendix in the dog — appendicitis has no canine counterpart, and colon anatomy reads plainly on imaging."
+            },
+            {
+              "trait": "Ileocecal junction",
+              "human": "A defined ileocecal valve where the ileum enters the cecum",
+              "species": "The ileum joins the cecum without a prominent valve structure",
+              "note": "Reflux-barrier differences matter when designing ileal-drug delivery studies."
+            }
+          ]
+        },
+        {
+          "id": "feline",
+          "label": "Feline",
+          "rows": [
+            {
+              "trait": "Stomach type",
+              "human": "A simple, entirely glandular stomach",
+              "species": "A simple glandular stomach, feline-sized; fasting volume is tiny",
+              "note": "The same four regions exist; dosing calculations must respect the organ's absolute scale."
+            },
+            {
+              "trait": "Dental formula",
+              "human": "32 adult teeth",
+              "species": "30 adult teeth — upper: 3 incisors, 1 canine, 3 premolars, 1 molar; lower: 3 incisors, 1 canine, 2 premolars, 1 molar",
+              "note": "Feline teeth are built for shearing, not chewing — oral exams expect tight interdigitating carnassials."
+            },
+            {
+              "trait": "Intestinal length and transit",
+              "human": "Small intestine about 6–7 m",
+              "species": "The shortest gut of the three models — a strict-carnivore trait",
+              "note": "Cats cannot ferment plant material the way omnivores do; their nutrient requirements are the most specialized of the three."
+            },
+            {
+              "trait": "Cecum and colon",
+              "human": "Prominent cecum with appendix; long colon with haustra",
+              "species": "A rudimentary cecum; a simple short colon",
+              "note": "The near-absent fermentation compartment marks the cat as the most protein-dependent of the training models."
+            }
+          ]
+        },
+        {
+          "id": "porcine",
+          "label": "Porcine",
+          "rows": [
+            {
+              "trait": "Stomach type",
+              "human": "A simple, entirely glandular stomach",
+              "species": "A simple stomach with one non-human territory: the pars esophagea — a pale, non-glandular squamous patch around the cardia",
+              "note": "The porcine pars esophagea is where gastric ulcers form in pigs — a region with no direct human equivalent."
+            },
+            {
+              "trait": "Dental formula",
+              "human": "32 adult teeth",
+              "species": "44 adult teeth — 3 incisors, 1 canine, 4 premolars, 3 molars per quadrant",
+              "note": "Pig incisors and canines (tusks) keep growing; dental age and wear are used in animal-handling labs."
+            },
+            {
+              "trait": "Intestinal length and transit",
+              "human": "Small intestine about 6–7 m; omnivorous transit",
+              "species": "A long small intestine — reported around 15–20 m in market pigs — with omnivorous, human-like transit",
+              "note": "Gut length and digestion time sit closest to human of the three models, which supports nutrition and oral-drug studies."
+            },
+            {
+              "trait": "Cecum and colon",
+              "human": "Prominent cecum with appendix; long colon with haustra and taeniae",
+              "species": "A large cecum and a spiral colon arranged in centripetal and centrifugal coils",
+              "note": "The spiral colon is the porcine signature — human colonoscopy maps poorly onto it, while small-bowel procedures map well."
+            },
+            {
+              "trait": "Ileocecal junction",
+              "human": "A defined ileocecal valve where the ileum enters the cecum",
+              "species": "An ileocecal arrangement similar to the human — ileum, cecum and colon meet in a comparable way",
+              "note": "This human-like ileocecal anatomy is one of the reasons porcine models are chosen for abdominal surgical training."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparative-urinary",
+      "system": "urinary",
+      "title": { "en": "Urinary — kidney architecture and concentrating ability" },
+      "species": [
+        {
+          "id": "canine",
+          "label": "Canine",
+          "rows": [
+            {
+              "trait": "Kidney type",
+              "human": "Multilobar — about 8–12 renal pyramids fused under a smooth outer cortex",
+              "species": "Unilobar — a single renal (medullary) crest with a smooth surface",
+              "note": "One fused papilla instead of many pyramids; the nephron biology is identical, the plumbing differs."
+            },
+            {
+              "trait": "Calyceal system",
+              "human": "Minor calyces cup each pyramid, joining into major calyces and the pelvis",
+              "species": "No calyces — the renal crest drains directly into the pelvis",
+              "note": "Pyelography and stone-localization readings differ; obstruction of the single crest is the canine obstruction pattern."
+            },
+            {
+              "trait": "Kidney position",
+              "human": "Retroperitoneal, roughly T12–L3, the right slightly lower",
+              "species": "Retroperitoneal under the last ribs to about L3; both sit symmetrically in the quadruped",
+              "note": "Ultrasound approach is from the flank in dogs, not the back — posture drives the imaging window."
+            },
+            {
+              "trait": "Maximum urine concentration",
+              "human": "About 1200 mOsm/kg at maximal concentration",
+              "species": "Roughly 2000–2800 mOsm/kg",
+              "note": "Dogs concentrate urine harder than humans; a canine value that looks concentrated by human norms may still be dilute for the species."
+            }
+          ]
+        },
+        {
+          "id": "feline",
+          "label": "Feline",
+          "rows": [
+            {
+              "trait": "Kidney type",
+              "human": "Multilobar — many pyramids under a smooth cortex",
+              "species": "Unilobar and smooth, occasionally with faint surface lobulation",
+              "note": "The feline kidney's visible lobulation in some individuals is a normal variant, not pathology."
+            },
+            {
+              "trait": "Calyceal system",
+              "human": "Minor and major calyces drain each pyramid",
+              "species": "A single renal crest drains into the pelvis — no calyceal tree",
+              "note": "Feline pelvises are proportionally large; pyelectasis reads with different thresholds than human."
+            },
+            {
+              "trait": "Kidney position",
+              "human": "Retroperitoneal at the T12–L3 band",
+              "species": "Caudal thoracic to lumbar, freely palpable in thin cats",
+              "note": "Feline kidneys can be palpated and even mobilized — a physical-exam skill with no human parallel."
+            },
+            {
+              "trait": "Maximum urine concentration",
+              "human": "About 1200 mOsm/kg",
+              "species": "Often above 2800 mOsm/kg — an exceptional concentrator",
+              "note": "Desert ancestry gives cats enormous concentrating reserve; chronic kidney disease hides until that reserve is nearly spent."
+            }
+          ]
+        },
+        {
+          "id": "porcine",
+          "label": "Porcine",
+          "rows": [
+            {
+              "trait": "Kidney type",
+              "human": "Multilobar — about 8–12 pyramids under a smooth cortex",
+              "species": "Multilobar like the human, with multiple pyramids and often faint surface lobulation",
+              "note": "The pig kidney's human-like multilobar architecture is why it is the standard model for renal surgery and urology training."
+            },
+            {
+              "trait": "Calyceal system",
+              "human": "Minor calyces cup the pyramids, joining into major calyces",
+              "species": "Calyceal architecture comparable to the human",
+              "note": "Endourology instruments rehearsed on porcine calyces meet familiar geometry."
+            },
+            {
+              "trait": "Kidney position",
+              "human": "Retroperitoneal at the T12–L3 band",
+              "species": "Retroperitoneal in a similar lumbar position, both sides symmetric",
+              "note": "Access angles and laparoscopic ports translate well from porcine to human retroperitoneal approaches."
+            },
+            {
+              "trait": "Maximum urine concentration",
+              "human": "About 1200 mOsm/kg",
+              "species": "Roughly 1000–1500 mOsm/kg — close to the human range",
+              "note": "Physiologic concentrating ability near the human value keeps porcine fluid-balance studies interpretable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparative-skeletal",
+      "system": "skeletal",
+      "title": { "en": "Skeletal — stance, clavicle and vertebral formula" },
+      "species": [
+        {
+          "id": "canine",
+          "label": "Canine",
+          "rows": [
+            {
+              "trait": "Stance",
+              "human": "Plantigrade — the whole foot sole bears weight",
+              "species": "Digitigrade — weight rides on the digits; the carpus stays off the ground",
+              "note": "Stance changes every weight-bearing line in the limb; gait analysis of dog models is not short human gait."
+            },
+            {
+              "trait": "Clavicle",
+              "human": "A fully developed strut between sternum and scapula",
+              "species": "Absent as a functioning bone — only a small cartilaginous remnant in the shoulder muscles",
+              "note": "The dog's forelimb stability is muscular, not skeletal — the shoulder swings through a wide arc with no clavicular limit."
+            },
+            {
+              "trait": "Vertebral formula",
+              "human": "C7 T12 L5 S5 (fused) Co4–5",
+              "species": "C7 T13 L7 S3 Cd about 20",
+              "note": "Thirteen thoracic (rib) pairs and a longer lumbar run — count segments before assuming human levels."
+            },
+            {
+              "trait": "Spinal curvature",
+              "human": "Cervical and lumbar lordosis with thoracic kyphosis — an S-curve for upright gait",
+              "species": "A single gentle dorsal bow; the spine is a horizontal bridge",
+              "note": "Disc loading differs fundamentally — quadruped spines carry tension/compression patterns upright spines do not."
+            },
+            {
+              "trait": "Rib count",
+              "human": "12 pairs, 7 true cartilages",
+              "species": "13 pairs; the thoracic cage is deep and narrow relative to the body",
+              "note": "The narrow canine chest gives the heart a tighter frame — rib-retraction geometry in surgery is nothing like the human."
+            }
+          ]
+        },
+        {
+          "id": "feline",
+          "label": "Feline",
+          "rows": [
+            {
+              "trait": "Stance",
+              "human": "Plantigrade",
+              "species": "Digitigrade, with extreme flexibility at the carpus and tarsus",
+              "note": "Feline limbs combine digitigrade loading with climbing range — more joint mobility than the dog."
+            },
+            {
+              "trait": "Clavicle",
+              "human": "A fully developed strut between sternum and scapula",
+              "species": "A small, freely floating clavicle embedded in muscle — it articulates with nothing",
+              "note": "The floating feline clavicle lets the shoulders narrow for small spaces — the only model of the three with any clavicular bone at all besides the human."
+            },
+            {
+              "trait": "Vertebral formula",
+              "human": "C7 T12 L5 S5 (fused) Co4–5",
+              "species": "C7 T13 L7 S3 Cd about 19–25",
+              "note": "The long tail's variable count is the honest exception to fixed formulas — caudal counts are population ranges."
+            },
+            {
+              "trait": "Spinal curvature",
+              "human": "S-shaped with lumbar lordosis",
+              "species": "A horizontal spine with pronounced lumbar flexibility",
+              "note": "Feline lumbar mobility powers the vertical leap — range of motion there far exceeds the human lumbar spine."
+            }
+          ]
+        },
+        {
+          "id": "porcine",
+          "label": "Porcine",
+          "rows": [
+            {
+              "trait": "Stance",
+              "human": "Plantigrade",
+              "species": "Unguligrade — weight concentrates on the hoofed digits (digits 3 and 4)",
+              "note": "Hoof loading concentrates forces the human foot distributes — orthopedic device testing on porcine limbs adjusts for it."
+            },
+            {
+              "trait": "Clavicle",
+              "human": "A fully developed strut between sternum and scapula",
+              "species": "Absent — like the dog, the porcine shoulder is suspended in muscle",
+              "note": "No clavicle means the forelimb swings freely; porcine shoulder anatomy teaches muscular suspension honestly."
+            },
+            {
+              "trait": "Vertebral formula",
+              "human": "C7 T12 L5 S5 (fused) Co4–5",
+              "species": "C7 T14–15 L6–7 S4 Cd about 20–23",
+              "note": "Thoracic and lumbar counts vary within the species — skeletal formulas in animals are ranges, not fixed human-style constants."
+            },
+            {
+              "trait": "Spinal curvature",
+              "human": "S-shaped with lumbar lordosis",
+              "species": "Gentle horizontal curve; four sacral segments fuse into the sacrum",
+              "note": "Porcine spines are the common interventional-model spine — needle access geometry translates after counting segments."
+            },
+            {
+              "trait": "Rib count",
+              "human": "12 pairs",
+              "species": "About 14–15 pairs; the chest wall is thick and the ribs steep",
+              "note": "The thick porcine chest wall approximates human thoracic procedures reasonably well after adjusting for rib count."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparative-muscular",
+      "system": "muscular",
+      "title": { "en": "Muscular — mastication, diaphragm and cutaneous sheets" },
+      "species": [
+        {
+          "id": "canine",
+          "label": "Canine",
+          "rows": [
+            {
+              "trait": "Jaw-closing muscles",
+              "human": "Balanced masseter, temporalis and pterygoids; modest bite force for chewing",
+              "species": "Masseter and temporalis dominate — the zygomatic arch flares outward and the skull carries a sagittal crest for temporalis attachment",
+              "note": "Carnivore skulls trade cheek volume for bite force; skull ID at dissection starts with the arch and crest."
+            },
+            {
+              "trait": "Diaphragm attachments",
+              "human": "Sternal, costal and lumbar (crural) parts converging on a central tendon",
+              "species": "The same three parts with prominent crura anchored to the lumbar vertebrae; a strong tendinous center",
+              "note": "The parts identify one-to-one across species — position within the torso is what shifts."
+            },
+            {
+              "trait": "Superficial cutaneous sheet",
+              "human": "A platysma over the neck; no whole-trunk cutaneous muscle",
+              "species": "A platysma analog exists in the neck, plus the cutaneous trunci — a whole-trunk skin-twitch sheet humans lack",
+              "note": "The skin-twitch (panniculus) reflex tests spinal segments T2 onward — a dermatome-style exam with no human equivalent."
+            },
+            {
+              "trait": "Gluteal mass",
+              "human": "The gluteus maximus is the largest muscle in the body — a hallmark of upright gait",
+              "species": "A modest gluteal complex; propulsion comes from the hamstrings and epaxial muscles",
+              "note": "Human hip extension for climbing and running built that mass; the quadruped distributes push across the caudal thigh."
+            },
+            {
+              "trait": "Forelimb weight share",
+              "human": "Upper limbs unload weight entirely",
+              "species": "About 60 percent of body weight rides on the forelimbs",
+              "note": "Forelimb loading explains why canine shoulder and elbow models stress different structures than human rehabilitation does."
+            }
+          ]
+        },
+        {
+          "id": "feline",
+          "label": "Feline",
+          "rows": [
+            {
+              "trait": "Jaw-closing muscles",
+              "human": "Balanced masseter, temporalis and pterygoids",
+              "species": "Temporalis and masseter are proportionally the strongest of the three models relative to skull size",
+              "note": "The short feline muzzle leaves more room for muscle than tooth — the bite force-to-size ratio leads the three training species."
+            },
+            {
+              "trait": "Diaphragm attachments",
+              "human": "Sternal, costal and lumbar parts meeting a central tendon",
+              "species": "The same arrangement in miniature; the feline diaphragm is thin and fast-moving",
+              "note": "Feline breathing is brisk and diaphragm-driven — abdominal pressure changes affect the thorax quickly."
+            },
+            {
+              "trait": "Superficial cutaneous sheet",
+              "human": "Platysma in the neck only",
+              "species": "Platysma analog plus a well-developed cutaneous trunci across the trunk",
+              "note": "The whole-trunk skin-twitch sheet is prominent — used clinically to localize spinal-cord lesions."
+            },
+            {
+              "trait": "Gluteal mass",
+              "human": "The largest muscle in the body",
+              "species": "Small gluteals; immense caudal thigh and epaxial power relative to size",
+              "note": "Leaping power in cats comes from the hamstrings and back — the same functional demand the human gluteus maximus serves, solved differently."
+            }
+          ]
+        },
+        {
+          "id": "porcine",
+          "label": "Porcine",
+          "rows": [
+            {
+              "trait": "Jaw-closing muscles",
+              "human": "Balanced masseter, temporalis and pterygoids",
+              "species": "A strong masseter complex with deep pterygoids — grinding omnivore dentition needs sustained force",
+              "note": "The porcine jaw moves in wider lateral arcs than a carnivore's scissor stroke — muscle orientation reflects it."
+            },
+            {
+              "trait": "Diaphragm attachments",
+              "human": "Sternal, costal and lumbar parts meeting a central tendon",
+              "species": "Human-like proportion and thickness; a common model for diaphragm-pacing and hernia research",
+              "note": "Congenital diaphragmatic hernia research runs on porcine models because the anatomy and mechanics match closely."
+            },
+            {
+              "trait": "Superficial cutaneous sheet",
+              "human": "Platysma in the neck; no trunk sheet",
+              "species": "A cutaneous muscle layer present but reduced compared with carnivores",
+              "note": "Less skin mobility than the dog or cat — wound-closure tension planning on porcine skin approximates human more closely."
+            },
+            {
+              "trait": "Gluteal mass",
+              "human": "The largest muscle in the body",
+              "species": "Well-developed gluteals in a human-like mass distribution",
+              "note": "Porcine hindquarter muscle mass makes it the standard large-animal model for muscle-tissue engineering."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparative-nervous",
+      "system": "nervous",
+      "title": { "en": "Nervous — cortical folding, cord level and plexuses" },
+      "species": [
+        {
+          "id": "canine",
+          "label": "Canine",
+          "rows": [
+            {
+              "trait": "Cortical folding",
+              "human": "Extensively gyrencephalic — deep sulci pack a large cortex",
+              "species": "Gyrencephalic, but with far less folding than the human cortex",
+              "note": "Surface anatomy landmarks (gyri and sulci) are fewer; functional localization is correspondingly harder."
+            },
+            {
+              "trait": "Spinal cord termination",
+              "human": "The conus medullaris ends at about L1–L2; puncture below is extra-medullary",
+              "species": "The cord ends further caudal — about the sixth to seventh lumbar vertebra",
+              "note": "Lumbar puncture safe-zones shift by species; segment-level maps must be counted, not assumed."
+            },
+            {
+              "trait": "Cranial nerves",
+              "human": "Twelve pairs",
+              "species": "The same twelve pairs, with comparable distributions",
+              "note": "Neurologic exams transfer well — a cranial-nerve checklist learned on one mammal adapts with small corrections."
+            },
+            {
+              "trait": "Cervical enlargement",
+              "human": "Modest enlargements serve the arms and legs",
+              "species": "The cervical intumescence (brachial plexus roots C6–T1) is prominent and clinically testable",
+              "note": "Forelimb reflex arcs localize to the cervical enlargement — a feline-and-canine neuro exam cornerstone."
+            }
+          ]
+        },
+        {
+          "id": "feline",
+          "label": "Feline",
+          "rows": [
+            {
+              "trait": "Cortical folding",
+              "human": "Extensively gyrencephalic",
+              "species": "Gyrencephalic with a folding level between the dog and the human",
+              "note": "Feline cortical surface anatomy is a common teaching preparation for that reason — readable but not crowded."
+            },
+            {
+              "trait": "Spinal cord termination",
+              "human": "Conus medullaris at about L1–L2",
+              "species": "Ends around the seventh lumbar to first sacral vertebra",
+              "note": "Cauda equina anatomy is short in cats; sacrococcygeal pathology presents with tail signs."
+            },
+            {
+              "trait": "Cranial nerves",
+              "human": "Twelve pairs",
+              "species": "Twelve pairs; pupillary and facial-nerve reflexes are especially responsive in cats",
+              "note": "Feline pupils are fast — light reflexes make a crisp bedside teaching exam."
+            },
+            {
+              "trait": "Vestibular apparatus",
+              "human": "Semicircular canals, utricle and saccule serve balance; the righting reflex is learned and limb-led",
+              "species": "Exceptionally sensitive vestibular apparatus — the air-righting reflex lands the cat on its feet from a fall",
+              "note": "The feline righting reflex is the classic vestibular-system teaching demonstration."
+            }
+          ]
+        },
+        {
+          "id": "porcine",
+          "label": "Porcine",
+          "rows": [
+            {
+              "trait": "Cortical folding",
+              "human": "Extensively gyrencephalic",
+              "species": "Gyrencephalic with folding complexity closer to the human than either carnivore",
+              "note": "The well-folded porcine brain supports neurosurgical training models that need recognizable cortical surface anatomy."
+            },
+            {
+              "trait": "Spinal cord termination",
+              "human": "Conus medullaris at about L1–L2",
+              "species": "Ends in the lumbar region, shifted caudal to the human level relative to vertebral segments",
+              "note": "Porcine spines are the standard large-animal model for epidural access studies — segment counting comes first."
+            },
+            {
+              "trait": "Cranial nerves",
+              "human": "Twelve pairs",
+              "species": "Twelve pairs with human-comparable brainstem relationships",
+              "note": "Brainstem landmarks in the pig translate well, which is why porcine models serve central-line and neurointerventional training."
+            },
+            {
+              "trait": "Olfactory apparatus",
+              "human": "Moderate olfactory bulbs relative to brain volume",
+              "species": "Large olfactory bulbs and an extensive turbinates surface — a macrosmatic species",
+              "note": "The pig's olfactory anatomy underlines that neuroanatomy scaled for smell differs from the visually-dominated human brain."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

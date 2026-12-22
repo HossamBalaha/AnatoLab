@@ -1,7 +1,7 @@
 # AnatoLab
 
 ```{admonition} TL;DR
-AnatoLab is a browser-and-desktop study environment for **anatomy & physiology**: a real-body 3D atlas (BodyParts3D), 81 interactive physiology labs, five quiz modes with spaced repetition, classroom live mode, and a 14-language interface — every run happening on your own machine, nothing uploaded anywhere. Start with {doc}`Getting Started </getting-started>`, skim the {doc}`Feature Guide </guide/overview>` page by page, and read the {doc}`content census </reference/numbers>` when you need the exact counts.
+AnatoLab is a browser-and-desktop study environment for **anatomy & physiology**: a real-body 3D atlas (BodyParts3D), 82 interactive physiology labs, nine quiz modes with spaced repetition, classroom live mode, and a 14-language interface — every run happening on your own machine, nothing uploaded anywhere. Start with {doc}`Getting Started </getting-started>`, skim the {doc}`Feature Guide </guide/overview>` page by page, and read the {doc}`content census </reference/numbers>` when you need the exact counts.
 ```
 
 ```{raw} html
@@ -19,7 +19,7 @@ AnatoLab is a browser-and-desktop study environment for **anatomy & physiology**
 ```
 
 > A **real-body 3D anatomy & physiology lab** — 707 structures with
-> textbook-depth cards, 230 real-mesh anatomical parts (BodyParts3D, CC BY-SA),
+textbook-depth cards, 240 real-mesh anatomical parts (BodyParts3D, CC BY-SA),
 > 46 openly licensed medical illustrations, and everything stored on your own
 > device.
 
@@ -43,48 +43,61 @@ quiz and lab script is generated or authored from scratch in the repository.
 
 :::{grid-item-card} 🫀 The 3D Atlas
 The real-body stage: region cards, the structure tree, whole-entity
-highlighting, X-ray and cross-sections, pathology overlays, the living
-beating heart — real meshes (BodyParts3D), all eleven systems in one body.
+highlighting, X-ray and cross-sections, staged pathology and trauma
+overlays, fourteen palpable landmarks, thirteen variations, the custom
+labels — real meshes (BodyParts3D), all eleven systems in one body.
 See {doc}`/guide/atlas`.
 :::
 
 :::{grid-item-card} 🧭 The Study Hub
 The whole-body study home: the live 3D body beside nine study tools —
 guided tours, the spaced-repetition study path, circuit tracing, case walks,
-the embryology timeline, the kinesiology lab and the structure reading card.
+the continuous 4D embryology timeline, the kinesiology lab and the
+structure reading card.
 See {doc}`/guide/overview`.
 :::
 
 :::{grid-item-card} 🧪 The Physiology Lab
-81 interactive labs with live parameter benches, real equations with
+82 interactive labs with live parameter benches, real equations with
 working calculators, particle flows, predict-observe-explain scenarios,
-narration and printable worksheets. See {doc}`/guide/physiology`.
+narration and printable worksheets — plus the multi-organ integration
+bench, the drug–drug interaction simulator, local biometric import,
+student lab clones and the random-scenario dealer. See
+{doc}`/guide/physiology`.
 :::
 
 :::{grid-item-card} 🎓 The Quiz Center
-Five modes — 3D identification, a 5,341-question MCQ bank, SM-2
-flashcards, histology rounds over real slides, timed mock exams — plus the
-paper bridges and a genuine Anki `.apkg` export. See {doc}`/guide/quiz`.
+Nine modes — 3D identification, a 5,341-question MCQ bank with the
+Socratic hint ladder and adaptive difficulty, SM-2 flashcards,
+histology rounds over real slides, timed mock exams, plus the
+cross-section, teach-back, 3D-recall and occlusion tools — plus the
+paper bridges, a genuine Anki `.apkg` export with review history, and
+the local achievements desk. See {doc}`/guide/quiz` and
+{doc}`the study tools </guide/study-tools>`.
 :::
 
 :::{grid-item-card} 🧬 The lessons & plans
-📚 Lessons, plans & progress: all 81 lab topics as classroom lessons
+📚 Lessons, plans & progress: all 82 lab topics as classroom lessons
 (objectives, lecture text, KaTeX formulas, self-check Q&A, takeaways — with
 narration and a PDF export), the weakest-first study-plan generator, the
 AAMC-style curriculum import with its gap analyzer, and the Progress desk
-(mastery by system, the weak-systems radar, the 30-day review forecast and
-the PDF mastery report). See {doc}`/guide/lessons`.
+(mastery by system, the weak-systems radar, the 30-day review forecast,
+achievements & streaks, and the PDF mastery report). See
+{doc}`/guide/lessons`.
 :::
 
 :::{grid-item-card} 🩺 The clinical corner
-Bedside pearls, the viva console, the walk-the-patient case desk and the
-instructor's authoring desk — every miss feeds the same mastery store.
+Bedside pearls, the viva console, the walk-the-patient case desk and
+the instructor's authoring desk — every miss feeds the same mastery
+store, and the atlas's surgical step-through guides sit one tab away.
 See {doc}`/guide/clinical`.
 :::
 
 :::{grid-item-card} 📡 Classroom live
-Zero-config multi-device rooms: one class code, a join link or QR, staged
-case walkthroughs on a shared clock, the roster and the shared grade
+Zero-config multi-device rooms: one class code, a join link or QR,
+staged case walkthroughs on a shared clock, geometrically projected
+shared pins, threaded discussions, the shared concept map, the
+instructor dashboard and ghost mode, the roster and the shared grade
 ledger. See {doc}`/guide/classroom`.
 :::
 
@@ -92,20 +105,27 @@ ledger. See {doc}`/guide/classroom`.
 
 ## The library in numbers
 
-Everything below is counted from the shipped build (`public/data/stats.json`)
-— the same numbers the Study Hub's live stat tiles read:
+Everything below is counted from the shipped data files by the
+repository's own census script — the {doc}`content census
+</reference/numbers>` unpacks every row:
 
 | what ships | count |
 | --- | --- |
 | interactive structures (textbook-depth reference cards) | 707 |
-| real-mesh anatomical parts (BodyParts3D) | 230 |
+| real-mesh anatomical parts (BodyParts3D) | 240 |
 | body systems in one whole-body stage | 11 |
-| physiology labs | 81 |
+| physiology labs | 82 |
 | MCQ questions in the bank | 5,341 |
 | SM-2 flashcards | 4,401 |
 | openly licensed reference figures | 46 |
 | interactive medical diagrams | 63 |
-| physiology formulas / working calculators | 598 / 349 |
+| physiology formulas / working calculators | 607 / 358 |
+| surgical procedure guides · steps | 7 · 65 |
+| comparative-anatomy systems × species | 7 × 3 |
+| palpable surface landmarks | 14 |
+| anatomical variations in the picker | 13 |
+| offline histology schematic plates | 12 |
+| randomizer stress scenarios | 8 |
 | interface languages | 14 |
 
 ```{tip}
@@ -121,7 +141,8 @@ reference card.
 | study right now, nothing to install | the [live site](https://hossambalaha.github.io/AnatoLab/) — then {doc}`/getting-started` |
 | learn the app quickly | {doc}`/getting-started` → the first-five-minutes walk |
 | go feature by feature | the {doc}`Feature Guide </guide/overview>`, one page per surface |
-| install it (phone, desktop, offline) | {doc}`/guide/offline-desktop` |
+| install it (phone, desktop, offline) | {doc}`/guide/offline-desktop` and the {doc}`downloads hub </reference/downloads>` |
+| check a menu item or a setting | the {doc}`menu reference </reference/menu-reference>` and the {doc}`settings catalog </reference/settings-reference>` |
 | learn the theory, follow a schedule | {doc}`Lessons & the Study Plan </guide/lessons>` — read, then test |
 | sculpt the body layer by layer | the fullscreen {doc}`Explorer </guide/explorer>` |
 | teach a class with it | {doc}`/guide/classroom` + the instructor desks on {doc}`/guide/clinical` |
@@ -170,12 +191,20 @@ MIT code, CC BY-SA content: {doc}`/developer/contributing`, the
 - **Getting Started** — the live site, the local run, the desktop apps, the
   install paths, and the first five minutes inside the app.
 - **Feature Guide** — one page per study workflow: the Study Hub tab and its
-  study tools, the 3D atlas, the explorer / DICOM / plate packs, the Quiz
-  Center, the physiology labs, lessons & study plans & progress, the
-  classroom, the clinical corner, appearance & accessibility & languages, and
-  the offline / desktop / data story.
-- **Reference** — the keyboard shortcuts, the honest content census (what is
-  real, what is procedural, what is reference-only), troubleshooting, and the
+  study tools, the 3D atlas and its advanced overlays (pathology staging,
+  trauma, landmarks, variations, comparative anatomy, surgical guides,
+  errata), the explorer / DICOM correlation / plate packs, the Quiz Center
+  and its newer study tools, the physiology labs (multi-organ, drug–drug
+  interactions, biometrics, clones, the randomizer), lessons & study plans
+  & progress, the classroom and its live tools (discussions, concept map,
+  dashboard, ghost mode), the clinical corner, appearance, the full
+  accessibility set and the WCAG pipeline, languages, the offline /
+  desktop / data / export story, and interoperability (FHIR push, the
+  encrypted WebDAV sync, LTI 1.3).
+- **Reference** — the keyboard shortcuts, the menu reference (every
+  navigation surface verbatim), the settings catalog (every row of every
+  tab), the honest content census (what is real, what is procedural, what is
+  reference-only), troubleshooting, the downloads & installs hub, and the
   project layout for contributors.
 - **Developer Guide** — how to contribute content and code.
 
@@ -194,8 +223,10 @@ own storage, and nothing is ever uploaded. The optional extras:
   native window — including the zero-config multi-device classroom rooms the
   static site cannot open by itself. See {doc}`/guide/offline-desktop`.
 - **The classroom relay** — the one server-side piece, and it ships *inside*
-  the desktop app and the dev server, not as a hosted service. See
-  {doc}`/guide/classroom`.
+  the desktop app and the dev server, not as a hosted service; with the
+  opt-in LTI 1.3 tool mounted at `/lti`, the same origin becomes an
+  LMS-gradable activity. See {doc}`/guide/classroom` and
+  {doc}`interoperability </guide/interoperability>`.
 
 ## ❓ Quick questions
 
@@ -211,11 +242,12 @@ you choose.
 ```
 
 ```{dropdown} Is the 3D anatomy real or modelled?
-Both, honestly labelled. 230 real-mesh anatomical parts segmented from
-BodyParts3D stream across all eleven systems; the NIH 3D · Human Reference
-Atlas bodies download on demand; a few completions (the macro nephron, the
-male tract, the female assembly) are procedural, fitted against the real
-anchors and flagged as such. The {doc}`content census </reference/numbers>`
+Both, honestly labelled. 240 real-mesh anatomical parts stream across all
+eleven systems (the BodyParts3D donor set plus the measured, baked
+cardiovascular course tree); the NIH 3D · Human Reference Atlas bodies
+download on demand; a few completions (the macro nephron, the male tract,
+the female assembly) are procedural, fitted against the real anchors and
+flagged as such. The {doc}`content census </reference/numbers>`
 lists, structure by structure, what is real, what is modelled and what is
 reference-only.
 ```
@@ -245,15 +277,21 @@ per-figure credits and library attributions live in the repository's
 getting-started.md
 guide/overview.md
 guide/atlas.md
+guide/advanced-atlas.md
 guide/explorer.md
 guide/quiz.md
+guide/study-tools.md
 guide/physiology.md
 guide/lessons.md
 guide/classroom.md
+guide/classroom-tools.md
 guide/clinical.md
 guide/appearance.md
+guide/accessibility.md
 guide/intellectual-property.md
 guide/offline-desktop.md
+guide/desktop-app.md
+guide/interoperability.md
 ```
 
 ```{toctree}
@@ -261,8 +299,11 @@ guide/offline-desktop.md
 :maxdepth: 2
 
 reference/shortcuts.md
+reference/menu-reference.md
+reference/settings-reference.md
 reference/numbers.md
 reference/troubleshooting.md
+reference/downloads.md
 reference/license.md
 reference/project.md
 ```

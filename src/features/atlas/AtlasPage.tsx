@@ -19,6 +19,11 @@ import { REGIONS, byRegion, type RegionEntry } from "./regions"
 import { MouseHints } from "@/components/common/MouseHints"
 import { RealDiagramViewer } from "@/components/common/RealDiagramViewer"
 import { Viewer3D } from "@/components/common/Viewer3D"
+import { AtlasExtensionLayer } from "@/components/common/AtlasExtensionLayer"
+import { CranialNerveTracer } from "./components/CranialNerveTracer"
+import { ComparativePanel } from "./ComparativePanel"
+import { SurgicalGuidesPanel } from "./components/SurgicalGuidesPanel"
+import { AnnounceFocus } from "@/lib/a11y/focusAnnouncer"
 import { ModelLoadChip } from "@/components/common/ModelLoadChip"
 import { FadeIn, SwitchTransition, TabIndicator } from "@/components/common/Transitions"
 import {
@@ -451,6 +456,9 @@ export function AtlasPage() {
   // bumped when the SceneManager attaches — re-renders the toolbar so its
   // buttons are wired to the real manager instead of a stale null
   const [mgrVersion, setMgrVersion] = useState(0)
+  // CN-TRACE: the cranial-nerve tracer panel floats over the model pane —
+  // the toolbar's launcher opens it, its own close/Esc collapses it
+  const [cnTracerOpen, setCnTracerOpen] = useState(false)
   const [sort, setSort] = useState<StructureSort>(() => {
     const saved = typeof localStorage !== "undefined" ? localStorage.getItem(SORT_KEY) : null
     return saved === "az" || saved === "mastery" || saved === "region" ? saved : "region"
@@ -1096,6 +1104,10 @@ export function AtlasPage() {
       // gate; retire the episode through the store's minimum-hold path
       settleNavigation()
       v.select(sid)
+      // the finer-grained a11y focus feed: the polite live region says WHICH
+      // structure landed (not just "loading…") and the sign-language PiP
+      // follows the same debounced event
+      AnnounceFocus(sid, nameOf(sid))
       mgr.current?.focusOn(sid)
       // keep the region query and the active view tab, so the 3D stays
       // region-filtered while the pick survives the URL rewrite
@@ -1388,7 +1400,7 @@ export function AtlasPage() {
               highlight={["head", "chest", "abdomen", "pelvis", "armL", "armR", "legL", "legR"]}
               className="mx-auto h-16"
             />
-            <span className={cn("text-[0.6875rem] font-black", activeRegion == null ? "text-primary" : "text-ink")}>
+            <span className={cn("text-[0.6875rem] font-black", activeRegion == null ? "text-[color:color-mix(in_srgb,var(--primary)_55%,var(--ink))]" : "text-ink")}>
               {t("atlas.regionAll")}
             </span>
             <span className="text-[0.5625rem] font-bold text-ink-faint">{bodyEntries?.length ?? 0}</span>
@@ -1686,6 +1698,21 @@ export function AtlasPage() {
                   realBody={bodyMode || undefined}
                   nih
                 />
+                {/* the atlas 3D overlay extensions (SURG-01 / FETAL-3D /
+                    VAR-01 / LYMPH-MAP) attach to the manager's extra group —
+                    no canvas of their own, only the sr-only status line */}
+                <AtlasExtensionLayer
+                  mgr={mgr.current}
+                  system={eyeMode ? null : system}
+                />
+                {/* CN-TRACE: the cranial-nerve tracer panel floats over the
+                    model pane while open */}
+                <CranialNerveTracer
+                  manager={mgr.current}
+                  open={cnTracerOpen}
+                  onClose={() => setCnTracerOpen(false)}
+                  system={system}
+                />
                 {/* the NIH 3D specimen badge — while a public-domain NIH model
                     owns the canvas, its provenance rides on top with a one-tap
                     return to the atlas meshes */}
@@ -1724,6 +1751,7 @@ export function AtlasPage() {
                   manager={mgr.current}
                   system={eyeMode ? null : system}
                   onScreenshot={() => toast.success(t("atlas.shotDone"))}
+                  onOpenCnTracer={() => setCnTracerOpen(true)}
                   onToggleLayerOverride={(layer) => {
                     const viewer = useViewerStore.getState()
                     // hiding a depth class that carries the live selection
@@ -1818,6 +1846,10 @@ export function AtlasPage() {
               {readingSystem ? (
                 <div className="al-atlas-reading p-3 sm:p-4">
                   <FiguresPanel system={readingSystem} />
+                  {/* the comparative anatomy study table (the systems with an
+                      authored entry) + the surgical procedure step-through */}
+                  <ComparativePanel system={readingSystem} className="pt-6" />
+                  <SurgicalGuidesPanel className="pt-6" />
                 </div>
               ) : (
                 // body mode with no specimen — the all-systems gallery: every

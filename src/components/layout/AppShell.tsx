@@ -6,6 +6,8 @@ import { TopBar } from '@/components/layout/TopBar'
 import { Footer } from '@/components/layout/Footer'
 import { ScrollTopButton } from '@/components/common/ScrollTopButton'
 import { VoiceNavButton } from '@/components/common/VoiceNavButton'
+import { FocusAnnouncer } from '@/components/common/FocusAnnouncer'
+import { SignLanguageOverlay } from '@/components/common/SignLanguageOverlay'
 
 const NUDGE_KEY = 'al-desktop-nudge-dismissed'
 
@@ -85,6 +87,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             the back-to-top control), shown only when the opt-in voiceNav
             preference is on; degrade-disabled where no SpeechRecognition */}
         <VoiceNavButton />
+        {/* the polite focus live region — announces WHICH structure the atlas
+            focused (finer granularity than the loading-episode announcer), and
+            the sign-language PiP follows the same debounced event stream */}
+        <FocusAnnouncer />
+        <SignLanguageOverlay />
       </div>
     </TooltipProvider>
   )

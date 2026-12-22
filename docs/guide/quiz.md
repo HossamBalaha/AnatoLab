@@ -1,6 +1,6 @@
 # The Quiz Center
 
-Five study modes, a compose-anything studio, paper bridges, and Anki both
+Nine study modes, a compose-anything studio, paper bridges, and Anki both
 ways — all graded into one mastery store that every other surface reads.
 
 ::::{grid} 1 2 3 3
@@ -35,6 +35,27 @@ Four timed blueprints plus a **Custom Mock** composed in the studio; any exam
 can run untimed. Route: `/quiz/exam/:blueprint`.
 :::
 
+:::{grid-item-card} 🩻 Cross-Section Quiz
+Match 2D MRI/CT slices to their 3D plane and identify the sectioned
+structure — the rounds are photographed live from the clipped model. Route:
+`/quiz/crosssection`.
+:::
+
+:::{grid-item-card} 🎙️ Teach-Back Voice Mode
+Explain a structure aloud; local speech recognition checks the key
+anatomical terms against the card's own checklist. Route: `/quiz/teachback`.
+:::
+
+:::{grid-item-card} 🧊 3D Model Recall
+The 3D model rests at a random angle — name the pulsed structure from
+memory, due-first like the flashcard deck. Route: `/quiz/recall3d/:system`.
+:::
+
+:::{grid-item-card} 🕶️ Image Occlusion
+Draw occluder rectangles over the 2D diagrams and historical plates for
+active recall — exports as a real Anki deck. Route: `/quiz/occlusion/:system`.
+:::
+
 ::::
 
 (quiz:modes)=
@@ -46,6 +67,26 @@ can run untimed. Route: `/quiz/exam/:blueprint`.
 | **Flashcards** (`/quiz/flashcards/:system`) | SM-2 spaced repetition across all structures of a system; due-first ordering, name/Latin on the front, summary + reference + pearl on the back — all speakable. Study direction (prompt-first, answer-first, mixed), due-cards-only filter and deck choice all persist |
 | **Microanatomy** (`/quiz/microanatomy/:system`) | Identify-the-tissue rounds over the histology slide library — one real plate per round (the same hot-linked Commons slides the deepRef microanatomy cards view, credit + license + source under the image), four tissue titles, the stain/power/landmarks verdict; each round grades the slide's own SM-2 card and its structure's mastery |
 | **Exams** (`/quiz/exam/:blueprint`) | Timed mock finals with mixed MCQ + 3D-ID items and per-system scoring — plus a **Custom Mock** composed in the Quiz Studio; any exam can run untimed with `?untimed=1` |
+| **Cross-Section** (`/quiz/crosssection`) | Ten rounds over live-photographed 2D slices of the clipped 3D model — half "which plane is this?" (axial / coronal / sagittal / none) and half "which structure lies at the cut?", the answer read from the real geometry. Grades `xsec-<sid>` / `xsec-plane-<system>` |
+| **Teach-Back** (`/quiz/teachback`) | Record yourself explaining a structure; the local speech recognition transcript is checked against the card's own key-term checklist (name, Latin, its six summary terms), with the same scoring as a self-check where speech is unavailable. Grades `teachback-<sid>` |
+| **3D Recall** (`/quiz/recall3d/:system`) | The 3D model rests at a random angle, briefly pulses the target, and asks you to name it from four options — due-first over its own SM-2 deck, with a reverse mode (`?reverse=1`) that shows the name and asks you to click the structure. Grades `recall3d-<sid>` |
+| **Occlusion** (`/quiz/occlusion/:system`) | Flashcard image occlusion over the real 2D diagrams: draw occluder rectangles over labelled regions, then self-grade each reveal (Again / Good / Mastered) — the whole set exports as a real `.apkg`. Grades `occl-<sid>` |
+
+The four modes that joined the classics — cross-section, teach-back, 3D
+recall and occlusion — each get a full section (what they train, session
+shapes, grading keys) on {doc}`the study tools page </guide/study-tools>`,
+together with the concept map, the AI study desk and the learning-analytics
+desk that share the same mastery store.
+
+The 5,341-question bank by its four kinds (counted from the quiz banks'
+own `kind` fields — see {doc}`the census </reference/numbers>`):
+
+```{figure} /_static/quiz-kinds.png
+:alt: A pie chart of the 5,341 quiz questions by kind: single best answer 4,294, calculation 547, clinical vignette 313, true/false 187.
+:width: 100%
+The MCQ bank's four kinds — the studio's format filters mirror exactly
+these slices.
+```
 
 Every mode card, per-system mode pill and exam blueprint is led by its own
 glyph (the mode's icon + a hover arrow, or the exam icon + minutes pill) —
@@ -107,6 +148,7 @@ builder bar (single system + difficulty + count) is fully superseded.
 | **Timer** (MCQ) | Off / 5 / 10 / 20 min | Off |
 | **Feedback** (MCQ) | After each question / End of run | After each question |
 | **Options** (MCQ) | Shuffle choices · Explanations · **Mastery loop** (re-asks every wrong question once at the end) | on · on · off |
+| **Adaptive difficulty** (MCQ) | on / off | deals each next question from the 1–3 difficulty band your recent answers earn — a moving success-rate estimator steers toward ~70 % (above +15 points **and** a fast answer climbs a band, below −15 drops one, fewer than three answers holds); the run's band never persists | off |
 | **Pass bar** (MCQ) | Off / 60% / 75% / 90% | Off |
 | **3D-ID** | Questions 5 / 10 / 15 / 20 · Find or Name the structure · Latin hint · timer Off / 5 / 10 min | 10 · Find · on · Off |
 | **Flashcards** | Direction (prompt / answer / mixed) · Deck (Structures + facts / Structures / High-yield facts) · Due cards only · Session size (Full deck / 10 / 20 / 50) | prompt · Structures + facts · off · Full deck |
@@ -116,6 +158,50 @@ The MCQ run itself carries a HUD with a per-question **progress stepper**
 (emerald correct / rose wrong / primary cursor), a **streak counter** and
 instant feedback states with the anatomical rationale; 3D-ID questions keep
 the viewport labels force-hidden until submission.
+
+## 🪜 The Socratic hint ladder
+
+Every MCQ that resolves onto a structure card carries a **Hint** button:
+three progressive rungs, each phrased as a question and grounded in the
+structure's own card — the ladder steers, it never tells. Rung 1 orients
+(the deep-reference anatomy), rung 2 points at the relationships (the
+related structures, the part-of family), rung 3 addresses the mechanism
+(the function, clinical fallback) — and the structure's own name and Latin
+never appear in a hint. Opening a hint marks the question in the event
+log (`hintUsed`), and the ladder resets with every question.
+
+| rung | grounded in | what it asks |
+| --- | --- | --- |
+| **Hint 1 of 3** | the card's deep reference | orientation — where the structure lives and what its neighbourhood looks like |
+| **Hint 2 of 3** | `relatedIds` / `partOf` | relationships — which option sits beside the named neighbours |
+| **Hint 3 of 3** | the function (clinical fallback) | the mechanism — reason from what it does to the option that does it |
+
+With a configured local AI endpoint the same rungs can arrive as a
+model's grounded reply (sanitized, 1–3 strings); without one the offline
+ladder is the whole feature — nothing contacts anything.
+
+## 🏅 Achievements & streaks
+
+The Progress page carries the local **achievements desk** — thirteen
+medals computed entirely from your own on-device study record (the panel
+says so: milestones computed only from your local study record, nothing
+leaves the browser). The daily challenge's completion toast announces
+newly unlocked medals, and the study streak strip rides the same record.
+
+| the medal | what earns it |
+| --- | --- |
+| **First Steps** | your first recorded quiz answer |
+| **Century** | 100 correct answers across every mode |
+| **Systems Tour** | answers in six different body systems |
+| **Seven-Day Rhythm** | studying on seven consecutive days |
+| **Thirty-Day Challenge** | a daily-challenge streak held for 30 days |
+| **Lab Practitioner** · **Lab Master** | 10 · 25 physiology labs finished to the end |
+| **Deck Keeper** | 200 cards scheduled into the spaced-repetition decks |
+| **Inbox Zero** | clearing every due card with a deck of 50+ |
+| **Sharpshooter** | 90 % accuracy across 25+ correct answers |
+| **Exam Veteran** | five full mock exams completed |
+| **Teaching Assistant** | 10 structures taught back in the teach-back studio |
+| **Atlas Explorer** | 15 structures bookmarked in the atlas |
 
 ```{tip}
 The **Mastery loop** is the study-session squeeze: a session can only close
@@ -165,7 +251,7 @@ the exact paper any time.
 
 | direction | what happens |
 | --- | --- |
-| **Export** | one click builds a genuine **Anki `.apkg` package** in the browser: a SQLite collection carrying the live SM-2 schedule of every structure/fact/lab card, organized into `AnatoLab::<system>::<kind>` decks. (A CDN hiccup falls back to the CSV export — `#separator`/`#html`/`#tags column` directives included, each row carrying its live SM-2 state.) |
+| **Export** | one click builds a genuine **Anki `.apkg` package** in the browser: a SQLite collection carrying the live SM-2 schedule of every structure/fact/lab card, organized into `AnatoLab::<system>::<kind>` decks — and the **review history rides along**: every reviewed card writes one `revlog` row (ease, interval, last interval, factor, timestamp), so Anki's stats graphs fill with your real review past on day one. (A CDN hiccup falls back to the CSV export — `#separator`/`#html`/`#tags column` directives included, each row carrying its live SM-2 state.) |
 | **Import** | drop an `.apkg` (a real ZIP + SQLite parse in-house) or a front/back TSV onto the flashcards page and the cards join the SM-2 store with their schedules preserved (zstd "newest format" packages are refused with the compatible-export hint) |
 
 ```{dropdown} My .apkg import is refused — what does "zstd" mean?

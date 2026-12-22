@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertTriangle, Boxes, Calculator, ChevronDown, Columns2, Columns3, Crosshair, Eye, EyeOff, FileText, FlaskConical, Home, ListChecks, NotebookPen, Play, RotateCcw, Sigma, Square, Stethoscope, Trophy, Waves } from 'lucide-react'
+import { AlertTriangle, Boxes, Calculator, ChevronDown, Columns2, Columns3, Crosshair, Dices, Eye, EyeOff, FileText, FlaskConical, HeartPulse, Home, ListChecks, NotebookPen, Play, RotateCcw, Sigma, Square, Stethoscope, Trophy, Upload, Waves } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -26,6 +26,9 @@ import { LabCasePanel } from './components/LabCasePanel'
 import { Calculators } from './components/Calculators'
 import { EquationCard } from './components/EquationCard'
 import { GraphCard } from './components/GraphCard'
+import { Lab3DOverlay } from './components/Lab3DOverlay'
+import { DavenportNomogram } from './components/DavenportNomogram'
+import { SpeciesCompare } from './components/SpeciesCompare'
 import { MuuriGrid } from '@/components/common/MuuriGrid'
 import { NotebookPanel } from './components/NotebookDrawer'
 import { WorksheetDialog } from './WorksheetDialog'
@@ -45,8 +48,19 @@ import {
   hemostasisGraphs, hemoGraphs, muscleGraphs, ovarianGraphs, respGraphs,
   synapticGraphs, visionGraphs, type GraphSpec,
   circulationGraphs, nephronGraphs, immuneGraphs, thermoGraphs, calciumGraphs,
+  multiOrganGraphs, pkInteractionGraphs,
 } from '@/physiology-engine/graphs'
 import { wiggerSeries, cardiacPhases, cardiacStepWindow } from '@/physiology-engine/curves'
+import { InteractionVerdict, type PkInteractionParams } from '@/physiology-engine/pkInteractions'
+import { MultiOrganState } from '@/physiology-engine/multiOrgan'
+import {
+  ApplyScenario,
+  RandomScenarioForLab,
+  StabilizationOffenders,
+  type StressScenario,
+} from '@/physiology-engine/scenarioRandomizer'
+import { ReadBiometricFile, type BiometricSummary } from '@/lib/biometrics'
+import { cloneIdOf, loadStudentCloneAsPhysiologyFile, studentCloneSource } from './labAuthoring'
 import { buildSystem } from '@/three/registry'
 import { nihTitleOf, NIH_FALLBACK_MODELS } from '@/three/loaders/nih'
 import { NIH_SYSTEM_BY_GROUP } from '@/features/atlas/components/ModelSourceSwitcher'
@@ -164,7 +178,19 @@ const TOPIC_SCENE: Record<string, SystemId> = {
   'membrane-transport': 'urinary',
   'immune-memory-vaccination': 'lymphatic',
   'muscle-fatigue-metabolism': 'muscular',
+  // the multi-organ integration bench rides the whole-body cardiovascular
+  // stage — the perfusion loop its chain lands on (the general labs route to
+  // their own dominant anatomy: membrane-transport → urinary etc.)
+  'multi-system-integration': 'cardiovascular',
 }
+
+/** The labs whose bench offers the local biometric import (BIO-IMP): the
+ *  cardio benches carrying an hr slider — the resting heart rate sets it. */
+const BIO_TOPICS = ['cardiac-cycle', 'hemodynamics-lab']
+
+/** The labs the random-scenario card deals on (RAND-SCEN): the multi-organ
+ *  bench and the cardio benches whose sliders the stress deck's deltas reach. */
+const RANDOM_TOPICS = ['multi-system-integration', 'hemodynamics-lab', 'cardiac-cycle']
 
 const FLOW_ICON: Record<string, string> = {
   'venous-to-heart': '→ ♡', pulmonary: '♡ → ♡', systemic: '♡ → body',
@@ -410,6 +436,24 @@ function clamp01(v: number): number {
   return Math.max(0, Math.min(1, v))
 }
 
+/** The ans-pharmacology bench → the interaction model's parameters — the
+ *  SAME mapping the 3D overlay runs: dose = 40 × ne-reuptake (mg-equivalent,
+ *  the synaptic transmitter load), keBase = 0.35 × ache-activity per hour
+ *  (an inhibited AChE clears slower), ka 1.2/h, k12/k21 0.25/0.5, vd 40 L. */
+function pkParamsOf(v: Record<string, number>): PkInteractionParams {
+  return {
+    dose: 40 * (v['ne-reuptake'] ?? 1),
+    ka: 1.2,
+    keBase: 0.35 * Math.max(0.01, v['ache-activity'] ?? 1),
+    k12: 0.25,
+    k21: 0.5,
+    inhibitorKi: v['enzyme-inhibitor-ki'] ?? 0,
+    inhibitorConc: v['inhibitor-conc'] ?? 0,
+    inducerFactor: v['enzyme-induction'] ?? 1,
+    vd: 40,
+  }
+}
+
 /** Map a cardiac phase (0..1 of one beat) back onto the runner's timeline
  *  seconds: find the step whose anatomical window contains the phase, then
  *  place the playhead at the matching relative progress inside that step.
@@ -440,14 +484,16 @@ function phaseToTimelineSeconds(
 }
 
 /** which parameter drives the timeline of each lab (duration + flow coupling) */
-function timelineCoupling(file: PhysiologyFile, values: Record<string, number>): number {
+function timelineCoupling(file: PhysiologyFile, values: Record<string, number>, topicKey?: string): number {
   const v = (id: string, fallback: number) => values[id] ?? fallback
-  switch (file.topic) {
+  switch (topicKey ?? file.topic) {
     case 'cardiac-cycle':
     case 'hemodynamics-lab':
       return 72 / Math.max(30, v('hr', 72))
     case 'respiratory-mechanics':
       return 14 / Math.max(4, v('rate', 14))
+    case 'multi-system-integration':
+      return 14 / Math.max(4, v('resp-rate', 14))
     case 'ovarian-cycle':
       return v('cycle-days', 28) / 28
     case 'muscle-contraction':
@@ -480,8 +526,15 @@ export function SimPage() {
   const { topic: raw } = useParams()
   const location = useLocation()
   const topic = raw ?? 'cardiac-cycle'
-  // the age gate: an age-sensitive lab redirects to the hub until an adult age is confirmed
-  useAgeGateRedirect(labAllowedByAge(topic, useAgeGateStore.getState().age), '/physiology')
+  // LAB-CLONE: a "clone-<id>" topic is a student's stored clone — it renders
+  // as its SOURCE lab's bench (the clone only names the storage slot), so
+  // every topic-keyed dispatch below (age gate, graphs, overlays, couplings)
+  // reads the resolved source topic
+  const cloneId = cloneIdOf(topic)
+  const topicKey = cloneId != null ? (studentCloneSource(topic) ?? topic) : topic
+  // the age gate: a clone inherits its source lab's sensitivity (a minor can
+  // never open a clone of an age-gated lab even by typing the route)
+  useAgeGateRedirect(labAllowedByAge(topicKey, useAgeGateStore.getState().age), '/physiology')
   const [file, setFile] = useState<PhysiologyFile | null>(null)
   // ——— WS-LAB: the per-lab worksheet generator — any shipped lab can print
   // its worksheet + answer key (the same WorksheetDialog the editor and the
@@ -587,7 +640,11 @@ export function SimPage() {
       setValues(init)
       setDefaults({ ...init })
     }
-    loadPhysio(topic)
+    // LAB-CLONE: a clone topic resolves through the authored-labs store (its
+    // stored overrides applied over its shipped source); everything else is a
+    // plain topic fetch. Both resolve the same PhysiologyFile shape.
+    const load = cloneId != null ? loadStudentCloneAsPhysiologyFile(topic) : loadPhysio(topic)
+    load
       .then((f) => {
         // honor the minimum hold before the content reveals
         const wait = Math.max(0, MIN_LAB_HOLD_MS - (performance.now() - startedAt))
@@ -599,8 +656,7 @@ export function SimPage() {
     return () => {
       alive = false
     }
-  }, [topic, retryToken])
-
+  }, [topic, cloneId, retryToken])
   // keep the latest query string reachable from effects that must not
   // re-run on navigation (the runner-creation effect reads it once below)
   const searchRef = useRef(location.search)
@@ -660,7 +716,7 @@ export function SimPage() {
         setStepIdx(idx)
         setEnded(false)
         // couple the 3D pulse rate to the driving parameter (e.g. HR)
-        const coupling = timelineCoupling(file, valuesRef.current)
+        const coupling = timelineCoupling(file, valuesRef.current, topicKeyRef.current)
         const ms = Math.max(420, Math.min(1500, 650 / Math.max(0.4, Math.min(2, 1 / coupling))))
         for (const sid of step.highlight) mgr.current?.pulse(sid, ms)
         // particle flow speed follows the same coupling
@@ -707,13 +763,6 @@ export function SimPage() {
             if (live) spec.curves = live
             spec.curveProvider = () => mgr.current?.buildFlowCurves(flowKind) ?? null
             flow.current = new ParticleFlow(spec)
-            // TEMP-DEBUG: expose the live flow for browser diagnostics (removed before delivery)
-            ;(window as unknown as { __flowDebug?: unknown }).__flowDebug = {
-              flow: flow.current,
-              mgr: mgr.current,
-              liveCurves: live ?? null,
-              curveCount: live?.length ?? 0,
-            }
             flowKindRef.current = flowKind
             mgr.current?.attach(flow.current.object3d)
             if (clock.current) {
@@ -786,11 +835,15 @@ export function SimPage() {
   valuesRef.current = values
   const speedRef = useRef(speed)
   speedRef.current = speed
+  // the resolved topic key reachable from effects that must not re-run on
+  // navigation (the runner wiring reads it once below)
+  const topicKeyRef = useRef(topicKey)
+  topicKeyRef.current = topicKey
 
   // couple step durations to the driving parameter (HR etc.) — live
   useEffect(() => {
     if (!file || !runner.current) return
-    runner.current.scale = () => timelineCoupling(file, valuesRef.current)
+    runner.current.scale = () => timelineCoupling(file, valuesRef.current, topicKeyRef.current)
     setTick((n) => n + 1)
   }, [file, values])
 
@@ -832,10 +885,10 @@ export function SimPage() {
   const sceneSystem: SystemId = useMemo(() => {
     // the explicit map covers every shipped topic; a future topic falls back
     // to its own declared system before the cardiovascular last resort
-    if (TOPIC_SCENE[topic]) return TOPIC_SCENE[topic]!
+    if (TOPIC_SCENE[topicKey]) return TOPIC_SCENE[topicKey]!
     if (file && file.system !== 'overview' && isSystemId(file.system)) return file.system
     return 'cardiovascular'
-  }, [topic, file])
+  }, [topicKey, file])
   const sceneBuild = useMemo(() => () => buildSystem(sceneSystem), [sceneSystem])
 
   const nameOf = (sid: string) => structureByIdGlobal(sid)?.structure.name.en ?? sid
@@ -894,7 +947,10 @@ export function SimPage() {
     (vals: Record<string, number>): GraphSpec[] => {
       if (!file) return []
       const v = vals
-      switch (file.topic) {
+      // LAB-CLONE: the dispatch keys on the resolved SOURCE topic so a clone
+      // draws its source lab's dedicated model curves, not the generic
+      // fallback (its own parameter/scenario data still drives them)
+      switch (topicKey) {
         case 'cardiac-cycle': {
           const gs = cardiacGraphs({ hr: v['hr'] ?? 72, inotropy: v['inotropy'] ?? 1, preloadMl: v['preload-ml'] ?? 120 })
           // plant the "you are here" operating-point marker on the PV loop
@@ -952,13 +1008,26 @@ export function SimPage() {
           return thermoGraphs({ metabolic: v['metabolic'] ?? 1, envTemp: v['env-temp'] ?? 22, sweat: v['sweat'] ?? 1 })
         case 'calcium-homeostasis':
           return calciumGraphs({ intake: v['intake'] ?? 1, pth: v['pth'] ?? 1, vitD: v['vitd'] ?? 1 })
+        case 'ans-pharmacology':
+          // the drug–drug interaction figure — the bench sliders speak through
+          // EffectiveKe inside the model (see pkParamsOf for the honest mapping)
+          return pkInteractionGraphs(pkParamsOf(v))
+        case 'multi-system-integration':
+          return multiOrganGraphs({
+            respRate: v['resp-rate'] ?? 14,
+            tidalVolume: v['tidal-volume'] ?? 500,
+            fio2: v['fio2'] ?? 21,
+            svrFactor: v['svr'] ?? 1,
+            coFactor: v['co'] ?? 1,
+            mapTarget: v['map-target'] ?? 90,
+          })
         default:
           // every remaining lab still gets honest graphs derived from its
           // own declared calculators, parameter ranges and scenarios
           return genericLabGraphs(file, v)
       }
     },
-    [file],
+    [file, topicKey],
   )
 
   useEffect(() => {
@@ -1024,7 +1093,7 @@ export function SimPage() {
   // refresh via refreshKey (no chart recreation, no series change).
   const pvMarker = useRef<{ vol: number[]; pres: number[] } | null>(null)
   useEffect(() => {
-    if (!file || file.topic !== 'cardiac-cycle' || graphs.length === 0) return
+    if (!file || topicKey !== 'cardiac-cycle' || graphs.length === 0) return
     const g = graphs[0]!
     // adopt the LIVE marker arrays from the spec (found by series label, so
     // it also works when the baseline merge appended ghost columns after it)
@@ -1034,13 +1103,13 @@ export function SimPage() {
       pvMarker.current = { vol: g.data[idx]! as number[], pres: g.data[idx + 1]! as number[] }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [graphs, file?.topic, pinBaseline])
+  }, [graphs, topicKey, pinBaseline])
 
   // per-tick marker + playhead (throttled to ~8 fps — plenty for a cursor)
   const [playhead, setPlayhead] = useState<number | null>(null)
   useEffect(() => {
     if (!file || !runner.current) return
-    if (file.topic !== 'cardiac-cycle') return
+    if (topicKey !== 'cardiac-cycle') return
     const r = runner.current
     if (r.state.ended) return
     // the phase the story has actually reached: the CURRENT step maps onto
@@ -1061,7 +1130,7 @@ export function SimPage() {
       m.vol[0] = Math.round(w.volume)
       m.pres[0] = Math.round(w.lv)
     }
-  }, [tick, file])
+  }, [tick, file, topicKey])
 
   // seek from a graph cursor drag (bidirectional playhead) — only the
   // cardiac-cycle graphs carry one: the Wiggers plot maps time → phase, the
@@ -1069,7 +1138,7 @@ export function SimPage() {
   // graphs have non-time or category axes, so seeking from them is disabled
   // (it previously produced NaN and silently froze playback).
   const seekFromGraph = (x: number, y: number, graphIdx: number) => {
-    if (!file || !runner.current || file.topic !== 'cardiac-cycle') return
+    if (!file || !runner.current || topicKey !== 'cardiac-cycle') return
     if (!Number.isFinite(x)) return
     const r = runner.current
     const hr = valuesRef.current['hr'] ?? 72
@@ -1230,6 +1299,116 @@ export function SimPage() {
     addResult(sid, ok)
     setFlashcard(sid, review(getFlashcard(sid) ?? newCard(), ok ? 5 : 1))
   }
+
+  // ——— BIO-IMP: the local biometric import on the cardio benches ———
+  // a small hidden file input + the honest summary chip: the file parses in
+  // the browser (DOMParser / JSON / CSV), never leaves the device, and the
+  // resting heart rate writes the hr slider through the same path every
+  // slider change rides
+  const [bioSummary, setBioSummary] = useState<BiometricSummary | null>(null)
+  const [bioBusy, setBioBusy] = useState(false)
+  const bioInputRef = useRef<HTMLInputElement | null>(null)
+  const onBioFile = (picked: File | null) => {
+    if (!picked) return
+    setBioBusy(true)
+    ReadBiometricFile(picked)
+      .then((s) => {
+        setBioSummary(s)
+        toast.success(t('physioLabs.bioImported', { n: s.samples }))
+        logNote(
+          'measurement',
+          t('physioLabs.importBiometrics'),
+          `${t('physioLabs.bioChipRest')} ${s.restingHr} bpm · ${t('physioLabs.bioChipSpo2')} ${s.meanSpo2}%`,
+        )
+      })
+      .catch(() => toast.error(t('physioLabs.bioParseError')))
+      .finally(() => {
+        setBioBusy(false)
+        if (bioInputRef.current) bioInputRef.current.value = ''
+      })
+  }
+  const applyRestingHr = () => {
+    const p = file?.params.find((x) => x.id === 'hr')
+    if (!p || !bioSummary || !(bioSummary.restingHr > 0)) {
+      toast.error(t('physioLabs.bioNoRestHr'))
+      return
+    }
+    // clamp into the parameter's own bounds and snap to its slider grid —
+    // the rounded value ParamSlider renders for the same setting
+    const snapped =
+      p.min + Math.round((Math.min(p.max, Math.max(p.min, bioSummary.restingHr)) - p.min) / p.step) * p.step
+    skipAutoLog.current = true
+    setValues((old) => ({ ...old, hr: +snapped.toFixed(4) }))
+    logNote(
+      'params',
+      t('physioLabs.useRestingHr'),
+      `${t('physioLabs.bioChipRest')} ${Math.round(bioSummary.restingHr)} bpm → ${Math.round(snapped)} bpm`,
+    )
+  }
+
+  // ——— RAND-SCEN: the hidden-diagnosis challenge card — a seeded deal drops
+  // one of the eight stress states onto the sliders, the name stays hidden
+  // until the reveal, and the grade reads the lab's own normal bands ———
+  const [challenge, setChallenge] = useState<{ scenario: StressScenario; seed: number } | null>(null)
+  const [challengeRevealed, setChallengeRevealed] = useState(false)
+  const [challengeOffenders, setChallengeOffenders] = useState<string[] | null>(null)
+  const dealChallenge = () => {
+    if (!file) return
+    // a fresh challenge number every deal — shown on the card, and the same
+    // number always replays the same case (the deal is deterministic in it)
+    const seed = (Math.floor(Date.now() / 1000) % 90000) + 1000
+    const scenario = RandomScenarioForLab(file.params, seed)
+    if (!scenario) return
+    const applied = ApplyScenario(file.params, scenario)
+    skipAutoLog.current = true
+    setValues((old) => ({ ...old, ...applied }))
+    setChallenge({ scenario, seed })
+    setChallengeRevealed(false)
+    setChallengeOffenders(null)
+    logNote('scenario', t('physioLabs.scenarioDealt'), t('physioLabs.challengeSeed', { seed }))
+  }
+  const checkStability = () => {
+    if (!file || !challenge) return
+    const offenders = StabilizationOffenders(file.params, values)
+    setChallengeOffenders(offenders)
+    const ok = offenders.length === 0
+    const names = offenders.map((pid) => file.params.find((p) => p.id === pid)?.label.en ?? pid)
+    logNote(
+      'scenario',
+      `${challenge.scenario.title} — ${ok ? t('physioLabs.scenarioCheckOk') : t('physioLabs.scenarioCheckFail', { n: offenders.length })}`,
+      ok ? undefined : t('physioLabs.scenarioOffenders', { list: names.join(', ') }),
+    )
+    if (ok) toast.success(t('physioLabs.scenarioCheckOk'))
+  }
+  const revealChallenge = () => {
+    if (!challenge) return
+    setChallengeRevealed(true)
+    logNote(
+      'scenario',
+      `${t('physioLabs.revealDiagnosis')}: ${challenge.scenario.title}`,
+      t(challenge.scenario.teachingNoteKey),
+    )
+  }
+  // the live perfusion readout the challenge card shows on the multi-organ bench
+  const challengeMap = useMemo(() => {
+    if (topicKey !== 'multi-system-integration') return null
+    return MultiOrganState({
+      respRate: values['resp-rate'] ?? 14,
+      tidalVolume: values['tidal-volume'] ?? 500,
+      fio2: values['fio2'] ?? 21,
+      svrFactor: values['svr'] ?? 1,
+      coFactor: values['co'] ?? 1,
+      mapTarget: values['map-target'] ?? 90,
+    })
+     
+  }, [topicKey, values])
+  // the honest exposure verdict chip on the ans-pharmacology bench — the same
+  // EffectiveKe math the overlay and the figure run, summarized in words
+  const pkVerdict = useMemo(() => {
+    if (topicKey !== 'ans-pharmacology') return null
+    return InteractionVerdict(pkParamsOf(values))
+     
+  }, [topicKey, values])
 
   if (loadError) {
     // retryable failure card — a broken fetch must never strand the lab on
@@ -1712,6 +1891,18 @@ export function SimPage() {
                     labels={labLabels}
                     nih
                   />
+                  {/* the per-topic 3D lab overlay — bead kinetics, dioramas and
+                      body-space markers driven by the bench sliders (registry:
+                      physiology-engine/bodyOverlays). Rides the SAME extra-group
+                      channel the particle flows use, and rebuilds when the
+                      real-mesh GLB takes the stage. */}
+                  <Lab3DOverlay
+                    mgr={mgr.current}
+                    mgrVersion={mgrVersion}
+                    topic={topicKey}
+                    values={values}
+                    system={sceneSystem}
+                  />
                   {/* the stage badge — the live-model chip, or the NIH
                       specimen's provenance badge with the one-tap return to
                       the lab's own anatomy while a public-domain specimen
@@ -2005,6 +2196,194 @@ export function SimPage() {
                   )}
                   {/* the bench's live instruments — readouts + response curves */}
                   <div className="grid min-w-0 gap-3">
+                    {/* ——— RAND-SCEN: the hidden-diagnosis challenge card ——— */}
+                    {RANDOM_TOPICS.includes(topicKey) && file.params.length > 0 && (
+                      <Card className="al-lab-card overflow-hidden rounded-2xl">
+                        <CardContent className="grid gap-2.5 p-3.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+                              <Dices className="size-4" aria-hidden />
+                            </span>
+                            <h3 className="text-sm font-black tracking-tight">{t('physioLabs.randomScenario')}</h3>
+                            {challenge && (
+                              <span className="ml-auto font-mono text-[0.6875rem] font-bold text-ink-faint">
+                                {t('physioLabs.challengeSeed', { seed: challenge.seed })}
+                              </span>
+                            )}
+                          </div>
+                          {!challenge ? (
+                            <>
+                              <p className="m-0 text-xs leading-relaxed text-ink-soft">
+                                {t('physioLabs.scenarioHiddenIntro')}
+                              </p>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button size="sm" className="w-fit gap-1.5" onClick={dealChallenge}>
+                                    <Dices className="size-3.5" aria-hidden />
+                                    {t('physioLabs.randomScenario')}
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>{t('physioLabs.randomScenarioHint')}</TooltipContent>
+                              </Tooltip>
+                            </>
+                          ) : (
+                            <>
+                              <p className="m-0 text-xs leading-relaxed text-ink-soft">
+                                {challengeRevealed ? t(challenge.scenario.introKey) : t('physioLabs.scenarioHiddenIntro')}
+                              </p>
+                              <p className="m-0 text-[0.6875rem] leading-relaxed text-ink-faint">
+                                {t('physioLabs.scenarioGoal')}
+                              </p>
+                              {challengeMap && (
+                                <p className="m-0 flex items-center gap-1.5 text-xs font-bold text-primary">
+                                  <HeartPulse className="size-3.5 shrink-0" aria-hidden />
+                                  MAP {challengeMap.map.toFixed(0)} → {values['map-target'] ?? 90} mmHg
+                                </p>
+                              )}
+                              {challengeRevealed && (
+                                <div className="grid gap-1.5 rounded-xl border border-line bg-surface p-2.5">
+                                  <p className="m-0 text-xs font-black tracking-tight text-primary">
+                                    {challenge.scenario.title}
+                                  </p>
+                                  <ul className="m-0 grid list-disc gap-0.5 pl-5 text-[0.6875rem] leading-relaxed text-ink-soft">
+                                    {challenge.scenario.expectedFindings.map((findingKey) => (
+                                      <li key={findingKey}>{t(findingKey)}</li>
+                                    ))}
+                                  </ul>
+                                  <p className="m-0 text-[0.6875rem] leading-relaxed text-ink-soft">
+                                    {t(challenge.scenario.teachingNoteKey)}
+                                  </p>
+                                </div>
+                              )}
+                              {challengeOffenders != null && (
+                                <p
+                                  className={cn(
+                                    'm-0 text-xs font-bold',
+                                    challengeOffenders.length === 0 ? 'text-primary' : 'text-danger',
+                                  )}
+                                >
+                                  {challengeOffenders.length === 0
+                                    ? t('physioLabs.scenarioCheckOk')
+                                    : `${t('physioLabs.scenarioCheckFail', { n: challengeOffenders.length })} — ${t('physioLabs.scenarioOffenders', {
+                                        list: challengeOffenders
+                                          .map((pid) => file.params.find((p) => p.id === pid)?.label.en ?? pid)
+                                          .join(', '),
+                                      })}`}
+                                </p>
+                              )}
+                              <div className="flex flex-wrap gap-2">
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button variant="outline" size="sm" onClick={checkStability}>
+                                      {t('physioLabs.checkStability')}
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>{t('physioLabs.scenarioGoal')}</TooltipContent>
+                                </Tooltip>
+                                <Button variant="soft" size="sm" onClick={revealChallenge} disabled={challengeRevealed}>
+                                  {t('physioLabs.revealDiagnosis')}
+                                </Button>
+                                <Button variant="outline" size="sm" onClick={dealChallenge}>
+                                  {t('physioLabs.dealAnother')}
+                                </Button>
+                              </div>
+                            </>
+                          )}
+                        </CardContent>
+                      </Card>
+                    )}
+                    {/* ——— BIO-IMP: the local biometric import on the cardio
+                        benches — parsed in the browser, never uploaded ——— */}
+                    {BIO_TOPICS.includes(topicKey) && (
+                      <Card className="al-lab-card overflow-hidden rounded-2xl">
+                        <CardContent className="grid gap-2.5 p-3.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+                              <Upload className="size-4" aria-hidden />
+                            </span>
+                            <h3 className="text-sm font-black tracking-tight">{t('physioLabs.importBiometrics')}</h3>
+                          </div>
+                          <input
+                            ref={bioInputRef}
+                            type="file"
+                            accept=".xml,.json,.csv,.tsv"
+                            className="hidden"
+                            aria-label={t('physioLabs.importBiometrics')}
+                            onChange={(e) => onBioFile(e.target.files?.[0] ?? null)}
+                          />
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                className="w-fit gap-1.5"
+                                disabled={bioBusy}
+                                onClick={() => bioInputRef.current?.click()}
+                              >
+                                <Upload className="size-3.5" aria-hidden />
+                                {bioBusy ? t('common.loading') : t('physioLabs.importBiometrics')}
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>{t('physioLabs.importBiometricsHint')}</TooltipContent>
+                          </Tooltip>
+                          {bioSummary && (
+                            <>
+                              <div className="flex flex-wrap gap-1.5">
+                                <span className="rounded-full bg-primary-soft px-2.5 py-1 text-[0.6875rem] font-bold text-primary">
+                                  {t('physioLabs.bioChipRest')} {bioSummary.restingHr} bpm
+                                </span>
+                                <span className="rounded-full bg-primary-soft px-2.5 py-1 text-[0.6875rem] font-bold text-primary">
+                                  {t('physioLabs.bioChipSpo2')} {bioSummary.meanSpo2}%
+                                </span>
+                                <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[0.6875rem] font-bold text-ink-soft">
+                                  {t('physioLabs.bioChipSamples', { n: bioSummary.samples })}
+                                </span>
+                                {bioSummary.window && (
+                                  <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[0.6875rem] font-bold text-ink-soft">
+                                    {t('physioLabs.bioChipWindow', {
+                                      from: new Date(bioSummary.window.from).toLocaleDateString(),
+                                      to: new Date(bioSummary.window.to).toLocaleDateString(),
+                                    })}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="m-0 text-[0.6875rem] text-ink-faint">{t('physioLabs.bioLocalNote')}</p>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    size="sm"
+                                    className="w-fit gap-1.5"
+                                    onClick={applyRestingHr}
+                                    disabled={!(bioSummary.restingHr > 0)}
+                                  >
+                                    <HeartPulse className="size-3.5" aria-hidden />
+                                    {t('physioLabs.useRestingHr')}
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>{t('physioLabs.useRestingHrHint')}</TooltipContent>
+                              </Tooltip>
+                            </>
+                          )}
+                        </CardContent>
+                      </Card>
+                    )}
+                    {/* ——— the exposure verdict chip on the interaction bench —
+                        the same EffectiveKe math, summarized in words ——— */}
+                    {topicKey === 'ans-pharmacology' && pkVerdict && (
+                      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-3 text-xs shadow-card">
+                        <span className="font-black tracking-tight">{t('physioLabs.pkVerdictTitle')}</span>
+                        <span
+                          className={cn(
+                            'rounded-full px-2.5 py-1 font-bold',
+                            pkVerdict === 'no-material-interaction'
+                              ? 'bg-primary-soft text-primary'
+                              : 'bg-amber-soft text-amber',
+                          )}
+                        >
+                          {t(`physioLabs.pkVerdict.${pkVerdict}`)}
+                        </span>
+                      </div>
+                    )}
                     {calcCount > 0 && (
                       <Measurements
                         file={file}
@@ -2020,15 +2399,38 @@ export function SimPage() {
                           spec={g}
                           index={i}
                           topic={file.topic}
-                          playhead={file.topic === 'cardiac-cycle' && i === 1 ? playhead : null}
+                          playhead={topicKey === 'cardiac-cycle' && i === 1 ? playhead : null}
                           onSeek={
-                            file.topic === 'cardiac-cycle' && i <= 1
+                            topicKey === 'cardiac-cycle' && i <= 1
                               ? (x, y) => seekFromGraph(x, y, i)
                               : undefined
                           }
-                          refreshKey={file.topic === 'cardiac-cycle' && i === 0 ? tick : undefined}
+                          refreshKey={topicKey === 'cardiac-cycle' && i === 0 ? tick : undefined}
                         />
                       ))}
+                    {/* the acid–base Davenport nomogram — the interactive pH /
+                        [HCO₃⁻] map whose draggable operating point writes the
+                        lab's own hco3 + pco2 sliders back (the PCO₂ is derived
+                        from the Henderson–Hasselbalch rearrangement so the
+                        panel and the sliders can never disagree) */}
+                    {topicKey === 'acid-base-balance' && (
+                      <DavenportNomogram
+                        values={values}
+                        onPickParams={(ph, hco3) => {
+                          const q = (x: number, min: number, max: number, step: number) =>
+                            Math.max(min, Math.min(max, Math.round(x / step) * step))
+                          setValues((old) => ({
+                            ...old,
+                            hco3: q(hco3, 10, 40, 0.5),
+                            pco2: q(hco3 / (0.03 * Math.pow(10, ph - 6.1)), 15, 80, 1),
+                          }))
+                        }}
+                      />
+                    )}
+                    {/* the species comparison card — the mammalian
+                        fast-spiking interneuron against the squid axon (the
+                        model pair physiology-engine/mammalianNeuron.ts carries) */}
+                    {topicKey === 'action-potential' && <SpeciesCompare />}
                   </div>
                 </div>
               </>

@@ -4,7 +4,11 @@ The Clinical tab carries the bedside reading surfaces — the pearls, the viva
 console, the walk-the-patient case desk — plus the instructor's authoring
 desk. The case walk itself runs beside the Study Hub tab's live 3D body (the
 mesh pick for the localization step happens right there on the same page),
-and `?case=…` deep links from the Clinical tab land straight in it.
+and `?case=…` deep links from the Clinical tab land straight in it. For the
+procedural side of the bedside, the atlas carries the seven **surgical
+procedure step-through guides** (landmark walk-throughs with fascial-plane
+and instrument links) on its Real Figures tab — see
+{doc}`the atlas guide </guide/atlas>`.
 
 ## 💎 Bedside pearls
 

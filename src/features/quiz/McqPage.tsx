@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { CheckCircle2, ClipboardList, Download, FileText, Flame, FlaskConical, RotateCcw, Scale, Timer, XCircle } from 'lucide-react'
+import { CheckCircle2, ClipboardList, Download, FileText, Flame, FlaskConical, Lightbulb, RotateCcw, Scale, Timer, XCircle, Zap } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -18,10 +18,15 @@ import {
   dedupeByStem,
   filterByDifficulty,
   filterByKinds,
+  InitialAdaptiveDifficultyState,
   pickMcqs,
+  RecordAdaptiveResult,
+  SelectAdaptiveMcqs,
   seedFromId,
   shuffleOptions,
 } from '@/quiz-engine/scoring'
+import { StructureLinksForQuestion, type SystemStructure } from '@/lib/conceptGraph'
+import { loadLocalAiConfig, SocraticHints, SocraticHintsAsync } from '@/lib/localAi'
 import type { Mcq } from '@/types/content'
 import { buildQuizReportHTML, exportReportHTMLFile, exportReportPDF, reportFilename, reportTexts, type QuizReportOptions } from '@/lib/report'
 import { exportQuizReportPdfSafe } from '@/lib/reportPdf'
@@ -50,6 +55,27 @@ interface RunItem {
   options: string[]
   answer: number
   picked: number | null
+}
+
+/** Wrap one bank entry as a run item — option shuffling seeded per item id,
+ *  so it is stable per deal (the one deal helper the whole run shares). */
+function toRunItem(entry: { q: Mcq; system: QuizSystemId }, shuffleOptionsOn: boolean, dealSeed: number): RunItem {
+  const shuffled = shuffleOptionsOn ? shuffleOptions(entry.q, seedFromId(entry.q.id, dealSeed)) : null
+  return {
+    q: entry.q,
+    system: entry.system,
+    options: shuffled ? shuffled.options : entry.q.options.en,
+    answer: shuffled ? shuffled.answer : entry.q.answer,
+    picked: null,
+  }
+}
+
+/** One adaptive-ladder pool entry — a bank wrapper carrying the question's
+ *  difficulty band at its own level so SelectAdaptiveMcqs can rank it. */
+interface AdaptiveEntry {
+  q: Mcq
+  system: QuizSystemId
+  difficulty: number
 }
 
 /** The composed run configuration — resolved from URL params over the store. */
@@ -147,6 +173,9 @@ export function McqPage() {
   // the age gate: an age-sensitive deck redirects to the hub until an adult age is confirmed
   useAgeGateRedirect(systemAllowedByAge(system, useAgeGateStore.getState().age), '/quiz')
   const addResult = useProgressStore((s) => s.addResult)
+  const recordQuestionEvent = useProgressStore((s) => s.recordQuestionEvent)
+  const setMcqSettings = useQuizSettingsStore((s) => s.setMcq)
+  const adaptiveOn = useQuizSettingsStore((s) => s.mcq.adaptive)
   const cfg = useRunConfig(system)
 
   const [items, setItems] = useState<RunItem[] | null>(null)
@@ -170,6 +199,22 @@ export function McqPage() {
   // re-runs the fetch by bumping the attempt counter
   const [loadFailed, setLoadFailed] = useState(false)
   const [loadAttempt, setLoadAttempt] = useState(0)
+  // ——— the adaptive ladder (memory only: a run's band never persists) ———
+  const adaptiveRef = useRef(InitialAdaptiveDifficultyState())
+  const [adaptiveBand, setAdaptiveBand] = useState<1 | 2 | 3>(1)
+  const adaptivePoolRef = useRef<AdaptiveEntry[]>([])
+  const adaptiveUsedRef = useRef<Set<string>>(new Set())
+  const adaptiveTargetRef = useRef(0)
+  // the per-question clock — the event log's ms field + the ladder's speed input
+  const questionStartRef = useRef(0)
+  // ——— the Socratic hint ladder (per question, capped at three rungs) ———
+  const [hints, setHints] = useState<string[]>([])
+  const [hintStep, setHintStep] = useState(0)
+  const hintUsedRef = useRef<Set<string>>(new Set())
+  const hintQidRef = useRef<string | null>(null)
+  // the loaded bundles' anatomy pools, keyed by system — the structure links
+  // (question tags → atlas structures) read them for hints and event sids
+  const structuresBySystemRef = useRef<Record<string, SystemStructure[]>>({})
 
   useEffect(() => {
     let alive = true
@@ -181,6 +226,13 @@ export function McqPage() {
     setStreak(0)
     setBestStreak(0)
     setDone(false)
+    // a fresh deal restarts the ladder, the hint bookkeeping and the pools
+    adaptiveRef.current = InitialAdaptiveDifficultyState()
+    setAdaptiveBand(adaptiveRef.current.currentBand)
+    adaptiveUsedRef.current = new Set()
+    hintUsedRef.current = new Set()
+    setHints([])
+    setHintStep(0)
     Promise.all(cfg.systems.map((s) => loadSystem(s).catch(() => null)))
       .then((bundles) => {
         if (!alive) return
@@ -195,26 +247,36 @@ export function McqPage() {
           setLoadFailed(true)
           return
         }
+        // the bundles' anatomy pools ride along — the structure links and
+        // the Socratic ladder read them per question
+        const pools: Record<string, SystemStructure[]> = {}
+        bundles.forEach((b, i) => {
+          if (!b) return
+          const sys = cfg.systems[i] ?? system
+          pools[sys] = b.anatomy.structures.map((s) => ({ ...s, system: sys as SystemStructure["system"] }))
+        })
+        structuresBySystemRef.current = pools
         // the difficulty band and kind filters narrow the pool before the deal
         const passesFilters = (q: Mcq) =>
           filterByDifficulty([q], cfg.level).length > 0 && filterByKinds([q], cfg.kinds).length > 0
         let bank = merged.filter((it) => passesFilters(it.q))
         if (bank.length === 0) bank = merged
         const take = cfg.count === 'all' ? bank.length : Math.min(cfg.count, bank.length)
-        const dealt = pickMcqs(bank, take, 21 + dealSeed)
-        setItems(
-          dealt.map(({ q, system: sys }) => {
-            // option shuffling is seeded per item id, so it is stable per deal
-            const shuffled = cfg.shuffleOptions ? shuffleOptions(q, seedFromId(q.id, dealSeed)) : null
-            return {
-              q,
-              system: sys,
-              options: shuffled ? shuffled.options : q.options.en,
-              answer: shuffled ? shuffled.answer : q.answer,
-              picked: null,
-            }
-          }),
-        )
+        if (adaptiveOn) {
+          // ——— the adaptive deal: one question opens the run, every NEXT
+          // question is drawn after the current answer moved the band, so
+          // the run climbs (or descends) as it goes. The target count is
+          // still honoured — the ladder only chooses WHICH questions. ———
+          adaptivePoolRef.current = bank.map((entry) => ({ ...entry, difficulty: entry.q.difficulty }))
+          adaptiveTargetRef.current = take
+          const drawn = SelectAdaptiveMcqs(adaptivePoolRef.current, adaptiveRef.current, 1, 21 + dealSeed)
+          const first = drawn.length > 0 ? drawn : pickMcqs(adaptivePoolRef.current, 1, 21 + dealSeed)
+          for (const entry of first) adaptiveUsedRef.current.add(entry.q.id)
+          setItems(first.map((entry) => toRunItem(entry, cfg.shuffleOptions, dealSeed)))
+        } else {
+          const dealt = pickMcqs(bank, take, 21 + dealSeed)
+          setItems(dealt.map((entry) => toRunItem(entry, cfg.shuffleOptions, dealSeed)))
+        }
         // the timer starts when the first question is dealt
         setSecondsLeft(cfg.timerMinutes > 0 ? cfg.timerMinutes * 60 : 0)
       })
@@ -226,7 +288,17 @@ export function McqPage() {
       alive = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [system, loadAttempt, cfg.systems.join(','), cfg.count, cfg.level, cfg.kinds.join(','), cfg.shuffleOptions, dealSeed])
+  }, [system, loadAttempt, cfg.systems.join(','), cfg.count, cfg.level, cfg.kinds.join(','), cfg.shuffleOptions, adaptiveOn, dealSeed])
+
+  // every new question starts its own clock and clears the hint ladder —
+  // the reveal-to-answer time feeds the event log's ms, the hints stay fresh
+  useEffect(() => {
+    const currentQid = items?.[idx]?.q.id ?? null
+    questionStartRef.current = Date.now()
+    hintQidRef.current = currentQid
+    setHints([])
+    setHintStep(0)
+  }, [idx, items])
 
   // the countdown — an expired clock ends the run wherever it stands
   useEffect(() => {
@@ -248,13 +320,51 @@ export function McqPage() {
   const answered = current ? current.picked !== null : false
   // deferred feedback hides every verdict until the end-of-run review
   const revealNow = cfg.feedback === 'instant' && answered
+  // the run's honest denominator — the adaptive run counts toward its dealt
+  // TARGET (the ladder reveals the total up front even though questions are
+  // drawn one at a time)
+  const runTotal = adaptiveOn ? adaptiveTargetRef.current : items?.length ?? 0
+
+  // the atlas structure the current question is about (bank tags → the
+  // anatomy pool) — the Socratic ladder builds from its card, and the event
+  // log names it on every verdict it can resolve
+  const currentStructure = useMemo(() => {
+    if (!current) return null
+    const structures = structuresBySystemRef.current[current.system] ?? []
+    const sid = StructureLinksForQuestion(current.q, structures)[0]
+    if (!sid) return null
+    return structures.find((s) => s.id === sid) ?? null
+  }, [current])
 
   const choose = (option: number) => {
     if (!current || current.picked !== null) return
     const ok = option === current.answer
+    // the reveal-to-answer time — this verdict's event stamp + the adaptive
+    // ladder's speed input
+    const at = Date.now()
+    const ms = Math.max(0, at - questionStartRef.current)
     // QUIZ-07: results always land in the composite grammar "<system>:<qid>"
     // — the progress page resolver splits exactly this shape
     addResult(`${current.system}:${current.q.id}`, ok)
+    // the per-question event log: every verdict lands with its system, mode,
+    // difficulty, timing and — when the tags resolved one — its structure
+    recordQuestionEvent({
+      qid: current.q.id,
+      system: current.system,
+      mode: 'mcq',
+      sid: currentStructure?.id,
+      correct: ok,
+      ms,
+      difficulty: current.q.difficulty,
+      hintUsed: hintUsedRef.current.has(current.q.id) || undefined,
+      at,
+    })
+    if (adaptiveOn) {
+      // the ladder folds this answer in — the NEXT question is drawn from
+      // the band this verdict earned
+      adaptiveRef.current = RecordAdaptiveResult(adaptiveRef.current, ok, ms)
+      setAdaptiveBand(adaptiveRef.current.currentBand)
+    }
     if (ok) {
       setScore((s) => s + 1)
       setStreak((s) => {
@@ -275,6 +385,20 @@ export function McqPage() {
 
   const next = () => {
     if (!items) return
+    // ——— the adaptive ladder's progressive deal: while the run is under its
+    // target count, the NEXT question is drawn from the band the latest
+    // answers earned (never one already served this run) ———
+    if (adaptiveOn && items.length < adaptiveTargetRef.current) {
+      const remaining = adaptivePoolRef.current.filter((it) => !adaptiveUsedRef.current.has(it.q.id))
+      const drawn = SelectAdaptiveMcqs(remaining, adaptiveRef.current, 1, 21 + dealSeed + items.length)
+      if (drawn.length > 0) {
+        const entry = drawn[0]!
+        adaptiveUsedRef.current.add(entry.q.id)
+        setItems((prev) => (prev ? [...prev, toRunItem(entry, cfg.shuffleOptions, dealSeed)] : prev))
+        setIdx((i) => i + 1)
+        return
+      }
+    }
     if (idx + 1 >= items.length) {
       // ——— the mastery loop (the advanced studio setting): the run closes only
       // when every question has been answered right — any question this pass
@@ -329,6 +453,26 @@ export function McqPage() {
   }
 
   const title = useMemo(() => t('quiz.mcq.title'), [t])
+
+  /** Open the next rung of the Socratic ladder — the local three-question
+   *  ladder always shows instantly; when an AI endpoint is configured its
+   *  grounded hints swap in as soon as they arrive (the race is guarded by
+   *  the question id, so a late reply never lands on the next question). */
+  const showHint = () => {
+    if (!current || currentStructure == null || current.picked != null || hintStep >= 3) return
+    const qid = current.q.id
+    hintUsedRef.current.add(qid)
+    if (hints.length === 0) {
+      setHints(SocraticHints(currentStructure))
+      const cfgAi = loadLocalAiConfig()
+      if (cfgAi != null) {
+        void SocraticHintsAsync(currentStructure, current.q.stem.en, cfgAi).then((modelHints) => {
+          if (hintQidRef.current === qid) setHints(modelHints)
+        })
+      }
+    }
+    setHintStep((s) => Math.min(3, s + 1))
+  }
 
   /** The spoken round script (Task 10) — the stem, then every option by
    *  number ("1: …, 2: …"), so a voice-first student hears the whole
@@ -440,10 +584,36 @@ export function McqPage() {
           {/* PAGE-PRINT-01: the run prints (→ Save as PDF) — the quiz
               session's cards read on paper too */}
           <PagePrintButton />
+          {/* the adaptive-difficulty toggle — the studio's dynamic band
+              ladder; flipping it re-deals the run under the new mode */}
+          <label
+            className="inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-[0.6875rem] font-black text-ink-soft transition-colors hover:border-primary"
+            title={t('quiz.studio.adaptiveHint')}
+          >
+            <input
+              type="checkbox"
+              className="size-3 cursor-pointer accent-[var(--primary)]"
+              checked={adaptiveOn}
+              onChange={(e) => setMcqSettings({ adaptive: e.target.checked })}
+              aria-label={t('quiz.studio.adaptive')}
+              data-testid="mcq-adaptive-toggle"
+            />
+            <Zap className={cn('size-3.5', adaptiveOn && 'text-primary')} aria-hidden />
+            {t('quiz.studio.adaptive')}
+          </label>
           <Badge>
-            {t('quiz.score')} {score}/{items.length}
+            {t('quiz.score')} {score}/{adaptiveOn ? runTotal : items.length}
           </Badge>
           {timerBadge}
+          {adaptiveOn && !done && (
+            <span
+              className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary-soft/50 px-2 py-0.5 text-[0.6875rem] font-black text-primary"
+              data-testid="mcq-adaptive-band"
+            >
+              <Zap className="size-3" aria-hidden />
+              {t('quiz.mcq.adaptiveBand', { band: adaptiveBand })}
+            </span>
+          )}
           {streak >= 2 && (
             <span
               className="inline-flex items-center gap-1 rounded-full border border-amber/50 bg-amber-soft px-2 py-0.5 text-[0.6875rem] font-black text-amber"
@@ -600,7 +770,7 @@ export function McqPage() {
           <CardContent className={`grid gap-4 ${QUIZ_CARD_BODY}`}>
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-faint">
               <span>
-                {t('quiz.question')} {idx + 1}/{items.length}
+                {t('quiz.question')} {idx + 1}/{runTotal}
               </span>
               <span className="flex items-center gap-2">
                 {KIND_META[current.q.kind ?? 'mcq'] && (
@@ -621,7 +791,7 @@ export function McqPage() {
             {/* the HUD progress stepper — one segment per question: neutral
                 ahead, emerald when answered correct, rose when wrong, primary
                 under the live cursor; skip-proof state from the run itself */}
-            <div className="flex items-center gap-1" role="progressbar" aria-label={t('quiz.progressLabel')} aria-valuenow={idx + 1} aria-valuemin={1} aria-valuemax={items.length} data-testid="mcq-stepper">
+            <div className="flex items-center gap-1" role="progressbar" aria-label={t('quiz.progressLabel')} aria-valuenow={idx + 1} aria-valuemin={1} aria-valuemax={runTotal} data-testid="mcq-stepper">
               {items.map((it, i) => {
                 const state =
                   it.picked == null
@@ -642,10 +812,35 @@ export function McqPage() {
                 )
               })}
             </div>
-            <Progress value={((idx + (answered ? 1 : 0)) / items.length) * 100} className="sr-only" aria-hidden />
+            <Progress value={((idx + (answered ? 1 : 0)) / Math.max(1, runTotal)) * 100} className="sr-only" aria-hidden />
             <div className="flex items-start justify-between gap-2 pt-2">
               <p className="min-w-0 text-lg font-bold leading-snug">{current.q.stem.en}</p>
               <span className="flex shrink-0 items-center gap-1">
+                {/* the Socratic hint ladder — a subtle lightbulb that cycles
+                    the three question-shaped rungs (always available for any
+                    question whose bank tags resolve to an atlas structure) */}
+                {currentStructure != null && current.picked == null && (
+                  <Tip
+                    label={hintStep >= 3 ? t('quiz.mcq.hintDone') : hintStep === 0 ? t('quiz.mcq.hintLabel') : t('quiz.mcq.hintMore')}
+                    hint={t('quiz.mcq.hintTitle')}
+                  >
+                    <button
+                      type="button"
+                      onClick={showHint}
+                      disabled={hintStep >= 3}
+                      aria-label={hintStep >= 3 ? t('quiz.mcq.hintDone') : `${t('quiz.mcq.hintLabel')} — ${t('quiz.mcq.hintOf', { n: Math.min(3, hintStep + 1) })}`}
+                      data-testid="mcq-hint-button"
+                      className={cn(
+                        'grid size-8 place-items-center rounded-lg border transition-colors',
+                        hintStep > 0
+                          ? 'border-primary/50 bg-primary-soft text-primary'
+                          : 'border-line bg-surface text-ink-faint hover:border-primary hover:text-primary',
+                      )}
+                    >
+                      <Lightbulb className="size-4" aria-hidden />
+                    </button>
+                  </Tip>
+                )}
                 <SpeakButton
                   id={`mcq-stem-${current.q.id}`}
                   text={current.q.stem.en}
@@ -664,6 +859,28 @@ export function McqPage() {
                 />
               </span>
             </div>
+            {/* the hint callout — every opened rung stacks beneath the stem,
+                announced politely as it grows; capped at three */}
+            {hintStep > 0 && hints.length > 0 && (
+              <div
+                className="grid gap-1.5 rounded-xl border border-primary/30 bg-primary-soft/40 p-3.5 text-sm leading-relaxed text-ink"
+                role="status"
+                aria-live="polite"
+                data-testid="mcq-hint-callout"
+              >
+                <span className="text-[0.625rem] font-black uppercase tracking-wider text-primary">
+                  {t('quiz.mcq.hintTitle')} · {t('quiz.mcq.hintOf', { n: hintStep })}
+                </span>
+                {hints.slice(0, hintStep).map((hint, i) => (
+                  <span key={i} className="flex items-start gap-2">
+                    <span className="grid size-4 shrink-0 translate-y-0.5 place-items-center rounded-full bg-primary/15 text-[0.5625rem] font-black text-primary" aria-hidden>
+                      {i + 1}
+                    </span>
+                    {hint}
+                  </span>
+                ))}
+              </div>
+            )}
             <ul className="grid gap-2">
               {current.options.map((opt, i) => {
                 const isPicked = current.picked === i

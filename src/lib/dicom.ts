@@ -12,7 +12,11 @@
  *
  * Two entries: parseDicom (synchronous, uncompressed single-frame — kept for
  * the classic fast path) and parseDicomFile (async, the general reader that
- * also handles every compressed and multi-frame case).
+ * also handles every compressed and multi-frame case). Off the main thread,
+ * the same parseDicomFile also runs inside the DICOM worker
+ * (src/workers/dicom.worker.ts) — clients reach it through
+ * ParseDicomAsync in lib/dicomWorkerClient.ts, which falls back to the
+ * main-thread reader whenever no worker can start.
  */
 
 /** One parsed slice — the normalized frame the viewer renders. */

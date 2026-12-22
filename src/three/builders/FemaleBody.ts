@@ -2,7 +2,7 @@ import * as THREE from 'three'
 
 /**
  * FemaleBody.ts — turns the male real-mesh body clone into a
- * female-proportioned body (Task 9 round 3).
+ * female-proportioned body.
  *
  * The BodyParts3D bundles ship male geometry only, so the previous "female
  * model" was the male body duplicated verbatim with the female organs stuck

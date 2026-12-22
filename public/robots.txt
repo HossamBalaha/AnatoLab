@@ -6,5 +6,5 @@
 User-agent: *
 Allow: /
 
-# Update the host to your deployment root (GitHub Pages, custom domain, …)
-Sitemap: https://anatolab.example/sitemap.xml
+# The deployment origin (GitHub Pages project site)
+Sitemap: https://hossambalaha.github.io/AnatoLab/sitemap.xml

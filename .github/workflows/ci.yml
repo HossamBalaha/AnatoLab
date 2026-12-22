@@ -21,6 +21,7 @@ jobs:
   verify:
     name: Lint, Typecheck & Test
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -40,17 +41,48 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Content contracts + i18n key audit
+      - name: Content contracts + i18n key audit + anatomy validation
         run: |
           npm run validate:content
           node tools/check-i18n-keys.mjs
+          node tools/audit-assets.mjs
+          node tools/audit-physiology.mjs
+          node tools/validate-anatomy.mjs
 
       - name: Unit + contract tests
         run: npm test
 
+  accessibility:
+    name: Accessibility sweep (axe-core)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: verify
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the static site
+        run: npm run build
+
+      - name: Run the axe-core accessibility sweep
+        run: npx playwright test tests/e2e/accessibility-axe.spec.ts
+
   build:
     name: Production build
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     needs: verify
     steps:
       - name: Checkout

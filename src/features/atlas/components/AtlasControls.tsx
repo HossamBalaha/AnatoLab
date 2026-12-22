@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { Link } from 'react-router-dom'
-import { Activity, ArrowRight, Eye, EyeOff, MousePointerClick, RotateCw, ScanSearch, Droplets, Gauge, Highlighter, PersonStanding, Ruler, Users, X, Biohazard } from 'lucide-react'
+import { Activity, ArrowRight, Baby, Bandage, Biohazard, Brain, Eye, EyeOff, GitBranch, Hand, Landmark, Layers3, MousePointerClick, RotateCw, ScanLine, ScanSearch, Droplets, Gauge, Highlighter, PersonStanding, Ruler, Scale, Tag, Users, Waypoints, X } from 'lucide-react'
 import { GenIcon } from '@/components/common/SvgIcon'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -16,6 +16,17 @@ import { useThemeStore, type BodyModel, type RenderQuality } from '@/stores/them
 import { ageAllowsSensitive, useAgeGateStore } from '@/stores/ageGate'
 import { ModelSourceSwitcher } from '@/features/atlas/components/ModelSourceSwitcher'
 import { getHotColor, setHotColor } from '@/three/materials'
+import { CUSTOM_LABEL_CAP, LABEL_COLOR_SWATCHES, useCustomLabelStore } from '@/stores/customLabels'
+import { FASCIAL_PLANES } from '@/three/extensions/fascialPlanes'
+import { VARIATIONS } from '@/three/extensions/variations'
+import { SYSTEM_DRAINAGE } from '@/three/extensions/lymphMapping'
+import { GetLandmarkInfo, getLandmarkBusSnapshot, selectExtensionLandmark, subscribeLandmarkBus } from '@/three/extensions/palpableLandmarks'
+import { GetAsymmetryInfo } from '@/three/extensions/naturalAsymmetry'
+import { TRAUMA_LIBRARY, TRAUMA_PHASE_KEYS, TraumaPhaseOf } from '@/three/extensions/traumaOverlays'
+import { GetFetalFlowInfo } from '@/three/extensions/fetalShunts'
+import { getExtensionBusSnapshot, selectExtensionPlane, subscribeExtensionBus } from '@/three/extensions/atlasExtensions'
+import { ErrataReport } from '@/features/atlas/components/ErrataReport'
+import { FascialPlaneExplorer } from '@/features/atlas/components/FascialPlaneExplorer'
 import type { SystemId } from '@/lib/utils'
 import type { SceneManager } from '@/three/scene/SceneManager'
 import { cn } from '@/lib/utils'
@@ -60,10 +71,14 @@ function CtlCaption({ children, auto = false }: { children: React.ReactNode; aut
 /** PathologyCell — PATHOLOGY-01: the disease-state picker chip. One popover,
  *  three states (healthy · atheroma · hypertrophy) staged straight onto the
  *  shared viewer store — SceneManager grows the plaques / holds the
- *  ventricle on every live surface and re-arms them on scene swaps. */
+ *  ventricle on every live surface and re-arms them on scene swaps. With a
+ *  disease state active, the PATHOLOGY-02 stage slider rides the same
+ *  popover: the severity matures the SAME seeded lesions / widens the SAME
+ *  ventricular hold deterministically. */
 function PathologyCell() {
   const { t } = useTranslation()
   const pathology = useViewerStore((s) => s.pathology)
+  const pathologyStage = useViewerStore((s) => s.pathologyStage)
   const setPathology = useViewerStore((s) => s.setPathology)
   const [open, setOpen] = useState(false)
   const states = ['none', 'atheroma', 'hypertrophy'] as const
@@ -71,8 +86,8 @@ function PathologyCell() {
     <Popover open={open} onOpenChange={setOpen}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <PopoverTrigger asChild>
-            <CtlCell data-testid="pathology-cell">
+          <PopoverTrigger asChild type={undefined}>
+            <CtlCell data-testid="pathology-cell" role="button" tabIndex={0}>
               <Biohazard className={cn('size-4 shrink-0', pathology !== 'none' ? 'text-accent' : 'text-primary')} aria-hidden />
               <CtlCaption auto>{t(`atlas.pathologyStates.${pathology}`)}</CtlCaption>
             </CtlCell>
@@ -118,6 +133,31 @@ function PathologyCell() {
             </span>
           </button>
         ))}
+        {/* the severity slider — only while a disease state is staged; a
+            drag keeps the popover open so the model matures live under it */}
+        {pathology !== 'none' && (
+          <div className="mt-1 grid gap-1 border-t border-line pt-2" data-testid="pathology-stage">
+            <div className="flex items-center justify-between">
+              <span className="text-[0.625rem] font-bold uppercase tracking-wider text-ink-faint">
+                {t('atlas.pathologyStageLabel')}
+              </span>
+              <span className="text-[0.625rem] font-black tabular-nums text-primary" dir="ltr">
+                {Math.round(pathologyStage * 100)}%
+              </span>
+            </div>
+            <Slider
+              value={[Math.round(pathologyStage * 100)]}
+              min={0}
+              max={100}
+              step={5}
+              onValueChange={(n) => setPathology(pathology, (n[0] ?? 50) / 100)}
+              aria-label={t('atlas.pathologyStageLabel')}
+            />
+            <p className="m-0 px-1 text-[0.625rem] leading-snug text-ink-faint">
+              {t('atlas.pathologyStageHint')}
+            </p>
+          </div>
+        )}
       </PopoverContent>
     </Popover>
   )
@@ -133,6 +173,812 @@ const HOT_SWATCHES = [
   '#22c55e', // green
   '#a855f7', // violet
 ] as const
+
+/** FascialPlanesCell — SURG-01: the fascial-plane explorer chip. The switch
+ *  arms the translucent fascia sheets on the live model; the caption opens
+ *  the plane picker — each entry lists its corridor note, and picking one
+ *  brightens that plane and pulses the structures it encloses. The SELECTED
+ *  plane row carries the corridor check (FascialPlaneExplorer): the live
+ *  caliper measure between its boundary pair against the documented range. */
+function FascialPlanesCell({ manager }: { manager: SceneManager | null }) {
+  const { t } = useTranslation()
+  const armed = useViewerStore((s) => s.fascialPlanes)
+  const setArmed = useViewerStore((s) => s.setFascialPlanes)
+  const [open, setOpen] = useState(false)
+  // the shared plane selection — the mounted overlay reads the same bus
+  const bus = useSyncExternalStore(subscribeExtensionBus, getExtensionBusSnapshot)
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <CtlCell data-testid="fascial-cell">
+          <Layers3 className={cn('size-4 shrink-0', armed ? 'text-accent' : 'text-primary')} aria-hidden />
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="al-ctl-caption al-ctl-caption-auto cursor-pointer rounded-none border-0 bg-transparent p-0 text-left underline decoration-dotted decoration-1 underline-offset-2"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+              >
+                {t('atlas.fascialLabel')}
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-2" align="start">
+              <p className="px-1 pb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-faint">
+                {t('atlas.fascialPlanesTitle')}
+              </p>
+              {FASCIAL_PLANES.map((plane) => {
+                const active = bus.plane === plane.id
+                return (
+                  <div key={plane.id} className="grid">
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        // picking a plane arms the overlay with it
+                        if (!armed) setArmed(true)
+                        selectExtensionPlane(active ? null : plane.id)
+                      }}
+                      className={cn(
+                        'grid w-full gap-0.5 rounded-lg px-2 py-1.5 text-left transition-colors',
+                        active ? 'bg-primary-soft' : 'hover:bg-bg-soft',
+                      )}
+                    >
+                      <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                        <span
+                          aria-hidden
+                          className={cn(
+                            'size-2.5 rounded-full border',
+                            active ? 'border-accent bg-accent' : 'border-line bg-surface-2',
+                          )}
+                        />
+                        {t(`atlas.fascialPlanes.${plane.id}.name`)}
+                        <span className="ml-auto pl-1 text-[0.5625rem] font-black uppercase tracking-wide text-ink-faint">
+                          {t(`atlas.fascialPlanes.${plane.id}.region`)}
+                        </span>
+                      </span>
+                      <span className="pl-6 text-[0.6875rem] leading-snug text-ink-faint">
+                        {t(`atlas.fascialPlanes.${plane.id}.note`)}
+                      </span>
+                    </button>
+                    {/* the corridor check rides under the SELECTED plane row */}
+                    {active && <FascialPlaneExplorer plane={plane} manager={manager} />}
+                  </div>
+                )
+              })}
+            </PopoverContent>
+          </Popover>
+          <Switch
+            checked={armed}
+            onCheckedChange={setArmed}
+            aria-label={t('atlas.fascialLabel')}
+            data-testid="fascial-toggle"
+          />
+        </CtlCell>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.fascialLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.fascialHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** FetalShuntsCell — FETAL-3D: the fetal-circulation shunt animator. Two
+ *  particle trains ride the fetal routes beside the adult circulation;
+ *  reduced motion parks them as a static circuit. The caption opens the
+ *  flow-calibration readout (GetFetalFlowInfo) — the caliber-class speeds
+ *  and their honest illustrative m/s figures. */
+function FetalShuntsCell() {
+  const { t } = useTranslation()
+  const armed = useViewerStore((s) => s.fetalShunts)
+  const setArmed = useViewerStore((s) => s.setFetalShunts)
+  const [open, setOpen] = useState(false)
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <CtlCell data-testid="fetal-shunts-cell">
+          <Baby className={cn('size-4 shrink-0', armed ? 'text-accent' : 'text-primary')} aria-hidden />
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="al-ctl-caption al-ctl-caption-auto cursor-pointer rounded-none border-0 bg-transparent p-0 text-left underline decoration-dotted decoration-1 underline-offset-2"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+              >
+                {t('atlas.fetalShuntsLabel')}
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-2" align="start" data-testid="fetal-flow-readout">
+              <p className="px-1 pb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-faint">
+                {t('atlas.fetalFlowTitle')}
+              </p>
+              <div className="grid gap-1">
+                {GetFetalFlowInfo().map((readout) => (
+                  <p key={readout.segment} className="m-0 px-1 text-[0.6875rem] leading-snug text-ink-soft">
+                    {t(readout.readout, { mps: readout.readoutMps.toFixed(2) })}
+                  </p>
+                ))}
+              </div>
+              <p className="m-0 border-t border-line px-1 pt-1.5 text-[0.5625rem] leading-snug text-ink-faint">
+                {t('atlas.fetalFlowHint')}
+              </p>
+            </PopoverContent>
+          </Popover>
+          <Switch
+            checked={armed}
+            onCheckedChange={setArmed}
+            aria-label={t('atlas.fetalShuntsLabel')}
+            data-testid="fetal-shunts-toggle"
+          />
+        </CtlCell>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.fetalShuntsLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.fetalShuntsHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** VariationsCell — VAR-01: the anatomical-variations picker chip. Mirrors
+ *  the pathology picker exactly: one popover, the textbook "none" plus the
+ *  thirteen documented variants, each with its prevalence note and the
+ *  honest teaching note — the staged geometry and the absence land on the
+ *  model itself. */
+function VariationsCell() {
+  const { t } = useTranslation()
+  const variations = useViewerStore((s) => s.variations)
+  const setVariations = useViewerStore((s) => s.setVariations)
+  const [open, setOpen] = useState(false)
+  const states = ['none', ...VARIATIONS.map((v) => v.id)] as ('none' | (typeof VARIATIONS)[number]['id'])[]
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <PopoverTrigger asChild type={undefined}>
+            <CtlCell data-testid="variations-cell" role="button" tabIndex={0}>
+              <GitBranch className={cn('size-4 shrink-0', variations !== 'none' ? 'text-accent' : 'text-primary')} aria-hidden />
+              <CtlCaption auto>
+                {variations === 'none' ? t('atlas.variationsLabel') : t(`atlas.variationStates.${variations}`)}
+              </CtlCaption>
+            </CtlCell>
+          </PopoverTrigger>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p className="font-bold">{t('atlas.variationsLabel')}</p>
+          <p className="text-[0.6875rem] opacity-80">{t('atlas.variationsHint')}</p>
+        </TooltipContent>
+      </Tooltip>
+      <PopoverContent className="w-64 p-2" align="start">
+        <p className="px-1 pb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-faint">
+          {t('atlas.variationsLabel')}
+        </p>
+        {states.map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => {
+              setVariations(s)
+              setOpen(false)
+            }}
+            aria-pressed={variations === s}
+            className={cn(
+              'grid w-full gap-0.5 rounded-lg px-2 py-1.5 text-left transition-colors',
+              variations === s ? 'bg-primary-soft' : 'hover:bg-bg-soft',
+            )}
+          >
+            <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+              <span
+                aria-hidden
+                className={cn(
+                  'size-2.5 rounded-full border',
+                  s === 'none' && 'border-primary bg-primary/40',
+                  s !== 'none' && (variations === s ? 'border-accent bg-accent' : 'border-line bg-surface-2'),
+                )}
+              />
+              {s === 'none' ? t('atlas.variationsNone') : t(`atlas.variationStates.${s}`)}
+            </span>
+            <span className="pl-6 text-[0.6875rem] leading-snug text-ink-faint">
+              {t(`atlas.variationDesc.${s}`)}
+            </span>
+            {s !== 'none' && (
+              /* the honest teaching note (the registry's noteKey) */
+              <span className="pl-6 text-[0.5625rem] italic leading-snug text-ink-faint">
+                {t(`atlas.variationNote.${s}`)}
+              </span>
+            )}
+          </button>
+        ))}
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+/** LymphMicroCell — LYMPH-MICRO: the micro-lymphatic capillary sprays. One
+ *  honest switch — the hint and the popover's density note both say the
+ *  fans are an illustrative capillary density, not measured anatomy. */
+function LymphMicroCell() {
+  const { t } = useTranslation()
+  const on = useViewerStore((s) => s.lymphMicro)
+  const setOn = useViewerStore((s) => s.setLymphMicro)
+  const [open, setOpen] = useState(false)
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <CtlCell data-testid="lymph-micro-cell">
+          <Waypoints className={cn('size-4 shrink-0', on ? 'text-accent' : 'text-primary')} aria-hidden />
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="al-ctl-caption al-ctl-caption-auto cursor-pointer rounded-none border-0 bg-transparent p-0 text-left underline decoration-dotted decoration-1 underline-offset-2"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+              >
+                {t('atlas.lymphMicroLabel')}
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-64 p-2" align="start">
+              <p className="px-1 text-[0.6875rem] leading-snug text-ink-faint">
+                {t('atlas.lymphMicroDensity')}
+              </p>
+            </PopoverContent>
+          </Popover>
+          <Switch
+            checked={on}
+            onCheckedChange={setOn}
+            aria-label={t('atlas.lymphMicroLabel')}
+            data-testid="lymph-micro-toggle"
+          />
+        </CtlCell>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.lymphMicroLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.lymphMicroHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** PalpableLandmarksCell — PALP-3D: the palpable-landmark overlay chip. The
+ *  switch arms the ring-and-dot markers; the caption opens the landmark
+ *  picker (GetLandmarkInfo) — each entry carries its surface note and, on
+ *  selection, its full clinical fact plus the pulse on its anchor. */
+function PalpableLandmarksCell() {
+  const { t } = useTranslation()
+  const armed = useViewerStore((s) => s.palpableLandmarks)
+  const setArmed = useViewerStore((s) => s.setPalpableLandmarks)
+  const [open, setOpen] = useState(false)
+  const bus = useSyncExternalStore(subscribeLandmarkBus, getLandmarkBusSnapshot)
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <CtlCell data-testid="palpable-cell">
+          <Hand className={cn('size-4 shrink-0', armed ? 'text-accent' : 'text-primary')} aria-hidden />
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="al-ctl-caption al-ctl-caption-auto cursor-pointer rounded-none border-0 bg-transparent p-0 text-left underline decoration-dotted decoration-1 underline-offset-2"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+              >
+                {t('atlas.palpableLabel')}
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="al-scroll-soft max-h-96 w-72 overflow-y-auto p-2" align="start">
+              <p className="px-1 pb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-faint">
+                {t('atlas.palpableLabel')}
+              </p>
+              {GetLandmarkInfo().map((landmark) => {
+                const active = bus.landmark === landmark.id
+                return (
+                  <button
+                    key={landmark.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      if (!armed) setArmed(true)
+                      selectExtensionLandmark(active ? null : landmark.id)
+                    }}
+                    className={cn(
+                      'grid w-full gap-0.5 rounded-lg px-2 py-1.5 text-left transition-colors',
+                      active ? 'bg-primary-soft' : 'hover:bg-bg-soft',
+                    )}
+                  >
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                      <span
+                        aria-hidden
+                        className={cn(
+                          'size-2.5 rounded-full border',
+                          active ? 'border-accent bg-accent' : 'border-line bg-surface-2',
+                        )}
+                      />
+                      {t(landmark.nameKey)}
+                    </span>
+                    <span className="pl-6 text-[0.6875rem] leading-snug text-ink-faint">
+                      {t(landmark.noteKey)}
+                    </span>
+                    {active && (
+                      /* the full clinical fact rides under the selected row */
+                      <span className="pl-6 text-[0.5625rem] leading-snug text-ink-soft">
+                        {t(landmark.clinicalNote)}
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+            </PopoverContent>
+          </Popover>
+          <Switch
+            checked={armed}
+            onCheckedChange={setArmed}
+            aria-label={t('atlas.palpableLabel')}
+            data-testid="palpable-toggle"
+          />
+        </CtlCell>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.palpableLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.palpableHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** NaturalAsymmetryCell — ASYM-3D: the natural-asymmetry toggle chip. The
+ *  switch stages the documented population-level asymmetries; the popover
+ *  lists them with their honest notes. */
+function NaturalAsymmetryCell() {
+  const { t } = useTranslation()
+  const on = useViewerStore((s) => s.naturalAsymmetry)
+  const setOn = useViewerStore((s) => s.setNaturalAsymmetry)
+  const [open, setOpen] = useState(false)
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <CtlCell data-testid="asymmetry-cell">
+          <Scale className={cn('size-4 shrink-0', on ? 'text-accent' : 'text-primary')} aria-hidden />
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="al-ctl-caption al-ctl-caption-auto cursor-pointer rounded-none border-0 bg-transparent p-0 text-left underline decoration-dotted decoration-1 underline-offset-2"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+              >
+                {t('atlas.asymmetryLabel')}
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-2" align="start">
+              <p className="px-1 pb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-faint">
+                {t('atlas.asymmetryLabel')}
+              </p>
+              {GetAsymmetryInfo().map((entry) => (
+                <div key={entry.id} className="grid gap-0.5 rounded-lg px-2 py-1.5">
+                  <span className="text-xs font-bold text-ink">{t(`atlas.asymmetry.${entry.id}.note`)}</span>
+                </div>
+              ))}
+            </PopoverContent>
+          </Popover>
+          <Switch
+            checked={on}
+            onCheckedChange={setOn}
+            aria-label={t('atlas.asymmetryLabel')}
+            data-testid="asymmetry-toggle"
+          />
+        </CtlCell>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.asymmetryLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.asymmetryHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** TraumaCell — TRAUMA-3D: the staged trauma overlay chip. Mirrors the
+ *  pathology picker: one popover, the intact body plus the two staged
+ *  injuries, each with its teaching note; the healing-stage slider rides
+ *  inside the popover while an injury is staged, with the live phase label. */
+function TraumaCell() {
+  const { t } = useTranslation()
+  const kind = useViewerStore((s) => s.traumaOverlay)
+  const stage = useViewerStore((s) => s.traumaStage)
+  const setTrauma = useViewerStore((s) => s.setTrauma)
+  const [open, setOpen] = useState(false)
+  const states = ['none', ...TRAUMA_LIBRARY.map((entry) => entry.id)] as ('none' | (typeof TRAUMA_LIBRARY)[number]['id'])[]
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <PopoverTrigger asChild type={undefined}>
+            <CtlCell data-testid="trauma-cell" role="button" tabIndex={0}>
+              <Bandage className={cn('size-4 shrink-0', kind !== 'none' ? 'text-accent' : 'text-primary')} aria-hidden />
+              <CtlCaption auto>{t(`atlas.traumaStates.${kind}`)}</CtlCaption>
+            </CtlCell>
+          </PopoverTrigger>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p className="font-bold">{t('atlas.traumaLabel')}</p>
+          <p className="text-[0.6875rem] opacity-80">{t('atlas.traumaHint')}</p>
+        </TooltipContent>
+      </Tooltip>
+      <PopoverContent className="w-64 p-2" align="start">
+        <p className="px-1 pb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-faint">
+          {t('atlas.traumaLabel')}
+        </p>
+        {states.map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => {
+              setTrauma(s)
+              setOpen(false)
+            }}
+            aria-pressed={kind === s}
+            className={cn(
+              'grid w-full gap-0.5 rounded-lg px-2 py-1.5 text-left transition-colors',
+              kind === s ? 'bg-primary-soft' : 'hover:bg-bg-soft',
+            )}
+          >
+            <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+              <span
+                aria-hidden
+                className={cn(
+                  'size-2.5 rounded-full border',
+                  s === 'none' && 'border-primary bg-primary/40',
+                  s !== 'none' && (kind === s ? 'border-accent bg-accent' : 'border-line bg-surface-2'),
+                )}
+              />
+              {t(`atlas.traumaStates.${s}`)}
+            </span>
+            {s !== 'none' && (
+              <span className="pl-6 text-[0.6875rem] leading-snug text-ink-faint">
+                {t(`atlas.trauma.${s}.note`)}
+              </span>
+            )}
+          </button>
+        ))}
+        {/* the healing-stage slider — only while an injury is staged */}
+        {kind !== 'none' && (
+          <div className="mt-1 grid gap-1 border-t border-line pt-2" data-testid="trauma-stage">
+            <div className="flex items-center justify-between">
+              <span className="text-[0.625rem] font-bold uppercase tracking-wider text-ink-faint">
+                {t('atlas.traumaStageLabel')}
+              </span>
+              <span className="rounded-full bg-primary-soft px-1.5 py-0.5 text-[0.5625rem] font-black text-primary">
+                {t(TRAUMA_PHASE_KEYS[TraumaPhaseOf(stage)])}
+              </span>
+            </div>
+            <Slider
+              value={[Math.round(stage * 100)]}
+              min={0}
+              max={100}
+              step={5}
+              onValueChange={(n) => setTrauma(kind, (n[0] ?? 50) / 100)}
+              aria-label={t('atlas.traumaStageLabel')}
+            />
+            <p className="m-0 px-1 text-[0.625rem] leading-snug text-ink-faint">
+              {t('atlas.traumaStageHint')}
+            </p>
+          </div>
+        )}
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+/** InstrumentTrueScaleCell — MUSEUM-SCALE: the historical-instrument
+ *  true-scale toggle. The flag arms in the museum archive (/atlas/museum):
+ *  its reader reads it when building each diorama, rendering every
+ *  instrument at its documented typical length beside the fixed reference
+ *  rail. */
+function InstrumentTrueScaleCell() {
+  const { t } = useTranslation()
+  const on = useViewerStore((s) => s.instrumentTrueScale)
+  const setOn = useViewerStore((s) => s.setInstrumentTrueScale)
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <CtlCell data-testid="instrument-scale-cell">
+          <Landmark className={cn('size-4 shrink-0', on ? 'text-accent' : 'text-primary')} aria-hidden />
+          <CtlCaption auto>{t('atlas.instrumentTrueScaleLabel')}</CtlCaption>
+          <Switch
+            checked={on}
+            onCheckedChange={setOn}
+            aria-label={t('atlas.instrumentTrueScaleLabel')}
+            data-testid="instrument-scale-toggle"
+          />
+        </CtlCell>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.instrumentTrueScaleLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.instrumentTrueScaleHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** CustomLabelsCell — CUST-LBL: the user's own persistent 3D pins. The
+ *  collapsible popover holds the whole contract: pin a note with a color on
+ *  the CURRENTLY SELECTED structure, list every pinned label with its
+ *  structure name and a one-tap remove, clear them all, and flip the master
+ *  switch that hides them without dropping them. The pins survive reloads
+ *  (the persisted store) and scene swaps (the manager re-anchors them). */
+function CustomLabelsCell({ manager }: { manager: SceneManager | null }) {
+  const { t } = useTranslation()
+  const labels = useCustomLabelStore((s) => s.labels)
+  const enabled = useCustomLabelStore((s) => s.enabled)
+  const addLabel = useCustomLabelStore((s) => s.add)
+  const removeLabel = useCustomLabelStore((s) => s.remove)
+  const clearLabels = useCustomLabelStore((s) => s.clear)
+  const toggleEnabled = useCustomLabelStore((s) => s.toggleEnabled)
+  const selected = useViewerStore((s) => s.selected)
+  const [text, setText] = useState('')
+  const [color, setColor] = useState<string>(LABEL_COLOR_SWATCHES[0])
+  const [open, setOpen] = useState(false)
+  const entries = Object.entries(labels)
+  const nameOf = (sid: string) => (manager ? manager.nameOf(sid) : sid)
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <CtlCell data-testid="custom-labels-cell">
+            <Tag className={cn('size-4 shrink-0', entries.length > 0 && enabled ? 'text-accent' : 'text-primary')} aria-hidden />
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="al-ctl-caption al-ctl-caption-auto cursor-pointer rounded-none border-0 bg-transparent p-0 text-left underline decoration-dotted decoration-1 underline-offset-2"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+              >
+                {t('atlas.customLabels.title')}
+              </button>
+            </PopoverTrigger>
+            <Switch
+              checked={enabled}
+              onCheckedChange={toggleEnabled}
+              aria-label={t('atlas.customLabels.enabled')}
+              data-testid="custom-labels-toggle"
+            />
+          </CtlCell>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p className="font-bold">{t('atlas.customLabels.title')}</p>
+          <p className="text-[0.6875rem] opacity-80">{t('atlas.customLabels.hint')}</p>
+        </TooltipContent>
+      </Tooltip>
+      <PopoverContent className="w-72 p-2" align="start">
+        <p className="px-1 pb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-faint">
+          {t('atlas.customLabels.title')}
+        </p>
+        {/* the note composer — pins on the live selection */}
+        {selected == null ? (
+          <p className="px-1 py-1 text-[0.6875rem] leading-snug text-ink-faint">
+            {t('atlas.customLabels.noSelection')}
+          </p>
+        ) : (
+          <div className="grid gap-1.5" data-testid="custom-labels-composer">
+            <input
+              type="text"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={t('atlas.customLabels.textPlaceholder', { name: nameOf(selected) })}
+              aria-label={t('atlas.customLabels.textLabel')}
+              className="h-8 w-full rounded-lg border border-line bg-surface px-2.5 text-[0.6875rem] text-ink placeholder:text-ink-faint/70 focus:border-primary focus:outline-none"
+            />
+            <div className="flex items-center gap-1" role="radiogroup" aria-label={t('atlas.customLabels.colorLabel')}>
+              {LABEL_COLOR_SWATCHES.map((hex) => (
+                <button
+                  key={hex}
+                  type="button"
+                  role="radio"
+                  aria-checked={color === hex}
+                  aria-label={`${t('atlas.customLabels.colorLabel')} ${hex}`}
+                  title={hex}
+                  onClick={() => setColor(hex)}
+                  className={cn(
+                    'size-5 shrink-0 cursor-pointer rounded-full border-2 transition-transform',
+                    color === hex ? 'border-ink scale-110 shadow-md' : 'border-transparent hover:scale-110',
+                  )}
+                  style={{ backgroundColor: hex }}
+                />
+              ))}
+            </div>
+            <Button
+              variant="soft"
+              className="h-8 w-full text-xs"
+              disabled={text.trim().length === 0}
+              onClick={() => {
+                addLabel(selected, text, color)
+                setText('')
+              }}
+            >
+              {t('atlas.customLabels.add')}
+            </Button>
+          </div>
+        )}
+        {/* the pinned list — structure name + note, one-tap remove */}
+        {entries.length === 0 ? (
+          <p className="px-1 pt-1 text-[0.6875rem] text-ink-faint">{t('atlas.customLabels.empty')}</p>
+        ) : (
+          <div className="grid gap-0.5 pt-1" data-testid="custom-labels-list">
+            {entries.map(([sid, label]) => (
+              <div key={sid} className="flex items-center gap-1.5 rounded-lg border border-line bg-surface-2/50 px-2 py-1">
+                <span
+                  aria-hidden
+                  className="size-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: label.color }}
+                />
+                <span className="min-w-0 flex-1 truncate text-[0.625rem] font-semibold text-ink-soft">
+                  {label.text}
+                  <span className="text-ink-faint"> · {nameOf(sid)}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => removeLabel(sid)}
+                  aria-label={t('atlas.customLabels.remove')}
+                  className="grid size-5 shrink-0 place-items-center rounded-full text-ink-faint transition-colors hover:bg-accent-soft hover:text-accent"
+                >
+                  <X className="size-3" aria-hidden />
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={clearLabels}
+              className="mt-0.5 justify-self-start rounded-full border border-line px-2 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wide text-ink-faint transition-colors hover:border-accent hover:text-accent"
+            >
+              {t('atlas.customLabels.clearAll')}
+            </button>
+          </div>
+        )}
+        <p className="m-0 px-1 pt-1 text-[0.5625rem] leading-snug text-ink-faint">
+          {t('atlas.customLabels.capHint', { cap: CUSTOM_LABEL_CAP })}
+        </p>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+/** RadiodensityCell — RADIO-3D: the CT-gray tissue shading toggle. One
+ *  honest row: the label says exactly what it is (CT-aligned tissue
+ *  shading) and the hint says exactly what it is NOT (diagnostic). */
+function RadiodensityCell() {
+  const { t } = useTranslation()
+  const on = useViewerStore((s) => s.radiodensityShading)
+  const setOn = useViewerStore((s) => s.setRadiodensityShading)
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <CtlCell data-testid="radiodensity-cell">
+          <ScanLine className={cn('size-4 shrink-0', on ? 'text-accent' : 'text-primary')} aria-hidden />
+          <CtlCaption>{t('atlas.radiodensityLabel')}</CtlCaption>
+          <Switch
+            checked={on}
+            onCheckedChange={setOn}
+            aria-label={t('atlas.radiodensityLabel')}
+            data-testid="radiodensity-toggle"
+          />
+        </CtlCell>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.radiodensityLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.radiodensityHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** DemographicsCell — DEMO-3D: the proportion profile segmented control
+ *  (Adult / Child / Infant). The rescale is illustrative pediatric
+ *  proportion teaching data — the hint says exactly that. */
+function DemographicsCell() {
+  const { t } = useTranslation()
+  const profile = useViewerStore((s) => s.demographicProfile)
+  const setProfile = useViewerStore((s) => s.setDemographicProfile)
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <div className="al-ctl flex items-center gap-1.5" role="group" aria-label={t('atlas.demographicsLabel')}>
+          <PersonStanding className="size-4 shrink-0 text-primary" aria-hidden />
+          <div className="btn-group btn-group-sm" role="group" aria-label={t('atlas.demographicsLabel')}>
+            {(['adult', 'child', 'infant'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                className={cn('btn px-2', profile === mode ? 'btn-primary' : 'btn-outline-secondary')}
+                aria-pressed={profile === mode}
+                onClick={() => setProfile(mode)}
+              >
+                {t(`atlas.demographicProfiles.${mode}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.demographicsLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.demographicsHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** LymphMapCell — LYMPH-MAP: the lymphatic macro-view chip. The switch arms
+ *  the node-station overlay; the caption opens the drainage mapping of the
+ *  ACTIVE system — the beds that glow brighter on the model. */
+function LymphMapCell({ system }: { system?: SystemId | null }) {
+  const { t } = useTranslation()
+  const armed = useViewerStore((s) => s.lymphOverlay)
+  const setArmed = useViewerStore((s) => s.setLymphOverlay)
+  const [open, setOpen] = useState(false)
+  const routes = system != null ? SYSTEM_DRAINAGE[system] : null
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <CtlCell data-testid="lymph-map-cell">
+          <Waypoints className={cn('size-4 shrink-0', armed ? 'text-accent' : 'text-primary')} aria-hidden />
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="al-ctl-caption al-ctl-caption-auto cursor-pointer rounded-none border-0 bg-transparent p-0 text-left underline decoration-dotted decoration-1 underline-offset-2"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+              >
+                {t('atlas.lymphMapLabel')}
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-2" align="start">
+              <p className="px-1 pb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-faint">
+                {t('atlas.lymphDrainageTitle')}
+              </p>
+              {routes == null || routes.length === 0 ? (
+                <p className="px-1 pb-1 text-[0.6875rem] leading-snug text-ink-faint">
+                  {t('atlas.lymphMapPickSystem')}
+                </p>
+              ) : (
+                <div className="grid gap-2">
+                  {routes.map((route) => (
+                    <div key={route.noteKey} className="grid gap-1">
+                      <div className="flex flex-wrap gap-1">
+                        {route.beds.map((bed) => (
+                          <span
+                            key={bed}
+                            className="rounded-full bg-primary-soft px-2 py-0.5 text-[0.625rem] font-bold text-primary"
+                          >
+                            {t(`atlas.lymphBed.${bed}`)}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="m-0 px-1 text-[0.6875rem] leading-snug text-ink-faint">
+                        {t(route.noteKey)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </PopoverContent>
+          </Popover>
+          <Switch
+            checked={armed}
+            onCheckedChange={setArmed}
+            aria-label={t('atlas.lymphMapLabel')}
+            data-testid="lymph-map-toggle"
+          />
+        </CtlCell>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-bold">{t('atlas.lymphMapLabel')}</p>
+        <p className="text-[0.6875rem] opacity-80">{t('atlas.lymphMapHint')}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
 
 /** CrossSectionCell — the CT-style cross-section control: the plane axis
  *  (axial / coronal / sagittal — the classic CT cuts), the sweep depth,
@@ -827,6 +1673,7 @@ export function AtlasControls({
   className,
   system,
   onToggleLayerOverride,
+  onOpenCnTracer,
 }: {
   manager: SceneManager | null
   onScreenshot?: (dataUrl: string) => void
@@ -839,6 +1686,9 @@ export function AtlasControls({
    *  route their chips through it so hiding a depth class can dismiss a
    *  live selection that lives inside it — EXP-12) */
   onToggleLayerOverride?: (layer: number) => void
+  /** opens the cranial-nerve tracer panel (the atlas mounts the panel
+   *  beside its own 3D stage; absent on surfaces without the panel) */
+  onOpenCnTracer?: () => void
 }) {
   const { t } = useTranslation()
   const v = useViewerStore()
@@ -984,8 +1834,78 @@ export function AtlasControls({
 
       {/* PATHOLOGY-01: the disease-state overlay picker — stage atheroma on
           the arterial tree or LV hypertrophy on the living atlas; each state
-          rides the pulse machinery and every scene swap */}
+          rides the pulse machinery and every scene swap. The PATHOLOGY-02
+          stage slider rides inside the popover while a state is active. */}
       <PathologyCell />
+
+      {/* CUST-LBL: the user's own persistent pins — compose, list, remove and
+          toggle them; the manager anchors them on the live model */}
+      <CustomLabelsCell manager={manager} />
+
+      {/* RADIO-3D: the CT-gray tissue shading toggle — illustrative CT
+          alignment over the shared tissue palette, never a diagnostic read */}
+      <RadiodensityCell />
+
+      {/* SURG-01: the fascial-plane explorer — the translucent fascia
+          sheets over the live model, with the surgical-corridor picker and
+          the live corridor check on the selected plane */}
+      <FascialPlanesCell manager={manager} />
+
+      {/* FETAL-3D: the fetal-shunt animator — the particle circuit rides
+          the fetal routes beside the adult circulation (static under
+          reduced motion), with the caliber-class flow readout */}
+      <FetalShuntsCell />
+
+      {/* VAR-01: the anatomical-variations picker — stage one of the
+          thirteen documented variants on the live body */}
+      <VariationsCell />
+
+      {/* LYMPH-MAP: the lymphatic macro-view — the node stations glow
+          beside the active system, with its drainage mapping */}
+      <LymphMapCell system={system} />
+
+      {/* LYMPH-MICRO: the capillary sprays at every node station — an
+          illustrative density, honestly labelled */}
+      <LymphMicroCell />
+
+      {/* PALP-3D: the palpable-landmark overlay — ring-and-dot markers at
+          the fourteen documented surface landmarks */}
+      <PalpableLandmarksCell />
+
+      {/* ASYM-3D: the natural-asymmetry overlay — the documented
+          population-level asymmetries on the live meshes */}
+      <NaturalAsymmetryCell />
+
+      {/* TRAUMA-3D: the staged trauma overlay — one of the two teaching
+          injuries with its healing-arc slider */}
+      <TraumaCell />
+
+      {/* MUSEUM-SCALE: the historical-instrument true-scale toggle — the
+          museum archive (/atlas/museum) reads it when building its
+          dioramas */}
+      <InstrumentTrueScaleCell />
+
+      {/* ERRATA-01: the community errata dialog — draft a correction for
+          the live structure, keep it on the device, open the prefilled
+          GitHub content issue on request */}
+      <ErrataReport manager={manager} />
+
+      {/* CN-TRACE: the cranial-nerve tracer launcher — the panel floats
+          over the atlas model pane (absent on surfaces without it) */}
+      {onOpenCnTracer && (
+        <CtlCell>
+          <button
+            type="button"
+            onClick={onOpenCnTracer}
+            data-testid="cn-tracer-launcher"
+            aria-label={t('atlas.cranialTracerLabel')}
+            className="flex items-center gap-1.5 rounded-lg px-1 py-0.5 transition-colors hover:bg-bg-soft"
+          >
+            <Brain className="size-4 shrink-0 text-primary" aria-hidden />
+            <CtlCaption>{t('atlas.cranialTracerLabel')}</CtlCaption>
+          </button>
+        </CtlCell>
+      )}
 
       <Tooltip>
         <TooltipTrigger asChild>
@@ -1048,6 +1968,11 @@ export function AtlasControls({
           view of two complete figures; 'female' is the full female body.
           The SAME shared cell the explorer's command bar carries. */}
       <BodyModelCell />
+
+      {/* ——— DEMO-3D: the proportion profile segmented control (adult /
+          child / infant) — illustrative pediatric proportions on the live
+          model, honest about what they are */}
+      <DemographicsCell />
 
       {/* ——— the standard anatomical views (ATLAS-VIEW): the same six
           presets the explorer deck carries — anterior, posterior, left,

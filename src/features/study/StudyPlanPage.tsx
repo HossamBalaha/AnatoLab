@@ -2,14 +2,17 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import {
+  Bot,
   BookOpen,
   CalendarClock,
   CheckCircle2,
+  ChevronRight,
   Circle,
   FlaskConical,
   FolderOpen,
   GraduationCap,
   History,
+  Network,
   PersonStanding,
   RefreshCcw,
   Rocket,
@@ -331,6 +334,54 @@ export function StudyPlanPage() {
             </Tip>
           </div>
         )}
+      </div>
+
+      {/* ——— the QUIZ-AI study tools: the auto-generated concept map and
+          the local AI study desk — two link cards in the same language as
+          the generator form, one click from the plan they complement ——— */}
+      <div className="grid gap-3 pb-6 sm:grid-cols-2">
+        <Link
+          to="/study/conceptmap"
+          aria-label={t('study.conceptmapTitle')}
+          data-testid="conceptmap-link"
+          className="group al-in relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-card transition-all hover:-translate-y-1 hover:border-primary sm:p-5"
+        >
+          <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-primary to-accent" />
+          <div className="flex items-start justify-between gap-2">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary shadow-sm">
+              <Network className="size-5" aria-hidden />
+            </span>
+          </div>
+          <h2 className="flex items-center gap-1.5 pt-3 text-lg font-bold tracking-tight group-hover:text-[color:color-mix(in_srgb,var(--primary)_58%,var(--ink))]">
+            {t('study.conceptmapTitle')}
+          </h2>
+          <p className="pt-1 text-sm leading-relaxed text-ink-soft">{t('study.conceptmapDesc')}</p>
+          <span className="mt-auto flex items-center gap-1 pt-3 text-xs font-bold text-primary">
+            {t('common.start')}
+            <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
+        <Link
+          to="/study/ai"
+          aria-label={t('study.aiTitle')}
+          data-testid="ai-study-link"
+          className="group al-in relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-card transition-all hover:-translate-y-1 hover:border-primary sm:p-5"
+        >
+          <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-accent to-primary" />
+          <div className="flex items-start justify-between gap-2">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary shadow-sm">
+              <Bot className="size-5" aria-hidden />
+            </span>
+          </div>
+          <h2 className="flex items-center gap-1.5 pt-3 text-lg font-bold tracking-tight group-hover:text-[color:color-mix(in_srgb,var(--primary)_58%,var(--ink))]">
+            {t('study.aiTitle')}
+          </h2>
+          <p className="pt-1 text-sm leading-relaxed text-ink-soft">{t('study.aiDesc')}</p>
+          <span className="mt-auto flex items-center gap-1 pt-3 text-xs font-bold text-primary">
+            {t('common.start')}
+            <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
       </div>
 
       {/* ——— the generator form (or the plan view when not editing) ——— */}

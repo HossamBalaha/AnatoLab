@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import {
-  ArrowLeft, ArrowRight, Contrast, Crosshair, Download, FileWarning, FlaskConical, Layers, MapPin, Minus, Pause, Play,
+  ArrowLeft, ArrowRight, Boxes, Contrast, Crosshair, Download, FileArchive, FileWarning, FlaskConical, FlipVertical2, Layers, MapPin, Minus, Pause, Play,
   Plus, RotateCcw, Upload,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -10,11 +12,21 @@ import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { Tip } from '@/components/ui/tooltip'
 import { SkeletonCard } from '@/components/common/skeleton/SkeletonLoader'
-import { parseDicomFile, sliceRange, DicomError, type DicomSlice } from '@/lib/dicom'
+import { sliceRange, DicomError, type DicomSlice } from '@/lib/dicom'
+import { ParseDicomAsync, CancelAllDicomParses } from '@/lib/dicomWorkerClient'
+import { BuildBidsExport, type DicomSampleInfo } from '@/lib/bidsExport'
+import { downloadBinaryFile } from '@/lib/apkgExport'
 import {
   buildMprVolume, datasetKeyOf, dominantAxis, pinMatchesSlice, sampleCoronalRow, sampleSagittalCol,
   serializePins, type DicomPin,
 } from '@/lib/dicom-mpr'
+import {
+  formatPercent, fractionOfIndex, fractionOfLevel, indexOfFraction, levelOfFraction, structuresNearLevel, type LevelSpan,
+} from '@/lib/dicomCorrelation'
+import { loadAnatomyOnly } from '@/content/loader'
+import { buildSystem } from '@/three/registry'
+import { assignClipPlane } from '@/three/materials'
+import { pascalLabel } from '@/lib/utils'
 import { toast } from 'sonner'
 import { asset, cn } from '@/lib/utils'
 
@@ -118,6 +130,237 @@ function drawPins(ctx: CanvasRenderingContext2D, pins: LabeledPin[]) {
 /** Round a click coordinate into a clamped image index. */
 const clampInt = (v: number, size: number) => Math.max(0, Math.min(size - 1, Math.round(v)))
 
+/** The private correlate stage (rebuilt per mount) — BlockFacePage's own
+ *  pattern: a dedicated renderer/scene/camera pair this page never shares
+ *  with the atlas canvas (Viewer3D is not imported here). */
+interface CorrelateStage {
+  renderer: THREE.WebGLRenderer
+  controls: OrbitControls
+  camera: THREE.PerspectiveCamera
+  clipPlane: THREE.Plane
+  /** every built part's measured y-extent — the level scan's geography */
+  spans: LevelSpan[]
+  lo: number
+  hi: number
+  raf: number
+  ro: ResizeObserver | null
+}
+
+/**
+ * CorrelateStage — CORRELATE-01's second panel: the procedural atlas thorax
+ * (cardiovascular + respiratory builds) clipped at the SAME fraction as the
+ * DICOM stack, following BlockFacePage's private-stage pattern instead of
+ * the shared Viewer3D. The clip setup replicates the atlas cross-section's
+ * minimal contract (renderer.localClippingEnabled + one Plane through
+ * assignClipPlane — the same call the live SceneManager makes); the y-band
+ * level scan re-implements the sliceContents idea locally against the
+ * built parts' measured boxes, and the honest scope note stays on screen:
+ * the procedural model is not patient-specific.
+ */
+function CorrelateStage({
+  fraction,
+  sliceReadout,
+  onFraction,
+}: {
+  /** the shared 0..1 level — 0 is the stack's first end, 1 its last */
+  fraction: number
+  /** the parent's own slice readout ("3/10") — both fractions ride it */
+  sliceReadout: string
+  onFraction: (fraction: number) => void
+}) {
+  const { t } = useTranslation()
+  const hostRef = useRef<HTMLDivElement | null>(null)
+  const stageRef = useRef<CorrelateStage | null>(null)
+  const [building, setBuilding] = useState(true)
+  const [names, setNames] = useState<Record<string, string>>({})
+  const [levelPct, setLevelPct] = useState(0)
+  const [modelPct, setModelPct] = useState(0)
+  const [nearest, setNearest] = useState<string[]>([])
+
+  // build the procedural thorax once — cardiovascular + respiratory on one
+  // stage; the shared tissue materials pick the clip plane up at birth
+  useEffect(() => {
+    const host = hostRef.current
+    if (host == null) return
+    const w = host.clientWidth || 480
+    const h = host.clientHeight || 420
+    const renderer = new THREE.WebGLRenderer({ antialias: true })
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setSize(w, h)
+    renderer.localClippingEnabled = true
+    renderer.domElement.className = "rounded-2xl"
+    renderer.domElement.setAttribute("role", "img")
+    renderer.domElement.setAttribute("aria-label", t("correlate.stageA11y"))
+    host.appendChild(renderer.domElement)
+
+    const scene = new THREE.Scene()
+    scene.background = new THREE.Color(0x0e1512)
+    const camera = new THREE.PerspectiveCamera(42, w / h, 1, 2000)
+    const controls = new OrbitControls(camera, renderer.domElement)
+    controls.enableDamping = true
+    scene.add(new THREE.AmbientLight(0xffffff, 1.1))
+    const key = new THREE.DirectionalLight(0xffffff, 0.7)
+    key.position.set(120, 320, 260)
+    scene.add(key)
+
+    // the procedural thorax — the registry builds both systems fresh; every
+    // part's world box becomes one level-scan span
+    const built = [buildSystem("cardiovascular"), buildSystem("respiratory")]
+    const box = new THREE.Box3()
+    const spans: LevelSpan[] = []
+    const partBox = new THREE.Box3()
+    for (const b of built) {
+      scene.add(b.group)
+      for (const p of b.parts) {
+        partBox.makeEmpty()
+        partBox.expandByObject(p.mesh)
+        if (partBox.isEmpty()) continue
+        box.union(partBox)
+        spans.push({ sid: p.sid, lo: partBox.min.y, hi: partBox.max.y })
+      }
+    }
+    const center = box.getCenter(new THREE.Vector3())
+    const size = box.getSize(new THREE.Vector3())
+    const dist = Math.max(size.y * 0.95, size.x * 1.7)
+    camera.position.set(center.x + size.x * 0.15, center.y, center.z + dist)
+    camera.near = 1
+    camera.far = dist * 4
+    camera.updateProjectionMatrix()
+    controls.target.copy(center)
+
+    // the clip plane — normal (0, -1, 0) keeps everything at or below the
+    // constant, so the constant IS the cross-section's own level
+    const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), box.max.y)
+    assignClipPlane(clipPlane)
+
+    const stage: CorrelateStage = { renderer, controls, camera, clipPlane, spans, lo: box.min.y, hi: box.max.y, raf: 0, ro: null }
+    stageRef.current = stage
+
+    const tick = () => {
+      if (!document.hidden) {
+        stage.controls.update()
+        renderer.render(scene, camera)
+      }
+      stage.raf = requestAnimationFrame(tick)
+    }
+    stage.raf = requestAnimationFrame(tick)
+
+    const ro = new ResizeObserver(() => {
+      const nw = host.clientWidth || w
+      const nh = host.clientHeight || h
+      renderer.setSize(nw, nh)
+      camera.aspect = nw / nh
+      camera.updateProjectionMatrix()
+    })
+    ro.observe(host)
+    stage.ro = ro
+
+    setBuilding(false)
+
+    return () => {
+      cancelAnimationFrame(stage.raf)
+      ro.disconnect()
+      controls.dispose()
+      // geometries are per-build; materials are the SHARED tissue cache and
+      // must survive for every other viewer
+      for (const b of built) b.group.traverse((o) => {
+        if (o instanceof THREE.Mesh) o.geometry.dispose()
+      })
+      // park the plane where it clips nothing — the shared materials keep
+      // referencing it until the next SceneManager re-assigns its own
+      clipPlane.constant = 1e9
+      renderer.dispose()
+      host.removeChild(renderer.domElement)
+      stageRef.current = null
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // structure names for the level readout — the loader's shared anatomy
+  // cache for the two built systems, with the humanized sid as fallback
+  useEffect(() => {
+    let alive = true
+    Promise.all([loadAnatomyOnly("cardiovascular"), loadAnatomyOnly("respiratory")].map((p) => p.catch(() => null))).then(
+      (files) => {
+        if (!alive) return
+        const map: Record<string, string> = {}
+        for (const file of files) {
+          if (!file) continue
+          for (const s of file.structures) map[s.id] = s.name.en
+        }
+        setNames(map)
+      },
+    )
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  // the shared level — the clip plane, the readout and the scan ride it
+  useEffect(() => {
+    const stage = stageRef.current
+    const f = Math.min(1, Math.max(0, fraction))
+    setLevelPct(Math.round(f * 100))
+    if (stage == null) return
+    const level = levelOfFraction(f, stage.lo, stage.hi)
+    stage.clipPlane.constant = level
+    setModelPct(Math.round(fractionOfLevel(level, stage.lo, stage.hi) * 100))
+    const sids = structuresNearLevel(stage.spans, level, (stage.hi - stage.lo) * 0.01, 6)
+    setNearest(sids.map((sid) => names[sid] ?? pascalLabel(sid)))
+     
+  }, [fraction, names])
+
+  return (
+    <div className="grid min-w-0 content-start gap-2 rounded-xl border border-white/10 bg-black/40 p-2" data-testid="correlate-stage">
+      <div className="relative min-h-[300px] overflow-hidden rounded-lg bg-[#0e1512] sm:min-h-[380px]">
+        <div ref={hostRef} className="h-[300px] w-full sm:h-[380px]" />
+        {building && (
+          <div className="absolute inset-0 grid place-items-center bg-[#0e1512]/85" role="status" aria-live="polite">
+            <SkeletonCard media mediaHeight={280} rows={2} />
+          </div>
+        )}
+        {/* the floating level chip over the stage */}
+        <span className="pointer-events-none absolute left-2 top-2 rounded-full border border-white/15 bg-black/60 px-2.5 py-1 font-mono text-[0.625rem] font-bold text-white/85 backdrop-blur-sm">
+          {t("correlate.levelLabel")} {formatPercent(fraction)}
+        </span>
+      </div>
+      {/* the shared level slider — moving it moves the DICOM slice too */}
+      <Slider
+        value={[Math.round(Math.min(1, Math.max(0, fraction)) * 1000)]}
+        min={0}
+        max={1000}
+        step={1}
+        className="[&_[data-slot=slider-range]]:bg-primary"
+        onValueChange={(v) => onFraction((v[0] ?? 0) / 1000)}
+        ariaLabel={t("correlate.sliderA11y")}
+      />
+      {/* the level readout — both fractions + the nearest structures */}
+      <div className="grid gap-1 text-[0.6875rem] text-white/80">
+        <p className="m-0 flex items-center justify-between gap-2">
+          <span className="font-bold uppercase tracking-wider text-white/50">{t("correlate.sliceLabel")}</span>
+          <span className="font-mono tabular-nums">{levelPct}% · {sliceReadout}</span>
+        </p>
+        <p className="m-0 flex items-center justify-between gap-2">
+          <span className="font-bold uppercase tracking-wider text-white/50">{t("correlate.modelLabel")}</span>
+          <span className="font-mono tabular-nums">{modelPct}%</span>
+        </p>
+        <p className="m-0 flex flex-wrap items-center gap-1.5 pt-0.5">
+          <span className="font-bold uppercase tracking-wider text-white/50">{t("correlate.nearestLabel")}:</span>
+          {nearest.length === 0 ? (
+            <span className="text-white/60">{t("correlate.nearestNone")}</span>
+          ) : (
+            nearest.map((name) => (
+              <span key={name} className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[0.625rem] font-semibold text-white/85">
+                {name}
+              </span>
+            ))
+          )}
+        </p>
+      </div>
+    </div>
+  )
+}
+
 export function DicomViewerPage() {
   const { t } = useTranslation()
   const [files, setFiles] = useState<LoadedFile[] | null>(null)
@@ -133,6 +376,10 @@ export function DicomViewerPage() {
   const [playing, setPlaying] = useState(false)
   // the MPR state: mode flag + the shared crosshair position (col, row)
   const [mpr, setMpr] = useState(false)
+  // CORRELATE-01: the correlate mode flag + the stack-direction flip — series
+  // ordering conventions differ, so the fraction's head end is user-set
+  const [correlate, setCorrelate] = useState(false)
+  const [inverted, setInverted] = useState(false)
   const [crossRow, setCrossRow] = useState(0)
   const [crossCol, setCrossCol] = useState(0)
   // the annotation pins: an in-memory Map per dataset + a pending note input
@@ -186,10 +433,30 @@ export function DicomViewerPage() {
       .filter(({ pin }) => pinMatchesSlice(pin, current))
   }, [datasetPins, current])
 
+  // CORRELATE-01: the shared level — the stack's own fraction, optionally
+  // flipped because series ordering conventions differ (the honest invert
+  // button owns which end maps to the model's head)
+  const correlateFraction = inverted
+    ? 1 - fractionOfIndex(idx, slices.length)
+    : fractionOfIndex(idx, slices.length)
+  /** the correlate slider's write-back: fraction → slice index (both ends). */
+  const onCorrelateFraction = (fraction: number) => {
+    setPlaying(false)
+    const base = inverted ? 1 - fraction : fraction
+    setIdx(indexOfFraction(base, slices.length))
+  }
 
-  /** Load + parse a file list, replacing the current stack. */
+
+  /** Load + parse a file list, replacing the current stack. Parsing runs in
+   *  the DICOM worker pool (DICOM-WORKER) so the UI stays interactive; a
+   *  newer load cancels the previous one's pending parses and supersedes
+   *  its state writes via the generation guard. */
+  const loadGen = useRef(0)
   const loadFiles = useCallback(async (list: File[]) => {
     if (list.length === 0) return
+    const gen = ++loadGen.current
+    // a fresh stack owns the viewer — the superseded load's parses cancel
+    CancelAllDicomParses()
     setParsing(true)
     setErrors([])
     setPlaying(false)
@@ -201,9 +468,11 @@ export function DicomViewerPage() {
       for (const file of list) {
         try {
           const buffer = await file.arrayBuffer()
-          const parsed = await parseDicomFile(buffer)
+          const parsed = await ParseDicomAsync(buffer)
+          if (gen !== loadGen.current) return // superseded by a newer load
           ok.push({ name: file.name, slices: parsed })
         } catch (e) {
+          if (gen !== loadGen.current) return // superseded — stop silently
           bad.push(`${file.name}: ${e instanceof DicomError || e instanceof Error ? e.message : 'unreadable'}`)
         }
       }
@@ -219,6 +488,7 @@ export function DicomViewerPage() {
       } else {
         ok.sort((a, b) => (a.slices[0]?.instanceNumber ?? 0) - (b.slices[0]?.instanceNumber ?? 0))
       }
+      if (gen !== loadGen.current) return // superseded — never overwrite the newer stack
       setFiles(ok.length > 0 ? ok : null)
       setIdx(0)
       setErrors(bad)
@@ -237,7 +507,8 @@ export function DicomViewerPage() {
         toast.error(t('dicom.noneLoaded'))
       }
     } finally {
-      setParsing(false)
+      // only the newest load may clear the parsing flag
+      if (gen === loadGen.current) setParsing(false)
     }
   }, [t])
 
@@ -265,6 +536,51 @@ export function DicomViewerPage() {
       toast.error(t('dicom.sampleFail'))
     }
   }, [parsing, loadFiles, t])
+
+  /** EXPORT-BIDS: the bundled phantom series re-fetched from the app's
+   *  own data folder and wrapped as a BIDS-style dataset — the original
+   *  .dcm payloads copied verbatim under sub-/ses-/anat/ folders with the
+   *  metadata tables BIDS tools expect. Runs through the same worker-based
+   *  parser as the viewer itself, so the exported metadata mirrors exactly
+   *  what the screen shows. */
+  const exportBids = useCallback(async () => {
+    if (parsing) return
+    // a file load started during the export bumps the generation — its own
+    // loop then owns the parsing flag, so this one never clears it
+    const gen = loadGen.current
+    setParsing(true)
+    try {
+      const names = [1, 2, 3].map((n) => `anato-phantom-chest-${String(n).padStart(2, "0")}.dcm`)
+      const samples: DicomSampleInfo[] = []
+      for (const name of names) {
+        const res = await fetch(asset(`data/dicom-samples/${name}`))
+        if (!res.ok) throw new Error(`sample fetch failed (${res.status})`)
+        const bytes = new Uint8Array(await res.arrayBuffer())
+        const [slice] = await ParseDicomAsync(bytes.buffer)
+        samples.push({
+          fileName: name,
+          bytes,
+          subject: slice?.patientName || 'anatolab phantom',
+          session: slice?.studyDescription || slice?.seriesDescription || '01',
+          patientName: slice?.patientName,
+          modality: slice?.modality,
+          seriesDescription: slice?.seriesDescription,
+          studyDescription: slice?.studyDescription,
+          instanceNumber: slice?.instanceNumber,
+        })
+      }
+      const { bytes, manifest } = BuildBidsExport(samples)
+      const stamp = new Date().toISOString().slice(0, 10)
+      downloadBinaryFile(`AnatoLab-BIDS-${stamp}.zip`, bytes, 'application/zip')
+      toast.success(t('dicom.bidsDone', { count: manifest.length }))
+    } catch (e) {
+      console.error('[anatolab] DICOM BIDS export failed:', e)
+      toast.error(t('dicom.bidsFail'))
+    } finally {
+      // only clear the flag when no newer file load owns it
+      if (gen === loadGen.current) setParsing(false)
+    }
+  }, [parsing, t])
 
   // ——— the ~10fps frame cine: loops the current file's frames —————————
   useEffect(() => {
@@ -471,7 +787,7 @@ export function DicomViewerPage() {
       <canvas
         ref={canvasRef}
         onClick={onAxialClick}
-        className={cn('w-auto max-w-full cursor-crosshair rounded-lg', mpr ? 'max-h-[52vh]' : 'max-h-[70vh]')}
+        className={cn('w-auto max-w-full cursor-crosshair rounded-lg', mpr || correlate ? 'max-h-[52vh]' : 'max-h-[70vh]')}
         style={{ imageRendering: 'auto' }}
         aria-label={t('dicom.canvasA11y', { n: idx + 1, total: slices.length || 1 })}
       />
@@ -509,6 +825,23 @@ export function DicomViewerPage() {
         <span className="ml-auto font-mono text-xs font-bold text-ink-faint">
           {slices.length > 0 ? t('dicom.sliceOf', { n: idx + 1, total: slices.length }) : ''}
         </span>
+        {/* CORRELATE-01: the correlate-3D mode toggle — the procedural atlas
+            cross-section beside the stack, sliced at the shared level */}
+        {current != null && (
+          <Tip label={t("correlate.toggle")} hint={correlate ? t("correlate.toggleOffHint") : t("correlate.toggleOnHint")}>
+            <Button
+              variant={correlate ? "soft" : "outline"}
+              size="sm"
+              className="gap-1.5"
+              aria-pressed={correlate}
+              onClick={() => setCorrelate((c) => !c)}
+              data-testid="correlate-toggle"
+            >
+              <Boxes className="size-4" aria-hidden />
+              {t("correlate.toggle")}
+            </Button>
+          </Tip>
+        )}
         {/* the stack / stack+MPR mode toggle (only when a volume is possible) */}
         {volume != null && current != null && (
           <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-0.5 shadow-card">
@@ -541,6 +874,13 @@ export function DicomViewerPage() {
           <Button variant="outline" size="sm" className="gap-1.5" disabled={parsing} onClick={() => void loadSamples()}>
             <FlaskConical className="size-4" aria-hidden />
             {t('dicom.loadSamples')}
+          </Button>
+        </Tip>
+        {/* EXPORT-BIDS — the bundled series out as a BIDS-style dataset ZIP */}
+        <Tip label={t('dicom.bidsExport')} hint={t('dicom.bidsExportHint')}>
+          <Button variant="outline" size="sm" className="gap-1.5" disabled={parsing} onClick={() => void exportBids()}>
+            <FileArchive className="size-4" aria-hidden />
+            {t('dicom.bidsExport')}
           </Button>
         </Tip>
         <Tip label={t('dicom.openFiles')} hint={t('dicom.openFilesHintV2')}>
@@ -579,47 +919,77 @@ export function DicomViewerPage() {
           {parsing ? (
             <SkeletonCard media mediaHeight={360} rows={1} />
           ) : current != null ? (
-            mpr && volume != null ? (
-              // ——— the MPR triptych: axial + coronal + sagittal ———
-              <div className="grid w-full gap-2 md:grid-cols-3">
-                <div className="grid justify-items-center gap-1.5">
-                  <Badge variant="outline" className="border-white/15 bg-black/40 text-white/80">
-                    {t('dicom.mprAxial')}
+            // ——— the stage row: the correlate panel rides beside the stack
+            // when CORRELATE-01 is on, sharing the level fraction both ways —
+            <div className={cn("grid w-full gap-2", correlate && "lg:grid-cols-2")}>
+              {correlate && (
+                <div className="grid min-w-0 content-start gap-1.5">
+                  <Badge variant="outline" className="justify-self-start border-white/15 bg-black/40 text-white/80">
+                    {t("correlate.honestNote")}
                   </Badge>
-                  {axialStage}
-                </div>
-                <div className="grid justify-items-center gap-1.5">
-                  <Badge variant="outline" className="border-white/15 bg-black/40 text-white/80">
-                    {t('dicom.mprCoronal')}
-                  </Badge>
-                  <canvas
-                    ref={coronalRef}
-                    onClick={onCoronalClick}
-                    className="max-h-[52vh] w-auto max-w-full cursor-crosshair rounded-lg"
-                    aria-label={t('dicom.mprCoronal')}
+                  <CorrelateStage
+                    fraction={correlateFraction}
+                    sliceReadout={t("dicom.sliceOf", { n: idx + 1, total: slices.length })}
+                    onFraction={onCorrelateFraction}
                   />
+                  <Tip label={t("correlate.invertLabel")} hint={t("correlate.invertHint")}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="gap-1.5 self-start text-white/70 hover:bg-white/10 hover:text-white"
+                      aria-pressed={inverted}
+                      onClick={() => setInverted((v) => !v)}
+                    >
+                      <FlipVertical2 className="size-3.5" aria-hidden />
+                      {t("correlate.invertLabel")}
+                    </Button>
+                  </Tip>
                 </div>
-                <div className="grid justify-items-center gap-1.5">
-                  <Badge variant="outline" className="border-white/15 bg-black/40 text-white/80">
-                    {t('dicom.mprSagittal')}
-                  </Badge>
-                  <canvas
-                    ref={sagittalRef}
-                    onClick={onSagittalClick}
-                    className="max-h-[52vh] w-auto max-w-full cursor-crosshair rounded-lg"
-                    aria-label={t('dicom.mprSagittal')}
-                  />
-                </div>
-                {/* the honest geometry note when no positions order the stack */}
-                {!volume.orderedByPosition && (
-                  <p className="col-span-full m-0 text-center text-[0.625rem] text-white/60">
-                    {t('dicom.mprNoPositions')}
-                  </p>
+              )}
+              <div className="grid min-w-0 justify-items-center gap-1.5">
+                {mpr && volume != null ? (
+                  // ——— the MPR triptych: axial + coronal + sagittal ———
+                  <div className="grid w-full gap-2 md:grid-cols-3">
+                    <div className="grid justify-items-center gap-1.5">
+                      <Badge variant="outline" className="border-white/15 bg-black/40 text-white/80">
+                        {t('dicom.mprAxial')}
+                      </Badge>
+                      {axialStage}
+                    </div>
+                    <div className="grid justify-items-center gap-1.5">
+                      <Badge variant="outline" className="border-white/15 bg-black/40 text-white/80">
+                        {t('dicom.mprCoronal')}
+                      </Badge>
+                      <canvas
+                        ref={coronalRef}
+                        onClick={onCoronalClick}
+                        className="max-h-[52vh] w-auto max-w-full cursor-crosshair rounded-lg"
+                        aria-label={t('dicom.mprCoronal')}
+                      />
+                    </div>
+                    <div className="grid justify-items-center gap-1.5">
+                      <Badge variant="outline" className="border-white/15 bg-black/40 text-white/80">
+                        {t('dicom.mprSagittal')}
+                      </Badge>
+                      <canvas
+                        ref={sagittalRef}
+                        onClick={onSagittalClick}
+                        className="max-h-[52vh] w-auto max-w-full cursor-crosshair rounded-lg"
+                        aria-label={t('dicom.mprSagittal')}
+                      />
+                    </div>
+                    {/* the honest geometry note when no positions order the stack */}
+                    {!volume.orderedByPosition && (
+                      <p className="col-span-full m-0 text-center text-[0.625rem] text-white/60">
+                        {t('dicom.mprNoPositions')}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  axialStage
                 )}
               </div>
-            ) : (
-              axialStage
-            )
+            </div>
           ) : (
             <div className="grid place-items-center gap-2 p-8 text-center text-ink-faint">
               <Layers className="size-10 opacity-60" aria-hidden />

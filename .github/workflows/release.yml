@@ -1,0 +1,119 @@
+# Release orchestration — the tag drives everything:
+#   1. the full verification gate (typecheck, lint, content validation, the
+#      i18n key audit, the whole unit test suite),
+#   2. the production web build (proof the bundle builds before anything
+#      ships),
+#   3. a DRAFT GitHub release — the body is the version's changelog section
+#      from CHANGELOG.md (the release body stays under GitHub's
+#      125,000-character ceiling because each release carries its own
+#      section, never the whole file),
+#   4. the desktop artifacts: THIS workflow dispatches the existing
+#      release-desktop.yml workflow (on the same tag ref) the moment the
+#      draft exists — the two workflows used to fire together on the tag
+#      push and race (the desktop matrix finished ~15 m in, this pipeline
+#      reaches the draft only after verify + build), so the desktop
+#      attach step polled for a release that could not exist yet and
+#      failed even on an all-green run. Sequencing the dispatch after the
+#      draft makes the order a fact, not a hope.
+#
+# Publishing remains a human action — the publish job inside
+# release-desktop.yml flips the draft only after every platform attached,
+# and a maintainer can still review (or delete) the draft in between.
+# Automation prepares, the maintainer releases.
+
+name: Release (tag → checked draft)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch: # the any-time escape hatch — run the same pipeline from the Actions tab
+
+permissions:
+  contents: write
+  # the draft job's last step starts the desktop builds via
+  # `gh workflow run` (the workflow_dispatch API route) — that call needs
+  # actions: write on the token.
+  actions: write
+
+jobs:
+  verify:
+    name: Verify (typecheck, lint, content, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Version consistency gate (CITATION.cff vs package.json)
+        run: node scripts/check-changelog.mjs
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Content validation (schemas + cross-references)
+        run: npm run validate:content
+      - name: i18n key audit
+        run: node tools/check-i18n-keys.mjs
+      - name: Unit tests
+        run: npm test
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: verify
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build the production bundle
+        run: npm run build
+
+  draft-release:
+    name: Draft the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: build
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the version and cut the release notes from the changelog
+        id: rel
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          # the per-release body: exactly this version's section from
+          # CHANGELOG.md ("## [0.2.0] - 2026-12-21" down to the next
+          # release heading), so the body never carries the whole history
+          awk -v ver="$VERSION" '
+            $0 == "## [" ver "]" { inSection = 1; next }
+            /^## \[/ && inSection { inSection = 0 }
+            inSection { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::CHANGELOG.md carries no [${VERSION}] section — add the release section before tagging."
+            exit 1
+          fi
+          echo "notes bytes: $(wc -c < release-notes.md)"
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --draft \
+            --title "AnatoLab ${{ steps.rel.outputs.version }}" \
+            --notes-file release-notes.md
+      - name: Start the desktop builds (the draft now exists — no race)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run "Build the desktop apps" --ref "${GITHUB_REF_NAME}"
+          echo "Desktop matrix dispatched on ${GITHUB_REF_NAME} — it attaches into this draft and publishes after every platform lands."

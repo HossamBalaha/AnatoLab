@@ -1,6 +1,6 @@
 # AnatoLab Accessibility Conformance Audit — WCAG 2.1 AA self-audit
 
-Date: 2026-12-01 · Scope: the deployed static app (`src/`, `public/`).
+Date: 2026-12-21 · Scope: the deployed static app (`src/`, `public/`).
 Method: code-level inventory of every accessibility affordance, a
 programmatic contrast computation over all shipped palettes, and targeted
 fixes for the defects found. This is a **self-audit** (author-conducted),
@@ -76,3 +76,16 @@ cards (`--ink` on `--surface`), and text on primary buttons
 
 Supports = implemented and verified in code in this audit; the two
 defects found (A-1, A-2) were fixed in the same pass.
+
+## 9. Accessibility features added in 0.2.0
+
+| Feature | Where | Notes |
+| --- | --- | --- |
+| Audio-haptic 3D structure explorer | Settings → Accessibility → 3D structure explorer | A keyboard tactile grid over the body: stereo pan by side, pitch by height band, volume by depth, gamepad rumble; aria-live announces the structure under the probe |
+| Switch-control scanning | Settings → Accessibility → Switch control | Single-switch auto-scan of focusable elements with a configurable interval and an on-screen switch button (also the gaze-click target) |
+| Gaze control (dwell + orbit) | Settings → Accessibility → Gaze control | Dwell-to-select over labeled targets and edge-gaze 3D orbit on the pointer-gaze source; the vendor eye-tracker bridge is detected when present, pointer fallback otherwise |
+| High-contrast Paper (e-ink) theme | Settings → Appearance → Paper (e-ink) | Pure black-on-white, gradients/shadows/translucency disabled, 1.5 px borders — tested against the same contrast computation as section 3 |
+| Cross-section quiz alt text | `/quiz/crosssection` | The generated 2D slice carries `sliceAlt`; the question stem is fully textual |
+| Teach-back self-check fallback | `/quiz/teachback` | Where speech recognition is unavailable the identical term checklist grades manually — no feature is gated on the microphone |
+| Concept-map keyboard traversal | `/study/conceptmap` | React Flow nodes reachable by keyboard; the graph is also listed as text |
+| PWA shortcut relabel | `public/manifest.webmanifest` | "Flashcards due" now opens the daily challenge (a real, distinct route) |

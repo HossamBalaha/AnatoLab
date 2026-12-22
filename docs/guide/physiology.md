@@ -1,12 +1,15 @@
 # The Physiology Lab
 
-**81 interactive labs across the twelve systems** (the integumentary
+**82 interactive labs across the twelve system buckets** (the integumentary
 cutaneous-barrier labs ride their own bucket) — every one with a live
 parameter bench, real LaTeX equations with working calculators,
 predict-observe-explain scenarios, graphs, auto voice-over narration, an
-exportable lab notebook and a printable worksheet generator.
+exportable lab notebook and a printable worksheet generator. Five newer
+study layers ride the same benches: the multi-organ integration lab, the
+drug–drug interaction simulator, the local biometric import, the student
+lab clones ("My labs") and the random-scenario dealer.
 
-## 📊 The 81 labs by system bucket
+## 📊 The 82 labs by system bucket
 
 | bucket | labs | examples of what rides there |
 | --- | --- | --- |
@@ -21,9 +24,17 @@ exportable lab notebook and a printable worksheet generator.
 | **Muscular** | 5 | muscle-contraction · sarcomere-length-tension · force-velocity-power |
 | **Integumentary** | 4 | thermoregulation · cutaneous-barrier-function · sweat-thermolysis |
 | **Reproductive** | 4 | ovarian-cycle · spermatogenesis-axis · pregnancy-hcg |
-| **Overview (cross-system)** | 3 | membrane-transport · tonicity-osmosis · metabolic-rate |
+| **Overview (cross-system)** | 4 | membrane-transport · tonicity-osmosis · metabolic-rate · multi-system-integration |
 
-(503 narrated steps ride the 81 labs in all.)
+(510 narrated steps ride the 82 labs in all — every number here is
+script-counted; see {doc}`the census </reference/numbers>`.)
+
+```{figure} /_static/labs-by-bucket.png
+:alt: A bar chart of the 82 physiology labs by system bucket — nervous 17, cardiovascular 11, urinary 7, and the rest at six or fewer.
+:width: 100%
+The 82 labs by their twelve system buckets, counted from the labs index's
+own `bySystem` map.
+```
 
 ## 🎬 The lab chrome
 
@@ -88,7 +99,7 @@ mobile — six sections:
   (Symbol / Meaning / Unit)** and a **worked case study** computed live from
   the default bench. Both study shelves ride a **Muuri dynamic grid** that
   keeps neighbours at their own height while they glide around an opened
-  card. 598 explained formulas ship, 349 of them live calculators.
+  card. 607 explained formulas ship, 358 of them live calculators.
 - **Interactive process graphs** — the clotting cascade, the baroreflex
   loop, the cardiac-cycle phases, the nephron's tubule journey, the
   endocrine axes, fetal shunts, the pain gate, hearing and chemoreception
@@ -133,6 +144,33 @@ says so. Export the notebook as Markdown (or print it to PDF for the lab
 report) and use the two-step erase to keep recording.
 ```
 
+## 🧊 The lab 3D overlays
+
+Nine labs carry a dedicated 3D overlay that mounts on the live model
+alongside the particle flows — resolved from the topic, rebuilt on every
+scene swap, and driven by the same bench sliders (every slider move lands
+on the overlay through one shared parameter state):
+
+| the overlay | the labs it rides | what it shows on the model |
+| --- | --- | --- |
+| **Renal clearance dial** | renal-clearance | bead trains riding the macro nephron's filtrate path with its peritubular vascular companion — the plasma that does not filter, plus the reabsorbed return |
+| **Sarcomere diorama** | sarcomere-length-tension · force-velocity-power · muscle-contraction | the sliding filament: Z-discs, actin, myosin heads and titin springs breathing with the bench |
+| **GI motility** | digestion-transit | a peristaltic sweep walking chyme down the gut curve, hour markers since the meal |
+| **Endocrine circadian dial** | endocrine-feedback · sleep-circadian | a 24-hour dial with gland markers — the hand rides the wall-clock hour or the bench's simulated time |
+| **Pulmonary surfactant** | surfactant-compliance | alveolar spheres whose radius, tension and swing follow the bench — compliance you can see |
+| **Cardiac electrophysiology map** | cardiac-cycle · hemodynamics-lab | the conduction arrow and the loop tracing over the heart — the Einthoven projection riding the live beat |
+| **Synaptic transmission** | synaptic-transmission | vesicles docking, receptors pinging, beads crossing the cleft — gated by the stimulus frequency |
+| **Thermoregulation heat-map** | thermoregulation | the shell's heat-map and extremity markers over the body, driven by core temperature and skin flow |
+| **Pharmacokinetics heat-map** | ans-pharmacology | dose beads circulating the organ markers with a kidney exit — the compartment story as a clock |
+
+Two studio-side panels complete the set: the **acid–base Davenport
+nomogram** (a draggable operating point over the iso-PCO₂ family in the
+acid-base-balance lab — the drag writes the lab's own HCO₃⁻ and PCO₂
+sliders back, so the panel and the bench can never disagree) and the
+**species comparison** card (a mammalian fast-spiking interneuron at
+37 °C against the classic squid giant axon at 6.3 °C, one shared stimulus
+pulse, one trace pair — the spike metrics carry the lesson).
+
 ## 🗂️ The lab hub
 
 System chips with counts, a type filter, full-text search across titles,
@@ -141,10 +179,136 @@ one-click reset, and honest Watch/Experiment/completed badges on every card.
 
 | type filter | labs | what it marks |
 | --- | --- | --- |
-| **narrated** | 81 of 81 | the guided step-through with narration |
-| **lab bench** | 80 | the parameter bench with live graphs |
-| **diagram** | 78 | the lab's textbook diagram in the studio |
+| **narrated** | 82 of 82 | the guided step-through with narration |
+| **lab bench** | 81 | the parameter bench with live graphs |
+| **diagram** | 79 | the lab's textbook diagram in the studio |
 | **3D flow** | 5 | particle flows inside the real vessels — systemic-circulation, baroreflex-bp-control, fetal-circulation, nephron-transport, digestion-transit |
+
+The hub also lists **My labs** — the student's own saved clones of the
+shipped labs (below), runnable from their own cards.
+
+## 🫀 The multi-organ integration lab (`multi-system-integration`)
+
+The Overview bucket's whole-body bench chains the respiratory, blood and
+cardiovascular models into **one steady-state machine** — the classical
+cardiopulmonary sequence every course walks, driven by one shared slider
+bench: breathe faster and CO₂ washes out while pH climbs; open the
+vascular bed and pressure falls behind demand. Every step names the pure
+function that owns it (the same curves the single-system labs teach), so
+the chain is honest algebra — no invented couplings, and the neglected
+A–a gradient is stated where it is made.
+
+| the bench's sliders | range | what it drives in the chain |
+| --- | --- | --- |
+| **resp-rate** | 4–30 breaths/min | alveolar ventilation → PCO₂ → pH |
+| **tidal-volume** | 200–1200 mL | the same ventilation term (150 mL dead space) |
+| **fio₂** | 15–100 % | PAO₂ → saturation → the O₂ content |
+| **svr** | 0.4–3 × | the Ohm's-law perfusion term |
+| **co** | 0.5–3 × (of 5 L/min) | perfusion + the HR readout at a held 70 mL stroke volume |
+| **map-target** | 50–120 mmHg | the perfusion readout the challenge card grades against |
+
+## 💊 The drug–drug interaction simulator (the `ans-pharmacology` bench)
+
+The pharmacokinetics bench's one-compartment (+ optional tissue
+compartment) ADME model grew the two classic hepatic-enzyme mechanisms:
+
+| mechanism | the controls | what it does to the model |
+| --- | --- | --- |
+| **Competitive inhibition** | the inhibitor's **Ki** (µM) + its concentration **[I]** (µM) | the elimination constant slows by the Michaelis–Menten term 1 / (1 + [I]/Ki) — at [I] = Ki the elimination rate halves and exposure roughly doubles |
+| **Enzyme induction** | the **inducer factor** (×) | the enzyme's expression scales the elimination rate linearly — clearance speeds up and exposure falls |
+
+With a drug staged, the bench draws **two curves live** — the
+uninhibited baseline and the current interaction state — and the readout
+chips carry **Cmax** (mg/L), **Tmax** (h) and **AUC** (mg·h/L) of the
+concentration-time course. The **Exposure verdict** chip grades the
+interaction honestly:
+
+| the verdict chip | the rule |
+| --- | --- |
+| **No material interaction** | exposure within a quarter of baseline |
+| **Exposure raised** | inhibition is slowing clearance |
+| **Concentration about doubled** | a clinically relevant inhibition ([I] ≈ Ki) |
+| **Exposure lowered** | induction is speeding clearance |
+
+Both mechanisms act only on the elimination constant — absorption and
+the compartment exchanges stay untouched (the honest first-order teaching
+model), and the mass balance stays exact through the same RK4 scheme the
+base PK model runs.
+
+## 📔 The local biometric import (the cardio benches)
+
+The **cardiac-cycle** and **hemodynamics-lab** benches accept your own
+exported biometric data — an Apple Health XML export, a Google Fit
+takeout, or a generic CSV with heart rate / saturation columns. The file
+is parsed **locally** (nothing uploads; the panel says so) into a chips
+row — the date window, the parsed reading count, the mean SpO₂ and the
+**resting heart rate** — and the resting rate then drives the bench's own
+HR slider through the *Use resting HR* switch, so your measured baseline
+replaces the textbook default.
+
+| the chip | what it reads |
+| --- | --- |
+| the window | the first → last reading dates in the file |
+| the readings count | how many heart-rate samples parsed |
+| **Mean SpO₂** | the saturation average, when the file carries it |
+| **Resting HR** | the per-day lowest-decile mean, median across days — the offered bench baseline |
+
+A file with no usable heart rate (or saturation) columns is refused with
+a plain message — no invented numbers.
+
+## 🧬 Student lab clones — "My labs"
+
+Any shipped lab can be **cloned**: pick a source lab, give the clone a
+title, and it opens as an exact copy you can retune — **parameter
+overrides** (any slider's min / max / step / default, validated: min
+below max, positive step, default inside the range) and **scenario
+wording** (the predict–observe–explain text of any scenario, with the
+numeric values kept exactly as the source lab authored them). Clones are
+stored on the device, listed under the hub's **My labs** row, runnable in
+the full lab bench, and editable or deletable there (only your own). No
+account needed; everything stays on this device.
+
+| the clone editor's cards | what they carry |
+| --- | --- |
+| **Clone a shipped lab** | the source picker — the clone starts as an exact copy |
+| the label override | the clone's title |
+| **Parameter overrides** | per-slider min / max / step / default with live validation |
+| **Scenario wording** | per-scenario question + explanation rewording (the values untouched) |
+| save / open in bench / delete | the clone's own actions, on the hub card and the editor |
+
+## 🎲 The random-scenario dealer
+
+The **Random scenario** card rides the benches whose sliders the deck
+reaches — the multi-organ bench, hemodynamics-lab and cardiac-cycle. One
+press **deals a hidden deranged state onto the bench**: the sliders move,
+the name stays hidden, and the goal is stated plainly — stabilize the
+patient, bring every banded parameter back inside its normal range using
+the sliders. **Check stability** grades the attempt (the still-out-of-band
+parameters are named), **Reveal diagnosis** names the state and teaches
+the mechanism, and **Deal another** deals a fresh challenge number (the
+same number always replays the same case — the deal is seeded).
+
+| the dealt stress states (the deck's eight) | the teaching point |
+| --- | --- |
+| **Acute hemorrhage** | filling collapses, vessels clamp, pressure holds until it sags |
+| **Dehydration** | less plasma volume — a faster clock, tighter vessels |
+| **Hyperthermia** | the clock climbs ~10 bpm/°C, skin flow opens |
+| **Hypoventilation** | CO₂ retained — pH slides, saturation falls off the shoulder |
+| **Anemia** | carriage per litre falls while the saturation monitor reads normal |
+| **Thyrotoxicosis** | the fast idle — high output, wide pulse pressure |
+| **Sepsis-like vasodilation** | warm shock — pressure falls despite the racing pump |
+| **Exercise demand** | the healthy derangement — every dial up on purpose |
+
+```mermaid
+flowchart LR
+    A["Deal<br/>(a seeded shuffle of the eight-state deck)"] --> B["The hidden state lands<br/>(the sliders move, the name stays hidden)"]
+    B --> C["Stabilize on the bench<br/>(every banded parameter back in range)"]
+    C --> D["Check stability"]
+    D -->|"still out of band"| C
+    D -->|"stabilized"| E["Reveal diagnosis<br/>(the name + the mechanism + the findings)"]
+    E --> F["Deal another"]
+    F --> A
+```
 
 ## 🧑‍🏫 For instructors
 

@@ -21,6 +21,12 @@
  */
 
 import { buildSrsRows, type SrsRow, type SrsKind } from "@/lib/srsExport"
+import {
+  BuildMediaManifest,
+  MediaFileName,
+  OccluderOverlaySvg,
+  type OcclusionCard,
+} from "@/lib/ankiOcclusion"
 import { SYSTEMS, type SystemId } from "@/lib/utils"
 
 /** The pinned sql.js build on the official jsDelivr CDN (no `latest`). */
@@ -421,6 +427,10 @@ export async function buildApkg(rows: SrsRow[]): Promise<Uint8Array> {
       newSpread: 0,
       dueCounts: true,
       curModel: String(modelId),
+      // AnatoLab's SM-2 schedule ticks at calendar-day granularity (the
+      // store's due dates are plain day keys), so the collection keeps
+      // Anki's own day-collapse default: review-history days fold after 20
+      // minutes of idle, matching the daily cadence the deck names carry
       collapseTime: 1200,
     }
     const dconfJson: Record<string, unknown> = {
@@ -457,13 +467,27 @@ export async function buildApkg(rows: SrsRow[]): Promise<Uint8Array> {
       ],
     )
 
-    // ——— one note + one card per row ———
+    // ——— one note + one card per row, plus the review history —————————
+    // Every REVIEWED card (reps > 0) also writes ONE revlog row so the
+    // imported collection knows the card is mid-schedule, not new. HONESTY
+    // NOTE: AnatoLab persists only per-card aggregates (interval, ease,
+    // reps, lapses), not a per-review history, so this is ONE SYNTHETIC
+    // row reflecting the card's CURRENT scheduling state — not a replay
+    // of every past review. The button maps to 3 (an in-time review) or
+    // 2 (a card that has lapsed), the interval is the current ivl in
+    // days, lastIvl is approximated backwards from ivl / ease, and new
+    // cards (reps = 0) correctly carry no revlog at all.
     const insertNote =
       "INSERT INTO notes (id, guid, mid, mod, usn, tags, flds, sfld, csum, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
     const insertCard =
       "INSERT INTO cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+    const insertRevlog =
+      "INSERT INTO revlog (id, cid, usn, ease, ivl, lastIvl, factor, time, type) VALUES (?,?,?,?,?,?,?,?,?)"
     const newLine = (text: string) => text.replace(/\r?\n/g, "<br>")
     let cardId = 1
+    // revlog ids are millisecond timestamps — one distinct, ordered slot
+    // per reviewed card, anchored on the export moment
+    const revlogIdBase = nowSec * 1000
     for (const r of rows) {
       const noteId = cardId
       const front = escapeHtml(newLine(r.front))
@@ -506,6 +530,13 @@ export async function buildApkg(rows: SrsRow[]): Promise<Uint8Array> {
         0,
         "",
       ])
+      if (reviewed) {
+        // the synthetic review-history row — type 2 (a real review), the
+        // button a lapsed card would have pressed (2) vs an in-time one (3)
+        const ease = r.sm2!.lapses > 0 ? 2 : 3
+        const lastIvl = Math.max(1, Math.round(r.sm2!.interval / Math.max(1.3, r.sm2!.ease)))
+        db.run(insertRevlog, [revlogIdBase + cardId, cardId, -1, ease, ivl, lastIvl, factor, 60000, 2])
+      }
       cardId++
     }
 
@@ -542,6 +573,234 @@ export async function exportSystemSrsDeckApkg(system: SystemId): Promise<{ count
   const stamp = new Date().toISOString().slice(0, 10)
   downloadBinaryFile(`anatolab-srs-${system}-${stamp}.apkg`, bytes)
   return { count: rows.length }
+}
+
+// ——— the image-occlusion export (a parallel collection path) ——————————
+
+/** The occlusion note type's id (its own model, distinct from the SRS card). */
+const OCCLUSION_MODEL_ID = 1742000001000
+
+/** The deck every occlusion note lands in. */
+const OCCLUSION_DECK_NAME = "AnatoLab::Occlusion"
+
+/** Build the occlusion note's three fields as Anki-renderable HTML.
+ *
+ *  - Image (the back side): the clean artwork plus the expected answer
+ *  - Test (the front side): the cloze-style header plus the artwork with
+ *    the occluder rectangles drawn as an absolutely-positioned SVG overlay
+ *  - Header: the short question line carried above both sides */
+function occlusionFields(card: OcclusionCard, mediaName: string): { image: string; test: string; header: string } {
+  const answer = escapeHtml(card.answer)
+  const image = `<img src="${mediaName}"><br><b>${answer}</b>`
+  // the overlay svg spans the whole image box — inline styles keep the
+  // note self-contained (no deck CSS needed)
+  const overlay = OccluderOverlaySvg(card.occluders).replace(
+    "<svg ",
+    '<svg style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none" ',
+  )
+  const test =
+    `<div style="position:relative">` +
+    `<img src="${mediaName}" style="width:100%;display:block">` +
+    overlay +
+    `</div>`
+  const header = escapeHtml("Image occlusion — name the structure hidden under the box.")
+  return { image, test, header }
+}
+
+/** Build a REAL Anki .apkg of image-occlusion notes (SR-OCCL-01): a
+ *  SQLite collection in the same schema-11 format as buildApkg, plus a
+ *  media payload — each card's artwork bytes shipped as a numbered zip
+ *  entry and mapped through the `media` manifest, so AnkiDroid/desktop
+ *  render the occluded image out of the box. Identical artwork (same
+ *  bytes) is deduplicated into ONE media file shared by its notes. */
+export async function buildOcclusionApkg(cards: OcclusionCard[]): Promise<Uint8Array> {
+  if (cards.length === 0) throw new Error("no occlusion cards to export")
+  const SQL = await loadSqlJs()
+  const db = new SQL.Database()
+  try {
+    db.run(ANKI_SCHEMA)
+    const nowSec = Math.floor(Date.now() / 1000)
+    const crt = Math.floor(new Date(new Date().toDateString()).getTime() / 1000)
+
+    // ——— the media payload: dedupe identical artwork bytes by crc+length ———
+    const mediaNames: string[] = []
+    const mediaIndexOf = new Map<string, number>()
+    for (const card of cards) {
+      const key = `${crc32(card.imageBytes)}:${card.imageBytes.length}:${card.imageExt}`
+      if (!mediaIndexOf.has(key)) {
+        mediaIndexOf.set(key, mediaNames.length)
+        mediaNames.push(MediaFileName(mediaNames.length, card.imageExt))
+      }
+    }
+
+    // ——— the deck registry: Default + the one occlusion deck ———
+    const deckJson: Record<string, unknown> = {
+      "1": {
+        id: 1,
+        name: "Default",
+        mod: nowSec,
+        usn: 0,
+        lrnToday: [0, 0],
+        revToday: [0, 0],
+        newToday: [0, 0],
+        timeToday: [0, 0],
+        collapsed: false,
+        browserCollapsed: false,
+        desc: "",
+        dyn: 0,
+        conf: 1,
+        extendNew: 10,
+        extendRev: 50,
+      },
+      "2": {
+        id: 2,
+        name: OCCLUSION_DECK_NAME,
+        mod: nowSec,
+        usn: 0,
+        lrnToday: [0, 0],
+        revToday: [0, 0],
+        newToday: [0, 0],
+        timeToday: [0, 0],
+        collapsed: false,
+        browserCollapsed: false,
+        desc: "Exported from AnatoLab",
+        dyn: 0,
+        conf: 1,
+        extendNew: 10,
+        extendRev: 50,
+      },
+    }
+
+    // ——— the note type: Image / Test / Header, one template ———
+    const modelJson: Record<string, unknown> = {
+      [String(OCCLUSION_MODEL_ID)]: {
+        id: OCCLUSION_MODEL_ID,
+        name: "AnatoLab Occlusion",
+        type: 0,
+        mod: nowSec,
+        usn: 0,
+        sortf: 0,
+        did: 2,
+        tmpls: [
+          {
+            name: "Card 1",
+            ord: 0,
+            qfmt: "{{Header}}<br>{{Test}}",
+            afmt: "{{Header}}<br>{{Image}}",
+            bqfmt: "",
+            bafmt: "",
+            tags: [],
+          },
+        ],
+        flds: [
+          { name: "Image", ord: 0, sticky: false, rtl: false, font: "Arial", size: 20, media: [] },
+          { name: "Test", ord: 1, sticky: false, rtl: false, font: "Arial", size: 20, media: [] },
+          { name: "Header", ord: 2, sticky: false, rtl: false, font: "Arial", size: 16, media: [] },
+        ],
+        css: ".card { font-family: arial; font-size: 20px; text-align: center; color: black; background-color: white; }",
+        latexPre: "\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n",
+        latexPost: "\\end{document}",
+        req: [[0, "all", [0]]],
+        tags: [],
+        vers: [],
+      },
+    }
+
+    const confJson: Record<string, unknown> = {
+      nextPos: 1,
+      estTimes: true,
+      activeDecks: [1],
+      sortType: "noteFld",
+      timeLim: 0,
+      sortBackwards: false,
+      addToCur: true,
+      curDeck: 1,
+      newBury: true,
+      newSpread: 0,
+      dueCounts: true,
+      curModel: String(OCCLUSION_MODEL_ID),
+      collapseTime: 1200,
+    }
+    const dconfJson: Record<string, unknown> = {
+      "1": {
+        id: 1,
+        name: "Default",
+        replayq: true,
+        lapse: { delays: [10], mult: 0, minInt: 1, leechFails: 8, leechAction: 0 },
+        rev: { perDay: 200, fuzz: true, minSpace: 1, maxIvl: 36500, ease4: 1.3, bury: true, ivlFct: 1 },
+        timer: 0,
+        maxTaken: 60,
+        mod: nowSec,
+        usn: 0,
+        new: { separate: true, delays: [1, 10], ints: [1, 4, 7], initialFactor: 2500, bury: true, perDay: 20, order: 1 },
+      },
+    }
+
+    db.run(
+      "INSERT INTO col (id, crt, mod, scm, ver, vtm, usn, ls, conf, models, decks, dconf, tags) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      [
+        1,
+        crt,
+        nowSec,
+        nowSec,
+        11,
+        0,
+        0,
+        0,
+        JSON.stringify(confJson),
+        JSON.stringify(modelJson),
+        JSON.stringify(deckJson),
+        JSON.stringify(dconfJson),
+        "",
+      ],
+    )
+
+    // ——— one note + one card per occluder card, all new ———
+    const insertNote =
+      "INSERT INTO notes (id, guid, mid, mod, usn, tags, flds, sfld, csum, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+    const insertCard =
+      "INSERT INTO cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+    let id = 1
+    for (const card of cards) {
+      const key = `${crc32(card.imageBytes)}:${card.imageBytes.length}:${card.imageExt}`
+      const mediaName = mediaNames[mediaIndexOf.get(key) ?? 0]!
+      const fields = occlusionFields(card, mediaName)
+      const sfld = card.answer
+      db.run(insertNote, [
+        id,
+        guidOf(`occlusion:${card.id}`),
+        OCCLUSION_MODEL_ID,
+        nowSec,
+        0,
+        card.tags.join(" ").replace(/\s+/g, " "),
+        fields.image + "\u001f" + fields.test + "\u001f" + fields.header,
+        sfld,
+        fieldChecksum(sfld),
+        0,
+        "",
+      ])
+      db.run(insertCard, [id, id, 2, 0, nowSec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ""])
+      id++
+    }
+
+    // ——— wrap: the collection, the manifest and the media files themselves ———
+    const sqliteBytes = db.export()
+    const entries: { name: string; data: Uint8Array }[] = [
+      { name: "collection.anki2", data: sqliteBytes },
+      { name: "media", data: encodeUtf8(BuildMediaManifest(mediaNames)) },
+    ]
+    // the media payload rides as numbered entries (the manifest's keys)
+    const seenMedia = new Map<string, number>()
+    for (const card of cards) {
+      const key = `${crc32(card.imageBytes)}:${card.imageBytes.length}:${card.imageExt}`
+      if (seenMedia.has(key)) continue
+      seenMedia.set(key, 1)
+      entries.push({ name: String(mediaIndexOf.get(key) ?? 0), data: card.imageBytes })
+    }
+    return buildZip(entries)
+  } finally {
+    db.close()
+  }
 }
 
 /** Export the WHOLE library (every system, all three deck kinds). */

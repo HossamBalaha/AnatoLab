@@ -23,6 +23,8 @@ export const SWATCH: Record<ThemeId, string[]> = {
   coffee: ['#f6efe6', '#7a4a21', '#2e6e62'],
   news: ['#fafaf8', '#1f3a5f', '#a03028'],
   contrast: ['#ffffff', '#004ea8', '#a8000a'],
+  // e-ink Paper — pure black ink dots on a white paper chip (A11Y e-ink)
+  eink: ['#ffffff', '#000000', '#000000'],
   'solarized-light': ['#fdf6e3', '#1e8577', '#c25c1c'],
   'solarized-dark': ['#002b36', '#2aa198', '#ef9750'],
   'github-dark': ['#0d1117', '#4ca6ff', '#f78166'],

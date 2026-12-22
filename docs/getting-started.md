@@ -206,11 +206,12 @@ you serve the static site some other way.
   on Windows, `AnatoLab-<version>-linux-x64-Setup.deb` /
   `AnatoLab-<version>-linux-x64-Portable.AppImage` on Linux,
   `AnatoLab-<version>-mac-<arch>-Setup.dmg` / `AnatoLab-<version>-mac-<arch>-Portable.zip`
-  on macOS (the first public release is **v0.1.0**). Every release ships
+  on macOS (the current release is **v{{ version }}**). Every release ships
   SHA-256 checksums; a newer installer upgrades in place, and a newer
-  portable just replaces the old file. See {doc}`/guide/offline-desktop`
-  for the verification walkthrough and the "unknown source" prompt
-  explanation.
+  portable just replaces the old file. See {doc}`the downloads hub
+  </reference/downloads>` for the per-OS install steps and the
+  verification walkthrough, and {doc}`/guide/offline-desktop`
+  for the offline story.
 
 ## ❓ First-visit FAQ
 

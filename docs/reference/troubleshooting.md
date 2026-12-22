@@ -37,9 +37,12 @@ A red local gate (`lint` / `test` / `validate:content`) is never "just CI".
 | "Browser not supported" screen | update to a current Chrome / Edge / Firefox / Safari |
 | Read-aloud buttons missing | the browser lacks the Web Speech API — everything else keeps working |
 | The voice list is empty in Settings | trigger any read-aloud once, then reopen — engines populate voices late |
+| The teach-back page says speech recognition is unavailable | Firefox ships none — the same checklist runs as a self-check mode instead |
+| 3D looks different after turning WebGPU on | the beta renderer renders through its own pipeline — the GTAO ambient-occlusion pass arms at the same tiers as the WebGL composer; if anything reads off, turn it back off in Settings → 3D Model, WebGL is the default |
 | Offline mode isn't caching | offline registers only in the production build / published site / desktop app — a dev server never needs it |
 | "Unknown source" prompt on the desktop app | expected for unsigned builds — the checksums verify the download; see {doc}`/guide/offline-desktop` |
 | The desktop app won't start under `sudo` | it runs (the sandbox switches are applied automatically) — but prefer a normal user account for full sandboxing |
+| A classroom room won't connect through the network | without a TURN server, strict NATs keep riding the relay — see the WebRTC/TURN section below |
 | Something else broke | the error boundary shows a friendly screen with a reload button — reports welcome on the [issue tracker](https://github.com/HossamBalaha/AnatoLab/issues) |
 
 ## 🌐 Browser support
@@ -107,10 +110,53 @@ your device and survives the upgrade.
 Your browser does not implement the Web Speech API; everything else keeps
 working.
 
+## 🎙️ Speech recognition is unavailable (teach-back mode)
+
+The teach-back voice mode needs the recognition half of the Web Speech
+API, which Chromium browsers ship and Firefox does not. On a browser
+without it the page says so plainly and offers the same key-term
+checklist as a self-check mode — no fake microphone, no invented
+verdicts (see {doc}`the study tools page </guide/study-tools>`).
+
 ## 🗣️ The voice list is empty in settings
 
 Most engines populate voices a moment after first use — trigger any
 read-aloud once, reopen the popover, or toggle the gender filter to "Any".
+
+## ⚡ 3D looks different after turning WebGPU on
+
+Settings → **3D Model → WebGPU renderer** is an opt-in beta: when on,
+the 3D stages try the WebGPU pipeline instead of WebGL — the same
+PMREM environment lighting plus its own GTAO ambient-occlusion post pass,
+armed at the same high / ultra-and-above tiers the WebGL composer gates
+its SSAO + bloom at (high everywhere except Firefox, then ultra and the
+presentation tiers). A failing pipeline disables itself permanently and
+falls back to plain rendering — the viewer never crash-loops. Switch the
+toggle back off and WebGL returns as if nothing happened; a browser
+without a WebGPU adapter never leaves WebGL in the first place, and the
+toggle changes only the backend, never your data.
+
+## 🧵 The SAB compute mode
+
+The line under the WebGPU switch reports the compute-parallelism mode:
+multi-threaded simulation pools through **SharedArrayBuffer** when the
+platform allows it, single-threaded otherwise. The mode is
+capability-based, not a setting — browsers only expose SAB in secure
+contexts (HTTPS or localhost), so a plain-HTTP deployment reads the
+single-threaded line. Nothing breaks either way; the labs simply compute
+on one thread.
+
+## 📡 WebRTC / TURN in classroom rooms
+
+The classroom's optional direct transport (DTLS-encrypted
+RTCDataChannels, the relay demoted to the signaling channel) is opt-in
+and honest about its limits: without a TURN server, peers behind strict
+symmetric NATs cannot hole-punch each other — those rooms keep riding
+the WebSocket relay, and the transport falls back per-message so the
+room never breaks. A user-hosted TURN server (the classroom's
+**Advanced** row) lets rooms connect through strict networks; the status
+line always says which path is live. See
+{doc}`the classroom tools page </guide/classroom-tools>`.
 
 ## 📴 Offline mode isn't caching
 
@@ -121,7 +167,7 @@ never needs it.
 ## 🔐 The "unknown source" prompt on the desktop app
 
 Expected for unsigned builds — see the verification walkthrough in
-{doc}`/guide/offline-desktop`.
+{doc}`the downloads hub </reference/downloads>`.
 
 ## 🧯 Something else broke
 

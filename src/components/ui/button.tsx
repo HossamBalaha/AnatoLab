@@ -25,7 +25,7 @@ const buttonVariants = cva(
         // it (arbitrary text twin — the literal text-primary class is locked by
         // the bs-fix !important rule and would never retint). The 50/50 label
         // on the 92/8 tint holds >= 4.73:1 in every palette (button revision).
-        soft: 'bg-primary-soft text-[color:var(--primary)] hover:bg-[color:color-mix(in_srgb,var(--primary-soft)_92%,var(--primary)_8%)] hover:text-[color:color-mix(in_srgb,var(--primary)_50%,var(--ink))]',
+        soft: 'bg-primary-soft text-[color:color-mix(in_srgb,var(--primary)_55%,var(--ink))] hover:bg-[color:color-mix(in_srgb,var(--primary-soft)_92%,var(--primary)_8%)] hover:text-[color:color-mix(in_srgb,var(--primary)_45%,var(--ink))]',
         link: 'text-primary transition-colors hover:text-accent',
       },
       size: {

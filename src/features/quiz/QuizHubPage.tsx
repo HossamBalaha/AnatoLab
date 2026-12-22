@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
-import { AlertTriangle, ChevronRight, Printer, RotateCcw, SlidersHorizontal, Target, Zap } from "lucide-react"
+import { AlertTriangle, Boxes, ChevronRight, EyeOff, Mic, Printer, RotateCcw, ScanLine, SlidersHorizontal, Target, Zap } from "lucide-react"
 import { GenIcon } from '@/components/common/SvgIcon'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -198,7 +198,6 @@ export function QuizHubPage() {
             with the persisted streak riding the badge */}
         <Link
           to="/quiz/daily"
-          aria-label={t("quiz.daily.title")}
           data-testid="daily-challenge-card"
           className={`group al-in relative flex flex-col overflow-hidden rounded-2xl border border-primary/40 bg-primary-soft/25 shadow-card transition-all hover:-translate-y-1 hover:border-primary ${QUIZ_CARD_BODY}`}
         >
@@ -240,7 +239,6 @@ export function QuizHubPage() {
             systems that own quiz questions, as one in-page mixed MCQ run */}
         <Link
           to="/quiz/daily?mode=weak"
-          aria-label={t("quiz.weak.title")}
           data-testid="weak-drill-card"
           className={`group al-in relative flex flex-col overflow-hidden rounded-2xl border border-primary/40 bg-primary-soft/25 shadow-card transition-all hover:-translate-y-1 hover:border-primary ${QUIZ_CARD_BODY}`}
         >
@@ -274,7 +272,6 @@ export function QuizHubPage() {
           <Link
             key={m.to}
             to={m.to}
-            aria-label={t(m.titleKey)}
             className={`group al-in relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all hover:-translate-y-1 hover:border-primary ${QUIZ_CARD_BODY}`}
           >
             {/* the accent bar — the same gradient strip the lab cards carry */}
@@ -317,6 +314,115 @@ export function QuizHubPage() {
             </span>
           </Link>
         ))}
+        {/* ——— the four QUIZ-AI mode cards: the cross-section quiz, the
+            teach-back voice mode, the 3D model recall and the flashcard
+            image occlusion — same card language as the modes above. The
+            cross-section and teach-back decks pick their own systems and
+            age-filter them internally, so no card-level gate is needed. */}
+        <Link
+          to="/quiz/crosssection"
+          data-testid="crosssection-card"
+          className={`group al-in relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all hover:-translate-y-1 hover:border-primary ${QUIZ_CARD_BODY}`}
+        >
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-primary to-accent"
+          />
+          <div className="flex items-start justify-between gap-2">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary shadow-sm">
+              <ScanLine className="size-5" aria-hidden />
+            </span>
+            <span className="rounded-full border border-line bg-surface-2/70 px-1.5 py-px text-[0.5625rem] font-black uppercase tracking-wide text-ink-faint">
+              {t("quiz.builder.estimated", { min: 8 })}
+            </span>
+          </div>
+          <h2 className="flex items-center gap-1.5 pt-3 text-lg font-bold tracking-tight group-hover:text-[color:color-mix(in_srgb,var(--primary)_58%,var(--ink))]">
+            {t("quiz.crosssectionTitle")}
+          </h2>
+          <p className="pt-1 text-sm leading-relaxed text-ink-soft">{t("quiz.crosssectionDesc")}</p>
+          <span className="mt-auto flex items-center gap-1 pt-3 text-xs font-bold text-primary">
+            {t("common.start")}
+            <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
+        <Link
+          to="/quiz/teachback"
+          data-testid="teachback-card"
+          className={`group al-in relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all hover:-translate-y-1 hover:border-primary ${QUIZ_CARD_BODY}`}
+        >
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-accent to-primary"
+          />
+          <div className="flex items-start justify-between gap-2">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary shadow-sm">
+              <Mic className="size-5" aria-hidden />
+            </span>
+            <span className="rounded-full border border-line bg-surface-2/70 px-1.5 py-px text-[0.5625rem] font-black uppercase tracking-wide text-ink-faint">
+              {t("quiz.builder.estimated", { min: 6 })}
+            </span>
+          </div>
+          <h2 className="flex items-center gap-1.5 pt-3 text-lg font-bold tracking-tight group-hover:text-[color:color-mix(in_srgb,var(--primary)_58%,var(--ink))]">
+            {t("quiz.teachbackTitle")}
+          </h2>
+          <p className="pt-1 text-sm leading-relaxed text-ink-soft">{t("quiz.teachbackDesc")}</p>
+          <span className="mt-auto flex items-center gap-1 pt-3 text-xs font-bold text-primary">
+            {t("common.start")}
+            <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
+        <Link
+          to="/quiz/recall3d/skeletal"
+          data-testid="recall3d-card"
+          className={`group al-in relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all hover:-translate-y-1 hover:border-primary ${QUIZ_CARD_BODY}`}
+        >
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-primary to-accent"
+          />
+          <div className="flex items-start justify-between gap-2">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary shadow-sm">
+              <Boxes className="size-5" aria-hidden />
+            </span>
+            <span className="rounded-full border border-line bg-surface-2/70 px-1.5 py-px text-[0.5625rem] font-black uppercase tracking-wide text-ink-faint">
+              {t("quiz.builder.estimated", { min: 10 })}
+            </span>
+          </div>
+          <h2 className="flex items-center gap-1.5 pt-3 text-lg font-bold tracking-tight group-hover:text-[color:color-mix(in_srgb,var(--primary)_58%,var(--ink))]">
+            {t("quiz.recall3dTitle")}
+          </h2>
+          <p className="pt-1 text-sm leading-relaxed text-ink-soft">{t("quiz.recall3dDesc")}</p>
+          <span className="mt-auto flex items-center gap-1 pt-3 text-xs font-bold text-primary">
+            {t("common.start")}
+            <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
+        <Link
+          to="/quiz/occlusion/skeletal"
+          data-testid="occlusion-card"
+          className={`group al-in relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all hover:-translate-y-1 hover:border-primary ${QUIZ_CARD_BODY}`}
+        >
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-accent to-primary"
+          />
+          <div className="flex items-start justify-between gap-2">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary shadow-sm">
+              <EyeOff className="size-5" aria-hidden />
+            </span>
+            <span className="rounded-full border border-line bg-surface-2/70 px-1.5 py-px text-[0.5625rem] font-black uppercase tracking-wide text-ink-faint">
+              {t("quiz.builder.estimated", { min: 7 })}
+            </span>
+          </div>
+          <h2 className="flex items-center gap-1.5 pt-3 text-lg font-bold tracking-tight group-hover:text-[color:color-mix(in_srgb,var(--primary)_58%,var(--ink))]">
+            {t("quiz.occlusionTitle")}
+          </h2>
+          <p className="pt-1 text-sm leading-relaxed text-ink-soft">{t("quiz.occlusionDesc")}</p>
+          <span className="mt-auto flex items-center gap-1 pt-3 text-xs font-bold text-primary">
+            {t("common.start")}
+            <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
       </div>
 
       {/* QUIZ-STUDIO-PAGE: the advanced Quiz Studio + printed exams no
@@ -424,7 +530,6 @@ export function QuizHubPage() {
                   <button
                     key={mode}
                     onClick={() => navigate(`/quiz/${mode}/${s}`)}
-                    aria-label={`${t(`quiz.modes.${mode === 'microanatomy' ? 'micro' : mode}.short`)} — ${t(`quiz.modeChips.${mode === 'microanatomy' ? 'micro' : mode}`)}`}
                     className="flex items-center gap-2.5 rounded-xl border border-line bg-surface px-3 py-2 text-left transition-colors hover:border-primary hover:bg-primary-soft/40"
                   >
                     {/* the mode's OWN glyph leads each entry (the 1 · 2 · 3
@@ -465,7 +570,6 @@ export function QuizHubPage() {
             to the studio's own UI page instead of bloating the hub. */}
         <Link
           to="/quiz/studio"
-          aria-label={t('quiz.studio.cardTitle')}
           className={cn(
             'group al-in relative flex flex-col overflow-hidden rounded-2xl border border-primary/40 bg-primary-soft/25 shadow-card transition-all hover:-translate-y-1 hover:border-primary',
             QUIZ_CARD_BODY,
@@ -500,7 +604,6 @@ export function QuizHubPage() {
             exam settings (systems, per-system count, 3D-ID section, minutes) */}
         <Link
           to="/quiz/exam/custom"
-          aria-label={t('quiz.studio.customCard')}
           className={cn(
             'group al-in relative flex flex-col overflow-hidden rounded-2xl border border-primary/40 bg-primary-soft/25 shadow-card transition-all hover:-translate-y-1 hover:border-primary',
             QUIZ_CARD_BODY,
@@ -529,7 +632,6 @@ export function QuizHubPage() {
           <Link
             key={b.id}
             to={`/quiz/exam/${b.id}`}
-            aria-label={t(`quiz.blueprint.${b.id}.title`, { defaultValue: b.title.en })}
             className={cn(
               'group al-in relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all hover:-translate-y-1 hover:border-primary',
               QUIZ_CARD_BODY,

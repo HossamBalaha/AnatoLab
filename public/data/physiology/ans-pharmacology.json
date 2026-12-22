@@ -110,6 +110,51 @@
     0.95,
     1.05
    ]
+  },
+  {
+   "id": "enzyme-inhibitor-ki",
+   "label": {
+    "en": "Inhibitor Ki"
+   },
+   "unit": "µM",
+   "min": 0,
+   "max": 50,
+   "step": 0.1,
+   "default": 0,
+   "normal": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "inhibitor-conc",
+   "label": {
+    "en": "Inhibitor concentration [I]"
+   },
+   "unit": "µM",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 0,
+   "normal": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "enzyme-induction",
+   "label": {
+    "en": "Enzyme induction"
+   },
+   "unit": "×",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.95,
+    1.05
+   ]
   }
  ],
  "steps": [
@@ -237,6 +282,26 @@
    ],
    "flow": "impulse",
    "flowRate": 1.2
+  },
+  {
+   "id": "metabolism-interaction-node",
+   "label": {
+    "en": "Co-medication at the liver"
+   },
+   "narration": {
+    "en": "Autonomic drugs share hepatic enzymes with half the formulary. Add a competing inhibitor and the enzyme stalls: the Michaelis–Menten term 1/(1 + [I]/Ki) shrinks the effective elimination constant, the half-life stretches, and both Cmax and AUC climb. Prime the same enzyme for days and the mirror image happens — clearance speeds up and exposure thins. Choose an inhibitor Ki and concentration on the bench, then watch the concentration–time curve and the liver marker answer together."
+   },
+   "duration": 9,
+   "highlight": [
+    "liver",
+    "kidney",
+    "hepatic-portal-vein"
+   ],
+   "diagram": [
+    "nervous-system-map"
+   ],
+   "flow": "impulse",
+   "flowRate": 0.9
   }
  ],
  "formulas": [
@@ -717,6 +782,104 @@
     ],
     "digits": 1
    }
+  },
+  {
+   "id": "effective-elimination",
+   "name": {
+    "en": "Effective elimination under co-medication"
+   },
+   "expr": {
+    "en": "k_{e,eff} = k_e × 1/(1 + [I]/K_i) × F_{ind}"
+   },
+   "note": {
+    "en": "A co-administered drug competes for the metabolizing enzyme: the Michaelis–Menten competitive term 1/(1 + [I]/Ki) shrinks the effective elimination constant, so clearance falls and exposure builds. At [I] = Ki the rate honestly halves — the classic doubled-exposure interaction. Chronic induction scales the same constant linearly in the opposite direction. Absorption (ka) and the compartment exchanges (k12/k21) are untouched — both mechanisms act on elimination only."
+   },
+   "vars": [
+    {
+     "k": "k_{e,eff}",
+     "v": {
+      "en": "effective elimination rate constant (1/h)"
+     }
+    },
+    {
+     "k": "k_e",
+     "v": {
+      "en": "uninhibited elimination constant (1/h, set by AChE activity)"
+     }
+    },
+    {
+     "k": "[I]",
+     "v": {
+      "en": "inhibitor concentration at the enzyme (µM)"
+     }
+    },
+    {
+     "k": "K_i",
+     "v": {
+      "en": "competitive inhibition constant (µM)"
+     }
+    },
+    {
+     "k": "F_{ind}",
+     "v": {
+      "en": "enzyme induction factor (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "keEff",
+    "inputs": {
+     "keBase": 0.35,
+     "IB": "@inhibitor-conc",
+     "KI": "@enzyme-inhibitor-ki",
+     "F": "@enzyme-induction"
+    },
+    "expr": "keBase * F / (1 + IB / max(KI, 0.1) * min(1, IB * KI * 1000))",
+    "unit": "1/h",
+    "digits": 3
+   }
+  },
+  {
+   "id": "half-life-shift",
+   "name": {
+    "en": "Half-life under co-medication"
+   },
+   "expr": {
+    "en": "t_{1/2} = ln 2 / k_{e,eff}"
+   },
+   "note": {
+    "en": "The half-life is the honest clinical read of the interaction: halve the elimination constant and the half-life doubles — dosing intervals that were safe yesterday now accumulate. Induction does the reverse, thinning exposure until the drug under-doses."
+   },
+   "vars": [
+    {
+     "k": "t_{1/2}",
+     "v": {
+      "en": "elimination half-life (h)"
+     }
+    },
+    {
+     "k": "k_{e,eff}",
+     "v": {
+      "en": "effective elimination rate constant (1/h)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "halfLifeH",
+    "inputs": {
+     "keBase": 0.35,
+     "IB": "@inhibitor-conc",
+     "KI": "@enzyme-inhibitor-ki",
+     "F": "@enzyme-induction"
+    },
+    "expr": "0.693 / (keBase * F / (1 + IB / max(KI, 0.1) * min(1, IB * KI * 1000)))",
+    "unit": "h",
+    "normal": [
+     1,
+     4
+    ],
+    "digits": 2
+   }
   }
  ],
  "scenarios": [
@@ -809,6 +972,68 @@
     "en": "Propranolol does not read the fine print: β1 blockade slows the node toward 50 bpm, but β2 blockade tightens airway smooth muscle — the Poiseuille calculator's fourth power turns a small constriction into a large resistance, and an inhaler-dependent patient into an emergency. Cardioselective metoprolol (β1-sparing) is the compromise; even it deserves caution in severe asthma."
    },
    "structure": "sa-node"
+  },
+  {
+   "id": "inhibitor-run",
+   "label": {
+    "en": "Enzyme inhibitor co-medication"
+   },
+   "name": {
+    "en": "Inhibitor run"
+   },
+   "values": {
+    "ache-activity": 1,
+    "enzyme-inhibitor-ki": 10,
+    "inhibitor-conc": 10,
+    "enzyme-induction": 1
+   },
+   "structure": "liver",
+   "question": {
+    "en": "A patient stable on the study drug starts a second medication that competitively inhibits the same hepatic enzyme, with [I] = 10 µM against Ki = 10 µM. What happens to the plasma concentration–time profile?"
+   },
+   "options": {
+    "en": [
+     "Clearance doubles and both Cmax and AUC halve",
+     "Nothing changes — the two drugs ride different enzymes",
+     "The elimination constant halves, the half-life doubles and both Cmax and AUC roughly double",
+     "Absorption slows, so the peak arrives later but exposure stays the same"
+    ]
+   },
+   "answer": 2,
+   "explanation": {
+    "en": "The competitive term is 1/(1 + 10/10) = 0.5, so the effective ke halves. First-order clearance halves with it, the half-life doubles, and for the same dose both the peak concentration and the total exposure (AUC) about double — the classic inhibition interaction. Absorption (ka) is untouched: the profile keeps its shape and stretches."
+   }
+  },
+  {
+   "id": "induction-run",
+   "label": {
+    "en": "Chronic enzyme induction"
+   },
+   "name": {
+    "en": "Induction run"
+   },
+   "values": {
+    "ache-activity": 1,
+    "enzyme-inhibitor-ki": 0,
+    "inhibitor-conc": 0,
+    "enzyme-induction": 2
+   },
+   "structure": "liver",
+   "question": {
+    "en": "The same patient instead spends two weeks on a medication that induces the metabolizing enzyme, doubling its expression. What happens to the study drug's exposure?"
+   },
+   "options": {
+    "en": [
+     "The elimination constant doubles, the half-life halves and both Cmax and AUC fall",
+     "Exposure rises because the enzyme saturates",
+     "Only the tissue compartment changes — plasma levels hold",
+     "Induction affects absorption, not elimination"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Induction scales the elimination constant linearly: ke doubles, the half-life halves, and the same dose now clears twice as fast — both Cmax and AUC drop toward half. This is why induced patients under-dose: the plasma–tissue distribution (k12/k21) is unchanged while the exit door widens."
+   }
   }
  ],
  "selfCheck": [

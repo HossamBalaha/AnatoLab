@@ -58,6 +58,16 @@ const TISSUE_CB: Partial<Record<TissueKey, string>> = {
 
 let colorblindOn = false
 
+/** True while the radiodensity (CT-gray) shading mode owns the tissue
+ *  colors — tissueMaterial and setColorblind both consult it so the two
+ *  modes compose instead of fighting over the shared cache. */
+let radiodensityOn = false
+
+/** The palette colors captured the first time the mode switches on, so the
+ *  OFF switch can restore each material's authored color verbatim (the
+ *  colorblind flip refreshes the capture — see setColorblind). */
+const radiodensityOriginals = new Map<string, THREE.Color>()
+
 /* ——— live-scene invalidation ————————————————————————————————————
  * The SceneManager renders on demand: a frame is drawn only when something
  * marks it dirty. Recoloring a SHARED material from outside the manager
@@ -91,7 +101,17 @@ export function setColorblind(on: boolean) {
   for (const [key, mat] of cache.entries()) {
     if (key.startsWith('__')) continue
     const tissue = key as TissueKey
-    mat.color.set((on ? TISSUE_CB[tissue] ?? TISSUE[tissue] : TISSUE[tissue]))
+    const base = colorblindOn ? TISSUE_CB[tissue] ?? TISSUE[tissue] : TISSUE[tissue]
+    if (radiodensityOn) {
+      // the radiodensity view stays authoritative — its captured originals
+      // follow the palette change so a later radiodensity OFF restores the
+      // freshly chosen palette, and the live color re-blends toward the CT tint
+      radiodensityOriginals.set(key, new THREE.Color(base))
+      mat.color.set(base).lerp(RadiodensityTintOf(tissue), 0.85)
+    } else {
+      mat.color.set(base)
+    }
+    mat.needsUpdate = true
   }
   // the palette change must reach every mounted canvas on this same tick —
   // without the repaint the scene keeps the old tissue colors until the
@@ -101,6 +121,77 @@ export function setColorblind(on: boolean) {
 
 export function isColorblind() {
   return colorblindOn
+}
+
+/** The per-tissue luminance of the radiodensity ramp — an HU-informed gray
+ *  ladder over the same tissue vocabulary the shared cache keys on: dense
+ *  bone near-white (+700 HU and up), tendon and cartilage in the bright
+ *  dense-collagen band, muscle and working myocardium mid, parenchymal
+ *  organs just below it, blood-bearing vessels slightly darker than the
+ *  organs they feed, fat-bearing skin and soft tissue darker still,
+ *  air-filled lung near-black. Illustrative CT alignment, not a diagnostic
+ *  windowing — the UI labels it exactly that way. */
+const RADIOENSITY_LUMA: Record<TissueKey, number> = {
+  bone: 0.93,
+  cartilage: 0.66,
+  muscle: 0.55,
+  tendon: 0.7,
+  artery: 0.45,
+  vein: 0.45,
+  nerve: 0.55,
+  organ: 0.52,
+  myocardium: 0.58,
+  lung: 0.2,
+  liver: 0.62,
+  brain: 0.55,
+  kidney: 0.55,
+  soft: 0.45,
+  skin: 0.42,
+  skinDark: 0.4,
+  lymph: 0.5,
+  gland: 0.52,
+  hair: 0.3,
+}
+
+/** The CT-gray tint of one tissue class — the HU-informed luminance with a
+ *  subtle cool blue-gray cast (CT windows read cool), returned as a fresh
+ *  color so callers can blend without mutating the shared table. */
+export function RadiodensityTintOf(tissue: string): THREE.Color {
+  const luma = RADIOENSITY_LUMA[tissue as TissueKey] ?? 0.5
+  return new THREE.Color(luma * 0.95, luma, Math.min(1, luma * 1.08))
+}
+
+/** True while the radiodensity shading mode owns the live tissue colors. */
+export function isRadiodensityShading(): boolean {
+  return radiodensityOn
+}
+
+/** Toggle the radiodensity (CT-gray) tissue shading (RADIO-3D): the shared
+ *  tissue cache re-tints toward each tissue's HU-informed gray (85% toward
+ *  the CT tint — a whisper of the authored hue survives so adjacent
+ *  structures stay separable), and the OFF switch restores the captured
+ *  authored colors. Only .color mutates — the clip-plane registration and
+ *  every other material state ride the existing shared-material mutation
+ *  path untouched, and the live-scene invalidator repaints every mounted
+ *  canvas on the same tick. */
+export function setRadiodensityShading(on: boolean) {
+  radiodensityOn = on
+  for (const [key, mat] of cache.entries()) {
+    if (key.startsWith('__')) continue
+    const tissue = key as TissueKey
+    if (on) {
+      if (!radiodensityOriginals.has(key)) {
+        radiodensityOriginals.set(key, mat.color.clone())
+      }
+      mat.color.copy(radiodensityOriginals.get(key)!).lerp(RadiodensityTintOf(tissue), 0.85)
+    } else {
+      const original = radiodensityOriginals.get(key)
+      if (original) mat.color.copy(original)
+      radiodensityOriginals.delete(key)
+    }
+    mat.needsUpdate = true
+  }
+  invalidateLiveScenes()
 }
 
 let organOpacity = 1
@@ -169,8 +260,16 @@ function applyActiveClip(mat: THREE.Material): void {
 export function tissueMaterial(tissue: TissueKey): THREE.MeshStandardMaterial {
   const m = cache.get(tissue)
   if (m) return m
+  const color = new THREE.Color(colorblindOn ? TISSUE_CB[tissue] ?? TISSUE[tissue] : TISSUE[tissue])
+  if (radiodensityOn) {
+    // a material born under the radiodensity view carries the same CT-gray
+    // blend the live toggle applies, and captures its authored base so the
+    // OFF switch restores it exactly like the pre-existing materials
+    radiodensityOriginals.set(tissue, color.clone())
+    color.lerp(RadiodensityTintOf(tissue), 0.85)
+  }
   const mat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(colorblindOn ? TISSUE_CB[tissue] ?? TISSUE[tissue] : TISSUE[tissue]),
+    color,
     roughness: 0.58,
     metalness: 0.02,
     sheen: 0.35,

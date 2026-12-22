@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight, BookMarked, FileText, FlaskConical, Image as ImageIcon, LayoutGrid, ListChecks, NotebookPen, PencilLine, Play, Plus, RotateCcw, Search, Sigma, SlidersHorizontal, Swords, Trash2, X } from 'lucide-react'
+import { ArrowRight, BookMarked, ExternalLink, FileText, FlaskConical, Image as ImageIcon, LayoutGrid, ListChecks, NotebookPen, PencilLine, Play, Plus, RotateCcw, Search, Sigma, SlidersHorizontal, Swords, Trash2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -19,7 +19,7 @@ import { openRouteNewTab } from '@/lib/newTab'
 import { systemLabel, systemLabelEn } from '@/lib/systemLabel'
 import { LAYER_NAMES } from '@/stores/viewer'
 import { useProgressStore } from '@/stores/progress'
-import { asset, type SystemId } from '@/lib/utils'
+import { asset, pascalLabel, type SystemId } from '@/lib/utils'
 import { labAllowedByAge, useAgeGateStore } from "@/stores/ageGate"
 import { cn } from '@/lib/utils'
 import type { PhysiologyFile } from '@/types/content'
@@ -54,7 +54,6 @@ const TOPICS = [
   'calcium-homeostasis',
   'ovarian-cycle',
   'chemoreception',
-  // — cross-system & expanded library (16 new labs) —
   'blood-oxygen-content',
   'fluid-compartments',
   'electrolyte-balance',
@@ -71,7 +70,31 @@ const TOPICS = [
   'altitude-acclimatisation',
   'pregnancy-hcg',
   'spermatogenesis-axis',
-  // — the final library expansion (9 new labs — the 73-lab catalogue) —
+  'csf-brain-barriers',
+  'glucagon-counterregulation',
+  'lipid-transport',
+  'metabolic-rate',
+  'motor-unit-recruitment',
+  'pain-gate-control',
+  'protein-nitrogen',
+  'sleep-circadian',
+  'sweat-thermolysis',
+  'wound-healing',
+  'baroreflex-bp-control',
+  'blood-typing',
+  'fetal-circulation',
+  'exercise-integration',
+  'surfactant-compliance',
+  'lymph-flow-drainage',
+  'inflammation-response',
+  'cranial-nerves-exam',
+  'vestibular-balance',
+  'ans-pharmacology',
+  'tonicity-osmosis',
+  'bile-liver-transport',
+  'pancreatic-enzymes',
+  'growth-plate-ossification',
+  'growth-hormone-axis',
   'stretch-reflex-arc',
   'pupillary-light-reflex',
   'gustation-taste-buds',
@@ -81,7 +104,6 @@ const TOPICS = [
   'membrane-transport',
   'immune-memory-vaccination',
   'muscle-fatigue-metabolism',
-  // — deep-coverage expansion (8 new labs) —
   'cutaneous-barrier-function',
   'vitamin-d-synthesis',
   'sarcomere-length-tension',
@@ -90,6 +112,7 @@ const TOPICS = [
   'joint-kinematics-lubrication',
   'diving-hyperbaric-physiology',
   'lactation-milk-letdown',
+  'multi-system-integration',
 ] as const
 
 /** icon + tint + accent bar per topic (matches the system icon set) */
@@ -441,6 +464,10 @@ export function PhysiologyHubPage() {
   // owns the exit, exactly the way the atlas view owns its CaseEditor).
   const [searchParams, setSearchParams] = useSearchParams()
   const [authoredLabs, setAuthoredLabs] = useState<AuthoredLab[]>(() => listAuthoredLabs())
+  // LAB-CLONE: the student's own clones — a chip row under the authored
+  // section; the instructor deck above renders only non-student labs
+  const myClones = useMemo(() => authoredLabs.filter((l) => l.studentOwned === true), [authoredLabs])
+  const instructorLabs = useMemo(() => authoredLabs.filter((l) => l.studentOwned !== true), [authoredLabs])
   // the lab whose worksheet dialog is open (null = closed)
   const [worksheetLab, setWorksheetLab] = useState<AuthoredLab | null>(null)
   const refreshAuthoredLabs = () => setAuthoredLabs(listAuthoredLabs())
@@ -457,6 +484,31 @@ export function PhysiologyHubPage() {
       deleteAuthoredLab(id)
     } catch (err) {
       console.error('[anatolab] authored-lab delete failed:', err)
+      toast.error(t('physio.authoredDeleteError'))
+      return
+    }
+    setAuthoredLabs(listAuthoredLabs())
+    toast.success(t('physio.authoredDeleted'))
+  }
+
+  /** Delete one student clone — only studentOwned clones are deletable
+   *  here; the instructor deck's own delete keeps its permissions. */
+  const removeMyClone = async (id: string) => {
+    const clone = authoredLabs.find((l) => l.id === id)
+    if (!clone || clone.studentOwned !== true) {
+      toast.error(t('physioLabs.cloneDeleteOnlyOwn'))
+      return
+    }
+    const ok = await swalConfirm(
+      t('physio.authoredDeleteTitle'),
+      t('physio.authoredDeleteText'),
+      t('physio.authoredDeleteConfirm'),
+    )
+    if (!ok) return
+    try {
+      deleteAuthoredLab(id)
+    } catch (err) {
+      console.error('[anatolab] student-clone delete failed:', err)
       toast.error(t('physio.authoredDeleteError'))
       return
     }
@@ -890,7 +942,7 @@ export function PhysiologyHubPage() {
           </span>
           <h2 className="text-sm font-black capitalize tracking-wider text-ink">{t('physio.authoredSection')}</h2>
           <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[0.5625rem] font-black tabular-nums text-ink-faint">
-            {authoredLabs.length}
+            {instructorLabs.length}
           </span>
           <span aria-hidden className="h-px min-w-6 flex-1 bg-line" />
         </div>
@@ -921,7 +973,7 @@ export function PhysiologyHubPage() {
               {t('physio.authorOpen')}
             </div>
           </button>
-          {authoredLabs.map((lab) => (
+          {instructorLabs.map((lab) => (
             <article
               key={lab.id}
               className="al-glow-hover al-in group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all hover:-translate-y-1 hover:border-primary"
@@ -987,6 +1039,78 @@ export function PhysiologyHubPage() {
               </div>
             </article>
           ))}
+        </div>
+      </div>
+
+      {/* ——— My labs (LAB-CLONE): the student's own clones — a chip row with
+          open-in-bench / edit / delete (delete only ever touches a
+          studentOwned clone), plus the clone-a-lab entry chip. ——— */}
+      <div className="al-in mt-6">
+        <div className="flex items-center gap-2.5 pb-2">
+          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+            <FlaskConical className="size-4" aria-hidden />
+          </span>
+          <h2 className="text-sm font-black capitalize tracking-wider text-ink">{t('physioLabs.myLabs')}</h2>
+          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[0.5625rem] font-black tabular-nums text-ink-faint">
+            {myClones.length}
+          </span>
+          <span aria-hidden className="h-px min-w-6 flex-1 bg-line" />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {/* the clone-a-lab entry chip */}
+          <button
+            type="button"
+            onClick={() => openEditor('new-student')}
+            className="group inline-flex items-center gap-2 rounded-full border border-dashed border-accent/60 bg-surface px-3.5 py-2 text-xs font-bold text-ink-soft shadow-card transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+          >
+            <Plus className="size-3.5" aria-hidden />
+            {t('physioLabs.cloneAction')}
+          </button>
+          {myClones.map((clone) => (
+            <span
+              key={clone.id}
+              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-bold shadow-card"
+            >
+              <span className="min-w-0 truncate" title={clone.title}>
+                {clone.title}
+              </span>
+              {clone.sourceTopic && (
+                <span className="shrink-0 text-ink-faint">{t('physioLabs.clonedFrom', { source: pascalLabel(clone.sourceTopic) })}</span>
+              )}
+              <Tip label={t('physioLabs.openInLabBench')} hint={t('physioLabs.openInLabBenchHint')}>
+                <Link
+                  to={`/physiology/clone-${clone.id}`}
+                  className="grid size-6 place-items-center rounded-full text-primary transition-colors hover:bg-primary-soft"
+                  aria-label={t('physioLabs.openInLabBench')}
+                >
+                  <ExternalLink className="size-3.5" aria-hidden />
+                </Link>
+              </Tip>
+              <Tip label={t('physio.authoredEdit')} hint={t('physio.authoredEditHint')}>
+                <button
+                  type="button"
+                  onClick={() => openEditor(clone.id)}
+                  className="grid size-6 place-items-center rounded-full text-ink-soft transition-colors hover:bg-primary-soft hover:text-primary"
+                  aria-label={t('physio.authoredEdit')}
+                >
+                  <PencilLine className="size-3.5" aria-hidden />
+                </button>
+              </Tip>
+              <Tip label={t('physio.authoredDelete')} hint={t('physio.authoredDeleteHint')}>
+                <button
+                  type="button"
+                  onClick={() => void removeMyClone(clone.id)}
+                  className="grid size-6 place-items-center rounded-full text-danger transition-colors hover:bg-danger-soft"
+                  aria-label={t('physio.authoredDelete')}
+                >
+                  <Trash2 className="size-3.5" aria-hidden />
+                </button>
+              </Tip>
+            </span>
+          ))}
+          {myClones.length === 0 && (
+            <span className="self-center text-xs text-ink-faint">{t('physioLabs.myLabsEmpty')}</span>
+          )}
         </div>
       </div>
 

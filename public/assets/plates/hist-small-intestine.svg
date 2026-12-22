@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Small intestine — villi and epithelial lining — schematic plate">
+  <desc>Original schematic cross-section drawing. Plate pack — AnatoLab.</desc>
+  <rect x="0" y="0" width="900" height="600" fill="#f7f7f2" stroke="none" stroke-width="1.6"/>
+  <rect x="210" y="96" width="400" height="250" fill="#eef0ec" stroke="#0c1210" stroke-width="1.6"/>
+  <rect x="244" y="150" width="44" height="196" rx="22" fill="#f6e7e2" stroke="#0c1210" stroke-width="1.5"/>
+  <line x1="241" y1="150" x2="235" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="150" x2="297" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="162" x2="235" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="162" x2="297" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="174" x2="235" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="174" x2="297" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="186" x2="235" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="186" x2="297" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="198" x2="235" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="198" x2="297" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="210" x2="235" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="210" x2="297" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="222" x2="235" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="222" x2="297" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="234" x2="235" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="234" x2="297" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="246" x2="235" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="246" x2="297" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="258" x2="235" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="258" x2="297" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="270" x2="235" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="270" x2="297" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="282" x2="235" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="282" x2="297" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="294" x2="235" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="294" x2="297" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="306" x2="235" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="306" x2="297" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="318" x2="235" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="318" x2="297" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="330" x2="235" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="330" x2="297" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="241" y1="342" x2="235" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="291" y1="342" x2="297" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <circle cx="266" cy="190" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="266" cy="260" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="266" cy="320" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <line x1="266" y1="168" x2="266" y2="336" stroke="#0e8f86" stroke-width="4"/>
+  <line x1="266" y1="168" x2="266" y2="336" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <ellipse cx="255" cy="172" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="277" cy="190" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="255" cy="226" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="277" cy="244" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="255" cy="280" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="277" cy="298" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="328" y="150" width="44" height="196" rx="22" fill="#f6e7e2" stroke="#0c1210" stroke-width="1.5"/>
+  <line x1="325" y1="150" x2="319" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="150" x2="381" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="162" x2="319" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="162" x2="381" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="174" x2="319" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="174" x2="381" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="186" x2="319" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="186" x2="381" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="198" x2="319" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="198" x2="381" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="210" x2="319" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="210" x2="381" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="222" x2="319" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="222" x2="381" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="234" x2="319" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="234" x2="381" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="246" x2="319" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="246" x2="381" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="258" x2="319" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="258" x2="381" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="270" x2="319" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="270" x2="381" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="282" x2="319" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="282" x2="381" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="294" x2="319" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="294" x2="381" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="306" x2="319" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="306" x2="381" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="318" x2="319" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="318" x2="381" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="330" x2="319" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="330" x2="381" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="325" y1="342" x2="319" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="375" y1="342" x2="381" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <circle cx="350" cy="190" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="350" cy="260" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="350" cy="320" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <line x1="350" y1="168" x2="350" y2="336" stroke="#0e8f86" stroke-width="4"/>
+  <line x1="350" y1="168" x2="350" y2="336" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <ellipse cx="339" cy="172" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="361" cy="190" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="339" cy="226" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="361" cy="244" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="339" cy="280" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="361" cy="298" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="412" y="150" width="44" height="196" rx="22" fill="#f6e7e2" stroke="#0c1210" stroke-width="1.5"/>
+  <line x1="409" y1="150" x2="403" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="150" x2="465" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="162" x2="403" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="162" x2="465" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="174" x2="403" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="174" x2="465" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="186" x2="403" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="186" x2="465" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="198" x2="403" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="198" x2="465" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="210" x2="403" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="210" x2="465" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="222" x2="403" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="222" x2="465" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="234" x2="403" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="234" x2="465" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="246" x2="403" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="246" x2="465" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="258" x2="403" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="258" x2="465" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="270" x2="403" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="270" x2="465" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="282" x2="403" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="282" x2="465" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="294" x2="403" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="294" x2="465" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="306" x2="403" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="306" x2="465" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="318" x2="403" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="318" x2="465" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="330" x2="403" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="330" x2="465" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="409" y1="342" x2="403" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="459" y1="342" x2="465" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <circle cx="434" cy="190" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="434" cy="260" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="434" cy="320" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <line x1="434" y1="168" x2="434" y2="336" stroke="#0e8f86" stroke-width="4"/>
+  <line x1="434" y1="168" x2="434" y2="336" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <ellipse cx="423" cy="172" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="445" cy="190" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="423" cy="226" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="445" cy="244" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="423" cy="280" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="445" cy="298" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="496" y="150" width="44" height="196" rx="22" fill="#f6e7e2" stroke="#0c1210" stroke-width="1.5"/>
+  <line x1="493" y1="150" x2="487" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="150" x2="549" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="162" x2="487" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="162" x2="549" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="174" x2="487" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="174" x2="549" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="186" x2="487" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="186" x2="549" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="198" x2="487" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="198" x2="549" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="210" x2="487" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="210" x2="549" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="222" x2="487" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="222" x2="549" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="234" x2="487" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="234" x2="549" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="246" x2="487" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="246" x2="549" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="258" x2="487" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="258" x2="549" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="270" x2="487" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="270" x2="549" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="282" x2="487" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="282" x2="549" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="294" x2="487" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="294" x2="549" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="306" x2="487" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="306" x2="549" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="318" x2="487" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="318" x2="549" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="330" x2="487" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="330" x2="549" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="493" y1="342" x2="487" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="543" y1="342" x2="549" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <circle cx="518" cy="190" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="518" cy="260" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="518" cy="320" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <line x1="518" y1="168" x2="518" y2="336" stroke="#0e8f86" stroke-width="4"/>
+  <line x1="518" y1="168" x2="518" y2="336" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <ellipse cx="507" cy="172" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="529" cy="190" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="507" cy="226" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="529" cy="244" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="507" cy="280" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="529" cy="298" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="562" y="150" width="44" height="196" rx="22" fill="#f6e7e2" stroke="#0c1210" stroke-width="1.5"/>
+  <line x1="559" y1="150" x2="553" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="150" x2="615" y2="148" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="162" x2="553" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="162" x2="615" y2="160" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="174" x2="553" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="174" x2="615" y2="172" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="186" x2="553" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="186" x2="615" y2="184" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="198" x2="553" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="198" x2="615" y2="196" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="210" x2="553" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="210" x2="615" y2="208" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="222" x2="553" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="222" x2="615" y2="220" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="234" x2="553" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="234" x2="615" y2="232" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="246" x2="553" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="246" x2="615" y2="244" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="258" x2="553" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="258" x2="615" y2="256" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="270" x2="553" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="270" x2="615" y2="268" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="282" x2="553" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="282" x2="615" y2="280" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="294" x2="553" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="294" x2="615" y2="292" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="306" x2="553" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="306" x2="615" y2="304" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="318" x2="553" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="318" x2="615" y2="316" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="330" x2="553" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="330" x2="615" y2="328" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="559" y1="342" x2="553" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <line x1="609" y1="342" x2="615" y2="340" stroke="#8f968d" stroke-width="0.9"/>
+  <circle cx="584" cy="190" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="584" cy="260" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <circle cx="584" cy="320" r="8" fill="#ffffff" stroke="#0c1210" stroke-width="1.2"/>
+  <line x1="584" y1="168" x2="584" y2="336" stroke="#0e8f86" stroke-width="4"/>
+  <line x1="584" y1="168" x2="584" y2="336" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <ellipse cx="573" cy="172" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="595" cy="190" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="573" cy="226" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="595" cy="244" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="573" cy="280" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <ellipse cx="595" cy="298" rx="6" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="210" y="346" width="400" height="96" fill="#f6e7e2" stroke="#0c1210" stroke-width="1.6"/>
+  <rect x="240" y="352" width="26" height="84" rx="12" fill="#ffffff" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="253" cy="372" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <circle cx="253" cy="400" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="302" y="352" width="26" height="84" rx="12" fill="#ffffff" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="315" cy="372" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <circle cx="315" cy="400" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="364" y="352" width="26" height="84" rx="12" fill="#ffffff" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="377" cy="372" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <circle cx="377" cy="400" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="426" y="352" width="26" height="84" rx="12" fill="#ffffff" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="439" cy="372" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <circle cx="439" cy="400" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="488" y="352" width="26" height="84" rx="12" fill="#ffffff" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="501" cy="372" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <circle cx="501" cy="400" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="550" y="352" width="26" height="84" rx="12" fill="#ffffff" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="563" cy="372" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <circle cx="563" cy="400" r="6" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9"/>
+  <rect x="210" y="442" width="400" height="12" fill="#e8604c" stroke="#0c1210" stroke-width="1" opacity="0.35"/>
+  <rect x="210" y="454" width="400" height="62" fill="#fbf3ea" stroke="#0c1210" stroke-width="1.4"/>
+  <ellipse cx="246" cy="486" rx="20" ry="8" fill="#ffffff" stroke="#b9a893" stroke-width="1.1" transform="rotate(14 246 486)"/>
+  <ellipse cx="308" cy="486" rx="20" ry="8" fill="#ffffff" stroke="#b9a893" stroke-width="1.1" transform="rotate(14 308 486)"/>
+  <ellipse cx="370" cy="486" rx="20" ry="8" fill="#ffffff" stroke="#b9a893" stroke-width="1.1" transform="rotate(14 370 486)"/>
+  <ellipse cx="432" cy="486" rx="20" ry="8" fill="#ffffff" stroke="#b9a893" stroke-width="1.1" transform="rotate(14 432 486)"/>
+  <ellipse cx="494" cy="486" rx="20" ry="8" fill="#ffffff" stroke="#b9a893" stroke-width="1.1" transform="rotate(14 494 486)"/>
+  <ellipse cx="556" cy="486" rx="20" ry="8" fill="#ffffff" stroke="#b9a893" stroke-width="1.1" transform="rotate(14 556 486)"/>
+  <rect x="210" y="516" width="400" height="42" fill="#f2d9d2" stroke="#0c1210" stroke-width="1.4"/>
+  <ellipse cx="300" cy="537" rx="17" ry="10" fill="#eef0ec" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="295" cy="536" r="3" fill="#e8604c" stroke="none" stroke-width="1.6"/>
+  <ellipse cx="440" cy="537" rx="17" ry="10" fill="#eef0ec" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="435" cy="536" r="3" fill="#e8604c" stroke="none" stroke-width="1.6"/>
+  <ellipse cx="560" cy="537" rx="17" ry="10" fill="#eef0ec" stroke="#0c1210" stroke-width="1.3"/>
+  <circle cx="555" cy="536" r="3" fill="#e8604c" stroke="none" stroke-width="1.6"/>
+  <circle cx="266" cy="160" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="266" y1="160" x2="150" y2="110" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Intestinal villus</text>
+  <circle cx="350" cy="262" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="350" y1="262" x2="150" y2="144" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="148" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Goblet cell (mucus)</text>
+  <circle cx="442" cy="226" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="442" y1="226" x2="150" y2="178" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="182" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Enterocyte (absorptive cell)</text>
+  <circle cx="518" cy="250" r="3.2" fill="#0e8f86" stroke="none" stroke-width="1.6"/>
+  <line x1="518" y1="250" x2="150" y2="212" stroke="#0e8f86" stroke-width="1.1"/>
+  <text x="144" y="216" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0e8f86" text-anchor="end">Central lacteal</text>
+  <circle cx="332" cy="190" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="332" y1="190" x2="660" y2="116" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="120" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Brush border (microvilli)</text>
+  <circle cx="270" cy="390" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="270" y1="390" x2="150" y2="246" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="250" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Intestinal crypt (of Lieberkühn)</text>
+  <circle cx="284" cy="300" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="284" y1="300" x2="660" y2="146" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="150" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Lumen</text>
+  <circle cx="510" cy="330" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="510" y1="330" x2="660" y2="180" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="184" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Lamina propria (core of the villus)</text>
+  <circle cx="560" cy="448" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="560" y1="448" x2="660" y2="214" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="218" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Muscularis mucosae</text>
+  <circle cx="300" cy="486" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="300" y1="486" x2="150" y2="280" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="284" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Submucosa</text>
+  <circle cx="400" cy="537" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="400" y1="537" x2="660" y2="248" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="252" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Circular muscle + myenteric plexus</text>
+  <circle cx="280" cy="537" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="280" y1="537" x2="150" y2="314" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="318" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Auerbach plexus ganglion</text>
+  <text x="26" y="590" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7a827b">Villi plus crypts — the small bowel doubles its surface twice: folds, villi, then microvilli on every enterocyte.</text>
+  <text x="26" y="40" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="800" fill="#0c1210" text-anchor="start">Small intestine — villi and epithelial lining</text>
+  <text x="26" y="60" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5a625c" text-anchor="start">Schematic plate · the absorptive mucosa — original schematic drawing · AnatoLab offline plate pack</text>
+  <line x1="26" y1="70" x2="470" y2="70" stroke="#c9cfc6" stroke-width="1"/>
+</svg>

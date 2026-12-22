@@ -13,11 +13,25 @@ import { cn } from '@/lib/utils'
  * its prime movers — focus + contraction pulse in the 3D view, with the
  * origin → insertion path and the antagonists named as the brakes. Every
  * mover's O/I is read LIVE from its own content card (never re-typed here).
+ *
+ * The ROM biomechanics card (KIN-ROM): each preset carries its documented
+ * range of motion and a representative adult lever arm, with a small
+ * joint + pull-vector diagram; the slider clamps to the documented arc and
+ * the ends read as limits reached — honest population data, never an
+ * individual's measured arc.
  */
 
 interface Mover {
   sid: string
   role: 'prime' | 'synergist' | 'antagonist'
+}
+
+/** One movement's documented range of motion (the standard texts'
+ *  consensus values for the healthy adult arc, in degrees — extension
+ *  movements traverse the SAME arc in reverse). */
+interface Rom {
+  min: 0
+  max: number
 }
 
 interface Movement {
@@ -26,6 +40,15 @@ interface Movement {
   title: string
   joint: string
   movers: Mover[]
+  /** the documented healthy-adult range in degrees (0 < max <= 200 —
+   *  shoulder abduction's 180 is the widest arc in the table) */
+  rom: Rom
+  /** the prime mover's representative adult lever arm at the joint,
+   *  in millimetres — a population teaching figure, never a patient scan */
+  leverArmMm: number
+  /** the prime mover's pull direction in the small joint diagram (unit-ish
+   *  planar vector, y pointing DOWN the svg's frame) */
+  pull: { dx: number; dy: number }
 }
 
 const MOVEMENTS: Movement[] = [
@@ -33,6 +56,12 @@ const MOVEMENTS: Movement[] = [
     id: 'shoulder-abduction',
     title: 'Shoulder abduction',
     joint: 'glenohumeral',
+    // the documented 0–180° arc is the glenohumeral + scapular arc TOGETHER
+    // (the classic consensus of the standard clinical texts)
+    rom: { min: 0, max: 180 },
+    // the deltoid's representative moment arm mid-abduction
+    leverArmMm: 35,
+    pull: { dx: 0.9, dy: -0.5 },
     movers: [
       { sid: 'deltoid', role: 'prime' },
       { sid: 'trapezius', role: 'synergist' },
@@ -43,6 +72,11 @@ const MOVEMENTS: Movement[] = [
     id: 'elbow-flexion',
     title: 'Elbow flexion',
     joint: 'humeroulnar',
+    // the standard texts' healthy-adult consensus 0–150°
+    rom: { min: 0, max: 150 },
+    // the biceps' lever arm peaks near 50 mm at 90° flexion
+    leverArmMm: 50,
+    pull: { dx: 0.35, dy: -0.9 },
     movers: [
       { sid: 'biceps-brachii', role: 'prime' },
       { sid: 'triceps-brachii', role: 'antagonist' },
@@ -52,6 +86,11 @@ const MOVEMENTS: Movement[] = [
     id: 'elbow-extension',
     title: 'Elbow extension',
     joint: 'humeroulnar',
+    // the same arc walked in reverse (150° → 0°)
+    rom: { min: 0, max: 150 },
+    // the triceps' representative extension arm
+    leverArmMm: 25,
+    pull: { dx: 0.3, dy: 0.9 },
     movers: [
       { sid: 'triceps-brachii', role: 'prime' },
       { sid: 'biceps-brachii', role: 'antagonist' },
@@ -61,6 +100,12 @@ const MOVEMENTS: Movement[] = [
     id: 'hip-flexion',
     title: 'Hip flexion',
     joint: 'hip',
+    // the standard 0–120° arc with the knee flexed (the straight-leg raise
+    // only reaches the 0–90° share)
+    rom: { min: 0, max: 120 },
+    // the iliopsoas' representative flexion arm
+    leverArmMm: 50,
+    pull: { dx: 0.4, dy: -0.85 },
     movers: [
       { sid: 'iliopsoas', role: 'prime' },
       { sid: 'sartorius', role: 'synergist' },
@@ -71,6 +116,11 @@ const MOVEMENTS: Movement[] = [
     id: 'hip-extension',
     title: 'Hip extension',
     joint: 'hip',
+    // the standard consensus 0–30° arc
+    rom: { min: 0, max: 30 },
+    // the gluteus maximus' representative extension arm
+    leverArmMm: 70,
+    pull: { dx: -0.4, dy: 0.85 },
     movers: [
       { sid: 'gluteus-maximus', role: 'prime' },
       { sid: 'biceps-femoris', role: 'synergist' },
@@ -81,6 +131,11 @@ const MOVEMENTS: Movement[] = [
     id: 'knee-extension',
     title: 'Knee extension',
     joint: 'tibiofemoral',
+    // the same 0–135° arc walked in reverse (135° → 0°)
+    rom: { min: 0, max: 135 },
+    // the quadriceps' patellar lever arm near full extension
+    leverArmMm: 45,
+    pull: { dx: -0.3, dy: -0.9 },
     movers: [
       { sid: 'quadriceps-femoris', role: 'prime' },
       { sid: 'biceps-femoris', role: 'antagonist' },
@@ -90,6 +145,11 @@ const MOVEMENTS: Movement[] = [
     id: 'knee-flexion',
     title: 'Knee flexion',
     joint: 'tibiofemoral',
+    // the standard consensus 0–135° arc
+    rom: { min: 0, max: 135 },
+    // the hamstrings' representative flexion arm
+    leverArmMm: 40,
+    pull: { dx: -0.35, dy: 0.9 },
     movers: [
       { sid: 'biceps-femoris', role: 'prime' },
       { sid: 'semitendinosus', role: 'synergist' },
@@ -100,6 +160,11 @@ const MOVEMENTS: Movement[] = [
     id: 'plantarflexion',
     title: 'Ankle plantarflexion',
     joint: 'talocrural',
+    // the standard consensus 0–50° arc
+    rom: { min: 0, max: 50 },
+    // the Achilles tendon's representative moment arm at the ankle
+    leverArmMm: 55,
+    pull: { dx: -0.6, dy: 0.8 },
     movers: [
       { sid: 'gastrocnemius', role: 'prime' },
       { sid: 'soleus', role: 'synergist' },
@@ -110,6 +175,11 @@ const MOVEMENTS: Movement[] = [
     id: 'dorsiflexion',
     title: 'Ankle dorsiflexion',
     joint: 'talocrural',
+    // the standard consensus 0–20° arc
+    rom: { min: 0, max: 20 },
+    // the tibialis anterior's representative moment arm
+    leverArmMm: 25,
+    pull: { dx: 0.6, dy: -0.8 },
     movers: [
       { sid: 'tibialis-anterior', role: 'prime' },
       { sid: 'gastrocnemius', role: 'antagonist' },
@@ -119,6 +189,11 @@ const MOVEMENTS: Movement[] = [
     id: 'trunk-flexion',
     title: 'Trunk flexion',
     joint: 'intervertebral',
+    // the standard texts' thoracolumbar consensus 0–90°
+    rom: { min: 0, max: 90 },
+    // the rectus abdominis' representative flexion arm
+    leverArmMm: 75,
+    pull: { dx: 0, dy: 1 },
     movers: [
       { sid: 'rectus-abdominis', role: 'prime' },
       { sid: 'external-oblique', role: 'synergist' },
@@ -129,6 +204,11 @@ const MOVEMENTS: Movement[] = [
     id: 'trunk-extension',
     title: 'Trunk extension',
     joint: 'intervertebral',
+    // the standard thoracolumbar consensus 0–30°
+    rom: { min: 0, max: 30 },
+    // the erector spinae's representative extension arm
+    leverArmMm: 50,
+    pull: { dx: 0, dy: -1 },
     movers: [
       { sid: 'erector-spinae', role: 'prime' },
       { sid: 'rectus-abdominis', role: 'antagonist' },
@@ -138,12 +218,19 @@ const MOVEMENTS: Movement[] = [
     id: 'scapular-upward',
     title: 'Scapular upward rotation',
     joint: 'scapulothoracic',
+    // the scapula's own share of the full arm arc is the documented ~60°
+    rom: { min: 0, max: 60 },
+    // the serratus anterior's representative moment arm
+    leverArmMm: 30,
+    pull: { dx: 0.8, dy: -0.6 },
     movers: [
       { sid: 'serratus-anterior', role: 'prime' },
       { sid: 'trapezius', role: 'synergist' },
     ],
   },
 ]
+
+export { MOVEMENTS }
 
 /** The live origin/insertion of a mover, read from its own card. */
 function originInsertion(s: Structure | undefined): { origin?: string; insertion?: string } {
@@ -169,6 +256,8 @@ export function KinesiologyPanel({
   const { t } = useTranslation()
   const [moveId, setMoveId] = useState<string | null>(null)
   const [moverIdx, setMoverIdx] = useState(0)
+  // KIN-ROM — the live slider position inside the selected movement's arc
+  const [romDeg, setRomDeg] = useState(0)
   const byId = useMemo(() => {
     const m = new Map<string, Structure>()
     for (const s of structures) m.set(s.id, s)
@@ -186,9 +275,10 @@ export function KinesiologyPanel({
   const currentCard = current ? byId.get(current.sid) : undefined
   const oi = originInsertion(currentCard)
 
-  // switching presets resets the walk
+  // switching presets resets the walk AND the ROM slider
   useEffect(() => {
     setMoverIdx(0)
+    setRomDeg(0)
   }, [moveId])
 
   // each mover: focus + contraction in the 3D view + narration
@@ -253,6 +343,98 @@ export function KinesiologyPanel({
               </button>
             ))}
           </div>
+
+          {/* KIN-ROM — the range-of-motion card: the documented arc with the
+              clamped slider, the limit annotations, the joint + pull-vector
+              diagram, the agonist/antagonist pair chips and the lever arm */}
+          {movement && (
+            <div className="grid gap-2 rounded-xl border border-line-soft bg-surface-2/40 p-3" data-testid="kinesiology-rom">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <p className="m-0 text-[0.625rem] font-black uppercase tracking-wider text-primary">
+                  {t('atlas.kinesiology.romTitle')}
+                </p>
+                <span className="flex items-center gap-1.5">
+                  <span className="font-mono text-[0.6875rem] font-black tabular-nums text-ink" dir="ltr">
+                    {t('atlas.kinesiology.romDegrees', { deg: Math.round(romDeg) })}
+                  </span>
+                  {(romDeg <= movement.rom.min || romDeg >= movement.rom.max) && (
+                    /* the limit annotation — the slider sits at a documented end */
+                    <span className="rounded-full bg-amber-soft px-2 py-0.5 text-[0.5625rem] font-black uppercase tracking-wide text-amber">
+                      {t('atlas.kinesiology.romLimit')}
+                    </span>
+                  )}
+                </span>
+              </div>
+              {/* the arc slider — clamped to the documented range */}
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[0.5625rem] font-bold text-ink-faint" dir="ltr">{movement.rom.min}°</span>
+                <input
+                  type="range"
+                  min={movement.rom.min}
+                  max={movement.rom.max}
+                  step={1}
+                  value={Math.min(Math.max(romDeg, movement.rom.min), movement.rom.max)}
+                  onChange={(e) => setRomDeg(Math.min(Math.max(Number(e.target.value), movement.rom.min), movement.rom.max))}
+                  aria-label={t('atlas.kinesiology.romTitle')}
+                  className="h-1.5 flex-1 accent-primary"
+                />
+                <span className="font-mono text-[0.5625rem] font-bold text-ink-faint" dir="ltr">{movement.rom.max}°</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {/* the joint + pull-vector diagram — the joint dot with the
+                    prime mover's pull direction arrow */}
+                <svg
+                  viewBox="0 0 40 40"
+                  width="40"
+                  height="40"
+                  role="img"
+                  aria-label={t('atlas.kinesiology.pullVector')}
+                  className="shrink-0 rounded-lg bg-surface"
+                >
+                  <circle cx="20" cy="20" r="3.2" fill="currentColor" className="text-primary" />
+                  <line
+                    x1={20 + movement.pull.dx * 6}
+                    y1={20 + movement.pull.dy * 6}
+                    x2={20 + movement.pull.dx * 15}
+                    y2={20 + movement.pull.dy * 15}
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    className="text-accent"
+                  />
+                  <circle
+                    cx={20 + movement.pull.dx * 15}
+                    cy={20 + movement.pull.dy * 15}
+                    r="2"
+                    fill="currentColor"
+                    className="text-accent"
+                  />
+                </svg>
+                {/* the agonist/antagonist pair chips — the movement's own pair */}
+                <span className="flex flex-wrap gap-1">
+                  {movement.movers
+                    .filter((m) => m.role === 'prime' || m.role === 'antagonist')
+                    .map((m) => (
+                      <span
+                        key={`${m.sid}-${m.role}`}
+                        className={cn(
+                          'rounded-pill px-2 py-0.5 text-[0.5625rem] font-black uppercase tracking-wider',
+                          m.role === 'prime' ? 'bg-primary-soft text-primary' : 'bg-amber-soft text-amber',
+                        )}
+                      >
+                        {byId.get(m.sid)?.name.en ?? m.sid.replace(/-/g, ' ')}
+                      </span>
+                    ))}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <span className="text-[0.5625rem] font-bold text-ink-faint" dir="ltr">
+                  {t('atlas.kinesiology.leverArm', { mm: movement.leverArmMm })}
+                </span>
+                <span className="text-[0.5625rem] italic text-ink-faint">{t('atlas.kinesiology.romNote')}</span>
+              </div>
+            </div>
+          )}
 
           {current && currentCard ? (
             <div className="grid gap-2 rounded-xl border border-line-soft bg-surface-2/40 p-3" data-testid="kinesiology-mover">

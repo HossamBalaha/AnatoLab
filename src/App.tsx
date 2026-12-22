@@ -18,6 +18,18 @@ import { SkeletonBlock, SkeletonCard } from '@/components/common/skeleton/Skelet
 const AtlasPage = lazy(() =>
   import('@/features/atlas/AtlasPage').then((m) => ({ default: m.AtlasPage })),
 )
+// the historical-instruments 3D archive — early tools (speculums,
+// stethoscopes, trephines) modeled procedurally and mapped to the anatomy
+// they interact with (static "museum" segment — outranks /atlas/:system)
+const MuseumPage = lazy(() =>
+  import('@/features/atlas/MuseumPage').then((m) => ({ default: m.MuseumPage })),
+)
+// the micro-CT / histology block-face viewer — the bridge between the
+// macro 3D atlas and the virtual microscopy stage (stacked block-face
+// reconstruction with a sweep slider)
+const BlockFacePage = lazy(() =>
+  import('@/features/atlas/BlockFacePage').then((m) => ({ default: m.BlockFacePage })),
+)
 const PlatePackPage = lazy(() =>
   import('@/features/atlas/PlatePackPage').then((m) => ({ default: m.PlatePackPage })),
 )
@@ -66,6 +78,26 @@ const FlashcardsPage = lazy(() =>
 const MicroanatomyPage = lazy(() =>
   import('@/features/quiz/MicroanatomyPage').then((m) => ({ default: m.MicroanatomyPage })),
 )
+// the cross-sectional anatomy quiz — match 2D MRI/CT slices to their 3D
+// plane and identify the sectioned structure
+const CrossSectionPage = lazy(() =>
+  import('@/features/quiz/CrossSectionPage').then((m) => ({ default: m.CrossSectionPage })),
+)
+// the teach-back voice mode — record an explanation of a structure and
+// local speech recognition checks the key anatomical terms
+const TeachBackPage = lazy(() =>
+  import('@/features/quiz/TeachBackPage').then((m) => ({ default: m.TeachBackPage })),
+)
+// spaced-repetition 3D model recall — the 3D model rests at a random
+// angle and the card asks for the named structure from memory
+const Recall3DPage = lazy(() =>
+  import('@/features/quiz/Recall3DPage').then((m) => ({ default: m.Recall3DPage })),
+)
+// flashcard image occlusion — hide regions of the 2D diagrams and
+// historical plates for active recall
+const OcclusionPage = lazy(() =>
+  import('@/features/quiz/OcclusionPage').then((m) => ({ default: m.OcclusionPage })),
+)
 const ExamPage = lazy(() =>
   import('@/features/quiz/ExamPage').then((m) => ({ default: m.ExamPage })),
 )
@@ -79,6 +111,18 @@ const LessonsPage = lazy(() =>
 // the study plan generator (STUDY-01) — options-driven personal plan
 const StudyPlanPage = lazy(() =>
   import('@/features/study/StudyPlanPage').then((m) => ({ default: m.StudyPlanPage })),
+)
+// the concept-map auto-generator — a visual graph linking the studied
+// structures, built from the user's own quiz history
+const ConceptMapPage = lazy(() =>
+  import('@/features/study/ConceptMapPage').then((m) => ({ default: m.ConceptMapPage })),
+)
+// the local-AI study desk — generated clinical vignettes and natural
+// language queries over the structure cards, both through the optional
+// local model endpoint (privacy-preserving; works offline with the
+// built-in template retrieval)
+const AiStudyPage = lazy(() =>
+  import('@/features/study/AiStudyPage').then((m) => ({ default: m.AiStudyPage })),
 )
 const ClassroomPage = lazy(() =>
   import('@/features/classroom/ClassroomPage').then((m) => ({ default: m.ClassroomPage })),
@@ -94,6 +138,12 @@ const LabEditorPage = lazy(() =>
 )
 const ProgressPage = lazy(() =>
   import('@/features/progress/ProgressPage').then((m) => ({ default: m.ProgressPage })),
+)
+// the learning-analytics desk — predictive failure risk over SRS decay
+// and quiz velocity, plus the competency-based milestone tracking that
+// maps every activity to ACGME / CanMEDS milestones
+const AnalyticsPage = lazy(() =>
+  import('@/features/progress/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })),
 )
 // the reference documentation tab — the full how-to-use guide (DOCS-01)
 const DocsPage = lazy(() =>
@@ -152,6 +202,58 @@ function ScrollToTopOnRoute() {
   return null
 }
 
+/** The shared route table — the marketing shell and the embed shell render
+ *  the SAME routes (EMBED-MODE): an embedded view (a hash carrying ?embed=1)
+ *  must resolve every route the full app does, or a deep link opened inside
+ *  an <iframe> 404s while the same link works in a tab. */
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/overview" element={<OverviewPage />} />
+      <Route path="/clinical" element={<ClinicalPage />} />
+      <Route path="/explorer" element={<ExplorerPage />} />
+      <Route path="/atlas" element={<Navigate to="/atlas/body" replace />} />
+      <Route path="/atlas/body" element={<AtlasPage />} />
+      <Route path="/atlas/body/:structure" element={<AtlasPage />} />
+      <Route path="/atlas/museum" element={<MuseumPage />} />
+      <Route path="/atlas/blockface" element={<BlockFacePage />} />
+      <Route path="/atlas/:system" element={<AtlasPage />} />
+      <Route path="/atlas/:system/:structure" element={<AtlasPage />} />
+      <Route path="/plates/:system" element={<PlatePackPage />} />
+      <Route path="/dicom" element={<DicomViewerPage />} />
+      <Route path="/curriculum" element={<CurriculumPage />} />
+      <Route path="/quiz" element={<QuizHubPage />} />
+      <Route path="/quiz/studio" element={<QuizStudioPage />} />
+      <Route path="/quiz/daily" element={<DailyChallengePage />} />
+      <Route path="/quiz/id3d/:system" element={<IdIn3DPage />} />
+      <Route path="/quiz/mcq/:system" element={<McqPage />} />
+      <Route path="/quiz/flashcards/:system" element={<FlashcardsPage />} />
+      <Route path="/quiz/microanatomy/:system" element={<MicroanatomyPage />} />
+      <Route path="/quiz/crosssection" element={<CrossSectionPage />} />
+      <Route path="/quiz/teachback" element={<TeachBackPage />} />
+      <Route path="/quiz/recall3d/:system" element={<Recall3DPage />} />
+      <Route path="/quiz/occlusion/:system" element={<OcclusionPage />} />
+      <Route path="/quiz/exam/:blueprint" element={<ExamPage />} />
+      <Route path="/classroom" element={<ClassroomPage />} />
+      <Route path="/lessons" element={<LessonsPage />} />
+      <Route path="/study" element={<StudyPlanPage />} />
+      <Route path="/study/conceptmap" element={<ConceptMapPage />} />
+      <Route path="/study/ai" element={<AiStudyPage />} />
+      <Route path="/physiology" element={<PhysiologyHubPage />} />
+      <Route path="/physiology/:topic" element={<SimPage />} />
+      <Route path="/physiology/editor" element={<LabEditorPage />} />
+      <Route path="/physiology/editor/:labId" element={<LabEditorPage />} />
+      <Route path="/progress" element={<ProgressPage />} />
+      <Route path="/progress/analytics" element={<AnalyticsPage />} />
+      <Route path="/docs" element={<DocsPage />} />
+      <Route path="/docs/:section" element={<DocsPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  )
+}
+
 export function App() {
   // Manual reduce-motion toggle drives framer-motion too ('always' = no
   // transform/layout animations app-wide); otherwise respect the OS setting.
@@ -181,6 +283,17 @@ export function App() {
     return () => window.removeEventListener('al-content-relocalized', bump)
   }, [])
 
+  // EMBED-MODE (the vault export's 3D embed blocks): a route hash carrying
+  // ?embed=1 renders the page content WITHOUT the marketing shell (no top
+  // bar, footer, floating docks) so an <iframe> embed shows just the study
+  // view — the age gate still protects sensitive content inside embeds.
+  const [embed, setEmbed] = useState(() => window.location.hash.includes('embed=1'))
+  useEffect(() => {
+    const onHash = () => setEmbed(window.location.hash.includes('embed=1'))
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
   return (
     <MotionConfig reducedMotion={reduceMotion || !pageTransitions ? 'always' : 'user'}>
     <ErrorBoundary>
@@ -191,44 +304,20 @@ export function App() {
             shows (some organ systems require a specific age); it owns the
             whole viewport until an age is confirmed and then unmounts */}
         <AgeGate />
-        <AppShell>
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/overview" element={<OverviewPage />} />
-              <Route path="/clinical" element={<ClinicalPage />} />
-              <Route path="/explorer" element={<ExplorerPage />} />
-              <Route path="/atlas" element={<Navigate to="/atlas/body" replace />} />
-              <Route path="/atlas/body" element={<AtlasPage />} />
-              <Route path="/atlas/body/:structure" element={<AtlasPage />} />
-              <Route path="/atlas/:system" element={<AtlasPage />} />
-              <Route path="/atlas/:system/:structure" element={<AtlasPage />} />
-              <Route path="/plates/:system" element={<PlatePackPage />} />
-              <Route path="/dicom" element={<DicomViewerPage />} />
-              <Route path="/curriculum" element={<CurriculumPage />} />
-              <Route path="/quiz" element={<QuizHubPage />} />
-              <Route path="/quiz/studio" element={<QuizStudioPage />} />
-              <Route path="/quiz/daily" element={<DailyChallengePage />} />
-              <Route path="/quiz/id3d/:system" element={<IdIn3DPage />} />
-              <Route path="/quiz/mcq/:system" element={<McqPage />} />
-              <Route path="/quiz/flashcards/:system" element={<FlashcardsPage />} />
-              <Route path="/quiz/microanatomy/:system" element={<MicroanatomyPage />} />
-              <Route path="/quiz/exam/:blueprint" element={<ExamPage />} />
-              <Route path="/classroom" element={<ClassroomPage />} />
-              <Route path="/lessons" element={<LessonsPage />} />
-              <Route path="/study" element={<StudyPlanPage />} />
-              <Route path="/physiology" element={<PhysiologyHubPage />} />
-              <Route path="/physiology/:topic" element={<SimPage />} />
-              <Route path="/physiology/editor" element={<LabEditorPage />} />
-              <Route path="/physiology/editor/:labId" element={<LabEditorPage />} />
-              <Route path="/progress" element={<ProgressPage />} />
-              <Route path="/docs" element={<DocsPage />} />
-              <Route path="/docs/:section" element={<DocsPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+        {embed ? (
+          /* the embed shell: content only, full viewport, no chrome */
+          <main id="main" className="min-h-screen bg-bg text-ink">
+            <Suspense fallback={<RouteFallback />}>
+            <AppRoutes />
           </Suspense>
-        </AppShell>
+          </main>
+        ) : (
+          <AppShell>
+            <Suspense fallback={<RouteFallback />}>
+              <AppRoutes />
+            </Suspense>
+          </AppShell>
+        )}
         {/* TOAST-RIGHT: every toast rides the BOTTOM-RIGHT corner — a
             top-center toast stack sat over the page title on narrow viewports
             and read as a modal interruption; the corner stack is the

@@ -95,6 +95,7 @@ leaves the device:
 | **Values & windows** | rescale into Hounsfield units, the file's own window honored, window/level sliders, the classic CT presets, invert, slice stepping, per-file metadata |
 | **MPR** | load a stack of slices for the orthogonal coronal and sagittal reformats beside the axial view — crosshairs synced, click to move the slice |
 | **Annotation pins** | click to place pins with optional notes and a JSON export |
+| **Correlate 3D** | the **Correlate 3D** toggle builds the procedural atlas thorax beside the slice stack and cuts it **at the same level**: one shared 0–1 fraction maps the DICOM slice index to the model's cross-section depth, so sweeping either slider moves both planes together — the "At this level" list names the modeled structures the cut passes through, the stack direction can be inverted (series ordering conventions differ), and the honest note rides the stage: illustrative correlation, the procedural model is not patient-specific |
 
 The classic CT window presets, one tap each:
 
@@ -113,12 +114,37 @@ reformats only unlock when there is a volume to reformat, and the
 crosshairs stay synced across all three planes.
 ```
 
+```{tip}
+**Pair the viewer with the atlas cross-section**: the atlas toolbar's
+CT-style clipper teaches the axial / coronal / sagittal orientations on
+the procedural model, and the viewer's **Correlate 3D** mode then holds
+that model beside your real DICOM stack at the same swept level — see
+{doc}`the atlas guide </guide/atlas>`.
+```
+
 ## The plate packs (`/plates/:system`)
 
 One plate per page (image + credit + license + source URL) through a print
 stylesheet that hides the app chrome — print it or save it as PDF from the
 browser dialog. Opened from the atlas's Real Figures tab; every plate's
 credit and license ride the print.
+
+The study plates also carry an **offline schematic pack** for the
+histology side: twelve original schematic plates ship inside the app
+(files under `public/assets/plates/`), and the histology surfaces — the
+slide viewer's per-plate toggle and the block-face viewer's stack — can
+render them instead of the remote micrographs: a micrograph that cannot
+load falls back to its plate automatically, the substituting plate wears
+the honest "Schematic plate (offline pack)" badge, and the whole stage
+then works with no network at all (the toggle also lives in the viewer
+itself). The drawings are original project artwork, so the vendored pack
+changes nothing about the repository's third-party license surface.
+
+| fact | the value |
+| --- | --- |
+| the pack | 12 original schematic plates (two-tone drawings with labelled leader lines, no photographic content) |
+| the coverage | 12 slide-library micrographs — skin, compact bone, skeletal muscle, blood smear, aorta, alveolus, stomach, small intestine, colon, liver, kidney, lymph node |
+| the honesty | labelled for what they are: schematic illustrations beside the real micrographs, never instead of them when the remote is reachable |
 
 ## ❓ Explorer, DICOM & plates questions
 

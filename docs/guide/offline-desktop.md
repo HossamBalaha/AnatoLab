@@ -57,6 +57,12 @@ What gets cached, and how:
 | content files (data, diagrams, figures, models) | **stale-while-revalidate** — served instantly from cache, refreshed in the background, so deploys reach returning visitors on their next visit |
 | navigations & runtime fetches | **network-first**, falling back to the cached page — never a stale shell |
 
+The caches themselves are **version-stamped** — `anatolab-static-v<release>`
+and `anatolab-pages-v<release>`, with the release read from the shipped
+build — so a worker from a new release never serves the previous release's
+cached shell: the activate pass sweeps every cache the new release does not
+own, on day one of the update.
+
 ```{note}
 **Updates never surprise-reload you.** The first install activates
 immediately (nothing is running under it yet); every later update holds
@@ -64,6 +70,18 @@ in "waiting" until the page accepts the update prompt — you can't be
 reloaded mid-quiz. The service worker also guards the opt-in plate cache
 and the NIH 3D model cache from ever being swept by a version cleanup.
 ```
+
+The worker also carries one background job: the **classroom outbox
+flush**. Answers queued while a room's link was down (picks, ledger
+rows, laser/pin broadcasts) replay to the relay the moment
+connectivity returns — the browser's Background Sync fires the tag even
+if the app was closed when the network came back. Delivery is honest
+and bounded: a failed attempt retries on the 15 s → 1 min → 5 min →
+30 min → 2 h ladder, rows that keep failing land on a dead-letter list
+(nothing is silently dropped), and once a row has failed three times
+the Settings → Data tab raises the visible warning with the **Retry
+now** button. The queue's full contract is tabulated on
+{doc}`the classroom tools page </guide/classroom-tools>`.
 
 The installed app's long-press / right-click shortcuts:
 
@@ -115,21 +133,23 @@ opens without it.
 
 - **Downloads** — single-file portable executables and system installers
   for **Windows, Linux and macOS** on the
-  [GitHub releases page](https://github.com/HossamBalaha/AnatoLab/releases):
-
+  [GitHub releases page](https://github.com/HossamBalaha/AnatoLab/releases).
   Every artifact name carries the release version —
-  `AnatoLab-<version>-<platform>-<arch>-Setup` / `AnatoLab-<version>-<platform>-<arch>-Portable`
-  (the first public release is **v0.1.0**):
+  `AnatoLab-<version>-<platform>-<arch>-Setup` /
+  `AnatoLab-<version>-<platform>-<arch>-Portable` — with the per-OS
+  install steps, the checksum verification, the icon-phase explanation
+  and the upgrade story canonical on {doc}`the downloads hub
+  </reference/downloads>`:
 
   | platform | installer | portable |
   | --- | --- | --- |
-  | Windows | `AnatoLab-0.1.0-win-x64-Setup.exe` | `AnatoLab-0.1.0-win-x64-Portable.exe` |
-  | Linux | `AnatoLab-0.1.0-linux-x64-Setup.deb` | `AnatoLab-0.1.0-linux-x64-Portable.AppImage` |
-  | macOS | `AnatoLab-0.1.0-mac-<arch>-Setup.dmg` | `AnatoLab-0.1.0-mac-<arch>-Portable.zip` (both Apple Silicon and Intel) |
+  | Windows | `…-win-x64-Setup.exe` (NSIS) | `…-win-x64-Portable.exe` |
+  | Linux | `…-linux-x64-Setup.deb` | `…-linux-x64-Portable.AppImage` |
+  | macOS | `…-mac-<arch>-Setup.dmg` | `…-mac-<arch>-Portable.zip` (Apple Silicon and Intel) |
 
   A newer installer upgrades in place (your progress, settings and
-  content live under your user profile, not the install directory, and are
-  preserved); a newer portable just replaces the old single file.
+  content live under your user profile, not the install directory, and
+  are preserved); a newer portable just replaces the old single file.
 
 ### 🚀 The launch flow (splash → boot → shell)
 
@@ -151,7 +171,9 @@ first window. External links (PDF handouts, sources) open in your real
 browser, never a bare window inside the app. Startup hiccups land in the
 `AnatoLabDebugLog.log` under your user-data folder, and on Linux an
 elevated (`sudo`) launch applies its no-sandbox switches automatically and
-explains the trade-off in a plain-language dialog.
+explains the trade-off in a plain-language dialog. The remembered-window
+contract, the multi-monitor detach, the port walk and the deep links are
+tabulated on {doc}`the desktop app page </guide/desktop-app>`.
 ```
 
 ### 🔨 Build them yourself
@@ -168,38 +190,15 @@ explains the trade-off in a plain-language dialog.
   exactly as CI produced it:
 
   ```text
-  Get-FileHash .\AnatoLab-0.1.0-win-x64-Setup.exe     # Windows (PowerShell)
-  shasum -a 256 AnatoLab-0.1.0-mac-arm64-Setup.dmg     # macOS
-  sha256sum AnatoLab-0.1.0-linux-x64-Portable.AppImage # Linux
+  Get-FileHash .\AnatoLab-<version>-win-x64-Setup.exe     # Windows (PowerShell)
+  shasum -a 256 AnatoLab-<version>-mac-arm64-Setup.dmg     # macOS
+  sha256sum AnatoLab-<version>-linux-x64-Portable.AppImage # Linux
   ```
 
   Compare the output to the matching line in the checksums file — a match
-  proves your copy is bit-identical to the CI build.
-
-  ```{dropdown} A full verification, end to end (Windows example)
-  1. From the same release page, download
-     `AnatoLab-0.1.0-win-x64-Setup.exe` **and** `checksums-win.txt`.
-  2. In PowerShell, in the download folder, run:
-     `Get-FileHash .\AnatoLab-0.1.0-win-x64-Setup.exe`
-     PowerShell prints the `SHA256` hash and the file path.
-  3. Open `checksums-win.txt` and find the line that ends with
-     `AnatoLab-0.1.0-win-x64-Setup.exe` — the long hex string on that
-     line is the hash CI computed at build time.
-  4. Compare the two hashes (letter case doesn't matter). A match proves
-     your download is bit-identical to the CI build; a mismatch means
-     re-download before running it.
-  ```
-
-  ```{admonition} The "unknown source" prompt is expected
-  The desktop binaries are built by GitHub Actions but are **not
-  code-signed** (no purchased signing certificate), so Windows SmartScreen
-  and macOS Gatekeeper show their standard caution prompt on first launch
-  — it does *not* mean the download is corrupted. (macOS builds are ad-hoc
-  signed, so Apple Silicon Macs get the normal "unidentified developer"
-  prompt instead of a misleading "app is damaged" error.) Open past it —
-  Windows: *More info → Run anyway*; macOS: right-click the app → *Open*
-  → *Open*.
-  ```
+  proves your copy is bit-identical to the CI build. The full
+  end-to-end walkthrough, the per-OS install steps and the icon-phase
+  explanation live on {doc}`the downloads hub </reference/downloads>`.
 
 ## 🗄️ Where your data lives
 

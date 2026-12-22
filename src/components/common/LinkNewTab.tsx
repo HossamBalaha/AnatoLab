@@ -31,7 +31,7 @@ export interface LinkNewTabProps extends Omit<LinkProps, "target" | "rel"> {
 }
 
 /** The one cross-feature Link — opens the destination in a new tab. */
-export function LinkNewTab({ silentA11y = false, className, ...linkProps }: LinkNewTabProps) {
+export function LinkNewTab({ silentA11y = false, className, children, ...linkProps }: LinkNewTabProps) {
   const { t } = useTranslation()
   return (
     <Link
@@ -39,11 +39,15 @@ export function LinkNewTab({ silentA11y = false, className, ...linkProps }: Link
       target="_blank"
       rel="noopener noreferrer"
       className={cn(className)}
-      aria-label={
-        silentA11y || linkProps["aria-label"] != null
-          ? linkProps["aria-label"]
-          : `${typeof linkProps.children === "string" ? linkProps.children : ""} ${t("common.openInNewTab")}`.trim()
-      }
-    />
+    >
+      {children}
+      {/* The accessible "(opens in a new tab)" suffix rides INSIDE the
+          anchor as a screen-reader-only span, so the accessible name is the
+          link's own visible text plus the suffix — an aria-label blanket
+          (the old "Open in a new tab" default) replaced the name wholesale
+          and failed the visible-text part of the name for every card and
+          button that renders rich children. */}
+      {!silentA11y && <span className="sr-only"> {t("common.openInNewTab")}</span>}
+    </Link>
   )
 }

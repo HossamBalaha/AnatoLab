@@ -67,6 +67,12 @@ export interface PanZoomStageHandle {
 export interface PanZoomStageProps {
   /** image URL to study. */
   src: string
+  /** a local substitute shown when the primary source fails (the vendored
+   *  offline pack) — when unset the failure card stays the only fallback. */
+  fallbackSrc?: string
+  /** fires once when the fallback substitution takes over (the parent shows
+   *  the honest "schematic plate" badge from this signal). */
+  onFallbackUsed?: () => void
   /** alt text — doubles as the stage's default accessible label. */
   alt: string
   /** legibility floor: never render the artwork narrower than this many CSS px (never upscales). */
@@ -140,6 +146,8 @@ const clampScale = (s: number) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, s))
 
 export function PanZoomStage({
   src,
+  fallbackSrc,
+  onFallbackUsed,
   alt,
   minWidth,
   fitPadding,
@@ -198,10 +206,17 @@ export function PanZoomStage({
   // The last clean tap for the manual double-tap detector (IMG-16).
   const lastTapRef = useRef<{ t: number; x: number; y: number } | null>(null)
 
+  // The offline substitution (HISTO-PACK): once the primary source failed
+  // AND a local fallback exists, the stage swaps to it — the swap is sticky
+  // for the slide's lifetime (a later retry re-fetches the primary only
+  // after the component re-mounts with a clean state).
+  const [usingFallback, setUsingFallback] = useState(false)
+  const fallbackNotified = useRef(false)
+  const effectiveSrc = usingFallback && fallbackSrc != null ? fallbackSrc : src
   // The effective artwork URL (SKL-16): a retry appends a cache-busting
   // parameter so the img element genuinely re-fetches instead of replaying
   // the failed cache entry.
-  const fetchSrc = retryCount > 0 ? `${src}${src.includes("?") ? "&" : "?"}retry=${retryCount}` : src
+  const fetchSrc = retryCount > 0 ? `${effectiveSrc}${effectiveSrc.includes("?") ? "&" : "?"}retry=${retryCount}` : effectiveSrc
 
   /** Sync the dynamic stage height to the current zoom level. rAF-guarded
    *  for smooth interaction updates; `immediate` commits synchronously so the
@@ -813,6 +828,17 @@ export function PanZoomStage({
               markLoaded(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
             }}
             onError={() => {
+              // the vendored pack substitutes before the failure card shows
+              if (!usingFallback && fallbackSrc != null) {
+                setUsingFallback(true)
+                setFailed(false)
+                setSkeletonGone(false)
+                if (!fallbackNotified.current) {
+                  fallbackNotified.current = true
+                  onFallbackUsed?.()
+                }
+                return
+              }
               setFailed(true)
             }}
             className="block max-w-none"

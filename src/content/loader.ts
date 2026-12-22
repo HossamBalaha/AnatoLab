@@ -1,6 +1,8 @@
 import { asset, contentUrl, isSystemId, type SystemId } from '@/lib/utils'
 import type { FigureMeta } from '@/components/common/FigureViewer'
 import type { HistologySlide } from '@/components/common/HistologyViewer'
+import type { ComparativeFile } from '@/features/atlas/ComparativePanel'
+import type { SurgicalGuidesFile } from '@/features/atlas/components/SurgicalGuidesPanel'
 import { ageAllowsSensitive, useAgeGateStore } from '@/stores/ageGate'
 import type { AnatomyFile, PhysiologyFile, QuizFile, Structure, SystemBundle } from '@/types/content'
 import { applyAnatomyDictionary, applyHistologyDictionary, applyPhysiologyDictionary, registerContentApplier, warmContentDictionary, type ContentDictionary } from '@/i18n/content'
@@ -227,6 +229,59 @@ export async function slidesForStructure(sid: string): Promise<HistologySlide[]>
   if (all == null) return []
   return all.filter((s) => s.structures.includes(sid) && (adult || !s.ageSensitive))
 }
+
+/* ——— the content-depth study files (authored public/data sets) ——— */
+
+/** Module-level promise cache for data/comparative-anatomy.json — the
+ *  authored human-vs-canine/feline/porcine summaries the atlas comparative
+ *  panel reads. Success cached forever; a failed attempt clears itself so
+ *  a retry fetches again (the panel's honest retry card). */
+let comparativeCache: Promise<ComparativeFile | null> | null = null
+
+/** Load the comparative-anatomy file through the ONE shared cached fetch —
+ *  resolves to the file, or null when it cannot be fetched (the comparative
+ *  panel degrades to its retry card). */
+export function loadComparative(): Promise<ComparativeFile | null> {
+  if (comparativeCache == null) {
+    const attempt: Promise<ComparativeFile | null> = fetch(asset('data/comparative-anatomy.json')).then(
+      (r) => {
+        if (!r.ok) throw new Error(`comparative fetch failed: ${r.status}`)
+        return r.json() as Promise<ComparativeFile>
+      },
+    ).catch(() => null)
+    // a failed attempt must not poison the cache — clear it once it settles
+    void attempt.then((file) => {
+      if (file == null) comparativeCache = null
+    })
+    comparativeCache = attempt
+  }
+  return comparativeCache
+}
+
+/** Module-level promise cache for data/surgical-guides.json — the authored
+ *  step-by-step procedure walk-throughs the surgical panel steps through. */
+let surgicalCache: Promise<SurgicalGuidesFile | null> | null = null
+
+/** Load the surgical-guides file through the ONE shared cached fetch —
+ *  resolves to the file, or null when it cannot be fetched (the panel
+ *  degrades to its retry card). */
+export function loadSurgicalGuides(): Promise<SurgicalGuidesFile | null> {
+  if (surgicalCache == null) {
+    const attempt: Promise<SurgicalGuidesFile | null> = fetch(asset('data/surgical-guides.json')).then(
+      (r) => {
+        if (!r.ok) throw new Error(`surgical guides fetch failed: ${r.status}`)
+        return r.json() as Promise<SurgicalGuidesFile>
+      },
+    ).catch(() => null)
+    // a failed attempt must not poison the cache — clear it once it settles
+    void attempt.then((file) => {
+      if (file == null) surgicalCache = null
+    })
+    surgicalCache = attempt
+  }
+  return surgicalCache
+}
+
 
 /* ——— the real-figures manifest (DATA-08) ——— */
 

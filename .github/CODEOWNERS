@@ -1,0 +1,15 @@
+# CODEOWNERS — the review routing for AnatoLab.
+# (https://docs.github.com/en/repositories/managing-your-repository-settings-and-features/customizing-your-repository/about-code-owners)
+
+# The whole repository defaults to the maintainer.
+* @HossamBalaha
+
+# The classroom transport, the relay core and the desktop main process
+# carry security-sensitive surface (room isolation, protocol registration,
+# the scoped renderer bridge) — every change routes to the maintainer
+# explicitly.
+/src/lib/classroomTransport.ts  @HossamBalaha
+/src/lib/webrtcTurn.ts          @HossamBalaha
+/tools/classroomRelayCore.mjs   @HossamBalaha
+/desktop/                       @HossamBalaha
+/scripts/                       @HossamBalaha

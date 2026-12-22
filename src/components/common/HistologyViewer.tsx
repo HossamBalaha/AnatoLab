@@ -11,6 +11,7 @@ import {
   type PanZoomState,
 } from "@/components/common/PanZoomStage"
 import { cn } from "@/lib/utils"
+import { PlateForSlide } from "@/lib/histologyPlates"
 
 /** One virtual-microscopy slide from the histology library
  *  (public/data/histology.json). The plate hot-links straight from its
@@ -45,8 +46,10 @@ export interface HistologySlide {
  * (the objective), a live magnification badge reads the current power, and
  * the slide label (stain + original magnification) rides under the stage
  * with the full source credit and the link to the original file. The plate
- * itself hot-links from its original website — a dead remote surfaces the
- * stage's own retry card, never a bundled copy.
+ * itself hot-links from its original website — a dead remote substitutes
+ * the vendored ORIGINAL schematic plate (the offline pack, HISTO-PACK)
+ * before the stage's retry card ever shows, keeping the stage functional
+ * offline without copying any licensed artwork.
  */
 export function HistologyViewer({
   slide,
@@ -56,6 +59,11 @@ export function HistologyViewer({
   className?: string
 }) {
   const { t } = useTranslation()
+  // the vendored offline pack (HISTO-PACK): when the hot-linked micrograph
+  // fails, the in-repo schematic plate substitutes — an ORIGINAL drawing,
+  // never a copy, so the license surface stays exactly what it was
+  const plate = PlateForSlide(slide.id)
+  const [packActive, setPackActive] = useState(false)
   const stageRef = useRef<PanZoomStageHandle>(null)
   const fullStageRef = useRef<PanZoomStageHandle>(null)
   const [full, setFull] = useState(false)
@@ -87,10 +95,21 @@ export function HistologyViewer({
     <PanZoomStage
       ref={isFull ? fullStageRef : stageRef}
       src={slide.url}
+      fallbackSrc={plate?.url}
+      onFallbackUsed={() => setPackActive(true)}
       alt={slide.title}
       stageLabel={`${slide.title} — ${t("histo.stageLabel")}`}
       maxHeightClass={isFull ? "h-[72vh]" : undefined}
-      overlay={magBadge}
+      overlay={(st) => (
+        <>
+          {magBadge(st)}
+          {packActive && (
+            <span className="al-figzoom !static absolute left-2 top-2 m-0" role="status">
+              {t("histo.platePackBadge")}
+            </span>
+          )}
+        </>
+      )}
       className={isFull ? undefined : "al-histo-stage"}
     />
   )

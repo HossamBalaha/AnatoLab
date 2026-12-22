@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, Download, NotebookPen, Printer, Trash2 } from 'lucide-react'
+import { AlertTriangle, Download, FileArchive, FileJson, NotebookPen, Printer, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { fmtTime, notebookToMarkdown, useNotebookStore, NOTEBOOK_CAP, type NoteEntry } from '@/stores/notebook'
+import { exportNotebookFhir } from '@/lib/fhirExport'
+import { exportNotebookVault } from '@/lib/markdownExport'
 import type { PhysiologyFile } from '@/types/content'
 import { cn } from '@/lib/utils'
 
@@ -14,6 +17,8 @@ const KIND_STYLE: Record<NoteEntry['kind'], string> = {
   prediction: 'bg-accent-soft text-accent',
   selfcheck: 'bg-primary-soft text-primary',
   complete: 'bg-primary text-primary-ink',
+  // the saved student clone (LAB-CLONE) — the same accent wash predictions wear
+  'lab-clone': 'bg-accent-soft text-accent',
 }
 
 const EMPTY_ENTRIES: NoteEntry[] = []
@@ -47,6 +52,30 @@ export function NotebookPanel({ file }: { file: PhysiologyFile }) {
     a.download = `anatolab-report-${file.topic}.md`
     a.click()
     URL.revokeObjectURL(a.href)
+  }
+
+  /** EXPORT-FHIR — the session as a FHIR R4 bundle: every logged reading
+   *  becomes an Observation (parsed value + unit), every completion a
+   *  DiagnosticReport. An honest toast when nothing exportable was logged. */
+  const exportFhir = () => {
+    try {
+      const count = exportNotebookFhir(file.topic, file.title.en, entries)
+      if (count === 0) toast.info(t('export.fhirNoResources'))
+      else toast.success(t('export.fhirDone', { count }))
+    } catch {
+      toast.error(t('export.failed'))
+    }
+  }
+
+  /** EXPORT-VAULT — the session as a scoped Obsidian-style folder: the lab
+   *  report plus a README inside one ZIP, hot-linked images included. */
+  const exportVault = () => {
+    try {
+      const count = exportNotebookVault(file.topic, file.title.en, entries)
+      toast.success(t('export.vaultDone', { count }))
+    } catch {
+      toast.error(t('export.failed'))
+    }
   }
 
   const printReport = () => {
@@ -92,6 +121,24 @@ li{margin:.35rem 0}code{background:#f3f1ea;padding:.1rem .3rem;border-radius:4px
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>{t('physio.notebookExportHint')}</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="soft" size="sm" onClick={exportFhir}>
+                    <FileJson className="size-3.5" />
+                    {t('export.fhir')}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{t('export.fhirHint')}</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="soft" size="sm" onClick={exportVault}>
+                    <FileArchive className="size-3.5" />
+                    {t('export.vault')}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{t('export.vaultHint')}</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>

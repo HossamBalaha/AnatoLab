@@ -28,6 +28,34 @@ export interface FlashcardState {
   lapses: number
 }
 
+/** Where an answer came from — every quizzing surface writes its own tag. */
+export type QuestionMode = 'mcq' | 'daily' | 'exam' | 'weak' | 'teachback'
+
+/** One per-question verdict (the event log behind the concept map's weakness
+ *  edges and the study analytics): which bank item, which system, how the
+ *  question was served, how long it took, and — whenever the bank item could
+ *  be tied back to an atlas structure — which structure it was about. */
+export interface QuestionEvent {
+  qid: string
+  system: string
+  mode: QuestionMode
+  /** the atlas structure the question maps to (bank tags → structure), when resolvable. */
+  sid?: string
+  correct: boolean
+  /** milliseconds from question reveal to the answer pick. */
+  ms: number
+  /** the bank item's 1–3 difficulty band. */
+  difficulty: number
+  /** whether any rung of the hint ladder was opened before answering. */
+  hintUsed?: boolean
+  /** wall-clock stamp (Date.now()). */
+  at: number
+}
+
+/** How many per-question events ride in the persisted state (newest first,
+ *  drop-oldest beyond the cap — the same discipline exams follow). */
+export const QUESTION_EVENTS_CAP = 4000
+
 /** The daily challenge quest's persisted streak record (DAILY-01). */
 export interface DailyChallengeState {
   /** YYYY-MM-DD of the last completed run ("" = never). */
@@ -57,6 +85,10 @@ export interface ProgressState {
   printSheets: PrintSheet[]
   /** the daily challenge quest's streak record (DAILY-01). */
   dailyChallenge: DailyChallengeState
+  /** the per-question event log (newest first, capped at QUESTION_EVENTS_CAP). */
+  questionEvents: QuestionEvent[]
+  /** record one per-question verdict into the event log (capped drop-oldest). */
+  recordQuestionEvent: (event: QuestionEvent) => void
   addResult: (sid: string, ok: boolean) => void
   touchStudy: () => void
   toggleBookmark: (sid: string) => void
@@ -163,6 +195,9 @@ export const useProgressStore = create<ProgressState>()(
       studyPlans: [],
       printSheets: [],
       dailyChallenge: { lastDate: "", streak: 0, bestStreak: 0 },
+      questionEvents: [],
+      recordQuestionEvent: (event) =>
+        set((s) => ({ questionEvents: [event, ...s.questionEvents].slice(0, QUESTION_EVENTS_CAP) })),
       addResult: (sid, ok) => {
         const today = todayKey()
         set((s) => {
@@ -307,13 +342,32 @@ export const useProgressStore = create<ProgressState>()(
     }),
     {
       name: 'al-progress',
-      version: 6,
+      version: 7,
+      /** The merge sanitizes what migrate cannot see: a SAME-version blob
+       * skips the migration path entirely, so a corrupted collection (a
+       * half-written questionEvents object) would otherwise ride straight
+       * into the live state and crash the first `[event, ...log]` spread.
+       * Every persisted collection is re-checked here, whatever its version. */
+      merge(persistedState: unknown, currentState: ProgressState): ProgressState {
+        const stored = (persistedState ?? {}) as Partial<ProgressState>
+        return {
+          ...currentState,
+          ...stored,
+          questionEvents: Array.isArray(stored.questionEvents) ? stored.questionEvents : [],
+          bookmarks: Array.isArray(stored.bookmarks) ? stored.bookmarks : currentState.bookmarks,
+          exams: Array.isArray(stored.exams) ? stored.exams : currentState.exams,
+          printSheets: Array.isArray(stored.printSheets) ? stored.printSheets : currentState.printSheets,
+          studyPlans: Array.isArray(stored.studyPlans) ? stored.studyPlans : currentState.studyPlans,
+        }
+      },
       /** The real migration: whatever an older or partially-corrupted shape
        * was stored (v1/v2 or a half-written state), it re-emerges complete
        * with every collection present and well-typed — a null `mastery`
        * from a bad write can never again crash the first `addResult`.
        * v5 also seeds STUDY-HIST's plan history from a lone v4 studyPlan.
-       * v6 adds the daily-challenge quest record (DAILY-01). */
+       * v6 adds the daily-challenge quest record (DAILY-01).
+       * v7 adds the per-question event log (the concept map's weakness
+       * edges + the study analytics read it). */
       migrate(persisted: unknown): ProgressState {
         const old = (persisted ?? {}) as Record<string, unknown>
         const obj = <T,>(v: unknown): Record<string, T> =>
@@ -324,6 +378,7 @@ export const useProgressStore = create<ProgressState>()(
         const historyRaw = Array.isArray(old.studyPlans) ? (old.studyPlans as StudyPlan[]) : []
         const printSheetsRaw = Array.isArray(old.printSheets) ? (old.printSheets as PrintSheet[]) : []
         const dcRaw = old.dailyChallenge as Record<string, unknown> | undefined
+        const eventsRaw = Array.isArray(old.questionEvents) ? (old.questionEvents as QuestionEvent[]) : []
         const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0)
         const lastResultRaw =
           dcRaw?.lastResult && typeof dcRaw.lastResult === "object"
@@ -354,6 +409,7 @@ export const useProgressStore = create<ProgressState>()(
             : historyRaw,
           printSheets: printSheetsRaw,
           dailyChallenge,
+          questionEvents: eventsRaw,
           // the actions are re-created by the store itself; persist only
           // merges data, so they are intentionally absent here
         } as unknown as ProgressState

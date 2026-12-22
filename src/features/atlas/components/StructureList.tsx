@@ -401,7 +401,7 @@ export function StructureList({
             one-click return to the full body / region list */}
         {scopeChip && (
           <div className="flex items-center justify-between gap-2 rounded-xl border border-primary/40 bg-primary-soft px-2.5 py-1.5">
-            <span className="min-w-0 truncate text-[0.6875rem] font-bold capitalize text-primary">
+            <span className="min-w-0 truncate text-[0.6875rem] font-bold capitalize text-[color:color-mix(in_srgb,var(--primary)_55%,var(--ink))]">
               <Filter className="mr-1 inline size-3 shrink-0" aria-hidden />
               {scopeChip.label}
             </span>
@@ -679,10 +679,10 @@ function LayerGroup({
         <ChevronDown
           className={cn('size-3 text-accent/90 transition-transform', !open && '-rotate-90')}
         />
-        <span className="flex-1 text-[0.6875rem] font-bold capitalize tracking-wide text-accent">
+        <span className="flex-1 text-[0.6875rem] font-bold capitalize tracking-wide text-[color:color-mix(in_srgb,var(--accent)_50%,var(--ink))]">
           {t('atlas.layerTier', { layer: layerName })}
         </span>
-        <span className="rounded-full bg-accent-soft px-1.5 py-0.5 text-[0.5625rem] font-black text-accent">
+        <span className="rounded-full bg-accent-soft px-1.5 py-0.5 text-[0.5625rem] font-black text-[color:color-mix(in_srgb,var(--accent)_50%,var(--ink))]">
           {items.length}
         </span>
       </button>

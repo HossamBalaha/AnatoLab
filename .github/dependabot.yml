@@ -1,0 +1,39 @@
+# Dependabot — weekly bumps for the two ecosystems the repository ships:
+# the npm dependency tree (app + dev toolchain) and the GitHub Actions
+# workflows themselves. Every bump opens a PR that must pass the same CI
+# gate a human PR passes (typecheck, lint, content validation, unit
+# tests, the production build) — a red Dependabot PR is closed, never
+# merged on hope.
+#
+# Noise discipline: minor + patch updates arrive as ONE grouped PR per
+# ecosystem (a class of update, not a PR per package), while major
+# version bumps — real migration work — each get their own dedicated PR
+# with the breaking-change surface visible in the diff.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    groups:
+      npm-minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "ci"
+    groups:
+      actions-minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"

@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Kidney cortex — glomeruli and tubules — schematic plate">
+  <desc>Original schematic cross-section drawing. Plate pack — AnatoLab.</desc>
+  <rect x="0" y="0" width="900" height="600" fill="#f7f7f2" stroke="none" stroke-width="1.6"/>
+  <rect x="110" y="96" width="640" height="440" fill="#ffffff" stroke="#0c1210" stroke-width="2"/>
+  <circle cx="146" cy="313" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="164" y1="313" x2="170" y2="313" stroke="#8f968d" stroke-width="1"/>
+  <line x1="161.588" y1="322" x2="166.785" y2="325" stroke="#8f968d" stroke-width="1"/>
+  <line x1="155" y1="328.588" x2="158" y2="333.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="146" y1="331" x2="146" y2="337" stroke="#8f968d" stroke-width="1"/>
+  <line x1="137" y1="328.588" x2="134" y2="333.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="130.412" y1="322" x2="125.215" y2="325" stroke="#8f968d" stroke-width="1"/>
+  <line x1="128" y1="313" x2="122" y2="313" stroke="#8f968d" stroke-width="1"/>
+  <line x1="130.412" y1="304" x2="125.215" y2="301" stroke="#8f968d" stroke-width="1"/>
+  <line x1="137" y1="297.412" x2="134" y2="292.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="146" y1="295" x2="146" y2="289" stroke="#8f968d" stroke-width="1"/>
+  <line x1="155" y1="297.412" x2="158" y2="292.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="161.588" y1="304" x2="166.785" y2="301" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="233" cy="307" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="251" y1="307" x2="257" y2="307" stroke="#8f968d" stroke-width="1"/>
+  <line x1="248.588" y1="316" x2="253.785" y2="319" stroke="#8f968d" stroke-width="1"/>
+  <line x1="242" y1="322.588" x2="245" y2="327.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="233" y1="325" x2="233" y2="331" stroke="#8f968d" stroke-width="1"/>
+  <line x1="224" y1="322.588" x2="221" y2="327.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="217.412" y1="316" x2="212.215" y2="319" stroke="#8f968d" stroke-width="1"/>
+  <line x1="215" y1="307" x2="209" y2="307" stroke="#8f968d" stroke-width="1"/>
+  <line x1="217.412" y1="298" x2="212.215" y2="295" stroke="#8f968d" stroke-width="1"/>
+  <line x1="224" y1="291.412" x2="221" y2="286.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="233" y1="289" x2="233" y2="283" stroke="#8f968d" stroke-width="1"/>
+  <line x1="242" y1="291.412" x2="245" y2="286.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="248.588" y1="298" x2="253.785" y2="295" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="308" cy="310" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="326" y1="310" x2="332" y2="310" stroke="#8f968d" stroke-width="1"/>
+  <line x1="323.588" y1="319" x2="328.785" y2="322" stroke="#8f968d" stroke-width="1"/>
+  <line x1="317" y1="325.588" x2="320" y2="330.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="308" y1="328" x2="308" y2="334" stroke="#8f968d" stroke-width="1"/>
+  <line x1="299" y1="325.588" x2="296" y2="330.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="292.412" y1="319" x2="287.215" y2="322" stroke="#8f968d" stroke-width="1"/>
+  <line x1="290" y1="310" x2="284" y2="310" stroke="#8f968d" stroke-width="1"/>
+  <line x1="292.412" y1="301" x2="287.215" y2="298" stroke="#8f968d" stroke-width="1"/>
+  <line x1="299" y1="294.412" x2="296" y2="289.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="308" y1="292" x2="308" y2="286" stroke="#8f968d" stroke-width="1"/>
+  <line x1="317" y1="294.412" x2="320" y2="289.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="323.588" y1="301" x2="328.785" y2="298" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="402" cy="307" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="420" y1="307" x2="426" y2="307" stroke="#8f968d" stroke-width="1"/>
+  <line x1="417.588" y1="316" x2="422.785" y2="319" stroke="#8f968d" stroke-width="1"/>
+  <line x1="411" y1="322.588" x2="414" y2="327.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="402" y1="325" x2="402" y2="331" stroke="#8f968d" stroke-width="1"/>
+  <line x1="393" y1="322.588" x2="390" y2="327.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="386.412" y1="316" x2="381.215" y2="319" stroke="#8f968d" stroke-width="1"/>
+  <line x1="384" y1="307" x2="378" y2="307" stroke="#8f968d" stroke-width="1"/>
+  <line x1="386.412" y1="298" x2="381.215" y2="295" stroke="#8f968d" stroke-width="1"/>
+  <line x1="393" y1="291.412" x2="390" y2="286.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="402" y1="289" x2="402" y2="283" stroke="#8f968d" stroke-width="1"/>
+  <line x1="411" y1="291.412" x2="414" y2="286.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="417.588" y1="298" x2="422.785" y2="295" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="492" cy="317" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="510" y1="317" x2="516" y2="317" stroke="#8f968d" stroke-width="1"/>
+  <line x1="507.588" y1="326" x2="512.785" y2="329" stroke="#8f968d" stroke-width="1"/>
+  <line x1="501" y1="332.588" x2="504" y2="337.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="492" y1="335" x2="492" y2="341" stroke="#8f968d" stroke-width="1"/>
+  <line x1="483" y1="332.588" x2="480" y2="337.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="476.412" y1="326" x2="471.215" y2="329" stroke="#8f968d" stroke-width="1"/>
+  <line x1="474" y1="317" x2="468" y2="317" stroke="#8f968d" stroke-width="1"/>
+  <line x1="476.412" y1="308" x2="471.215" y2="305" stroke="#8f968d" stroke-width="1"/>
+  <line x1="483" y1="301.412" x2="480" y2="296.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="492" y1="299" x2="492" y2="293" stroke="#8f968d" stroke-width="1"/>
+  <line x1="501" y1="301.412" x2="504" y2="296.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="507.588" y1="308" x2="512.785" y2="305" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="562" cy="309" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="580" y1="309" x2="586" y2="309" stroke="#8f968d" stroke-width="1"/>
+  <line x1="577.588" y1="318" x2="582.785" y2="321" stroke="#8f968d" stroke-width="1"/>
+  <line x1="571" y1="324.588" x2="574" y2="329.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="562" y1="327" x2="562" y2="333" stroke="#8f968d" stroke-width="1"/>
+  <line x1="553" y1="324.588" x2="550" y2="329.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="546.412" y1="318" x2="541.215" y2="321" stroke="#8f968d" stroke-width="1"/>
+  <line x1="544" y1="309" x2="538" y2="309" stroke="#8f968d" stroke-width="1"/>
+  <line x1="546.412" y1="300" x2="541.215" y2="297" stroke="#8f968d" stroke-width="1"/>
+  <line x1="553" y1="293.412" x2="550" y2="288.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="562" y1="291" x2="562" y2="285" stroke="#8f968d" stroke-width="1"/>
+  <line x1="571" y1="293.412" x2="574" y2="288.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="577.588" y1="300" x2="582.785" y2="297" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="659" cy="330" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="677" y1="330" x2="683" y2="330" stroke="#8f968d" stroke-width="1"/>
+  <line x1="674.588" y1="339" x2="679.785" y2="342" stroke="#8f968d" stroke-width="1"/>
+  <line x1="668" y1="345.588" x2="671" y2="350.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="659" y1="348" x2="659" y2="354" stroke="#8f968d" stroke-width="1"/>
+  <line x1="650" y1="345.588" x2="647" y2="350.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="643.412" y1="339" x2="638.215" y2="342" stroke="#8f968d" stroke-width="1"/>
+  <line x1="641" y1="330" x2="635" y2="330" stroke="#8f968d" stroke-width="1"/>
+  <line x1="643.412" y1="321" x2="638.215" y2="318" stroke="#8f968d" stroke-width="1"/>
+  <line x1="650" y1="314.412" x2="647" y2="309.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="659" y1="312" x2="659" y2="306" stroke="#8f968d" stroke-width="1"/>
+  <line x1="668" y1="314.412" x2="671" y2="309.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="674.588" y1="321" x2="679.785" y2="318" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="138" cy="415" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="156" y1="415" x2="162" y2="415" stroke="#8f968d" stroke-width="1"/>
+  <line x1="153.588" y1="424" x2="158.785" y2="427" stroke="#8f968d" stroke-width="1"/>
+  <line x1="147" y1="430.588" x2="150" y2="435.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="138" y1="433" x2="138" y2="439" stroke="#8f968d" stroke-width="1"/>
+  <line x1="129" y1="430.588" x2="126" y2="435.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="122.412" y1="424" x2="117.215" y2="427" stroke="#8f968d" stroke-width="1"/>
+  <line x1="120" y1="415" x2="114" y2="415" stroke="#8f968d" stroke-width="1"/>
+  <line x1="122.412" y1="406" x2="117.215" y2="403" stroke="#8f968d" stroke-width="1"/>
+  <line x1="129" y1="399.412" x2="126" y2="394.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="138" y1="397" x2="138" y2="391" stroke="#8f968d" stroke-width="1"/>
+  <line x1="147" y1="399.412" x2="150" y2="394.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="153.588" y1="406" x2="158.785" y2="403" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="223" cy="427" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="241" y1="427" x2="247" y2="427" stroke="#8f968d" stroke-width="1"/>
+  <line x1="238.588" y1="436" x2="243.785" y2="439" stroke="#8f968d" stroke-width="1"/>
+  <line x1="232" y1="442.588" x2="235" y2="447.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="223" y1="445" x2="223" y2="451" stroke="#8f968d" stroke-width="1"/>
+  <line x1="214" y1="442.588" x2="211" y2="447.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="207.412" y1="436" x2="202.215" y2="439" stroke="#8f968d" stroke-width="1"/>
+  <line x1="205" y1="427" x2="199" y2="427" stroke="#8f968d" stroke-width="1"/>
+  <line x1="207.412" y1="418" x2="202.215" y2="415" stroke="#8f968d" stroke-width="1"/>
+  <line x1="214" y1="411.412" x2="211" y2="406.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="223" y1="409" x2="223" y2="403" stroke="#8f968d" stroke-width="1"/>
+  <line x1="232" y1="411.412" x2="235" y2="406.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="238.588" y1="418" x2="243.785" y2="415" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="307" cy="407" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="325" y1="407" x2="331" y2="407" stroke="#8f968d" stroke-width="1"/>
+  <line x1="322.588" y1="416" x2="327.785" y2="419" stroke="#8f968d" stroke-width="1"/>
+  <line x1="316" y1="422.588" x2="319" y2="427.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="307" y1="425" x2="307" y2="431" stroke="#8f968d" stroke-width="1"/>
+  <line x1="298" y1="422.588" x2="295" y2="427.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="291.412" y1="416" x2="286.215" y2="419" stroke="#8f968d" stroke-width="1"/>
+  <line x1="289" y1="407" x2="283" y2="407" stroke="#8f968d" stroke-width="1"/>
+  <line x1="291.412" y1="398" x2="286.215" y2="395" stroke="#8f968d" stroke-width="1"/>
+  <line x1="298" y1="391.412" x2="295" y2="386.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="307" y1="389" x2="307" y2="383" stroke="#8f968d" stroke-width="1"/>
+  <line x1="316" y1="391.412" x2="319" y2="386.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="322.588" y1="398" x2="327.785" y2="395" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="398" cy="403" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="416" y1="403" x2="422" y2="403" stroke="#8f968d" stroke-width="1"/>
+  <line x1="413.588" y1="412" x2="418.785" y2="415" stroke="#8f968d" stroke-width="1"/>
+  <line x1="407" y1="418.588" x2="410" y2="423.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="398" y1="421" x2="398" y2="427" stroke="#8f968d" stroke-width="1"/>
+  <line x1="389" y1="418.588" x2="386" y2="423.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="382.412" y1="412" x2="377.215" y2="415" stroke="#8f968d" stroke-width="1"/>
+  <line x1="380" y1="403" x2="374" y2="403" stroke="#8f968d" stroke-width="1"/>
+  <line x1="382.412" y1="394" x2="377.215" y2="391" stroke="#8f968d" stroke-width="1"/>
+  <line x1="389" y1="387.412" x2="386" y2="382.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="398" y1="385" x2="398" y2="379" stroke="#8f968d" stroke-width="1"/>
+  <line x1="407" y1="387.412" x2="410" y2="382.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="413.588" y1="394" x2="418.785" y2="391" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="494" cy="425" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="512" y1="425" x2="518" y2="425" stroke="#8f968d" stroke-width="1"/>
+  <line x1="509.588" y1="434" x2="514.785" y2="437" stroke="#8f968d" stroke-width="1"/>
+  <line x1="503" y1="440.588" x2="506" y2="445.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="494" y1="443" x2="494" y2="449" stroke="#8f968d" stroke-width="1"/>
+  <line x1="485" y1="440.588" x2="482" y2="445.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="478.412" y1="434" x2="473.215" y2="437" stroke="#8f968d" stroke-width="1"/>
+  <line x1="476" y1="425" x2="470" y2="425" stroke="#8f968d" stroke-width="1"/>
+  <line x1="478.412" y1="416" x2="473.215" y2="413" stroke="#8f968d" stroke-width="1"/>
+  <line x1="485" y1="409.412" x2="482" y2="404.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="494" y1="407" x2="494" y2="401" stroke="#8f968d" stroke-width="1"/>
+  <line x1="503" y1="409.412" x2="506" y2="404.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="509.588" y1="416" x2="514.785" y2="413" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="562" cy="414" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="580" y1="414" x2="586" y2="414" stroke="#8f968d" stroke-width="1"/>
+  <line x1="577.588" y1="423" x2="582.785" y2="426" stroke="#8f968d" stroke-width="1"/>
+  <line x1="571" y1="429.588" x2="574" y2="434.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="562" y1="432" x2="562" y2="438" stroke="#8f968d" stroke-width="1"/>
+  <line x1="553" y1="429.588" x2="550" y2="434.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="546.412" y1="423" x2="541.215" y2="426" stroke="#8f968d" stroke-width="1"/>
+  <line x1="544" y1="414" x2="538" y2="414" stroke="#8f968d" stroke-width="1"/>
+  <line x1="546.412" y1="405" x2="541.215" y2="402" stroke="#8f968d" stroke-width="1"/>
+  <line x1="553" y1="398.412" x2="550" y2="393.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="562" y1="396" x2="562" y2="390" stroke="#8f968d" stroke-width="1"/>
+  <line x1="571" y1="398.412" x2="574" y2="393.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="577.588" y1="405" x2="582.785" y2="402" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="647" cy="408" r="26" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <line x1="665" y1="408" x2="671" y2="408" stroke="#8f968d" stroke-width="1"/>
+  <line x1="662.588" y1="417" x2="667.785" y2="420" stroke="#8f968d" stroke-width="1"/>
+  <line x1="656" y1="423.588" x2="659" y2="428.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="647" y1="426" x2="647" y2="432" stroke="#8f968d" stroke-width="1"/>
+  <line x1="638" y1="423.588" x2="635" y2="428.785" stroke="#8f968d" stroke-width="1"/>
+  <line x1="631.412" y1="417" x2="626.215" y2="420" stroke="#8f968d" stroke-width="1"/>
+  <line x1="629" y1="408" x2="623" y2="408" stroke="#8f968d" stroke-width="1"/>
+  <line x1="631.412" y1="399" x2="626.215" y2="396" stroke="#8f968d" stroke-width="1"/>
+  <line x1="638" y1="392.412" x2="635" y2="387.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="647" y1="390" x2="647" y2="384" stroke="#8f968d" stroke-width="1"/>
+  <line x1="656" y1="392.412" x2="659" y2="387.215" stroke="#8f968d" stroke-width="1"/>
+  <line x1="662.588" y1="399" x2="667.785" y2="396" stroke="#8f968d" stroke-width="1"/>
+  <circle cx="179" cy="165" r="20" fill="#ffffff" stroke="#0c1210" stroke-width="1.4"/>
+  <circle cx="179" cy="165" r="11" fill="none" stroke="#0c1210" stroke-width="0.8"/>
+  <circle cx="292" cy="169" r="20" fill="#ffffff" stroke="#0c1210" stroke-width="1.4"/>
+  <circle cx="292" cy="169" r="11" fill="none" stroke="#0c1210" stroke-width="0.8"/>
+  <circle cx="409" cy="170" r="20" fill="#ffffff" stroke="#0c1210" stroke-width="1.4"/>
+  <circle cx="409" cy="170" r="11" fill="none" stroke="#0c1210" stroke-width="0.8"/>
+  <circle cx="533" cy="169" r="20" fill="#ffffff" stroke="#0c1210" stroke-width="1.4"/>
+  <circle cx="533" cy="169" r="11" fill="none" stroke="#0c1210" stroke-width="0.8"/>
+  <circle cx="647" cy="155" r="20" fill="#ffffff" stroke="#0c1210" stroke-width="1.4"/>
+  <circle cx="647" cy="155" r="11" fill="none" stroke="#0c1210" stroke-width="0.8"/>
+  <circle cx="470" cy="220" r="76" fill="#ffffff" stroke="#0c1210" stroke-width="2"/>
+  <circle cx="470" cy="220" r="56" fill="#fdeeea" stroke="none" stroke-width="1.6"/>
+  <path d="M 436 230 q 20 -40 46 -6 q 18 34 -12 22" fill="none" stroke="#e8604c" stroke-width="3.4"/>
+  <path d="M 440 222 q 23 -36 41 -11 q 20 31 -15 26" fill="none" stroke="#e8604c" stroke-width="3.4"/>
+  <path d="M 444 214 q 26 -32 36 -16 q 22 28 -18 30" fill="none" stroke="#e8604c" stroke-width="3.4"/>
+  <path d="M 448 206 q 29 -28 31 -21 q 24 25 -21 34" fill="none" stroke="#e8604c" stroke-width="3.4"/>
+  <path d="M 452 198 q 32 -24 26 -26 q 26 22 -24 38" fill="none" stroke="#e8604c" stroke-width="3.4"/>
+  <circle cx="470" cy="220" r="66" fill="none" stroke="#b9c2ba" stroke-width="1"/>
+  <path d="M 394 264 q 30 10 44 -8" fill="none" stroke="#e8604c" stroke-width="5"/>
+  <path d="M 546 268 q -28 8 -44 -10" fill="none" stroke="#e8604c" stroke-width="4"/>
+  <path d="M 510 296 q 20 26 52 30" fill="none" stroke="#0c1210" stroke-width="1.6"/>
+  <ellipse cx="566" cy="326" rx="34" ry="17" fill="#ffffff" stroke="#0c1210" stroke-width="1.4"/>
+  <ellipse cx="548" cy="319" rx="5" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9" transform="rotate(-14 548 319)"/>
+  <ellipse cx="556" cy="319" rx="5" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9" transform="rotate(-14 556 319)"/>
+  <ellipse cx="564" cy="319" rx="5" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9" transform="rotate(-14 564 319)"/>
+  <ellipse cx="572" cy="319" rx="5" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9" transform="rotate(-14 572 319)"/>
+  <ellipse cx="580" cy="319" rx="5" ry="9" fill="#eef0ec" stroke="#0c1210" stroke-width="0.9" transform="rotate(-14 580 319)"/>
+  <ellipse cx="434" cy="272" rx="22" ry="9" fill="#ffffff" stroke="#e8604c" stroke-width="1.6" transform="rotate(-30 434 272)"/>
+  <path d="M 660 420 q 40 -30 26 -66 q -10 -28 -44 -30" fill="none" stroke="#0e8f86" stroke-width="3.6"/>
+  <circle cx="470" cy="200" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="470" y1="200" x2="150" y2="130" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="134" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Glomerulus (capillary coil)</text>
+  <circle cx="470" cy="154" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="470" y1="154" x2="660" y2="120" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="124" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Bowman's capsule (parietal layer)</text>
+  <circle cx="418" cy="180" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="418" y1="180" x2="150" y2="164" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="168" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Bowman's (urinary) space</text>
+  <circle cx="394" cy="264" r="3.2" fill="#e8604c" stroke="none" stroke-width="1.6"/>
+  <line x1="394" y1="264" x2="150" y2="198" stroke="#e8604c" stroke-width="1.1"/>
+  <text x="144" y="202" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e8604c" text-anchor="end">Afferent arteriole</text>
+  <circle cx="546" cy="268" r="3.2" fill="#e8604c" stroke="none" stroke-width="1.6"/>
+  <line x1="546" y1="268" x2="660" y2="154" stroke="#e8604c" stroke-width="1.1"/>
+  <text x="666" y="158" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e8604c" text-anchor="start">Efferent arteriole</text>
+  <circle cx="566" cy="319" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="566" y1="319" x2="660" y2="188" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="192" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Macula densa</text>
+  <circle cx="434" cy="272" r="3.2" fill="#e8604c" stroke="none" stroke-width="1.6"/>
+  <line x1="434" y1="272" x2="660" y2="222" stroke="#e8604c" stroke-width="1.1"/>
+  <text x="666" y="226" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e8604c" text-anchor="start">Juxtaglomerular cells</text>
+  <circle cx="180" cy="160" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="180" y1="160" x2="150" y2="232" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="236" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Distal convoluted tubule</text>
+  <circle cx="200" cy="350" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="200" y1="350" x2="150" y2="266" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Proximal convoluted tubule (brush border)</text>
+  <circle cx="230" cy="410" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="230" y1="410" x2="150" y2="300" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="304" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Renal cortex</text>
+  <circle cx="660" cy="396" r="3.2" fill="#0e8f86" stroke="none" stroke-width="1.6"/>
+  <line x1="660" y1="396" x2="660" y2="256" stroke="#0e8f86" stroke-width="1.1"/>
+  <text x="666" y="260" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0e8f86" text-anchor="start">Peritubular capillary</text>
+  <circle cx="540" cy="480" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="540" y1="480" x2="660" y2="290" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="294" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Loop of Henle (descending limb)</text>
+  <circle cx="300" cy="330" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="300" y1="330" x2="150" y2="334" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="338" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Tubule lumen</text>
+  <text x="26" y="590" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7a827b">The proximal lumen reads fuzzy (the brush border); the distal lumen reads open and clean — the everyday cortical call.</text>
+  <text x="26" y="40" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="800" fill="#0c1210" text-anchor="start">Kidney cortex — glomeruli and tubules</text>
+  <text x="26" y="60" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5a625c" text-anchor="start">Schematic plate · the cortical labyrinth — original schematic drawing · AnatoLab offline plate pack</text>
+  <line x1="26" y1="70" x2="470" y2="70" stroke="#c9cfc6" stroke-width="1"/>
+</svg>

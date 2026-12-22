@@ -657,6 +657,145 @@
   --glow: 0 0 0 0 transparent;
 }
 
+/* E-ink Paper — the reflective-display accessibility profile: TRUE #000
+   ink on #fff paper, a grayscale palette, opaque surfaces and 1.5px rules.
+   The flat-chrome override block directly below strips every gradient,
+   shadow, backdrop blur and translucent wash from the app's known chrome so
+   e-ink panels and grayscale printouts render clean (correct/wrong keep
+   distinct grays — their icons and labels carry the meaning). */
+[data-theme='eink'] {
+  --bg: #ffffff;
+  --bg-soft: #f4f4f4;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --ink: #000000;
+  --ink-soft: #1f1f1f;
+  --ink-faint: #444444;
+  --line: #000000;
+  --line-strong: #000000;
+  --primary: #000000;
+  --primary-ink: #ffffff;
+  --primary-soft: #ececec;
+  --accent: #000000;
+  --accent-ink: #ffffff;
+  --accent-soft: #ececec;
+  --amber: #000000;
+  --amber-soft: #f0f0f0;
+  --danger: #000000;
+
+  --correct: #000000;
+  --correct-soft: #e8e8e8;
+  --wrong: #000000;
+  --wrong-soft: #d4d4d4;
+  --ring: #000000;
+  --shadow: none;
+  --glow: 0 0 0 0 transparent;
+}
+
+/* ——— e-ink flat chrome ——————————————————————————————————————————
+   No gradients, no shadows, no backdrop blur, no translucency: overlays
+   become opaque paper, decorative gradient bars become crisp ink rules,
+   and every border carries the full 1.5px of ink. Scoped to the theme root
+   and the app's known chrome families (header chips, dialogs, cards,
+   popovers, tooltips, the lab deck, the skeleton sweep) — images, canvases
+   and diagrams are never touched (background-image flattening applies only
+   to the gradient utility classes and the listed al-* chrome, never to
+   <img>/<canvas>/<svg> content). */
+[data-theme='eink'] {
+  --shadow-sm: none;
+  --shadow-lift: none;
+}
+[data-theme='eink'] body {
+  background-image: none !important;
+}
+/* Tailwind shadow utilities (shadow-sm … shadow-2xl, shadow-card) and the
+   glow/drop-shadow filters — flat ink instead */
+[data-theme='eink'] [class*='shadow-'] {
+  box-shadow: none !important;
+}
+[data-theme='eink'] [class*='drop-shadow'] {
+  filter: none !important;
+}
+/* backdrop blur — the frosted chips and dialogs become opaque paper */
+[data-theme='eink'] [class*='backdrop-blur'] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* decorative gradient utilities — the top accent bars and progress fills
+   render as solid ink rules instead */
+[data-theme='eink'] [class*='bg-gradient-to-'],
+[data-theme='eink'] [class*='bg-linear-'],
+[data-theme='eink'] [class*='bg-conic'],
+[data-theme='eink'] [class*='bg-radial'] {
+  background-image: none !important;
+  background-color: var(--ink) !important;
+}
+/* translucent utility washes — every overlay goes opaque paper */
+[data-theme='eink'] [class*='bg-surface/'],
+[data-theme='eink'] [class*='bg-surface-2/'],
+[data-theme='eink'] [class*='bg-bg-soft/'] {
+  background-color: var(--surface) !important;
+}
+[data-theme='eink'] [class*='bg-black/'] {
+  background-color: #f0f0f0 !important;
+}
+[data-theme='eink'] [class*='bg-white/'] {
+  background-color: #ffffff !important;
+}
+/* the app's own gradient chrome — the lab deck, case rows, histology stage,
+   the dialog popup and the skeleton sweep flatten to paper */
+[data-theme='eink'] .al-lab-head,
+[data-theme='eink'] .al-lab-head::before,
+[data-theme='eink'] .al-lab-bench::before,
+[data-theme='eink'] .al-lab-card,
+[data-theme='eink'] .al-lab-card::before,
+[data-theme='eink'] .al-lab-ridge,
+[data-theme='eink'] .al-lab-readout,
+[data-theme='eink'] .al-lab-rail::before,
+[data-theme='eink'] .al-lab-chip:hover,
+[data-theme='eink'] .al-lab-chip.is-active,
+[data-theme='eink'] .al-histo-stage,
+[data-theme='eink'] .al-case-row,
+[data-theme='eink'] .al-case-row.is-armed,
+[data-theme='eink'] .al-swal-popup {
+  background-image: none !important;
+}
+[data-theme='eink'] .al-skel::after {
+  background-image: none !important;
+}
+/* 1.5px ink rules — every border the chrome draws goes to the full ink
+   weight (side-specific utilities keep their own side) */
+[data-theme='eink'] .border {
+  border-width: 1.5px;
+}
+[data-theme='eink'] .border-x {
+  border-left-width: 1.5px;
+  border-right-width: 1.5px;
+}
+[data-theme='eink'] .border-y {
+  border-top-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+[data-theme='eink'] .border-b {
+  border-bottom-width: 1.5px;
+}
+[data-theme='eink'] .border-t {
+  border-top-width: 1.5px;
+}
+[data-theme='eink'] .border-l {
+  border-left-width: 1.5px;
+}
+[data-theme='eink'] .border-r {
+  border-right-width: 1.5px;
+}
+/* underlined links — the e-ink affordance for navigation (buttons and nav
+   tabs keep their affordances) */
+[data-theme='eink'] a:not(.btn):not(.nav-link):not([role='button']) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
 /* Arctic — --ink-faint darkened for WCAG AA (A11Y-01): the old #68808f
    reached only 3.62:1 on --bg-soft #e9f1f6. #536878 now holds 5.08:1 to
    5.80:1 on --bg-soft, --bg, --surface-2 and --surface. */
@@ -1455,6 +1594,61 @@ html.font-readable[data-font] {
   --font-sans: Verdana, Tahoma, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
 }
 
+/* per-script tuning of the same single "readable font" preference: the
+   Latin letter-spacing aid above actively harms some writing systems
+   (it breaks the Arabic ligature joinings) and does nothing useful for
+   CJK, so <html lang> (set by src/i18n applyDocumentLanguage) picks the
+   script family's own recipe — stacks, spacing and line-height tuned per
+   script. System stacks only: the app is offline-first, zero downloads. */
+/* Arabic + Urdu: ligatures stay INTACT (no letter-spacing), a slightly
+   larger word-spacing and a taller line-height on Arabic-capable stacks */
+html.font-readable:lang(ar),
+html.font-readable:lang(ur) {
+  --font-sans: 'Geeza Pro', 'Segoe UI', 'Noto Naskh Arabic', 'Traditional Arabic', Tahoma, system-ui, sans-serif;
+  letter-spacing: normal;
+  word-spacing: 0.08em;
+  line-height: 1.75;
+}
+/* Chinese / Japanese / Korean: no letter or word spacing at all; the
+   tallest line-height and CJK-capable stacks */
+html.font-readable:lang(zh),
+html.font-readable:lang(ja),
+html.font-readable:lang(ko) {
+  --font-sans: 'Yu Gothic UI', 'Hiragino Kaku Gothic ProN', 'Microsoft YaHei', 'Noto Sans CJK JP', 'Noto Sans CJK SC', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.8;
+}
+/* Hindi (Devanagari): conjuncts stay intact, word-spacing only */
+html.font-readable:lang(hi) {
+  --font-sans: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', system-ui, sans-serif;
+  letter-spacing: normal;
+  word-spacing: 0.08em;
+}
+/* the same script-aware recipes re-asserted over any font pairing, so a
+   stale data-font attribute can never beat the readable stacks on any
+   script (mirrors the Latin re-assert block above) */
+html.font-readable[data-font]:lang(ar),
+html.font-readable[data-font]:lang(ur) {
+  --font-sans: 'Geeza Pro', 'Segoe UI', 'Noto Naskh Arabic', 'Traditional Arabic', Tahoma, system-ui, sans-serif;
+  letter-spacing: normal;
+  word-spacing: 0.08em;
+  line-height: 1.75;
+}
+html.font-readable[data-font]:lang(zh),
+html.font-readable[data-font]:lang(ja),
+html.font-readable[data-font]:lang(ko) {
+  --font-sans: 'Yu Gothic UI', 'Hiragino Kaku Gothic ProN', 'Microsoft YaHei', 'Noto Sans CJK JP', 'Noto Sans CJK SC', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.8;
+}
+html.font-readable[data-font]:lang(hi) {
+  --font-sans: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', system-ui, sans-serif;
+  letter-spacing: normal;
+  word-spacing: 0.08em;
+}
+
 /* manual reduce-motion override (in addition to the OS media query) */
 html.al-reduce-motion *,
 html.al-reduce-motion *::before,
@@ -1505,6 +1699,86 @@ html.al-cb-deutan {
   --al-diag-ner-line: #8a742c;
   --al-diag-bra: #d9dde6;
   --al-diag-bra-line: #56617a;
+}
+
+/* ————— cognitive-load reduction (focus mode, Settings → Accessibility) —————
+   One <html> class from the prefs store: non-essential decoration retires
+   so each screen presents fewer, bigger, sequential chunks. Real selectors
+   only — the decorative families the granular animation switches already
+   know, the elevation tokens every shadow and glow rides, and the shapes
+   the floating hints actually render with. Focus indication NEVER retires
+   (see the forced-colors guard at the end of this block). */
+/* 1. the elevation scale flattens through its own variables: every
+      shadow-card / lift / glow (all @theme-mapped onto these tokens)
+      reads as flat ink on paper — no depth noise, no halos */
+html.al-focus-mode {
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lift: none;
+  --glow: none;
+}
+/* 2. the decorative motion families retire (the same elements the
+      al-no-ambient / al-no-micro switches kill — the lab deck sweep, the
+      rail live-dots, the glow pulses — plus the brand micro-beat) */
+html.al-focus-mode .al-lab-deck.is-playing .al-lab-ridge::after,
+html.al-focus-mode .al-lab-railbtn.is-active::after,
+html.al-focus-mode .al-glow-pulse,
+html.al-focus-mode .al-brand-heart {
+  animation: none;
+}
+/* 3. the frosted-glass blur flattens: every translucent chip (the floating
+      quick controls, the mouse-hints dock) renders as plain opaque surface
+      (one less thing the eye must de-focus) */
+html.al-focus-mode [class*='backdrop-blur'] {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* 4. the full-viewport ambient washes hide (aria-hidden + non-interactive +
+      absolutely positioned full-inset = decoration by construction — e.g.
+      the home hero's dual-glow backdrop; there is no watermark layer in
+      the app, these washes are its decorative ambient) */
+html.al-focus-mode [aria-hidden='true'][class*='pointer-events-none'][class*='inset-0'] {
+  display: none;
+}
+/* 5. the floating hint dock (the dismissible mouse-hints teaching chip)
+      hides while the profile is armed — it is exactly the "non-essential
+      overlay" the mode is for; the same shape never carries a live
+      reading (the real live regions are sr-only paragraphs) */
+html.al-focus-mode div[role='status'][class*='backdrop-blur'] {
+  display: none;
+}
+/* 6. the viewer toolbar's quick-control chips collapse into a tighter,
+      quieter strip (same controls, same labels — less chrome) */
+html.al-focus-mode .al-ctl {
+  height: 2.25rem;
+  gap: 0.375rem;
+  background: var(--surface-2);
+}
+/* 7. dialogs and the settings surface cap at a narrow column so reading
+      happens in one bounded chunk (specificity beats the sm:max-w-*
+      utilities; the settings shell falls to its mobile pill layout) */
+html.al-focus-mode div[role='dialog'] {
+  max-width: min(36rem, calc(100vw - 2rem));
+}
+/* 8. quiz answer rows breathe: every option in the stacked option lists
+      (the quiz pages' option rows are full-width buttons inside ul.grid
+      lists under <main>) gains generous block spacing so each choice reads
+      as its own chunk; the explicit .al-quiz-options class gets the same
+      spacing the moment quiz surfaces adopt it */
+html.al-focus-mode main ul.grid > li > button {
+  margin-block: 0.9rem;
+}
+html.al-focus-mode .al-quiz-options > * {
+  margin-block: 0.9rem;
+}
+/* 9. forced-colors safety: under forced colors the mode must never weaken
+      focus indication — the platform's own outline stays visible no
+      matter what retired above */
+@media (forced-colors: active) {
+  html.al-focus-mode :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 /* ————— equations (KaTeX) —————
@@ -1584,6 +1858,11 @@ html.al-cb-deutan {
 }
 [data-theme='contrast'] {
   --al-diag-muted: #454545;
+  --al-diag-ink: #000000;
+}
+/* e-ink reads the same pure-ink diagram text as the high-contrast theme */
+[data-theme='eink'] {
+  --al-diag-muted: #444444;
   --al-diag-ink: #000000;
 }
 
@@ -1917,10 +2196,12 @@ a:hover .al-brand-ring {
 }
 .btn-soft,
 .btn-soft-primary {
-  --bs-btn-color: var(--primary);
+  /* the label blends toward ink so every theme clears 4.5:1 on the soft
+     tint by construction (measured 4.0-4.3:1 with raw --primary) */
+  --bs-btn-color: color-mix(in srgb, var(--primary) 55%, var(--ink));
   --bs-btn-bg: var(--primary-soft);
   --bs-btn-border-color: transparent;
-  --bs-btn-hover-color: color-mix(in srgb, var(--primary) 50%, var(--ink));
+  --bs-btn-hover-color: color-mix(in srgb, var(--primary) 45%, var(--ink));
   --bs-btn-hover-bg: color-mix(in srgb, var(--primary-soft) 92%, var(--primary) 8%);
   --bs-btn-active-bg: color-mix(in srgb, var(--primary-soft) 60%, var(--primary) 20%);
   --bs-btn-active-color: color-mix(in srgb, var(--primary) 50%, var(--ink));
@@ -1940,7 +2221,7 @@ a:hover .al-brand-ring {
 }
 .btn-soft:hover,
 .btn-soft-primary:hover {
-  color: color-mix(in srgb, var(--primary) 50%, var(--ink));
+  color: color-mix(in srgb, var(--primary) 45%, var(--ink));
 }
 .btn-sm {
   --bs-btn-font-size: 0.75rem;

@@ -1,0 +1,25 @@
+name: "Content or anatomy issue"
+description: "A wrong, unclear or missing anatomy/physiology fact, label, diagram or structure card."
+labels: ["content"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What is wrong, and where?"
+      description: "Name the structure, lab, quiz question or doc page, and what it currently says."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What should it say instead?"
+      description: "The correct fact, with a source (textbook chapter, paper or atlas plate) when you have one."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Context"
+      description: "Route (e.g. /atlas/nervous/cn-x-vagus), language, device — anything that helps reproduce it."
+    validations:
+      required: false

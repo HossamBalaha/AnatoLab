@@ -1,5 +1,5 @@
 {
-  "name": "AnatoLab \u2014 3D Anatomy & Physiology Lab",
+  "name": "AnatoLab — 3D Anatomy & Physiology Lab",
   "short_name": "AnatoLab",
   "description": "Open 3D atlas of the human body for bioengineering students: explore systems, take quizzes, run physiology labs. 100% original, code-built content.",
   "start_url": "./",
@@ -66,8 +66,8 @@
     {
       "name": "Flashcards due",
       "short_name": "Cards",
-      "description": "Continue your spaced-repetition deck",
-      "url": "./index.html#/quiz"
+      "description": "Today's mixed drill — overdue cards come first.",
+      "url": "./index.html#/quiz/daily"
     }
   ]
 }

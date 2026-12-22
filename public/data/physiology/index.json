@@ -82,7 +82,8 @@
     "fracture-healing-phases",
     "joint-kinematics-lubrication",
     "diving-hyperbaric-physiology",
-    "lactation-milk-letdown"
+    "lactation-milk-letdown",
+    "multi-system-integration"
   ],
   "bySystem": {
     "cardiovascular": [
@@ -157,7 +158,8 @@
     "overview": [
       "membrane-transport",
       "metabolic-rate",
-      "tonicity-osmosis"
+      "tonicity-osmosis",
+      "multi-system-integration"
     ],
     "reproductive": [
       "lactation-milk-letdown",

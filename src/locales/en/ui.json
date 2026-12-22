@@ -43,7 +43,10 @@
     "skipToContent": "Skip to content",
     "updateAvailable": "A new version is available",
     "updateHint": "An update was downloaded in the background — apply it whenever you are ready.",
-    "updateApply": "Update now"
+    "updateApply": "Update now",
+    "detach": "Open in new window",
+    "detachHint": "Detach this view to its own OS window on the other monitor.",
+    "detachFailed": "The desktop shell could not open the detached window."
   },
   "common": {
     "openInNewTab": "Open in a new tab",
@@ -354,7 +357,13 @@
         "prime": "Prime mover",
         "synergist": "Synergist",
         "antagonist": "Antagonist"
-      }
+      },
+      "romTitle": "Range of motion",
+      "romNote": "Documented population ranges; individual variation applies.",
+      "romLimit": "Limit reached",
+      "leverArm": "Representative lever arm: {{mm}} mm",
+      "pullVector": "Muscle pull direction",
+      "romDegrees": "{{deg}}°"
     },
     "dermatomeTitle": "Dermatome & myotome map",
     "dermatomeChartLabel": "Interactive dermatome chart — select a territory",
@@ -859,7 +868,618 @@
       }
     },
     "dermatomeFront": "Front view",
-    "dermatomeBack": "Back view"
+    "dermatomeBack": "Back view",
+    "museumTitle": "Historical Instruments",
+    "museumDesc": "A 3D archive of early medical instruments mapped to the anatomy they interact with.",
+    "blockfaceTitle": "Block-Face Viewer",
+    "blockfaceDesc": "A micro-CT style reconstruction bridging the 3D atlas and the microscopy stage.",
+    "variationsLabel": "Variations",
+    "variationsHint": "Stage a common anatomical variation on the model.",
+    "variationsNone": "Textbook anatomy",
+    "fascialLabel": "Fascial planes",
+    "fascialHint": "Highlight fascial planes and surgical dissection corridors.",
+    "fetalShuntsLabel": "Fetal shunts",
+    "fetalShuntsHint": "Animate the fetal circulation shunts with live particle flow.",
+    "lymphMapLabel": "Lymphatic map",
+    "lymphMapHint": "Show the lymphatic node stations and their drainage mapping.",
+    "cranialTracerLabel": "Cranial nerve tracer",
+    "cranialTracerHint": "Trace any of the 12 cranial nerves from the brainstem to its targets.",
+    "cnTypeSensory": "Sensory",
+    "cnTypeMotor": "Motor",
+    "cnTypeMixed": "Mixed",
+    "extStatusArmed": "Study overlay armed",
+    "extStatusIdle": "No study overlay armed",
+    "fetalShuntsStatic": "Fetal shunt flow paused (reduced motion)",
+    "fascialPlanesTitle": "Fascial planes",
+    "lymphDrainageTitle": "Lymphatic drainage",
+    "lymphMapPickSystem": "Drainage for the active system",
+    "museumBack": "Back to the atlas",
+    "museumListLabel": "Instruments",
+    "museumLocked": "Unlocked by the adult age confirmation",
+    "blockfaceBack": "Back to the atlas",
+    "blockfaceSearch": "Find a structure",
+    "blockfaceSearchPlaceholder": "Search structures with histology slides…",
+    "blockfaceSystem": "System",
+    "blockfaceAllSystems": "All systems",
+    "blockfaceStructures": "Structures",
+    "blockfaceLoadFailed": "The histology stage could not load.",
+    "blockfaceEmpty": "No slides match this filter yet.",
+    "blockfacePickHint": "Pick a structure to stack its real histology plates as a block-face volume.",
+    "blockfaceNoSlides": "This structure has no linked histology slides yet.",
+    "blockfacePlaneOf": "Plane {{index}} of {{total}}",
+    "blockfaceDepth": "Block depth",
+    "blockfaceOpenAtlas": "Open in atlas",
+    "blockfaceQuiz": "Microanatomy quiz",
+    "blockfaceStageA11y": "Block-face 3D stage. Use the depth slider to sweep the stack.",
+    "cnNeedsNervous": "The tracer needs the nervous system view.",
+    "cnOpenNervous": "Open the nervous system",
+    "cnListLabel": "Cranial nerves",
+    "cnOrigin": "Origin",
+    "cnTargets": "Targets",
+    "cnModalities": "Modalities",
+    "cnLesion": "Lesion sign",
+    "cnCourse": "Course",
+    "cnStepOf": "Step {{current}} of {{total}}",
+    "lymphBed": {
+      "cervical": "Cervical chain",
+      "axillary": "Axillary nodes",
+      "mediastinal": "Mediastinal nodes",
+      "para-aortic": "Para-aortic nodes",
+      "mesenteric": "Mesenteric nodes",
+      "celiac": "Celiac nodes",
+      "pelvic": "Pelvic nodes",
+      "inguinal": "Inguinal nodes"
+    },
+    "lymphNote": {
+      "skeletal": "Bone marrow lymphatics drain to the regional nodes of each bone's location.",
+      "muscular": "Limb muscle beds drain first to inguinal or axillary stations, then to the trunk chains.",
+      "cardiovascular": "The heart and great vessels drain to the mediastinal (paratracheal and tracheobronchial) nodes.",
+      "urinary": "The kidneys drain to the para-aortic (lumbar) nodes along the renal pedicle.",
+      "respiratory": "The lungs drain to the mediastinal nodes; the larynx and trachea reach the cervical chain.",
+      "nervous": "The brain has no classic lymphatics — glymphatic clearance reaches the cervical chain.",
+      "digestive": "The gut drains through the mesenteric and celiac stations to the cisterna chyli.",
+      "endocrineNeck": "Thyroid and parathyroid lymph drains to the cervical chain.",
+      "endocrineDeep": "Adrenal and pancreatic islet beds drain to the para-aortic nodes.",
+      "lymphatic": "The node chains themselves interconnect — lymph finally enters the venous angle.",
+      "integumentary": "Skin lymph drains to the nearest regional bed: inguinal in the legs, axillary in the arms.",
+      "reproductive": "The pelvic organs reach the pelvic and para-aortic nodes; the gonads follow the gonadal vessels."
+    },
+    "fascialPlanes": {
+      "deep-cervical-investing": {
+        "name": "Investing layer of deep cervical fascia",
+        "region": "Neck",
+        "note": "The envelope layer that wraps the whole neck — the plane of a safe collar incision."
+      },
+      "pretracheal": {
+        "name": "Pretracheal fascia",
+        "region": "Anterior neck",
+        "note": "The curtain in front of the trachea — blunt dissection here leads straight to the airway."
+      },
+      "carotid-sheath": {
+        "name": "Carotid sheath",
+        "region": "Lateral neck",
+        "note": "The tube carrying the carotid, jugular and vagus — the landmark corridor of neck surgery."
+      },
+      "scarpa": {
+        "name": "Scarpa's fascia",
+        "region": "Lower abdomen",
+        "note": "The membranous layer of superficial fascia — it holds urine extravasation above it."
+      },
+      "rectus-sheath": {
+        "name": "Rectus sheath",
+        "region": "Anterior abdominal wall",
+        "note": "The aponeurotic sleeve of the rectus muscles — the midline laparotomy plane."
+      },
+      "transversalis": {
+        "name": "Transversalis fascia",
+        "region": "Abdominal wall",
+        "note": "The lining fascia of the abdominal cavity — the last layer before the peritoneum."
+      },
+      "iliotibial-tract": {
+        "name": "Iliotibial tract",
+        "region": "Lateral thigh",
+        "note": "The thickened band of the fascia lata — the lateral approach corridor to the hip."
+      },
+      "fascia-lata": {
+        "name": "Fascia lata",
+        "region": "Thigh",
+        "note": "The deep sleeve of the thigh — the great saphenous vein pierces it at the saphenous opening."
+      },
+      "thoracolumbar": {
+        "name": "Thoracolumbar fascia",
+        "region": "Back",
+        "note": "The dense diamond of the lower back — the anchor plane for the erector spinae and latissimus."
+      },
+      "gerota": {
+        "name": "Renal (Gerota's) fascia",
+        "region": "Retroperitoneum",
+        "note": "The perinephric envelope — the dissection plane of renal surgery that keeps the kidney's fat intact."
+      }
+    },
+    "variationStates": {
+      "none": "Textbook anatomy",
+      "palmaris-longus-absent": "Absent palmaris longus",
+      "radial-artery-superficial": "Superficial radial artery",
+      "accessory-renal-artery": "Accessory renal artery",
+      "situs-inversus": "Situs inversus",
+      "persistent-left-svc": "Persistent left SVC",
+      "retroaortic-left-renal-vein": "Retroaortic left renal vein",
+      "bile-duct-variant": "Bile duct variant",
+      "willis-fetal-config": "Fetal Circle of Willis",
+      "willis-pca-hypoplasia": "PCom hypoplasia",
+      "persistent-trigeminal-artery": "Persistent trigeminal artery",
+      "cervical-rib": "Cervical rib",
+      "lumbar-rib": "Lumbar rib",
+      "os-acromiale": "Os acromiale"
+    },
+    "variationDesc": {
+      "none": "The standard textbook body — the default atlas build.",
+      "palmaris-longus-absent": "Palmaris longus is absent in about 14% of limbs — the flexor overlay thins but grip is unaffected.",
+      "radial-artery-superficial": "The radial artery crosses the wrist's flexor surface in front of the tendons — the reason an aberrant pulse can sit at the base of the thumb.",
+      "accessory-renal-artery": "An extra renal artery branches from the aorta to the kidney's pole — a pitfall in renal surgery and transplant bench work.",
+      "situs-inversus": "The viscera are mirrored left-to-right — apex, stomach, spleen and liver sit on the opposite side.",
+      "persistent-left-svc": "The left superior vena cava never regressed — venous return drains through the coronary sinus.",
+      "retroaortic-left-renal-vein": "The left renal vein passes behind the aorta instead of in front of it — a hazard at aortic surgery.",
+      "bile-duct-variant": "The cystic duct joins the hepatic duct low or spirals around it — the classic trap of cholecystectomy.",
+      "willis-fetal-config": "The posterior cerebral arteries are fed almost wholly by the carotids through large patent posterior communicating arteries — the posterior-fetal circle.",
+      "willis-pca-hypoplasia": "The posterior communicating arteries narrow to near-strings, so the circle cannot cross-shunt when a feeder narrows.",
+      "persistent-trigeminal-artery": "An embryonic carotid–basilar link kept into adult life, bypassing the vertebral route to the posterior circle.",
+      "cervical-rib": "A supernumerary rib from C7 crosses toward the first rib over the subclavian artery — the thoracic outlet story.",
+      "lumbar-rib": "A small supernumerary stub rides from L1 into the renal bed.",
+      "os-acromiale": "The acromion's accessory centre never fuses, leaving a mobile suture line under the deltoid."
+    },
+    "museum": {
+      "replacedByLabel": "Evolved into",
+      "anatomyLabel": "Interacts with",
+      "laennec-stethoscope": {
+        "name": "Laennec's stethoscope (1816)",
+        "inventor": "René Laennec",
+        "use": "The turned wooden cylinder carried the chest's sounds to one ear — auscultation without touching the patient.",
+        "replacedBy": "The binaural stethoscope",
+        "era": "Typical museum example of the turned-wood pattern: about 280 mm overall."
+      },
+      "binaural-stethoscope": {
+        "name": "Binaural stethoscope (1852)",
+        "inventor": "George Cammann",
+        "use": "Two ear tubes and a chest bell — the shape every stethoscope still wears.",
+        "replacedBy": "The electronic stethoscope",
+        "era": "Typical Cammann pattern, bell to earpieces: about 320 mm."
+      },
+      "vaginal-speculum": {
+        "name": "Sims vaginal speculum (1861)",
+        "inventor": "J. Marion Sims",
+        "use": "Three curved blades held the vaginal walls apart so the cervix could be seen and treated.",
+        "replacedBy": "The modern bivalve speculum",
+        "era": "Typical pewter Sims pattern: about 160 mm blade to handle."
+      },
+      "trephine": {
+        "name": "Trephine",
+        "inventor": "Ancient — refined through the centuries",
+        "use": "The crowned saw cut a disc of skull — the oldest neurosurgical instrument still in a modern form today.",
+        "replacedBy": "The modern cranial perforator",
+        "era": "Typical 18th-century crown trephine with its T-bar: about 170 mm overall."
+      },
+      "trocar-with-cannula": {
+        "name": "Trocar with cannula",
+        "inventor": "Ancient — standardized in the 19th century",
+        "use": "The pointed stylet pierced a body cavity, the sleeve stayed behind to drain it — paracentesis in one motion.",
+        "replacedBy": "The percutaneous drainage catheter",
+        "era": "Typical stylet-plus-sleeve of the ascites tap set: about 150 mm."
+      },
+      "obstetric-forceps": {
+        "name": "Obstetric forceps",
+        "inventor": "The Chamberlen family (17th century)",
+        "use": "Two curved blades locked around the fetal head — the instrument that shaped modern obstetrics.",
+        "replacedBy": "The vacuum extractor (alongside forceps)",
+        "era": "Typical English-pattern overall length: about 350 mm."
+      },
+      "aural-speculum": {
+        "name": "Aural speculum",
+        "inventor": "19th century otology",
+        "use": "The cone funnel opened the ear canal straight — the first honest look at the tympanic membrane.",
+        "replacedBy": "The otoscope with light and magnification",
+        "era": "Typical pewter ear funnel: about 70 mm."
+      },
+      "ophthalmoscope": {
+        "name": "Ophthalmoscope (1851)",
+        "inventor": "Hermann von Helmholtz",
+        "use": "A mirrored disc with one aperture threw light through the pupil — the retina became visible to the living eye.",
+        "replacedBy": "The indirect ophthalmoscope and OCT",
+        "era": "Typical Helmholtz pattern, mirror disc plus handle: about 170 mm."
+      }
+    },
+    "cn": {
+      "i": {
+        "name": "Olfactory nerve (I)",
+        "origin": "Olfactory epithelium of the nasal roof",
+        "targets": "Uncus of the temporal lobe",
+        "modalities": "Special sensory — smell",
+        "lesion": "Anosmia — no smell after a cribriform plate injury",
+        "step1": "Fibers rise from the olfactory epithelium high in the nose.",
+        "step2": "They pass through the cribriform plate of the ethmoid bone.",
+        "step3": "They synapse in the olfactory bulb, then the tract reaches the cerebrum."
+      },
+      "ii": {
+        "name": "Optic nerve (II)",
+        "origin": "Retinal ganglion cells",
+        "targets": "Lateral geniculate nucleus, visual cortex",
+        "modalities": "Special sensory — vision",
+        "lesion": "Monocular blindness at the nerve, bitemporal loss at the chiasm",
+        "step1": "The eye's photoreceptors feed the retinal ganglion cells.",
+        "step2": "Axons leave the eye as the optic nerve through the optic canal.",
+        "step3": "At the optic chiasm the nasal fibers cross to the opposite side.",
+        "step4": "The tract reaches the cerebrum's visual cortex."
+      },
+      "iii": {
+        "name": "Oculomotor nerve (III)",
+        "origin": "Midbrain",
+        "targets": "Most extraocular muscles, the pupil and ciliary body",
+        "modalities": "Motor — somatic and visceral (parasympathetic)",
+        "lesion": "A dilated pupil, ptosis and a down-and-out eye",
+        "step1": "The nucleus sits in the midbrain.",
+        "step2": "The nerve exits between the cerebral peduncles.",
+        "step3": "It enters the orbit to drive the eye's muscles."
+      },
+      "iv": {
+        "name": "Trochlear nerve (IV)",
+        "origin": "Midbrain",
+        "targets": "Superior oblique muscle",
+        "modalities": "Motor — somatic",
+        "lesion": "Vertical diplopia that worsens looking down and in — the stairs problem",
+        "step1": "The nucleus sits in the midbrain's caudal half.",
+        "step2": "The nerve exits the dorsal brainstem and crosses.",
+        "step3": "It reaches the orbit's superior oblique muscle."
+      },
+      "v": {
+        "name": "Trigeminal nerve (V)",
+        "origin": "Pons",
+        "targets": "Face sensation, the chewing muscles",
+        "modalities": "Mixed — general sensory and motor",
+        "lesion": "Face sensory loss and a jaw that drifts to the weak side",
+        "step1": "The nuclei sit in the pons.",
+        "step2": "Three divisions fan out to the face's skin and mucosa.",
+        "step3": "Sensory relay reaches the cerebrum's postcentral gyrus."
+      },
+      "vi": {
+        "name": "Abducens nerve (VI)",
+        "origin": "Pons",
+        "targets": "Lateral rectus muscle",
+        "modalities": "Motor — somatic",
+        "lesion": "Horizontal diplopia — the eye cannot look outward",
+        "step1": "The nucleus sits in the pons beneath the floor of the fourth ventricle.",
+        "step2": "The nerve takes a long subarachnoid course.",
+        "step3": "It enters the orbit to the lateral rectus muscle."
+      },
+      "vii": {
+        "name": "Facial nerve (VII)",
+        "origin": "Pons",
+        "targets": "Face muscles, taste of the anterior tongue, glands",
+        "modalities": "Mixed — motor, sensory and parasympathetic",
+        "lesion": "A one-sided flaccid face — Bell's palsy",
+        "step1": "The nucleus sits in the pons.",
+        "step2": "The nerve loops through the temporal bone's facial canal.",
+        "step3": "It exits the stylomastoid foramen to fan over the face."
+      },
+      "viii": {
+        "name": "Vestibulocochlear nerve (VIII)",
+        "origin": "Inner ear",
+        "targets": "Pons and cerebellum",
+        "modalities": "Special sensory — hearing and balance",
+        "lesion": "Deafness and vertigo on one side",
+        "step1": "Hair cells of the cochlea and vestibular organs fire.",
+        "step2": "Fibers leave the inner ear with the facial nerve.",
+        "step3": "They reach the pontine nuclei.",
+        "step4": "Balance pathways reach the cerebellum."
+      },
+      "ix": {
+        "name": "Glossopharyngeal nerve (IX)",
+        "origin": "Medulla oblongata",
+        "targets": "Pharynx, tongue base, carotid body",
+        "modalities": "Mixed — motor, sensory and parasympathetic",
+        "lesion": "A lost gag reflex and trouble swallowing",
+        "step1": "The nuclei sit in the medulla oblongata.",
+        "step2": "The nerve leaves the jugular foramen.",
+        "step3": "It serves the pharynx and feeds sensation back to the brainstem."
+      },
+      "x": {
+        "name": "Vagus nerve (X)",
+        "origin": "Medulla oblongata",
+        "targets": "Pharynx, larynx, thorax and abdomen to the midgut",
+        "modalities": "Mixed — motor, sensory and parasympathetic",
+        "lesion": "Hoarseness, a lost gag reflex and a gastric paresis",
+        "step1": "The nuclei sit in the medulla oblongata.",
+        "step2": "The nerve descends in the carotid sheath.",
+        "step3": "It branches to the larynx, then follows the esophagus down."
+      },
+      "xi": {
+        "name": "Accessory nerve (XI)",
+        "origin": "Spinal cord (cervical) and medulla",
+        "targets": "Sternocleidomastoid and trapezius",
+        "modalities": "Motor — somatic",
+        "lesion": "A shoulder that cannot shrug, a head that cannot turn against resistance",
+        "step1": "Spinal rootlets rise from the cervical cord.",
+        "step2": "They climb through the foramen magnum.",
+        "step3": "The nerve exits the jugular foramen to the neck muscles."
+      },
+      "xii": {
+        "name": "Hypoglossal nerve (XII)",
+        "origin": "Medulla oblongata",
+        "targets": "Tongue muscles",
+        "modalities": "Motor — somatic",
+        "lesion": "The tongue deviates toward the injured side on protrusion",
+        "step1": "The nucleus sits in the medulla oblongata.",
+        "step2": "The nerve exits the hypoglossal canal.",
+        "step3": "It runs forward to the tongue's muscles."
+      }
+    },
+    "explorer": {
+      "title": "3D structure explorer (audio)",
+      "hint": "Arrow keys sweep a tactile grid of the body; Enter focuses the named structure; sound pans left-right and pitches by height.",
+      "start": "Start exploring",
+      "cell": "Grid cell",
+      "cellEmpty": "empty",
+      "count": "{{known}} structures on the grid",
+      "arrows": "Arrows move the probe · Enter selects · Escape closes",
+      "legend": "Pan follows the body's left-right; pitch rises with height; volume marks the front of the body."
+    },
+    "pathologyStageLabel": "Stage",
+    "pathologyStageHint": "Drag to mature the staged disease — plaque size and density for atheroma, ventricular enlargement for hypertrophy.",
+    "radiodensityLabel": "Radiodensity view",
+    "radiodensityHint": "CT-aligned tissue shading — an illustrative alignment, not a diagnostic read.",
+    "demographicsLabel": "Proportions",
+    "demographicsHint": "Illustrative pediatric proportions, not patient-specific growth data.",
+    "demographicProfiles": {
+      "adult": "Adult",
+      "child": "Child",
+      "infant": "Infant"
+    },
+    "customLabels": {
+      "title": "Custom labels",
+      "hint": "Pin your own notes on the model — they persist and follow every scene.",
+      "enabled": "Show custom labels",
+      "textLabel": "Label text",
+      "textPlaceholder": "Note on {{name}}",
+      "colorLabel": "Label color",
+      "add": "Pin label",
+      "noSelection": "Pick a structure on the model first.",
+      "empty": "No custom labels yet.",
+      "remove": "Remove label",
+      "clearAll": "Clear all",
+      "capHint": "Up to {{cap}} labels."
+    },
+    "blockfacePlatesToggle": "Offline schematic plates",
+    "blockfacePlatesHint": "Render the vendored schematic plates instead of the remote micrographs",
+    "blockfacePlateBadge": "Schematic plate (offline pack)",
+    "blockfacePlateFallback": "Remote micrograph unavailable — showing the offline schematic plate",
+    "embryologyCrLength": "Crown–rump length",
+    "embryologyStage": "Stage",
+    "embryologyBodyPlan": "Body plan this week",
+    "embryologyBodyScale": "Modeled size",
+    "embryologyBodyScaleOf": "{{pct}} of adult size",
+    "embryologyCrOf": "{{mm}} mm",
+    "embryologyCrMicro": "under 1 mm",
+    "embryologySilhouetteNote": "Silhouette compressed for visibility — the readout is the honest scale.",
+    "embryologyContinuous": "Continuous 4D scrub — fractions of a week tween the growth model",
+    "embryologyStageGerminal": "Germinal — pre-embryonic",
+    "embryologyStageEmbryonic": "Embryonic period",
+    "embryologyStageEarly": "Early fetal",
+    "embryologyStageMid": "Mid fetal",
+    "embryologyStageLate": "Late fetal",
+    "embryologyStageTerm": "Term",
+    "variationNote": {
+      "palmaris-longus-absent": "Absent in about 14% of limbs — grip is unaffected; surgeons still harvest it as a graft when present.",
+      "radial-artery-superficial": "The Allen test checks the hand's collateral supply before any radial-line procedure.",
+      "accessory-renal-artery": "Pole vessels matter in transplant and partial nephrectomy planning — the kidney's supply is not always single.",
+      "situs-inversus": "Roughly 1 in 10,000 births mirror the viscera — dextrocardia with a right-sided liver and a left-sided spleen.",
+      "persistent-left-svc": "Usually silent — it drains into the coronary sinus and is found on imaging or at central-line placement.",
+      "retroaortic-left-renal-vein": "A retroaortic renal return can compress against the aorta — a varicocele and DVT pattern sits near it.",
+      "bile-duct-variant": "Low duct junctions are the classic cholecystectomy risk — the 'critical view' exists because of variants like this.",
+      "willis-fetal-config": "The fetal configuration appears in roughly a tenth of circles — the PCom feeds nearly the whole PCA territory.",
+      "willis-pca-hypoplasia": "A thread-like PCom is the commonest circle variant of all — the collateral highway simply is not built.",
+      "persistent-trigeminal-artery": "Found in well under 1% of angiograms — the last of the pre-segmental carotid–basilar links to persist.",
+      "cervical-rib": "Present in under 1% of people; only a fraction develop neurovascular compression symptoms.",
+      "lumbar-rib": "A lumbar rib can mimic a renal mass on a plain film — the reason films are read against the ribs.",
+      "os-acromiale": "The failure to fuse appears in a few percent of shoulders — often mistaken for a fracture."
+    },
+    "lymphMicroLabel": "Micro-lymphatic capillaries",
+    "lymphMicroHint": "Spray the capillary fans around each node station — an illustrative capillary density, not measured anatomy.",
+    "lymphMicroDensity": "Illustrative capillary density — the same seeded fan at every station, not individual anatomy.",
+    "palpableLabel": "Palpable landmarks",
+    "palpableHint": "Ring-and-dot markers at fourteen documented surface landmarks, anchored to the structures they name.",
+    "palpable": {
+      "mcburney-point": {
+        "name": "McBurney's point",
+        "note": "Right iliac fossa — the appendix base's surface projection",
+        "clinical": "One third of the line from the right anterior superior iliac spine to the umbilicus; the classic appendectomy incision lands here and rebound tenderness over it flags peritoneal irritation."
+      },
+      "sternal-angle": {
+        "name": "Sternal angle (angle of Louis)",
+        "note": "The manubriosternal joint — the 2nd costal cartilages",
+        "clinical": "The palpable ridge where the manubrium meets the body; the second rib attaches here, making it the counting start for every rib and interspace exam. The aortic arch's start and end and the tracheal bifurcation sit near the same level."
+      },
+      "thyroid-notch": {
+        "name": "Thyroid cartilage notch",
+        "note": "The laryngeal prominence — the Adam's apple",
+        "clinical": "The upper notch of the thyroid cartilage at about the fourth cervical level; the vocal folds sit roughly a handsbreadth below it and the midline here is the emergency airway's landmark."
+      },
+      "costal-margin": {
+        "name": "Costal margin",
+        "note": "The 7th–10th cartilage rim",
+        "clinical": "The lower chest wall's palpable rim; liver span is percussed down the right midclavicular line to where the margin crosses it, and a tender margin flags costochondritis."
+      },
+      "iliac-crest": {
+        "name": "Iliac crest",
+        "note": "The hip-hands resting rail",
+        "clinical": "A line joining the crests' highest points (the intercristal plane) crosses roughly the L4 spinous process or the L4–L5 interspace — the surface guide for a safe lumbar puncture level."
+      },
+      "greater-trochanter": {
+        "name": "Greater trochanter",
+        "note": "The lateral hip post",
+        "clinical": "The lateral palpable end of the femur's lever; tenderness over it after a fall in an older adult points to an intertrochanteric fracture, and leg-length comparisons start here."
+      },
+      "patella": {
+        "name": "Patella",
+        "note": "The floating knee shield",
+        "clinical": "Palpable and mobile over the front of the knee; the knee-jerk reflex strikes its tendon just below it, and a high-riding patella flags a quadriceps rupture."
+      },
+      "radial-pulse": {
+        "name": "Radial pulse point",
+        "note": "The distal radial gutter",
+        "clinical": "The pulse rides lateral to the flexor carpi radialis tendon at the wrist's distal end — the first pulse every exam feels, and the cannulation site the Allen test clears."
+      },
+      "asis": {
+        "name": "Anterior superior iliac spine",
+        "note": "The groin fold's corner",
+        "clinical": "The palpable pelvic corner the sartorius and the inguinal ligament anchor to; the midpoint between it and the pubic symphysis marks the femoral artery's course."
+      },
+      "umbilicus": {
+        "name": "Umbilicus",
+        "note": "The navel — the L3–L4 level",
+        "clinical": "The surface mark of the L3–L4 disc level; the aorta bifurcates a little below it, and a periumbilical discoloration or bruise flags intra-abdominal bleeding."
+      },
+      "pubic-symphysis": {
+        "name": "Pubic symphysis",
+        "note": "The pelvic brim's front midline",
+        "clinical": "The cartilaginous joint between the pubic bones; the bladder sits directly behind it — a palpable bladder above the symphysis flags retention."
+      },
+      "c7-spinous": {
+        "name": "Vertebra prominens (C7)",
+        "note": "The first prominent neck spinous tip",
+        "clinical": "The lowest cervical spinous process — usually the first prominent tip palpable in the neck's midline when the head is flexed; the spine is counted down from here."
+      },
+      "fibular-head": {
+        "name": "Head of fibula",
+        "note": "The lateral knee knob",
+        "clinical": "The lateral palpable knob just below the knee; the common peroneal nerve winds around its neck — a strike here can foot-drop."
+      },
+      "deltoid-tuberosity": {
+        "name": "Deltoid tuberosity",
+        "note": "The humerus's lateral mid-shaft ridge",
+        "clinical": "The deltoid's insertion ridge on the upper arm's outer face; the standard intramuscular injection lands two to three fingerbreadths below it, away from the axillary nerve."
+      }
+    },
+    "asymmetryLabel": "Natural asymmetry",
+    "asymmetryHint": "The documented population-level asymmetries — illustrative teaching data, never a patient scan.",
+    "asymmetry": {
+      "liver-lobe-dominance": {
+        "note": "The right hepatic lobe normally dominates the left by volume — the atlas models the liver as one mesh, so this fact rides as a note."
+      },
+      "kidney-height": {
+        "note": "The right kidney sits roughly 1–1.5 cm lower than the left (the liver's right-lobe push)."
+      },
+      "right-middle-lobe": {
+        "note": "The right lung carries three lobes against the left's two — the heart carves the left's notch."
+      },
+      "gonadal-volume": {
+        "note": "The paired gonads differ side to side — the right testis commonly sits higher and the paired volumes differ; the atlas meshes stay symmetric, so the fact rides as a note."
+      },
+      "dominant-forearm": {
+        "note": "The dominant side carries a little more forearm muscle volume (+4% here, simplified to the right side)."
+      }
+    },
+    "traumaLabel": "Trauma overlay",
+    "traumaHint": "Stage one of the two teaching injuries beside the live anatomy and walk its healing arc.",
+    "traumaStates": {
+      "none": "Intact body",
+      "femur-fracture": "Femoral midshaft fracture",
+      "acl-tear": "Patellar ligament tear"
+    },
+    "traumaStageLabel": "Healing stage",
+    "traumaStageHint": "Inflammation → soft callus → hard callus → remodeling — the documented fracture-healing arc (educative staging).",
+    "traumaPhase": {
+      "inflammation": "Inflammation",
+      "softCallus": "Soft callus",
+      "hardCallus": "Hard callus",
+      "remodeling": "Remodeling"
+    },
+    "trauma": {
+      "femur-fracture": {
+        "note": "The midshaft fragments override and the hematoma swells; the callus arc walks the four documented healing stages."
+      },
+      "acl-tear": {
+        "note": "The torn fiber tube beside the intact contralateral one — the atlas carries no ligament structure, so the tubes span the patella-to-tuberosity anchors."
+      }
+    },
+    "corridor": {
+      "check": "Check corridor",
+      "measuring": "Measuring…",
+      "range": "Documented range: {{min}}–{{max}} mm",
+      "span": "Corridor spread: {{span}} mm",
+      "measured": "Measured: {{mm}} mm",
+      "verdict": {
+        "pass": "Within the documented range",
+        "high": "Wider than documented",
+        "low": "Narrower than documented",
+        "unavailable": "Not measurable on this view"
+      },
+      "needsPair": "This plane names a single structure — the corridor check needs a boundary pair.",
+      "honest": "Documented ranges are educational approximations."
+    },
+    "fetalFlowTitle": "Flow calibration",
+    "fetalFlowHint": "Bead speeds calibrated to documented vessel caliber classes — illustrative m/s readouts, not Doppler data.",
+    "fetalFlow": {
+      "ductus-venosus": "Ductus venosus — narrowest channel, fastest linear velocity, ≈ {{mps}} m/s (illustrative)",
+      "foramen-ovale": "Foramen ovale — the ~5 mm atrial shunt, ≈ {{mps}} m/s (illustrative)",
+      "ductus-arteriosus": "Ductus arteriosus — the ~10 mm high-flow bypass, ≈ {{mps}} m/s (illustrative)",
+      "umbilical-vein": "Umbilical vein — the low-resistance placental inflow, ≈ {{mps}} m/s (illustrative)"
+    },
+    "cnBranchesLabel": "Branches",
+    "cnAnastomosisLabel": "Anastomoses",
+    "cnVariantLabel": "Course variant",
+    "cnBranch": {
+      "trunkNote": "The atlas models this nerve as one structure — the row rides the nerve trunk's own mesh.",
+      "v1": "V1 Ophthalmic division",
+      "v2": "V2 Maxillary division",
+      "v3": "V3 Mandibular division",
+      "vii-temporal": "Temporal branch",
+      "vii-zygomatic": "Zygomatic branch",
+      "vii-buccal": "Buccal branch",
+      "vii-mandibular": "Marginal mandibular branch",
+      "vii-cervical": "Cervical branch",
+      "x-pharyngeal": "Pharyngeal branches",
+      "x-recurrent-laryngeal": "Recurrent laryngeal nerve",
+      "xi-spinal": "Spinal root",
+      "xi-cranial": "Cranial root"
+    },
+    "cnAnastomosis": {
+      "v-vii": "With VII: the chorda tympani joins the lingual nerve (V3), carrying taste from the anterior tongue.",
+      "vii-v": "With V: the chorda tympani leaves VII to join the lingual nerve (V3) — taste rides the trigeminal route home.",
+      "x-xi": "With XI: the accessory's cranial root joins the vagus at the jugular foramen and rides the vagal branches.",
+      "xi-x": "With X: the cranial root travels with the vagus through the jugular foramen, sharing its distribution."
+    },
+    "cnVariant": {
+      "v-auriculotemporal": {
+        "label": "Auriculotemporal loop",
+        "note": "The auriculotemporal nerve may split around the middle meningeal artery instead of a single trunk."
+      },
+      "vii-marginal-dip": {
+        "label": "Marginal mandibular dip",
+        "note": "In a documented share of individuals the marginal branch dips below the mandible's lower border before rising — the reason facelift dissections stay above it."
+      },
+      "x-non-recurrent": {
+        "label": "Right non-recurrent laryngeal",
+        "note": "In a small share of right sides the nerve runs straight from the vagus to the larynx, skipping the aortic arch loop entirely — tied to an aberrant subclavian origin."
+      }
+    },
+    "instrumentTrueScaleLabel": "Historical true scale",
+    "instrumentTrueScaleHint": "In the museum archive (/atlas/museum), render each instrument at its documented typical length beside a fixed reference rail.",
+    "errata": {
+      "title": "Report an anatomical error",
+      "hint": "Draft a correction for any structure card or 3D mesh — drafts stay on this device.",
+      "structure": "Structure",
+      "structureNone": "Pick a structure in the 3D view first, or name it in the note.",
+      "note": "What is wrong",
+      "notePlaceholder": "Describe the error and the correct fact (at least 20 characters)…",
+      "noteLength": "The note needs {{min}}–{{max}} characters.",
+      "saveDraft": "Save draft",
+      "drafts": "Local drafts",
+      "draftsEmpty": "No drafts yet.",
+      "remove": "Remove draft",
+      "openIssue": "Open GitHub issue",
+      "openIssueHint": "Opens the prefilled issue in a new tab — nothing leaves this device until you press it.",
+      "privacy": "No data leaves this device until you press Open GitHub issue.",
+      "export": "Export JSON"
+    }
   },
   "clinical": {
     "crossSystemHint": "This structure lives in another body system — switch systems in the atlas to open it.",
@@ -958,7 +1578,13 @@
       "title": "MCQ",
       "finalScore": "{{score}} of {{total}} correct.",
       "blurb": "Multiple-choice with teaching explanations.",
-      "restartHint": "A fresh run of the same deck with reshuffled options."
+      "restartHint": "A fresh run of the same deck with reshuffled options.",
+      "hintLabel": "Hint",
+      "hintTitle": "Think it through",
+      "hintOf": "Hint {{n}} of 3",
+      "hintMore": "Next hint",
+      "hintDone": "All three hints are open",
+      "adaptiveBand": "Adaptive band {{band}}/3"
     },
     "flashcards": {
       "title": "Flashcards",
@@ -1165,7 +1791,9 @@
       "pageSheets": "{{count}} printed sheet(s)",
       "cardTitle": "Quiz studio & printed exams",
       "cardDesc": "Compose the run per mode before launching, print exams on paper and grade them later.",
-      "cardCta": "Open the studio →"
+      "cardCta": "Open the studio →",
+      "adaptive": "Adaptive difficulty",
+      "adaptiveHint": "Deal each next question from the band your recent answers earn — faster and correct climbs to harder items, misses climb back down."
     },
     "review": {
       "title": "Review",
@@ -1218,7 +1846,10 @@
       "mixWeak": "4 MCQs on your weakest structures",
       "mixDue": "4 due flashcards (SM-2 review)",
       "mixRandom": "4 random questions from a random system",
-      "mixTimer": "{{min}}-minute countdown — finish where you are"
+      "mixTimer": "{{min}}-minute countdown — finish where you are",
+      "achievementsTitle": "New achievements unlocked",
+      "achievementsToast": "{{count}} new achievement unlocked",
+      "achievementsToast_other": "{{count}} new achievements unlocked"
     },
     "weak": {
       "title": "Target my weaknesses",
@@ -1250,6 +1881,76 @@
     "paper": {
       "instructions": "Write or circle the best answer beside each question. The answer key is on the last page.",
       "key": "Answer key"
+    },
+    "crosssectionTitle": "Cross-Section Quiz",
+    "crosssectionDesc": "Match 2D MRI/CT slices to their 3D plane and identify the sectioned structure.",
+    "teachbackTitle": "Teach-Back Voice Mode",
+    "teachbackDesc": "Record yourself explaining a structure; local speech recognition checks the key anatomical terms.",
+    "recall3dTitle": "3D Model Recall",
+    "recall3dDesc": "The 3D model rests at a random angle — name the structure from memory.",
+    "occlusionTitle": "Image Occlusion",
+    "occlusionDesc": "Hide regions of the 2D diagrams and historical plates for active recall.",
+    "xsec": {
+      "preparing": "Preparing the slice…",
+      "sliceAlt": "A 2D cross-section slice of the 3D model",
+      "planeQ": "Which plane is this slice cut in?",
+      "planeWas": "The slice was cut in the {{plane}} plane.",
+      "planeTag": "Plane match",
+      "planeScore": "Planes correct",
+      "structQ": "Which structure lies at this cut?",
+      "structTag": "Structure ID",
+      "structScore": "Structures correct",
+      "verifyHint": "The model's own clip plane produced the slice — the answer is the real geometry."
+    },
+    "teach": {
+      "pick": "Pick a structure to teach",
+      "searchPlaceholder": "Search structures…",
+      "terms": "Key terms to cover",
+      "startTeaching": "Start teaching",
+      "stopTeaching": "Stop and score",
+      "listening": "Listening…",
+      "transcript": "Transcript",
+      "transcriptEmpty": "Your words appear here as you teach.",
+      "hit": "Said",
+      "missed": "Missed",
+      "coveredCount": "{{count}} of {{total}} key terms covered",
+      "again": "Teach another structure",
+      "another": "Another structure",
+      "scoreSession": "Teach-back score",
+      "scoreNote": "The check compares your words against the structure's own card — nothing leaves this device.",
+      "noSpeech": "Speech recognition is not available in this browser — use the self-check below.",
+      "selfCheckNotice": "Self-check mode: reveal the key terms and tick the ones you covered.",
+      "micDenied": "The microphone was declined — the self-check still works.",
+      "noMatches": "No structures match that search.",
+      "stageHint": "Teach the structure aloud as if to a study partner — cover the key terms, then check yourself."
+    },
+    "recall": {
+      "namePrompt": "Name the highlighted structure",
+      "nameHint": "The model rests at a random angle — identify it from memory.",
+      "nameTag": "Recall",
+      "reverseTag": "Reverse",
+      "scheduledNote": "Due cards come first — the schedule follows SM-2."
+    },
+    "occl": {
+      "drawHint": "Drag rectangles over the regions to hide — practice recalling what lies beneath.",
+      "occluders": "Occluders ({{count}})",
+      "delete": "Delete",
+      "practice": "Practice",
+      "practiceTag": "Occlusion",
+      "stopPractice": "Back to editing",
+      "reveal": "Reveal",
+      "askUnder": "What lies under the occluder?",
+      "underneath": "Underneath",
+      "noLabels": "This diagram carries no labeled regions to occlude.",
+      "noRegions": "Draw at least one occluder before practicing.",
+      "backToEditor": "Back to the editor",
+      "exportApkg": "Export to Anki",
+      "exportDone": "The occlusion deck was exported.",
+      "exportFailed": "The export failed — try again.",
+      "sessionScore": "Occlusion score",
+      "scheduledNote": "Each occluded structure grades its own SM-2 card.",
+      "emptyTitle": "No diagram for this system",
+      "emptyDesc": "This system has no occludable diagram yet — pick another system."
     }
   },
   "physio": {
@@ -1725,7 +2426,32 @@
     "wsZoomOut": "Zoom preview out",
     "wsPrintHint": "Print the worksheet through the browser dialog — choose “Save as PDF” for a file.",
     "sylChips": "Per-system syllabus export",
-    "diagramTimeline": "Diagram study"
+    "diagramTimeline": "Diagram study",
+    "davTitle": "Davenport nomogram",
+    "davHint": "The acid-base map: pH against bicarbonate, with the constant-PCO2 curves and the normal point.",
+    "davPh": "pH",
+    "davHco3": "Bicarbonate (mM)",
+    "davHco3Short": "HCO₃⁻",
+    "davPco2": "PCO₂ curves (mmHg)",
+    "davLegend": "The live point follows the lab's parameters; its color names the disorder.",
+    "davMetabolicBand": "Metabolic band (±25%)",
+    "davRespiratoryAxis": "Respiratory compensation axis",
+    "davCompNote": "Compensation never fully corrects — the point stays between the axes.",
+    "davCompensated": "Compensated",
+    "speciesTitle": "Species comparison — the action potential",
+    "speciesSquid": "Squid giant axon (Hodgkin–Huxley)",
+    "speciesSquidShort": "Squid",
+    "speciesMammalian": "Mammalian fast-spiking neuron",
+    "speciesMammalianShort": "Mammalian",
+    "speciesStim": "Stimulus",
+    "speciesVm": "Membrane potential (mV)",
+    "speciesTimeMs": "Time (ms)",
+    "speciesPeak": "Peak",
+    "speciesDuration": "Duration",
+    "speciesRise": "Max rise rate",
+    "speciesMetric": "{{value}} {{unit}}",
+    "speciesNoSpike": "No spike — raise the stimulus",
+    "speciesWhy": "Mammalian channels are denser and the animal is warm: the spike is narrower, faster and fires far more often — the squid axon is a cold, slow cousin."
   },
   "progress": {
     "title": "Your progress",
@@ -1890,7 +2616,48 @@
     "heatCalendarUnit": "activities",
     "heatWeekdayMon": "Mon",
     "heatWeekdayWed": "Wed",
-    "heatWeekdayFri": "Fri"
+    "heatWeekdayFri": "Fri",
+    "analyticsTitle": "Learning Analytics",
+    "analyticsDesc": "Predictive risk analytics and competency-based milestone tracking.",
+    "analyticsNote": "Everything is computed from your own local history — nothing leaves this device.",
+    "risk": {
+      "overdue": "Overdue cards",
+      "decay": "Weak structures",
+      "velocity": "Study velocity",
+      "gap": "Inactive days",
+      "activityTitle": "Activity",
+      "activityDesc": "Answers logged per day",
+      "activityTotal": "{{count}} answers logged",
+      "recommendations": "What to do next",
+      "overdueFull": "Overdue SM-2 cards",
+      "decayFull": "Structures below half mastery",
+      "velocityFull": "Answers per active day (last 14 days)",
+      "gapFull": "Days since your last answer",
+      "weights": "The risk score blends overdue cards, weak structures, velocity and inactivity.",
+      "localNote": "Computed locally from the SRS ledger — an advisory signal, not a grade.",
+      "band": {
+        "low": "Low risk",
+        "watch": "Watch",
+        "high": "High risk"
+      },
+      "ctaReview": "Review {{count}} overdue cards",
+      "ctaRecall": "Run a 3D recall session on the weakest system",
+      "ctaSystem": "Study the {{system}} system — mastery {{pct}}%",
+      "ctaDaily": "Take today's daily challenge",
+      "ctaTeach": "Teach back the {{structure}} card to fix it",
+      "recDesc": "Each recommendation opens the exact tool that fixes the signal behind it."
+    },
+    "milestones": {
+      "title": "Competency milestones",
+      "note": "Mapped from your real activity — labs, cases, classrooms and exams.",
+      "levels": "Evidence level",
+      "thresholds": "Level 1: engaged · Level 2: five sessions · Level 3: fifteen with breadth",
+      "disclaimer": "A self-reported approximation of the frameworks — not a formal assessment.",
+      "level0": "Not started",
+      "level1": "Engaged",
+      "level2": "Practiced",
+      "level3": "Consistent"
+    }
   },
   "explorer": {
     "title": "Explorer",
@@ -2187,7 +2954,9 @@
       "blurbSakura": "Soft blossom pink on warm white — a gentle light theme for relaxed reading",
       "dune": "Dune",
       "blurbDune": "Warm sand and clay tones — long-session reading comfort with earthy accents",
-      "blurbClinical": "Medical-software crisp — cool blue-white surfaces with a clinical blue primary."
+      "blurbClinical": "Medical-software crisp — cool blue-white surfaces with a clinical blue primary.",
+      "eink": "Paper (e-ink)",
+      "blurbEink": "Pure black on white, no gradients, no shadows — built for e-ink tablets and Kindles."
     },
     "reading": {
       "title": "Text size",
@@ -2205,7 +2974,7 @@
       "note": "Settings apply instantly and are saved on this device.",
       "readableFont": {
         "label": "Readable font",
-        "hint": "Dyslexia-friendly letter shapes"
+        "hint": "Dyslexia-friendly letter shapes, tuned per script — Latin spacing, Arabic ligatures kept intact, taller CJK line heights and Devanagari word spacing."
       },
       "colorblind": {
         "label": "Colour-blind-safe palette",
@@ -2240,7 +3009,34 @@
       },
       "displayTitle": "Display",
       "voiceOther": "Other voices",
-      "voicePreview": "Preview {{name}}"
+      "voicePreview": "Preview {{name}}",
+      "interactionTitle": "Interaction",
+      "switchInterval": "Scan interval",
+      "gazeNote": "Gaze control uses the pointer as the gaze source — eye-tracker hardware works when it moves the cursor; a vendor bridge is detected automatically when present.",
+      "explore3d": {
+        "label": "3D structure explorer",
+        "hint": "Browse the 3D body by sound and keyboard — a tactile grid with audio panning for screen-reader users.",
+        "open": "Open the explorer",
+        "none": "Open a 3D view first — the explorer rides the live model.",
+        "haptics": "Vibration feedback",
+        "hapticsHint": "Phone vibration pulses while exploring — its own channel, on until this app session ends."
+      },
+      "cognitiveTitle": "Cognitive load",
+      "focusMode": {
+        "label": "Focus mode",
+        "hint": "Hides non-essential overlays and presents information in smaller, sequential chunks."
+      },
+      "signLanguageTitle": "Sign language",
+      "signLanguage": {
+        "label": "Sign language overlay",
+        "hint": "Bring your own sign-language interpretation videos — stored locally on this device; none ship with the app."
+      },
+      "signImport": "Import videos",
+      "signImportHint": "MP4 or WebM clips named after a structure id (for example heart.mp4) — up to 60 MB each, 80 clips.",
+      "signStored": "{{n}} video(s) stored on this device",
+      "signSkipped": "{{n}} file(s) skipped (wrong type, too large, or the pack is full)",
+      "signRemoveAll": "Remove all videos",
+      "signUnavailable": "This browser cannot store videos locally (no private file system) — import stays disabled."
     },
     "data": {
       "title": "Your data",
@@ -2402,7 +3198,12 @@
       "bodySourceHra": "Human Reference Atlas (NIH 3D)",
       "bodySourceHraHint": "The HRA Visible Human male/female reference bodies (3d.nih.gov entries 3DPX-021022 / 3DPX-020992), streamed and cached at runtime — every organ system in one pickable scene.",
       "bodySourceCore": "AnatoLab Core Atlas",
-      "bodySourceCoreHint": "The lightweight in-app rig (BodyParts3D real meshes, ~2 MB) — instant and fully offline, with the NIH specimens still one click away in the Model sources picker."
+      "bodySourceCoreHint": "The lightweight in-app rig (BodyParts3D real meshes, ~2 MB) — instant and fully offline, with the NIH specimens still one click away in the Model sources picker.",
+      "webgpuAvailable": "WebGPU available ({{vendor}}) — the environment-map pipeline runs on the WebGPU backend.",
+      "webgpuUnavailable": "WebGPU is not available in this browser — the WebGL renderer stays active.",
+      "webgpuBeta": "Beta: the WebGPU renderer skips the SSAO post-processing pass; WebGL remains the default.",
+      "computeShared": "Multi-threaded compute is active (SharedArrayBuffer).",
+      "computeSingle": "Single-threaded compute (cross-origin isolation is off)."
     },
     "voiceIntro": "The narrator voice reads structure names, summaries, quiz questions and lab narration aloud. Pick a reading style, fine-tune speed, pitch and volume, then choose the engine — it applies everywhere, instantly.",
     "animations": {
@@ -2566,7 +3367,13 @@
       "change": "Change ({{count}})",
       "set": "Set age",
       "reasked": "The age interview re-opened — confirm a new age to continue."
-    }
+    },
+    "eyetrackTitle": "Eye tracking",
+    "eyetrackHint": "Gaze-driven 3D orbit and dwell selection (pointer fallback).",
+    "webgpuTitle": "WebGPU renderer",
+    "webgpuHint": "Use the WebGPU backend with the environment-map pipeline when available.",
+    "switchAccessTitle": "Switch control",
+    "switchAccessHint": "Single-switch scanning for motor-impaired users."
   },
   "diagram": {
     "title": "Textbook diagram",
@@ -2636,7 +3443,14 @@
     "cardTitle": "Microanatomy slide",
     "stageTitle": "Virtual microscope",
     "stageLabel": "drag to pan, wheel or pinch to zoom",
-    "slideLabel": "Histology slide"
+    "slideLabel": "Histology slide",
+    "plateBadge": "Schematic plate (offline pack)",
+    "plateToggle": "Schematic plate",
+    "plateToggleHint": "Show the offline schematic plate instead of the remote micrograph",
+    "plateSourceLine": "Original schematic drawing — AnatoLab offline plate pack",
+    "platePackBadge": "Schematic plate (offline pack)",
+    "platePackTitle": "Offline plate pack",
+    "platePackHint": "Twelve original schematic plates ship inside the app — when a remote micrograph cannot load, its in-repo drawing substitutes so the stage works fully offline."
   },
   "palette": {
     "actions": "Quick actions",
@@ -2661,7 +3475,8 @@
     "footerOpen": "to open",
     "footerClose": "to close",
     "goCurriculum": "Curriculum coverage",
-    "goDicom": "DICOM slice viewer"
+    "goDicom": "DICOM slice viewer",
+    "toolsGroup": "Study tools"
   },
   "nudge": {
     "title": "Best on a bigger screen",
@@ -2675,7 +3490,8 @@
       "measurement": "Reading",
       "prediction": "Prediction",
       "selfcheck": "Self-check",
-      "complete": "Done"
+      "complete": "Done",
+      "lab-clone": "Clone"
     },
     "labelComplete": "Lab run complete",
     "labelBenchSet": "Bench set",
@@ -2683,7 +3499,8 @@
     "labelSelfCheck": "Self-check: {{q}}",
     "exportTitle": "# Lab report — {{title}}",
     "exportEmpty": "_No entries yet — arm a scenario or move a slider._",
-    "exportParams": "Parameters"
+    "exportParams": "Parameters",
+    "labelLabClone": "Lab clone saved: {{title}} (from {{source}})"
   },
   "voice": {
     "__anchorVoice": "reserved",
@@ -2789,7 +3606,21 @@
       "read": "read this",
       "stop": "stop",
       "help": "help"
-    }
+    },
+    "navFocus": "Focusing on {{label}}…",
+    "navFocusMiss": "No structure matched that — try a structure name",
+    "navLab": "Opening the {{topic}} lab…",
+    "navLabMiss": "No physiology lab matched that topic",
+    "navParamSet": "{{param}} set to {{value}}",
+    "param": {
+      "heartRate": "heart rate",
+      "strokeVolume": "stroke volume",
+      "mapTarget": "mean arterial pressure target"
+    },
+    "navHelpStudy": "Voice study commands:",
+    "grammarShow": "show me <structure>",
+    "grammarLab": "open lab <topic>",
+    "grammarSet": "set heart rate to 90"
   },
   "report": {
     "brand": "AnatoLab",
@@ -2881,7 +3712,25 @@
     "__anchorExport": "reserved",
     "htmlHint": "The report as a standalone HTML file — opens in any browser.",
     "chartsPng": "Charts as PNG",
-    "chartsPngHint": "Every live progress chart at the configured export DPI."
+    "chartsPngHint": "Every live progress chart at the configured export DPI.",
+    "dataTitle": "Interoperability exports",
+    "dataHint": "Lab records in the formats other tools actually read: FHIR for health software, a Markdown vault for note apps, BIDS for imaging.",
+    "fhir": "FHIR (.json)",
+    "fhirHint": "The lab session as a FHIR R4 bundle — readings become observations with values and units.",
+    "fhirDone": "FHIR bundle exported — {{count}} resources.",
+    "fhirNoResources": "No readings or completions to export yet — log a reading first.",
+    "fhirAll": "Export all lab data as FHIR",
+    "fhirAllHint": "Every physiology notebook as one FHIR R4 bundle (.json).",
+    "fhirEmptyAll": "Nothing to export yet — run a lab and log a reading first.",
+    "vault": "Obsidian vault (.zip)",
+    "vaultHint": "This lab as a Markdown folder — opens in any note app that reads Markdown.",
+    "vaultDone": "Vault exported — {{count}} files.",
+    "vaultAll": "Obsidian vault export",
+    "vaultAllHint": "Labs, bookmarks, quiz history and cases as one Markdown vault (.zip).",
+    "bids": "BIDS export",
+    "bidsHint": "The DICOM viewer exports the bundled sample series as a BIDS-style dataset (.zip).",
+    "dicomWorkerOn": "DICOM parsing runs in background workers — the slice viewer stays smooth while files decode.",
+    "dicomWorkerOff": "Background workers are unavailable here — DICOM slices parse on the main thread instead."
   },
   "ageGate": {
     "title": "Confirm your age",
@@ -3078,7 +3927,254 @@
     "rejoin": "Re-join the room",
     "pickLocked": "Answer locked in — the verdict reveals with the class",
     "roomClosedDesc": "The presenter closed this room. Re-join when they open it again.",
-    "roomClosedToast": "The presenter closed room {{code}} — you have been signed out of the session."
+    "roomClosedToast": "The presenter closed room {{code}} — you have been signed out of the session.",
+    "breakoutTitle": "Breakout rooms",
+    "laserTitle": "Laser pointer",
+    "replayTitle": "Session replay",
+    "turnTitle": "TURN servers",
+    "tutoringTitle": "Peer tutoring",
+    "relayTitle": "Relay race",
+    "pinsTitle": "Shared 3D pins",
+    "peerReviewTitle": "Student case peer review",
+    "presenterSeat": "Presenter",
+    "stageHint": "The shared 3D stage the case walks on.",
+    "stageSystem": "Stage system",
+    "stageLabelsOff": "Labels off",
+    "stageAgeGated": "This case's system is age-gated on this device.",
+    "toolsTitle": "Live tools",
+    "toolsHint": "Laser pointer, shared pins, breakout rooms, the relay race, session recording and peer tutoring.",
+    "toolsShow": "Show live tools",
+    "toolsHide": "Hide live tools",
+    "queuedChip": "{{count}} queued",
+    "queuedChipHint": "Answers recorded while the connection was down — they flush automatically once the room link returns.",
+    "laserArm": "Laser pointer",
+    "laserArmHint": "Arm the laser — every structure you click pulses on every screen in the room.",
+    "laserArmedHint": "Armed — click a structure in the stage to point at it live.",
+    "laserDisarm": "Disarm the laser",
+    "laserIdleHint": "The laser is off.",
+    "laserFollowHint": "The presenter is pointing at this structure.",
+    "laserLive": "LIVE",
+    "laserBeam": "Laser",
+    "laserNote": "Followers see the pointed structure pulse with a live label for three seconds.",
+    "pinsArm": "Shared 3D pins",
+    "pinsArmHint": "Everyone in the room can drop pins on structures — they appear live for everyone.",
+    "pinsArmedHint": "Pins are live — pick a structure to pin it.",
+    "pinsDisarm": "Stop pinning",
+    "pinsIdleHint": "Pins are off.",
+    "pinsClear": "Clear all pins",
+    "pinsClearHint": "Remove every pin in the room.",
+    "pinsCount": "{{count}} pins",
+    "pinsEmpty": "No pins yet — the room's pins will collect here.",
+    "pinsFocus": "Focus",
+    "pinsFocusHint": "Fly the camera to this pin's structure.",
+    "pinsUnknownSeat": "A seat",
+    "pinsNote": "Pins carry the seat that dropped them; the room keeps the last sixteen.",
+    "breakoutGroups": "Breakout groups",
+    "breakoutGroupsValue": "{{count}} groups",
+    "breakoutNeedSeats": "At least two seats are needed for breakout rooms.",
+    "breakoutOpen": "Open breakouts",
+    "breakoutOpenedToast": "Breakout rooms opened.",
+    "breakoutBroadcast": "Send case to all rooms",
+    "breakoutBroadcastToast": "The case went to every breakout room.",
+    "breakoutNoCase": "Stage a case first — there is nothing to broadcast yet.",
+    "breakoutRecall": "Recall everyone",
+    "breakoutRecalledToast": "Everyone is back in the main room.",
+    "breakoutJoin": "Join breakout {{room}}",
+    "breakoutJoined": "You are in breakout {{room}}",
+    "breakoutJoinedToast": "You joined breakout {{room}}.",
+    "breakoutLeave": "Back to the main room",
+    "breakoutAssigned": "You are assigned to breakout {{room}}.",
+    "breakoutSeatCount": "{{seats}} seats",
+    "breakoutEmptyRoom": "empty",
+    "breakoutWaiting": "Waiting for the breakout to start…",
+    "breakoutRelayNote": "Breakout rooms ride the room's relay — the presenter sees every room.",
+    "breakoutWebrtcNote": "Breakout rooms ride end-to-end encrypted data channels when the direct link is available.",
+    "raceTeams": "Teams",
+    "raceTeamsUnit": " teams",
+    "raceItems": "Structures",
+    "raceItemsUnit": " items",
+    "raceSeconds": "Turn timer",
+    "raceSecondsUnit": " s",
+    "raceStart": "Start the race",
+    "raceStartHint": "Teams answer in turn — each player names or clicks the asked structure before the timer runs out.",
+    "raceNeedSeats": "A race needs at least two seats.",
+    "raceNeedStage": "Stage a case first — the race draws its queue from the case's system.",
+    "raceStartedToast": "The relay race started.",
+    "raceAbort": "End the race",
+    "raceClear": "Clear the board",
+    "raceYourTurn": "Your turn — {{structure}}",
+    "raceCurrentPlayer": "Now answering: {{seat}}",
+    "raceIdentify": "Identify: {{structure}}",
+    "raceClickHint": "Click the asked structure in the stage.",
+    "raceTimer": "{{seconds}} s",
+    "raceSkip": "Skip",
+    "raceDone": "Race over — {{team}} wins with {{score}} points.",
+    "raceContribution": "Contribution",
+    "raceNoRows": "No graded turns yet.",
+    "replayRecord": "Record this session",
+    "replayRecordHint": "Camera moves, selections and pins are captured for later playback.",
+    "replayRecordingHint": "Recording — every camera move, focus and pin is being captured.",
+    "replayStop": "Stop recording",
+    "replayExport": "Export session",
+    "replayImport": "Import a session",
+    "replaySavedToast": "The session was saved.",
+    "replayImportedToast": "The session was imported.",
+    "replayBadFile": "That file is not a recorded session.",
+    "replayUntitled": "Untitled session",
+    "replayStarted": "Replay started",
+    "replayPlay": "Play",
+    "replayPause": "Pause",
+    "replayScrub": "Timeline",
+    "replaySpeed": "Speed",
+    "replaySpeedValue": "{{rate}}×",
+    "replayClock": "{{elapsed}} / {{total}}",
+    "replayDelete": "Delete",
+    "replayEmpty": "No recorded sessions yet — record one during a live class.",
+    "replayNote": "Replays re-fly the instructor's exact camera and pulses; students can overlay the quiz.",
+    "replayPlayHint": "The player restores the recorded camera and highlights step by step.",
+    "replayPick": "What is the diagnosis?",
+    "replayQuizToggle": "Overlay quiz",
+    "replayQuizCorrect": "Correct — the recording says why.",
+    "replayQuizWrong": "Not this one — replay continues.",
+    "replayQuizContinue": "Continue the replay",
+    "turnUrls": "TURN / STUN servers",
+    "turnUser": "Username",
+    "turnPass": "Credential",
+    "turnApply": "Apply servers",
+    "turnSaved": "Relay settings saved.",
+    "turnBadUrl": "Enter a valid turn: or stun: URL.",
+    "turnEnable": "Use direct data channels when possible",
+    "turnNote": "A user-hosted TURN server lets rooms connect through strict networks; without it the room relay carries every message.",
+    "turnLiveWebrtc": "Direct data channels are live.",
+    "turnLiveWs": "Messages ride the room relay.",
+    "reviewNoDrafts": "No student-authored cases yet.",
+    "reviewOpen": "Open the review desk",
+    "reviewEmpty": "Nothing to review yet — student cases collect here.",
+    "reviewNoReviews": "No peer reviews yet.",
+    "reviewAvg": "Peer average {{score}}/100",
+    "reviewSend": "Submit for peer review",
+    "reviewSubmitHint": "Your case joins the review desk under an anonymous handle.",
+    "reviewSubmitted": "The case is out for peer review.",
+    "reviewPublish": "Publish to the case deck",
+    "reviewPublishHint": "Promote a well-reviewed student case to the main deck.",
+    "reviewPublished": "The case joined the main deck.",
+    "reviewSaved": "The review was saved.",
+    "reviewNote": "The rubric checks itself against the anatomy; peers confirm or correct each item.",
+    "reviewGone": "This case is no longer available.",
+    "reviewCommentLabel": "Comment",
+    "reviewCommentPlaceholder": "One honest line about what this case teaches — or what it should fix.",
+    "reviewRubric": {
+      "answerable": "The presentation is answerable from the anatomy",
+      "localization": "The localization structure exists in the atlas",
+      "distractors": "The options are plausible distractors",
+      "explanation": "The explanation teaches the mechanism",
+      "circuit": "The traced circuit resolves in the atlas"
+    },
+    "tutoringNote": "Pairs are matched on complementary mastery gaps — identities stay anonymous.",
+    "tutoringEmpty": "Not enough graded work yet to match tutors.",
+    "tutoringShuffle": "Shuffle matches",
+    "tutoringExport": "Export matches (CSV)",
+    "tutoringExported": "The matches were exported.",
+    "tutoringTeaches": "Can teach",
+    "tutoringLearns": "Wants to learn",
+    "tutoringPairGain": "Match strength",
+    "tutoringYou": "You",
+    "tutoringFindEmpty": "No complementary match yet — keep grading work and check back.",
+    "tutoringYouNote": "Your matches stay anonymous — handles only, never roster names.",
+    "reviewSubmit": "Submit the review",
+    "discussion": {
+      "title": "Discussion",
+      "hint": "Open the shared discussion board — posts land live in every tab of the room",
+      "empty": "No posts yet. Ask a question or share an observation — it lands in every participant's board.",
+      "note": "Posts live for this session: the presenter's client rebroadcasts the whole board to late joiners, and nothing is stored on any server.",
+      "composerLabel": "New post",
+      "composerPlaceholder": "Write a post for the class…",
+      "post": "Post",
+      "anchorLabel": "Anchor",
+      "anchorGeneral": "General board",
+      "anchorStructure": "Current structure",
+      "anchorCase": "Staged case",
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply…",
+      "votesLabel": "Votes",
+      "remove": "Delete",
+      "removeHint": "Delete this post and its replies (authors and the presenter only)",
+      "groupGeneral": "General board",
+      "close": "Close the discussion board",
+      "blocked": "Ghost mode is on — posting is disabled while you observe invisibly"
+    },
+    "cmap": {
+      "title": "Concept map",
+      "hint": "Build a shared concept map on the room's spatial whiteboard",
+      "empty": "The map is empty — add the first concept.",
+      "newLabel": "New concept",
+      "newPlaceholder": "Concept label…",
+      "add": "Add",
+      "connect": "Connect",
+      "connectHint": "Click one concept, then another, then Connect.",
+      "clear": "Clear map",
+      "clearHint": "Remove every concept and connection (presenter only)",
+      "export": "Export JSON",
+      "exported": "Concept map exported ({{count}} concepts)",
+      "note": "A shared spatial whiteboard: concepts and connections, not a graded exercise. Edits land in every tab.",
+      "deleteHint": "Drag concepts to move them; double-click deletes a concept; click a connection to delete it.",
+      "blocked": "Ghost mode is on — the map is read-only while you observe invisibly"
+    },
+    "dash": {
+      "title": "Class dashboard",
+      "note": "Every figure derives from the shared grade ledger on this device plus each seat's own self-reported activity — honest local aggregates, nothing verified by a server.",
+      "heatTitle": "Accuracy by system",
+      "heatEmpty": "No graded picks resolve to a system yet.",
+      "picks": "{{count}} picks",
+      "legend": "Accuracy",
+      "legendLow": "Low",
+      "legendHigh": "High",
+      "labsTitle": "Lab completion",
+      "labsAverage": "Class average: {{n}}",
+      "labsActive": "{{active}} of {{count}} seats completed labs",
+      "labsEmpty": "No seats have reported yet.",
+      "riskTitle": "Needs attention",
+      "riskEmpty": "No seats are flagged.",
+      "colSeat": "Seat",
+      "colRisk": "Risk",
+      "colSignals": "Signals",
+      "riskLow": "Low",
+      "riskWatch": "Watch",
+      "riskHigh": "High",
+      "reasonLowAccuracyPercentile": "Accuracy in the lowest quarter of the class",
+      "reasonFewAnswers": "Far fewer answers than the class accuracy",
+      "reasonLowQuizAccuracy": "Reported quiz accuracy under 50%",
+      "reasonNoLabsCompleted": "No completed labs reported while the class has some",
+      "export": "Export CSV",
+      "exported": "Dashboard exported as CSV"
+    },
+    "ghost": {
+      "toggle": "Ghost mode",
+      "toggleHint": "Observe the room invisibly — the roster skips you and your tools switch off",
+      "noInstructor": "Sign in as an instructor on this device to use ghost mode",
+      "badge": "Ghost",
+      "note": "You are observing invisibly: the roster skips your seat, your tools are off, and the room's presence beacons stop while you are a ghost.",
+      "toolsOff": "Ghost mode is on — this tool is off",
+      "onToast": "Ghost mode on — you observe invisibly",
+      "offToast": "Ghost mode off — you drive the room again"
+    },
+    "link": {
+      "advanced": "Linked relay",
+      "relayLabel": "Relay URL override",
+      "tokenLabel": "Relay token",
+      "note": "A shared guest link can carry another institution's relay URL and its token; the typed URL above always wins.",
+      "badge": "Linked from another institution",
+      "toast": "Joining through the relay this link carries"
+    },
+    "turn": {
+      "modeLabel": "Connectivity",
+      "modeDirect": "Direct P2P (LAN)",
+      "modeStun": "STUN (most networks)",
+      "modeTurn": "TURN (strict NATs)",
+      "modeDirectNote": "No ICE servers at all: peers on the same network connect directly, offline-first. Across strict symmetric NATs the room stays on the server relay.",
+      "modeStunNote": "The public STUN default: direct connections work across most home and office NATs.",
+      "modeTurnNote": "Your own TURN relay: the answer for strict symmetric NATs, where no direct path exists."
+    }
   },
   "dicom": {
     "title": "DICOM slice viewer",
@@ -3150,7 +4246,11 @@
     "pinsExportFailed": "The pin export failed — nothing was written.",
     "loadSamples": "Load sample scan",
     "loadSamplesHint": "Three synthetic phantom chest slices shipped with the app — try the viewer without any files.",
-    "sampleFail": "Could not load the sample scan"
+    "sampleFail": "Could not load the sample scan",
+    "bidsExport": "BIDS (.zip)",
+    "bidsExportHint": "The bundled phantom series as a BIDS-style dataset — original DICOM payloads, BIDS folder layout.",
+    "bidsDone": "BIDS dataset exported — {{count}} files.",
+    "bidsFail": "The BIDS export failed — check the connection and try again."
   },
   "curriculum": {
     "title": "Curriculum import & coverage",
@@ -3593,7 +4693,60 @@
     "summaryDone": "done",
     "summaryQuiz": "quiz blocks",
     "summaryRead": "reading blocks",
-    "summaryLab": "lab blocks"
+    "summaryLab": "lab blocks",
+    "conceptmapTitle": "Concept Map",
+    "conceptmapDesc": "A visual graph linking the structures you studied, built from your quiz history.",
+    "aiTitle": "AI Study Desk",
+    "aiDesc": "Generated clinical vignettes and natural-language structure queries through your local model endpoint.",
+    "ai": {
+      "toolVignettes": "Clinical vignettes",
+      "toolAsk": "Ask the atlas",
+      "vignetteHint": "Grounded patient cases for spaced practice — generated locally from the structure cards.",
+      "pickStructure": "Ground it on a structure",
+      "generate": "Generate a vignette",
+      "another": "Another one",
+      "sourceModel": "Generated by your local model",
+      "sourceNotes": "Composed from the structure's own clinical notes",
+      "modelFellBack": "The model could not answer — the structured fallback was used.",
+      "cfgBase": "Endpoint URL",
+      "cfgModel": "Model",
+      "cfgTest": "Test connection",
+      "cfgSave": "Save settings",
+      "cfgSaved": "Settings saved.",
+      "testOk": "The local model answered.",
+      "testFailed": "No answer from that endpoint.",
+      "testModelMissing": "Enter a model name first.",
+      "privacy": "Everything runs on your machine — the endpoint is your own local model, and without it the tools stay fully offline. Nothing is sent to any cloud.",
+      "ask": "Ask",
+      "askPlaceholder": "Ask anything about the 707 structures…",
+      "askOfflineNote": "No local model — showing the best matching structure cards themselves.",
+      "reader": "Answer",
+      "askFailed": "The local model did not answer.",
+      "askNoHits": "No structure matches those words.",
+      "relevance": "Match {{pct}}%",
+      "tierLabel": "Vignette tier",
+      "tierFoundational": "Basic science",
+      "tierIntermediate": "Mechanism",
+      "tierAdvanced": "Clinical management",
+      "tierHint": "Board-style basic science asks for the underlying mechanism; board-style clinical management asks for the structure the patient's care hinges on."
+    },
+    "cmap": {
+      "nodeCount": "{{count}} structures",
+      "filterLabel": "Minimum activity",
+      "filterEmpty": "No structure has that much activity yet.",
+      "legendLow": "Weak mastery",
+      "legendHigh": "Strong mastery",
+      "edgeRelated": "Related",
+      "edgePartOf": "Part of",
+      "nodeHint": "Size follows how often you quizzed it; color follows how well you know it.",
+      "emptyTitle": "No graph yet",
+      "emptyDesc": "Take a quiz or a flashcard session and your concept map grows here automatically.",
+      "emptyCta": "Open the quiz center",
+      "missedToggle": "Question weaknesses",
+      "missedToggleHint": "Overlay the structures you recently missed on quiz questions, linked to the concepts you miss alongside them.",
+      "edgeMissed": "Missed together",
+      "nodeMissed": "{{count}} recently missed"
+    }
   },
   "print": {
     "dialogTitle": "Print this exam",
@@ -3683,5 +4836,355 @@
     "readPickFirst": "Pick a structure on the live 3D body — or let a tool focus one — and its full reading card opens here.",
     "viewControls": "View controls",
     "ladderHint": "Live depth controls: the eye on each card hides or restores that whole depth class on the 3D body the same moment — the atlas toolbar’s layer chips always agree."
+  },
+  "a11y": {
+    "focused": "focused",
+    "focusAnnouncerLabel": "Structure focus announcements"
+  },
+  "signLanguage": {
+    "dialogLabel": "Sign language interpretation",
+    "title": "Sign language — {{label}}",
+    "videoLabel": "Sign language interpretation of {{label}}",
+    "close": "Close the sign language video",
+    "dragHint": "Drag the title bar to move the video"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "subtitle": "Milestones computed only from your own local study record — nothing leaves this browser.",
+    "unlocked": "Unlocked",
+    "progressLabel": "{{pct}}% of the way",
+    "gridLabel": "Achievement cards",
+    "firstSteps": {
+      "title": "First Steps",
+      "desc": "Record your very first quiz answer."
+    },
+    "century": {
+      "title": "Century",
+      "desc": "Bank 100 correct answers across every mode."
+    },
+    "systemsTour": {
+      "title": "Systems Tour",
+      "desc": "Answer quiz questions in six different body systems."
+    },
+    "sevenDayStreak": {
+      "title": "Seven-Day Rhythm",
+      "desc": "Study on seven consecutive days."
+    },
+    "thirtyDayChallenge": {
+      "title": "Thirty-Day Challenge",
+      "desc": "Keep a daily-challenge streak alive for 30 days."
+    },
+    "labPractitioner": {
+      "title": "Lab Practitioner",
+      "desc": "Finish 10 physiology labs to the end."
+    },
+    "labMaster": {
+      "title": "Lab Master",
+      "desc": "Finish 25 physiology labs to the end."
+    },
+    "deckKeeper": {
+      "title": "Deck Keeper",
+      "desc": "Schedule 200 cards into your spaced-repetition decks."
+    },
+    "dueZero": {
+      "title": "Inbox Zero",
+      "desc": "Clear every due card with a deck of 50 cards or more."
+    },
+    "sharpshooter": {
+      "title": "Sharpshooter",
+      "desc": "Hold 90% accuracy across at least 25 correct answers."
+    },
+    "examVeteran": {
+      "title": "Exam Veteran",
+      "desc": "Complete five full mock exams."
+    },
+    "teachingAssistant": {
+      "title": "Teaching Assistant",
+      "desc": "Teach 10 structures back in the teach-back studio."
+    },
+    "atlasExplorer": {
+      "title": "Atlas Explorer",
+      "desc": "Bookmark 15 structures in the atlas."
+    }
+  },
+  "platform": {
+    "fhir": {
+      "pushTitle": "Push to your FHIR server",
+      "pushHint": "The bundle can also travel to a FHIR R4 server you trust — an institutional store, a research endpoint, your own test server. The push is one POST with your token; nothing is sent anywhere until you press the button.",
+      "serverLabel": "FHIR server URL",
+      "serverPlaceholder": "https://fhir.example.org/baseR4",
+      "tokenLabel": "Access token (optional)",
+      "tokenNote": "The token is stored on this device only — it leaves this browser solely as the push's own Bearer header.",
+      "saveTarget": "Save target",
+      "saved": "FHIR target saved on this device.",
+      "push": "Push to server",
+      "pushing": "Pushing…",
+      "pushOk": "Pushed to the FHIR server.",
+      "pushEmpty": "Nothing to export yet — log lab readings first.",
+      "pushFailed": "Push failed — {{message}}",
+      "noTarget": "Enter the FHIR server URL first."
+    },
+    "sync": {
+      "title": "Sync (end-to-end encrypted)",
+      "hint": "Move your whole local study state to YOUR WebDAV server — a NAS, a cloud drive, any WebDAV endpoint you control. The snapshot is encrypted on this device with your passphrase (PBKDF2 + AES-GCM); the server never sees plaintext. Nothing is automatic: you press Push or Pull, and the app stays offline-first.",
+      "serverLabel": "WebDAV folder URL",
+      "serverPlaceholder": "https://cloud.example.org/remote.php/dav/files/me/",
+      "userLabel": "Username",
+      "passLabel": "WebDAV password",
+      "phraseLabel": "Encryption passphrase",
+      "credNote": "The WebDAV credentials and the passphrase are stored on this device only. Losing the passphrase means losing the snapshot — there is no recovery.",
+      "push": "Push",
+      "pull": "Pull",
+      "pushing": "Pushing…",
+      "pulling": "Pulling…",
+      "confirmPull": "Pull and replace",
+      "pushOk": "Encrypted snapshot pushed — {{stamp}}.",
+      "pullOk": "Snapshot decrypted — applying it through the import path now (the page reloads).",
+      "pullEmpty": "No snapshot on the server yet — push from a device first.",
+      "wrongPassphrase": "Wrong passphrase — the snapshot could not be decrypted.",
+      "noProfile": "Fill the server URL (and a passphrase) first.",
+      "transport": "{{message}}",
+      "lastSync": "Last sync: {{stamp}}",
+      "never": "Never synced"
+    },
+    "outbox": {
+      "title": "Background sync",
+      "hint": "Classroom messages that could not be delivered wait in a local queue and retry on an increasing schedule (15 s, 1 m, 5 m, 30 m, 2 h).",
+      "queued": "{{count}} message(s) waiting for the connection.",
+      "failing": "Background sync is failing — retry now",
+      "retryNow": "Retry now",
+      "retryDone": "{{count}} message(s) went out.",
+      "retryStuck": "Still failing — the schedule keeps trying.",
+      "deadCount": "{{count}} message(s) stopped after five retries and are kept on this device.",
+      "clearDead": "Clear failed messages",
+      "deadCleared": "Failed messages cleared."
+    },
+    "palette": {
+      "askChip": "Ask",
+      "searchChip": "Search",
+      "askPlaceholder": "Ask in plain words — e.g. what pumps blood",
+      "askLocal": "Local matches",
+      "askAi": "AI suggestion",
+      "askAiNote": "From your own configured local AI endpoint — nothing else is contacted.",
+      "askNoAi": "No local AI endpoint configured — these matches come from the app's own index.",
+      "askScore": "match {{score}}",
+      "askThinking": "Asking your local model…",
+      "askEmpty": "Nothing matched — try other words."
+    },
+    "shortcuts": {
+      "profileLabel": "Keyboard profile",
+      "profileHint": "The profile swaps the global shortcuts (the palette, search, the cheatsheet, quiz navigation). Customize a row to override it — overrides live on this device and stack on top of the chosen profile.",
+      "profileDefault": "Default",
+      "profileLeftHanded": "One right hand",
+      "profileVim": "Vim",
+      "actionVoice": "Voice navigation toggle (unbound — the floating mic is the default)",
+      "actionEscape": "Close overlays and dialogs",
+      "stepNext": "Next quiz card",
+      "stepPrev": "Previous quiz card",
+      "customize": "Customize",
+      "listening": "Press the new keys…",
+      "cancel": "Cancel",
+      "resetRow": "Reset",
+      "unbound": "Unbound",
+      "fromProfile": "profile",
+      "customBadge": "custom",
+      "resetProfile": "Reset this profile's customizations",
+      "resetDone": "Customizations cleared for this profile.",
+      "contextTitle": "In-context shortcuts"
+    }
+  },
+  "comparative": {
+    "title": "Comparative anatomy",
+    "subtitle": "How the human {{system}} reads against the three mammalian models of pre-clinical bioengineering training — canine, feline and porcine.",
+    "honestNote": "Illustrative comparisons for pre-clinical training — always confirm against your curriculum's specimens.",
+    "expand": "Show the comparative anatomy table",
+    "collapse": "Hide the comparative anatomy table",
+    "humanTab": "Human (baseline)",
+    "speciesTabA11y": "{{label}} — trait comparison against the human baseline",
+    "traitColumn": "Trait",
+    "humanColumn": "Human",
+    "speciesColumn": "Species",
+    "whyColumn": "Why it matters",
+    "loadingA11y": "Loading the comparative anatomy summaries",
+    "loadFailed": "The comparative summaries could not load.",
+    "noEntry": "No comparative entry is authored for this system yet.",
+    "rowsOf": "{{n}} traits compared"
+  },
+  "surgical": {
+    "title": "Surgical procedure guides",
+    "subtitle": "Step-by-step landmark walk-throughs of seven classic procedures, each tied to the fascial plane and instruments the atlas carries.",
+    "honestNote": "Study aids for landmark anatomy — not a surgical protocol; your program's operative steps and supervision govern.",
+    "pickerLabel": "Procedure",
+    "pickerA11y": "Choose a procedure",
+    "stepOf": "Step {{n}} of {{total}}",
+    "prevStep": "Previous step",
+    "nextStep": "Next step",
+    "landmarksLabel": "Landmarks",
+    "riskLabel": "Risk",
+    "readAloud": "Read this step aloud",
+    "readAloudOf": "Read step {{n}} aloud",
+    "checklistTitle": "Session checklist",
+    "stepDone": "Mark step {{n}} done",
+    "stepUndone": "Unmark step {{n}}",
+    "checklistStatus": "{{done}} of {{total}} steps marked done",
+    "checklistComplete": "All steps marked done — checklist clears on your next visit.",
+    "resetChecklist": "Reset the checklist",
+    "progressDotA11y": "Step {{n}}",
+    "instrumentsLabel": "Linked museum instruments",
+    "instrumentsNone": "No museum instrument links this procedure",
+    "fascialPlaneLabel": "Atlas fascial plane",
+    "fascialPlaneNone": "No matching plane in the atlas overlay",
+    "postopLabel": "After the procedure",
+    "loadFailed": "The surgical guides could not load.",
+    "loadingA11y": "Loading the surgical guides",
+    "stepsLabel": "Steps"
+  },
+  "correlate": {
+    "toggle": "Correlate 3D",
+    "toggleOnHint": "Show the procedural cross-section beside the DICOM stack, sliced at the same level",
+    "toggleOffHint": "Hide the procedural cross-section",
+    "honestNote": "Illustrative correlation — the procedural model is not patient-specific.",
+    "levelLabel": "Level",
+    "sliceLabel": "DICOM stack",
+    "modelLabel": "Atlas model",
+    "nearestLabel": "At this level",
+    "nearestNone": "no modeled structure spans this level",
+    "invertLabel": "Invert stack direction",
+    "invertHint": "Flip which end of the stack maps to the head — series ordering conventions differ",
+    "building": "Building the procedural thorax",
+    "namesLoading": "resolving structure names",
+    "stageA11y": "Procedural cross-section of the atlas thorax",
+    "sliderA11y": "Shared level — DICOM slice and atlas cross-section"
+  },
+  "physioLabs": {
+    "importBiometrics": "Import biometrics",
+    "importBiometricsHint": "Load an Apple Health export (.xml), a Google Fit takeout (.json) or a CSV/TSV of heart rate and saturation readings",
+    "bioChipRest": "Resting HR",
+    "bioChipSpo2": "Mean SpO₂",
+    "bioChipSamples": "{{n}} readings",
+    "bioChipWindow": "{{from}} → {{to}}",
+    "bioLocalNote": "Processed locally, never uploaded.",
+    "useRestingHr": "Use resting heart rate",
+    "useRestingHrHint": "Set this lab's heart-rate slider to the imported resting value",
+    "bioImported": "{{n}} readings parsed",
+    "bioParseError": "Could not read that file — no heart rate or saturation columns found.",
+    "bioNoRestHr": "No usable heart rate readings in that file.",
+    "randomScenario": "Random scenario",
+    "randomScenarioHint": "Deal one hidden deranged state onto the bench, stabilize it, then reveal the diagnosis",
+    "challengeSeed": "challenge {{seed}}",
+    "scenarioGoal": "Stabilize the patient: bring every banded parameter back inside its normal range using the sliders.",
+    "scenarioDealt": "Random challenge dealt",
+    "scenarioCheckOk": "Stabilized — every banded parameter is back inside its normal range.",
+    "scenarioCheckFail": "{{n}} parameter(s) still out of band.",
+    "scenarioOffenders": "Still out of band: {{list}}",
+    "checkStability": "Check stability",
+    "revealDiagnosis": "Reveal diagnosis",
+    "dealAnother": "Deal another",
+    "scenarioHiddenIntro": "One of the classic stress states is loaded onto the bench — the sliders moved, the name is hidden.",
+    "pkInteractionChip": "Drug–drug interaction",
+    "pkVerdictTitle": "Exposure verdict",
+    "pkVerdict": {
+      "no-material-interaction": "No material interaction — exposure within a quarter of baseline.",
+      "exposure-raised": "Exposure raised — inhibition is slowing clearance.",
+      "concentration-doubled": "Concentration about doubled — a clinically relevant inhibition.",
+      "exposure-lowered": "Exposure lowered — induction is speeding clearance."
+    },
+    "scenario": {
+      "hemorrhage": {
+        "intro": "A trauma patient arrives: rapid shallow breath, cold clammy skin, and a pulse you can feel in the fingertips.",
+        "teaching": "Lost volume collapses filling, so output falls behind demand; the reflex answer is vasoconstriction and a faster clock. Blood pressure holds until roughly a third of volume is gone — then it sags, which is why the trend matters more than any single reading. Restore the output lever and relax the vessels; the definitive fix is volume, not tone."
+      },
+      "dehydration": {
+        "intro": "A hiker off the trail since morning: dry mouth, dark urine, dizzy on standing.",
+        "teaching": "Plasma volume is the filling pressure of the whole circuit — lose it and the same clock runs faster just to hold output, with vessels tightening to defend pressure. Every reading here is compensation, not disease: the fix flows in a bottle, not a syringe."
+      },
+      "hyperthermia": {
+        "intro": "A heat-stroke runner: flushed skin, dripping shirt, heart hammering under your palm.",
+        "teaching": "Heat loads the circulation twice — the clock climbs about ten beats per degree while the skin bed dilates to dump the load. Pressure stays near normal; the danger is the output demand itself. Cool the patient and the numbers follow."
+      },
+      "hypoventilation": {
+        "intro": "An obtunded patient breathes slowly and shallowly — the monitor's CO₂ number creeps up.",
+        "teaching": "Alveolar ventilation is the only exit for CO₂: slow and shallow breathing retains it, the pH slides into respiratory acidosis, and once alveolar PO₂ falls the saturation drops off the steep shoulder of the curve — where the chemoreflex adds its tachycardia. Fix the breathing and the panel clears in minutes."
+      },
+      "anemia": {
+        "intro": "A runner with heavy periods: pale, tired, and oddly winded on the stairs.",
+        "teaching": "Less hemoglobin means less oxygen per litre of blood — yet the saturation monitor reads normal, because saturation says how full the wagon is, not how many wagons run. The heart compensates with a faster, higher-output state; the honest fix is iron, not oxygen."
+      },
+      "thyrotoxicosis": {
+        "intro": "A tremulous patient who cannot stand the heat: racing heart, wide pulse pressure, weight falling.",
+        "teaching": "Thyroid hormone sets the whole body's idle speed: the heart races at rest, output climbs, the bed dilates and heat intolerance follows. Every pressure number here is a fast idle, not a failure — treat the gland and the circulation settles."
+      },
+      "sepsis": {
+        "intro": "A febrile patient with a spreading infection: warm extremities, a bounding fast pulse and, despite it all, a falling pressure.",
+        "teaching": "Distributive shock opens the vascular bed so wide that even a racing, high-output heart cannot hold pressure — warm shock, the opposite of the cold hemorrhage picture. The defense here is volume and the right vessels tone: raise the resistance lever, watch the perfusion target come back."
+      },
+      "exercise": {
+        "intro": "A sprinter at the blocks: two minutes later every dial on the bench is reading several-fold its rest value.",
+        "teaching": "Demand is the healthiest derangement: output rises several-fold through rate and stroke volume, the muscle bed dilates, ventilation tracks the CO₂ load. Nothing here needs fixing — it needs recognizing: the same levers that fail in disease are the ones exercise drives on purpose."
+      }
+    },
+    "finding": {
+      "cardiacOutputFalls": "Cardiac output falls behind tissue demand",
+      "vasoconstriction": "Compensatory vasoconstriction diverts flow to the core",
+      "coldPaleSkin": "Skin turns cold, pale and clammy",
+      "pressureSags": "Blood pressure sags once compensation is exceeded",
+      "fillingFalls": "Reduced filling pressure lowers stroke volume",
+      "tachycardiaRest": "Heart rate rises even at rest",
+      "orthostaticDizzy": "Standing drops the pressure further — dizziness",
+      "warmFlushedSkin": "Cutaneous vasodilation — warm, flushed skin",
+      "sweating": "Sweating",
+      "hrClimbsWithHeat": "Heart rate climbs roughly 10 bpm per °C",
+      "ventilationRises": "Respiratory rate rises to dump heat",
+      "alveolarVentilationFalls": "Alveolar ventilation falls toward half",
+      "co2Retention": "CO₂ is retained — PCO₂ climbs",
+      "respiratoryAcidosis": "pH slides into respiratory acidosis",
+      "saturationFalls": "Oxygen saturation falls off the curve shoulder",
+      "carriageFalls": "Oxygen carriage per litre of blood falls",
+      "highOutputCompensation": "Compensatory high-output, fast-heart state",
+      "pallorFatigue": "Pallor and effort intolerance",
+      "normalSatMisleads": "Saturation reads normal yet delivery falls — the monitor cannot count hemoglobin",
+      "restingTachycardia": "Tachycardia at absolute rest",
+      "highOutputWidePulse": "High output with a wide pulse pressure",
+      "heatIntolerance": "Heat intolerance with sweating",
+      "vasodilationDropsAfterload": "Systemic vasodilation drops the afterload",
+      "pressureFallsDespiteOutput": "Pressure falls despite the high output",
+      "warmExtremities": "Warm extremities — warm shock",
+      "outputRisesFold": "Cardiac output rises several-fold",
+      "ventilationTracksCo2": "Ventilation tracks the CO₂ production",
+      "muscleBedDilates": "The muscle bed dilates, lowering total resistance"
+    },
+    "myLabs": "My labs",
+    "myLabsHint": "Your saved lab clones — tuned copies of the shipped labs, stored on this device",
+    "myLabsEmpty": "No clones yet — clone any shipped lab and it lands here.",
+    "cloneAction": "Clone a lab",
+    "clonePicker": "Clone a shipped lab",
+    "clonePickerHint": "Pick any shipped lab; your clone starts as an exact copy you can retune.",
+    "studentTitle": "My lab clone",
+    "studentHint": "A student clone: pick a shipped lab, retune its parameter ranges and defaults, reword its scenarios — then open it in the lab bench. No account needed; everything stays on this device.",
+    "saveToMyLabs": "Save to my labs",
+    "saveToMyLabsHint": "Store this clone with your overrides (an existing clone with this id is replaced)",
+    "openInLabBench": "Open in lab bench",
+    "openInLabBenchHint": "Run this clone in the full lab bench (save it first)",
+    "cloneSaved": "Clone saved to my labs",
+    "cloneSaveError": "Could not save the clone",
+    "cloneNotebookDetail": "{{n}} parameter(s) tuned · {{m}} scenario(s) reworded",
+    "overrideCard": "Parameter overrides",
+    "overrideCardHint": "Retune any parameter's slider range and default — min < max, positive step, default inside the range",
+    "overrideLabel": "Label override",
+    "overrideMin": "Min",
+    "overrideMax": "Max",
+    "overrideStep": "Step",
+    "overrideDefault": "Default",
+    "scenarioTextsCard": "Scenario wording",
+    "scenarioTextsHint": "Reword the predict–observe–explain cycle of any scenario — the numeric values stay exactly as the source lab authored them",
+    "scenarioTextLabel": "Scenario name",
+    "scenarioQuestionLabel": "Question",
+    "scenarioExplanationLabel": "Explanation",
+    "cloneProblemParam": "Parameter “{{id}}”: min must be below max, step positive, default inside the range",
+    "cloneProblemTitle": "A clone needs a title",
+    "cloneProblemSource": "Choose a shipped lab to clone",
+    "cloneNeedsSave": "Save the clone first",
+    "cloneDeleteOnlyOwn": "Only your own clones can be deleted here",
+    "clonedFrom": "from {{source}}"
   }
 }

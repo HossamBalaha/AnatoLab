@@ -7,9 +7,10 @@ import { useThemeStore } from '@/stores/theme'
 import { useViewerStore } from '@/stores/viewer'
 import { LoadingKeys, useLoadingStore } from '@/stores/LoadingStore'
 import { SkeletonCanvas, useLoadGate } from '@/components/common/skeleton/SkeletonLoader'
-import { SceneManager, type SceneEvents } from '@/three/scene/SceneManager'
+import { SceneManager, type SceneEvents, type SceneRendererFactory } from '@/three/scene/SceneManager'
 import { loadFemaleRealSupplement } from '@/three/loaders/femaleReal'
-import { setColorblind } from '@/three/materials'
+import { setColorblind, setRadiodensityShading } from '@/three/materials'
+import { customLabelEntries, useCustomLabelStore } from '@/stores/customLabels'
 import type { BuiltScene } from '@/three/builders/base'
 import { DiagramCard } from '@/components/common/DiagramCard'
 import { FigureViewer, type FigureMeta } from '@/components/common/FigureViewer'
@@ -23,6 +24,8 @@ import { SYSTEMS, whenPageSettled } from '@/lib/utils'
 import { webglSupported } from '@/lib/webgl'
 import { logError } from '@/lib/errorLog'
 import { cn } from '@/lib/utils'
+import { StructureExplorer, markViewerActive } from '@/components/common/StructureExplorer'
+import { armGazeFromPrefs, startGazeOrbitNudge } from '@/lib/eyeTracking'
 
 /**
  * Viewer3D — mounts a SceneManager into a host element and binds it to the
@@ -62,10 +65,13 @@ function startSceneManager(
   events: SceneEvents,
   nameOf: ((sid: string) => string) | undefined,
   build: () => BuiltScene,
+  rendererFactory?: SceneRendererFactory,
 ): SceneManager | null {
   let m: SceneManager | null = null
   try {
-    m = new SceneManager(host, events)
+    // the optional factory swaps the backend (WebGL tiers here, WebGPU via
+    // src/three/webgpu.ts when the opt-in renderer is on)
+    m = new SceneManager(host, events, rendererFactory)
     if (nameOf) m.setNameResolver(nameOf)
     // seed the stored body-model preference BEFORE the first scene attaches:
     // the manager's own default is 'both', so a whole-body build under a
@@ -156,6 +162,17 @@ export function Viewer3D({
   // appears when the device reports immersive-vr support) + the live flag
   const [vrSupported, setVrSupported] = useState(false)
   const [inXR, setInXR] = useState(false)
+  // WEBGPU-01: the optional WebGPU renderer backend. The backend module
+  // loads behind a dynamic import (the heavy three/webgpu bundle never
+  // enters a page without the opt-in); once the factory arrives the viewer
+  // remounts itself ONCE with it in hand — the same fresh-manager recovery
+  // the context-loss path already runs. The pref + module caches make
+  // repeated mounts cheap.
+  const useWebgpu = useThemeStore((s) => s.useWebgpu)
+  const gazeControl = useThemeStore((s) => s.gazeControl)
+  const [webgpuFactory, setWebgpuFactory] = useState<SceneRendererFactory | null>(null)
+  const webgpuFactoryRef = useRef<SceneRendererFactory | null>(null)
+  webgpuFactoryRef.current = webgpuFactory
   // the NIH 3D model-source switcher (atlas viewport opts in): the active
   // specimen id, re-arm epoch, and whether this viewer follows the store
   const nihActive = useNihModelStore((s) => (nih ? s.active : null))
@@ -225,6 +242,13 @@ export function Viewer3D({
   const clipAxis = useViewerStore((s) => s.clipAxis)
   const living = useViewerStore((s) => s.living)
   const pathology = useViewerStore((s) => s.pathology)
+  const pathologyStage = useViewerStore((s) => s.pathologyStage)
+  const radiodensityShading = useViewerStore((s) => s.radiodensityShading)
+  const demographicProfile = useViewerStore((s) => s.demographicProfile)
+  // CUST-LBL: the persisted user labels + their master switch — fed to the
+  // manager below; the manager itself re-anchors the list on scene swaps
+  const userLabels = useCustomLabelStore((s) => s.labels)
+  const userLabelsEnabled = useCustomLabelStore((s) => s.enabled)
   const autoRotate = useViewerStore((s) => s.autoRotate)
   const selected = useViewerStore((s) => s.selected)
   const hovered = useViewerStore((s) => s.hovered)
@@ -333,6 +357,10 @@ export function Viewer3D({
   // mount once
   useEffect(() => {
     if (!host.current || !supported) return
+    // A11Y: this viewer is a live 3D surface — the structure explorer's
+    // launcher and the gaze behaviors read this liveness on boot
+    markViewerActive(true)
+    armGazeFromPrefs()
     const m = startSceneManager(
       host.current,
       {
@@ -363,7 +391,14 @@ export function Viewer3D({
         },
       },
       nameOf,
-      build,
+      () => {
+        // the audio-haptic explorer's parts snapshot: capture the fresh
+        // template the manager is about to mount (same build, one capture)
+        const built = markProceduralBuilt(build())
+        lastBuiltRef.current = built
+        return built
+      },
+      webgpuFactoryRef.current ?? undefined,
     )
     if (!m) {
       // context creation failed at MOUNT (the GPU momentarily exhausted
@@ -413,6 +448,8 @@ export function Viewer3D({
       ro.disconnect()
       m.dispose()
       mgr.current = null
+      // A11Y: this 3D surface is gone — the launcher's honest note follows
+      markViewerActive(false)
       // the remount (glEpoch bump) re-applies this exact build's scene —
       // null the guard so the swap effect's contract holds for the fresh
       // manager too
@@ -478,6 +515,8 @@ export function Viewer3D({
         .then((real) => {
           if (!alive || mgr.current !== m) return
           m.setScene(real.built, { focusProxy: real.focusProxy })
+          // the explorer's parts snapshot follows the real mesh on stage
+          lastBuiltRef.current = real.built
           // the real-mesh scene took the stage — the procedural build no
           // longer owns it (the double-load guard re-arms for its return)
           appliedBuildRef.current = null
@@ -617,6 +656,8 @@ export function Viewer3D({
         if (!alive || mgr.current !== m) return
         try {
           m.setScene(real.built, { focusProxy: real.focusProxy })
+          // the explorer's parts snapshot follows the merged body on stage
+          lastBuiltRef.current = real.built
           // the merged whole-body real scene owns the stage now — the
           // procedural build's ownership is released (double-load guard)
           appliedBuildRef.current = null
@@ -748,6 +789,8 @@ export function Viewer3D({
           // a specimen scene never builds the female-body clone or the core
           // supplements — it owns the stage alone
           m.setScene(scene, { frame: true, specimen: true })
+          // the explorer's parts snapshot follows the specimen on stage
+          lastBuiltRef.current = scene
           // the specimen took the stage — the procedural build's ownership
           // is released so its return swap runs when the specimen leaves
           appliedBuildRef.current = null
@@ -783,6 +826,20 @@ export function Viewer3D({
   // scene swaps when the build fn identity changes
   const buildRef = useRef(build)
   buildRef.current = build
+  // the parts snapshot of the scene currently on stage — the audio-haptic
+  // structure explorer reads it (its virtual tactile grid spans the live
+  // body's own layout: rows = height bands, columns = left-right, depth =
+  // front-back)
+  const lastBuiltRef = useRef<BuiltScene | null>(null)
+  const explorerGetParts = () => {
+    const live = lastBuiltRef.current
+    if (live) return live.parts
+    // no captured scene yet (a failed mount): build the template once — the
+    // same call the mount path runs — and remember it
+    const built = markProceduralBuilt(buildRef.current())
+    lastBuiltRef.current = built
+    return built.parts
+  }
   // ——— the double-load guard ————————————————————————————————————
   // Tracks WHICH build function the manager's live scene came from. The
   // mount effect applies the build's scene once (startSceneManager), so the
@@ -807,7 +864,9 @@ export function Viewer3D({
     appliedBuildRef.current = buildRef.current
     // a system switch dims the canvas until the fresh scene is applied
     setModelReady(false)
-    m.setScene(markProceduralBuilt(buildRef.current()))
+    const built = markProceduralBuilt(buildRef.current())
+    lastBuiltRef.current = built
+    m.setScene(built)
     // re-apply the store state the fresh scene reset — the same contract
     // the real-load effects follow, so a swap keeps the live view intact (3D-07)
     m.applyTheme(themeRef.current)
@@ -910,6 +969,61 @@ export function Viewer3D({
     }
   }, [])
 
+  // WEBGPU-01: resolve the opt-in WebGPU backend behind its dynamic import
+  // (the heavy three/webgpu bundle never rides a page without the pref); the
+  // module's own probe decides availability and CreateRendererFactory hands
+  // SceneManager the WebGPU renderer with its environment pipeline.
+  useEffect(() => {
+    let alive = true
+    if (!useWebgpu) {
+      setWebgpuFactory(null)
+      return
+    }
+    void import('@/three/webgpu').then(
+      (wg) => {
+        if (!alive) return
+        if (wg.WebgpuSupported()) {
+          setWebgpuFactory(() => wg.CreateRendererFactory())
+        } else {
+          console.info('[anatolab] WebGPU unavailable — the WebGL renderer stays active')
+        }
+      },
+      () => {
+        /* the chunk failed to load — WebGL stays */
+      },
+    )
+    return () => {
+      alive = false
+    }
+  }, [useWebgpu])
+  // a WebGPU renderer whose init failed mid-session hands the pane back to
+  // WebGL: the module marks itself unsupported and this clears the factory
+  useEffect(() => {
+    const onFallback = () => setWebgpuFactory(null)
+    window.addEventListener('al-webgpu-fallback', onFallback)
+    return () => window.removeEventListener('al-webgpu-fallback', onFallback)
+  }, [])
+  // the factory arriving (or clearing) remounts the manager exactly once per
+  // change — the first run is skipped (the mount effect already read the
+  // current value through its ref)
+  const webgpuFirstRun = useRef(true)
+  useEffect(() => {
+    if (webgpuFirstRun.current) {
+      webgpuFirstRun.current = false
+      return
+    }
+    setGlEpoch((n) => n + 1)
+     
+  }, [webgpuFactory])
+
+  // A11Y eye tracking: the gaze-rest orbit nudge — armed only while the
+  // gazeControl preference includes orbit, wired to THIS viewer's live
+  // manager (nudgeOrbit is the same sink the arrow keys drive)
+  useEffect(() => {
+    if (gazeControl !== 'orbit' || !host.current) return
+    return startGazeOrbitNudge(host.current, (dx, dy) => mgr.current?.nudgeOrbit(dx, dy))
+  }, [gazeControl, glEpoch])
+
   /** WEBXR-01: request an immersive-vr session and hand the canvas to three's
    *  XR manager (renderer.xr) — SceneManager flips its render loop to the
    *  XR device's frame clock for the session's lifetime. A failed request
@@ -937,6 +1051,13 @@ export function Viewer3D({
 
   useEffect(() => void mgr.current?.applyTheme(theme), [theme])
   useEffect(() => setColorblind(colorblind), [colorblind])
+  // RADIO-3D: the radiodensity (CT-gray) tissue shading rides the same
+  // shared-material path the colorblind palette does — the module-level mode
+  // re-tints the shared cache and repaints every mounted viewer itself
+  useEffect(() => setRadiodensityShading(radiodensityShading), [radiodensityShading])
+  // DEMO-3D: the demographic proportion profile — the manager re-applies it
+  // itself on every scene swap; this effect carries profile CHANGES
+  useEffect(() => void mgr.current?.setDemographicProfile(demographicProfile), [demographicProfile])
   useEffect(() => {
     mgr.current?.setRenderQuality(renderQuality)
   }, [renderQuality])
@@ -964,9 +1085,16 @@ export function Viewer3D({
   // the living atlas (heartbeat + valves + the descending pulse wave) —
   // re-applied after every scene swap because setScene re-arms itself
   useEffect(() => void mgr.current?.setLiving(living), [living])
-  // PATHOLOGY-01: the staged disease state (atheroma / hypertrophy) —
-  // SceneManager re-arms it itself on every scene swap
-  useEffect(() => void mgr.current?.setPathology(pathology === 'none' ? null : pathology), [pathology])
+  // PATHOLOGY-01 + PATHOLOGY-02: the staged disease state (atheroma /
+  // hypertrophy) at the staged severity — SceneManager re-arms both itself
+  // on every scene swap
+  useEffect(() => void mgr.current?.setPathology(pathology === 'none' ? null : pathology, pathologyStage), [pathology, pathologyStage])
+  // CUST-LBL: the persisted user labels ride the same live-subscription
+  // contract — the manager keeps the fed list and re-anchors it after every
+  // scene swap itself, so this effect only needs to carry store changes
+  useEffect(() => {
+    mgr.current?.setCustomLabels(userLabelsEnabled ? customLabelEntries(userLabels) : [])
+  }, [userLabelsEnabled, userLabels])
   useEffect(() => void mgr.current?.setXray(xray), [xray])
   useEffect(() => void mgr.current?.setAutoRotate(autoRotate), [autoRotate])
   // label override: an explicit `labels` prop wins over the shared store —
@@ -1025,6 +1153,14 @@ export function Viewer3D({
         aria-label="3D anatomy viewer"
         role="img"
         aria-busy={streaming}
+      />
+      {/* A11Y: the audio-haptic structure explorer — hidden until the
+          Accessibility tab launches it (the al-open-3d-explorer window
+          event); it drives the live manager and its current parts above */}
+      <StructureExplorer
+        getManager={() => mgr.current}
+        getParts={explorerGetParts}
+        nameOf={nameOf ?? ((sid) => sid)}
       />
       {/* WebGL context lost mid-session — the last frame stays frozen; the
           affordance overlay explains it and offers the recovery reload */}

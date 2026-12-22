@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Link } from 'react-router-dom'
 import { LinkNewTab } from '@/components/common/LinkNewTab'
+import { AchievementsPanel } from '@/features/progress/AchievementsPanel'
 import {
   Activity,
   Award,
@@ -1672,6 +1673,11 @@ const textsEn = {
         <PagePrintButton />
       </div>
 
+      {/* the local, privacy-preserving achievement grid — unlocked medals and
+          progress bars computed from THIS device's progress alone (no cloud,
+          no streak uploads) */}
+      <AchievementsPanel />
+
       {/* EXPORT: the full transcript as a true PDF file (jsPDF — system
           breakdown, exam history, timestamps); the dropdown collects every
           other format (transcript HTML, JSON, CSV). */}
@@ -1756,6 +1762,15 @@ const textsEn = {
         <LinkNewTab to="/curriculum" className="font-bold text-primary hover:text-accent" data-testid="curriculum-link">
           {t('progress.curriculumLink')}
         </LinkNewTab>
+      </p>
+
+      {/* QUIZ-AI: the predictive failure analytics + competency milestones —
+          one link row beside the curriculum note, same plain affordance */}
+      <p className="pt-1.5 text-xs text-ink-faint">
+        {t('progress.analyticsNote')}{' '}
+        <Link to="/progress/analytics" className="font-bold text-primary hover:text-accent" data-testid="analytics-link">
+          {t('progress.analyticsTitle')}
+        </Link>
       </p>
 
       {/* ——— TODAY (DAILY-02): the morning dashboard — every SR deck's due
@@ -1853,7 +1868,7 @@ const textsEn = {
           </CardHeader>
           <CardContent className="grid gap-3 p-4 pt-0">
             <p className="text-5xl font-black text-primary">{overall}%</p>
-            <Progress value={overall} />
+            <Progress value={overall} aria-label={t('progress.overall')} />
             <p className="text-sm text-ink-soft">
               {entries.length} {t('progress.seen')} ·{' '}
               {t('progress.correct', {
@@ -2274,7 +2289,7 @@ const textsEn = {
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid gap-2 p-4 pt-0">
-                <Progress value={r.pct} />
+                <Progress value={r.pct} aria-label={`${t(`atlas.systems.${r.system}`)} — ${r.pct}%`} />
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs text-ink-faint">
                     {r.correct}/{r.total} {t('progress.answersUnit')}

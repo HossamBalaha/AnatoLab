@@ -1,6 +1,6 @@
 # Appearance, accessibility, languages & voice
 
-AnatoLab is built to be readable *for hours*: 25 themes, three font
+AnatoLab is built to be readable *for hours*: 26 themes, three font
 pairings, the accessibility console, fourteen languages and a reading
 voice — every option applies instantly, app-wide, persists on the device,
 and rides along in the Settings → Data export.
@@ -40,11 +40,11 @@ the custom accent all follow along — see
 ## 🎨 Themes & fonts
 
 The **palette popover** in the top bar carries the full appearance surface:
-the 25-theme catalog — including **Clinical**, the crisp blue-white medical
+the 26-theme catalog — including **Clinical**, the crisp blue-white medical
 software palette that is the app's default — the custom-accent builder, the
 three font pairings (modern / elegant / mono), the light/dark base and
 Randomize. Dark mode ("night lab") and light mode ("paper lab") are both
-first-class — and so are twenty-three other moods.
+first-class — and so are twenty-four other moods.
 
 The full curated catalog, in picker order:
 
@@ -63,6 +63,7 @@ The full curated catalog, in picker order:
 | **Coffee** | light | espresso and crema tones — a warm study café |
 | **News** | light | editorial navy and red ink on newsprint white |
 | **Contrast** | light | maximum-contrast black on white, WCAG-friendly — the accessibility override |
+| **Paper (e-ink)** | light | pure black on white, no gradients, no shadows — built for e-ink tablets and dedicated readers |
 | **Solarized Light** | light | Ethan Schoonover's warm cream classic — gentle daylight study |
 | **Solarized Dark** | dark | the deep-teal Solarized night — low-glare reading after dark |
 | **GitHub Dark** | dark | the editor favourite — cool slate surfaces, soft blue accents |
@@ -103,13 +104,15 @@ from Settings).
 | --- | --- | --- |
 | Font size | popover + Settings | 87.5 % → 140 % in five steps, with a Reset button; the whole UI scales |
 | High contrast | popover + Settings | one switch onto the black-on-white High Contrast palette (and back) |
-| Readable font | popover + Settings | dyslexia-friendlier system font stack with extra letter/word spacing (overrides any font pairing while on) |
+| Readable font | popover + Settings | dyslexia-friendlier system font stack, tuned per writing script (Arabic/Urdu ligatures intact, taller CJK line heights, Devanagari word spacing) — overrides any font pairing while on |
 | Colour-blind-safe palette | popover + Settings | deuteranopia-safe tissue colours in the 3D meshes **and** every diagram |
 | Reduce motion | popover + Settings | kills CSS animations/transitions and 3D pulse effects; also respects your OS reduce-motion setting |
 | Large focus rings | popover + Settings | 3 px, higher-offset keyboard focus indicators |
+| Focus mode | Settings only | the cognitive-load profile — hides non-essential overlays, larger sequential spacing on dense surfaces |
+| Sign language overlay | Settings only | plays your own imported interpretation clips for the focused structure (none ship in-app) |
 | Reading voice | Settings only | pick the voice person (any / female / male); "Browser default" resets |
 | Voice speed | Settings only | read-aloud playback rate (Slow / Normal / Fast) |
-| Screen readers | always on | labelled controls, `aria-pressed`/`aria-current` states, live regions on results, math `role="math"` with plain-text labels, skip-to-content link, keyboard-operable 3D viewer |
+| Screen readers | always on | labelled controls, `aria-pressed`/`aria-current` states, the polite focus announcer, live regions on results, math `role="math"` with plain-text labels, skip-to-content link, keyboard-operable 3D viewer |
 
 ```{note}
 Under the hood every switch is one persisted key in the `al-prefs` store
@@ -122,15 +125,17 @@ Settings → Data export.
 
 The accessibility popover in the top bar is the quick surface (font size,
 contrast, readable font, colour-blind palette, reduce motion, focus rings);
-the reading voice and local-data management live exclusively in the Settings
-dialog, so the two surfaces never duplicate each other. The full
-self-audit lives in the repository's `A11Y_AUDIT.md` (every shipped palette
-parsed and WCAG-contrast-checked — zero failures at the 4.5:1 normal-text
-threshold).
+the focus mode, the sign-language overlay, the interaction profiles and
+local-data management live exclusively in the Settings dialog, so the two
+surfaces never duplicate each other. The full self-audit and the WCAG
+conformance pipeline (the axe-core CI sweep and the documented
+pre-publication external review step) live on
+{doc}`the accessibility page </guide/accessibility>`; the palette
+contrast audit lives in the repository's `A11Y_AUDIT.md`.
 
 ## Fourteen languages, full deep coverage
 
-Every locale ships the COMPLETE key set — all 3,289 interface strings in
+Every locale ships the COMPLETE key set — all 4,524 interface strings in
 English and formal Modern Standard العربية (Arabic with full RTL —
 `<html dir="rtl">` mirrors the layout while the 3D canvas and its toolbar
 deliberately stay LTR, and Latin terms ride the Unicode bidi algorithm) AND
@@ -211,7 +216,14 @@ to the raw rate / pitch / volume sliders):
 locale-aware voice navigation ("go to quiz", "next", "read this", "stop",
 "help") through a three-tier command parser in all 14 languages with an
 always-on English fallback; Chromium-only, honestly disabled elsewhere.
-Quiz rounds can speak their full script.
+Quiz rounds can speak their full script. Three study grammars extend the
+same mic:
+
+| the grammar | what it does | the spoken form |
+| --- | --- | --- |
+| **show me …** | focuses a structure on the atlas — any of the 707 cards | "show me the left ventricle" |
+| **open lab …** | opens a physiology lab by name | "open lab cardiac cycle" |
+| **set … to …** | drives the live lab bench's sliders (heart rate, stroke volume, the MAP target) | "set heart rate to 90" |
 
 ## ⚙️ Settings
 
@@ -220,13 +232,13 @@ sidebar and the active section's content (only the content area scrolls):
 
 | surface | what lives there |
 | --- | --- |
-| **General** | behaviour, **export density** (the DPI ladder that every PNG export renders at, also stamped into the PNG's pHYs chunk), **age confirmation**, a live content-library snapshot, **the keyboard map + the full shortcuts cheatsheet** |
-| **Accessibility** | the accessibility console: the font-size stepper, high contrast, the dyslexia-friendly font, the colour-blind-safe palette, larger focus rings and reduced motion — all applied app-wide instantly |
-| **3D Model** | Both / Female / Male full body model, app-wide; the render-quality ladder; camera speed; organ opacity; X-ray-by-default; the openly-licensed model library |
+| **General** | behaviour, **export density** (the DPI ladder that every PNG export renders at, also stamped into the PNG's pHYs chunk), **age confirmation**, a live content-library snapshot, **the keyboard map + the full shortcuts cheatsheet** (which carries the keyboard-profile picker and per-profile remapping) |
+| **Accessibility** | the accessibility console: the font-size stepper, high contrast, the per-script dyslexia-friendly font, the colour-blind-safe palette, larger focus rings and reduced motion, the cognitive-load focus mode, the sign-language overlay + video pack, and the interaction profiles (switch control, eye tracking, the 3D structure explorer with its vibration channel) — all applied app-wide instantly |
+| **3D Model** | Both / Female / Male full body model, app-wide; the render-quality ladder; camera speed; organ opacity; X-ray-by-default; the WebGPU switch; the openly-licensed model library |
 | **Animations** | the full motion console: flashcard flip, reduce motion, page transitions, the transition vocabulary (duration, easing, stagger, effect style, motion-intensity multiplier) with a live effect preview, the cinematic focus flights, and the simulation speed ladder |
 | **Voice** | reading speed, the narrator voice person (any / female / male), the voice list |
 | **SEO** | how the app presents itself to search engines and social previews — indexing can be turned off for private deployments, and the shipped `robots.txt` / `sitemap.xml` plus the live meta tags are surfaced so the state is inspectable |
-| **Data** | the storage indicator with quota and backup status, export / import / **reset all** (two-step confirm), install-as-app |
+| **Data** | the storage indicator with quota and backup status, export / import / **reset all** (two-step confirm), the offline plate cache + system packs, the deck exports, the FHIR export + push, the encrypted WebDAV sync, the background-sync queue warning, install-as-app |
 
 The export-density ladder (Settings → General → export density):
 

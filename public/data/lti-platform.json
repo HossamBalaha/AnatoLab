@@ -1,0 +1,11 @@
+{
+  "$comment": "LTI 1.3 platform registration template (LTI-13). An instructor copies this file, fills the values from their LMS's LTI 1.3 tool registration screen (Canvas: Developer Keys > LTI Key; Moodle: Site administration > External tool), saves it anywhere readable and points the classroom server at it with ANATOLAB_LTI_CONFIG=<path>. Without the env override the desktop server looks for data/lti-platform.json inside the built site (this very file as shipped into dist/) — until the placeholders are replaced every /lti endpoint answers 503 with a plain pointer instead of half-working. Fields: issuer = the platform's issuer identifier (Canvas/Moodle: the site's https URL); clientId = the tool's client_id shown by the registration; deploymentId = the deployment id the platform lists for the placement; authRequestUrl = the platform's OIDC authentication_request endpoint the /lti/login redirect targets; jwksUrl = the platform's public JWKS endpoint the launch id_token is verified against; accessTokenUrl = the platform's OAuth2 token endpoint used by the Assignment-and-Grades score push; audience = optional explicit expected aud when the platform puts something other than the client_id in the aud claim (defaults to clientId); toolBaseUrl = optional explicit externally reachable base URL of THIS server (behind a proxy set it; otherwise it is derived from each request's Host header). The tool's own public keys are served at /lti/keys for the platform registration.",
+  "issuer": "https://your-lms.example.edu",
+  "clientId": "replace-with-client-id",
+  "deploymentId": "replace-with-deployment-id",
+  "authRequestUrl": "https://your-lms.example.edu/api/lti/authorize_redirect",
+  "jwksUrl": "https://your-lms.example.edu/api/lti/security/jwks",
+  "accessTokenUrl": "https://your-lms.example.edu/login/oauth2/token",
+  "audience": null,
+  "toolBaseUrl": null
+}

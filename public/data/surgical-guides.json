@@ -1,0 +1,528 @@
+{
+  "$comment": "Authored study aids — landmark-anatomy walk-throughs for pre-clinical training, distilled from standard surgical teaching. Not a clinical protocol, not a substitute for supervised operative training. fascialPlane ids reference the atlas fascial-plane overlay (src/three/extensions/fascialPlanes.ts); instruments reference the museum archive (src/three/builders/instruments.ts) where an honest link exists.",
+  "procedures": [
+    {
+      "id": "tracheostomy-open",
+      "title": { "en": "Tracheostomy — the open surgical airway" },
+      "system": "respiratory",
+      "fascialPlane": "pretracheal",
+      "instruments": ["binaural-stethoscope"],
+      "steps": [
+        {
+          "n": 1,
+          "title": { "en": "Position and mark the landmarks" },
+          "detail": { "en": "Extend the neck over a shoulder roll with the head held in the midline. Palpate the cricoid cartilage, then count the tracheal rings below it; mark the skin over the second and third rings. Keep the sternal notch in view — it is the floor of the operating field and the reference for how low you must not go." },
+          "landmarks": ["Cricoid cartilage", "Second and third tracheal rings", "Sternal notch", "Thyroid isthmus"],
+          "risk": { "en": "Excessive extension in a short or obese neck drags the cricoid down and shifts the operative level — recount the rings after final positioning." }
+        },
+        {
+          "n": 2,
+          "title": { "en": "Prepare and anesthetize" },
+          "detail": { "en": "Prep the anterior neck and drape a window from hyoid to sternal notch. Infiltrate local anesthetic with a vasoconstrictor along the marked line if the airway is being opened under local — this is an awake airway in the obstructed patient." },
+          "landmarks": ["Hyoid bone", "Thyroid cartilage", "Planned skin line over rings 2–3"],
+          "risk": { "en": "Local infiltration near the airway can distort landmarks; infiltrate superficially and re-palpate before incising." }
+        },
+        {
+          "n": 3,
+          "title": { "en": "Open the skin" },
+          "detail": { "en": "Make a vertical or short horizontal incision centered on the marked rings. A vertical incision follows the midline raphe and can be extended either way if the landmarks sit deeper than expected." },
+          "landmarks": ["Midline raphe of the strap muscles", "Anterior jugular veins (straddling the midline)"],
+          "risk": { "en": "The anterior jugular veins converge near the midline and bleed briskly; stay strictly midline to avoid them." }
+        },
+        {
+          "n": 4,
+          "title": { "en": "Separate the strap muscles" },
+          "detail": { "en": "Split the sternohyoid and sternothyroid muscles in the midline along their fibers rather than cutting across them; the midline plane is avascular and self-retracts." },
+          "landmarks": ["Sternohyoid", "Sternothyroid", "Midline raphe", "Isthmus of the thyroid"],
+          "risk": { "en": "Wandering off the midline opens muscle bulk and small vessels; bleeding here hides the trachea and lengthens the airway-opening time." }
+        },
+        {
+          "n": 5,
+          "title": { "en": "Deal with the thyroid isthmus" },
+          "detail": { "en": "The thyroid isthmus crosses rings two to four. Free its pretracheal surface, then retract it cranially or caudally; divide it between clamps and ligate it if it will not move out of the window." },
+          "landmarks": ["Thyroid isthmus", "Pretracheal fascia", "Inferior thyroid veins on the isthmus"],
+          "risk": { "en": "The inferior thyroid veins ride on the isthmus and can tear; a divided isthmus must be securely ligated to avoid postoperative hemorrhage into the airway." }
+        },
+        {
+          "n": 6,
+          "title": { "en": "Incise the pretracheal fascia" },
+          "detail": { "en": "Open the pretracheal fascia strictly in the vertical midline over the chosen rings. This is the plane the atlas fascial overlay shows — the corridor in front of the trachea that descends into the mediastinum." },
+          "landmarks": ["Pretracheal fascia", "Tracheal rings 2–3", "Midline avascular line"],
+          "risk": { "en": "A lateral slip of the blade lacerates the tracheal side walls or the recurrent laryngeal nerve region; vertical, midline, unhurried." }
+        },
+        {
+          "n": 7,
+          "title": { "en": "Confirm the level and place stay sutures" },
+          "detail": { "en": "Count down from the cricoid once more. Place lateral stay sutures around the second ring — they let you re-find the tracheal window and retract it safely if the tube displaces early." },
+          "landmarks": ["Cricoid cartilage (count from here)", "Tracheal ring 2", "Carina (well below — a depth reference for tube length)"],
+          "risk": { "en": "Opening too high (ring one, or through the cricoid) risks subglottic stenosis; too low erodes toward the innominate artery." }
+        },
+        {
+          "n": 8,
+          "title": { "en": "Create the tracheal window" },
+          "detail": { "en": "Excise a small anterior segment of ring two (or fashion a Björk flap hinged inferiorly). Keep the window snug around the tube — an oversized window invites displacement and false passages." },
+          "landmarks": ["Ring 2 anterior wall", "Tracheal lumen", "Endotracheal tube (present until this moment)"],
+          "risk": { "en": "Crumbling cartilage into the lumen, or a window that gapes, both seed late stenosis; do not remove more wall than the tube needs." }
+        },
+        {
+          "n": 9,
+          "title": { "en": "Insert the tube and confirm placement" },
+          "detail": { "en": "Withdraw the endotracheal tube only far enough to clear the window, insert the tracheostomy tube with its obturator, remove the obturator, and confirm with auscultation and capnography — both lungs, symmetric chest rise, mist in the tube." },
+          "landmarks": ["Tracheal window", "Carina (tube tip must sit above it)", "Bilateral lung fields (auscultation)"],
+          "risk": { "en": "A tube forced into the pretracheal plane instead of the lumen creates a false passage — surgical emphysema and a lost airway; never force." }
+        },
+        {
+          "n": 10,
+          "title": { "en": "Secure and image" },
+          "detail": { "en": "Fix the flange to skin, tie the neck tape allowing one finger of slack, and obtain a chest film to confirm tube tip position above the carina and to exclude pneumothorax." },
+          "landmarks": ["Flange-to-skin distance", "Carina on the film", "Pleural apices"],
+          "risk": { "en": "Tapes too tight strangle venous drainage of the head; too loose lets the tube walk out — one finger of slack." }
+        }
+      ],
+      "postop": { "en": "Humidify inspired gas, suction as needed, and leave the first tube change to after 72 hours, when the tract has matured. Any sudden dyspnea in the first days means the tube has displaced — the stay sutures and the mature-tract clock are your safety net." }
+    },
+    {
+      "id": "cricothyrotomy",
+      "title": { "en": "Cricothyrotomy — the emergency surgical airway" },
+      "system": "respiratory",
+      "fascialPlane": "pretracheal",
+      "instruments": [],
+      "steps": [
+        {
+          "n": 1,
+          "title": { "en": "Identify the cricothyroid membrane" },
+          "detail": { "en": "Find the thyroid cartilage prominence, slide down to the cricoid, and identify the soft dip between them — the cricothyroid membrane. In a bloody or distorted neck, the cricoid is the reliable anchor: a complete ring you can roll under your fingers." },
+          "landmarks": ["Thyroid cartilage prominence", "Cricothyroid membrane", "Cricoid cartilage (the complete ring)"],
+          "risk": { "en": "Going too high lacerates the vocal cords and glottis; the membrane sits between two palpable cartilages — find both before cutting." }
+        },
+        {
+          "n": 2,
+          "title": { "en": "Stabilize the larynx" },
+          "detail": { "en": "Grip the larynx between the thumb and middle finger of your non-dominant hand, index finger on the membrane itself. The larynx moves in an agitated patient — your hand is the retractor." },
+          "landmarks": ["Cricothyroid membrane under the index finger", "Laryngeal frame fixed between thumb and middle finger"],
+          "risk": { "en": "Losing the larynx mid-incision turns a life-saving cut into a neck laceration; the fixing hand does not move until the airway is in." }
+        },
+        {
+          "n": 3,
+          "title": { "en": "Incise the skin over the membrane" },
+          "detail": { "en": "A transverse incision about two finger-breadths long, directly over the membrane. In a crash airway, skin and membrane can be opened in one deliberate layer-by-layer pass." },
+          "landmarks": ["Cricothyroid membrane", "Anterior jugular veins (avoid by staying midline)"],
+          "risk": { "en": "Small veins and the thyroid gland's isthmus lie below this level; stay over the membrane, not below the cricoid." }
+        },
+        {
+          "n": 4,
+          "title": { "en": "Open the membrane" },
+          "detail": { "en": "Pierce the membrane horizontally with the scalpel, cutting away from the vocal cords above and the cricoid below. A distinct give tells you the lumen is entered." },
+          "landmarks": ["Cricothyroid membrane", "Vocal cords (above — keep clear)", "Cricoid lamina (below — keep clear)"],
+          "risk": { "en": "A vertical membrane cut tears toward the cords; horizontal is safer for the airway and for later reconstruction." }
+        },
+        {
+          "n": 5,
+          "title": { "en": "Dilate the opening" },
+          "detail": { "en": "Spread the incision with a hemostat, or rotate the flat of the scalpel handle into the wound to hold the stoma open against the membrane's elastic recoil." },
+          "landmarks": ["Cricothyroid stoma", "Laryngeal lumen"],
+          "risk": { "en": "The membrane closes on the instrument as soon as it is withdrawn — dilate and insert in one continuous motion." }
+        },
+        {
+          "n": 6,
+          "title": { "en": "Insert the tube" },
+          "detail": { "en": "Pass a size 6 or 6.5 cuffed tube (or the designated cricothyrotomy cannula), directed caudally into the trachea. Inflate the cuff." },
+          "landmarks": ["Stoma between thyroid and cricoid cartilages", "Trachea below", "Cricoid ring (the tube passes behind it)"],
+          "risk": { "en": "A standard endotracheal tube is too long and too floppy here — use the shortest cuffed tube that fits, or advance carefully to avoid main-stem intubation." }
+        },
+        {
+          "n": 7,
+          "title": { "en": "Confirm ventilation" },
+          "detail": { "en": "Bag and verify: bilateral chest rise, breath sounds, and capnography trace. Only then release whatever plan B you had armed." },
+          "landmarks": ["Bilateral lung fields", "Epigastrium (should stay silent — esophageal placement gurgles there)"],
+          "risk": { "en": "A tube through the membrane's anterior fat plane, not the lumen, ventilates the neck; confirm before moving on." }
+        },
+        {
+          "n": 8,
+          "title": { "en": "Plan the conversion" },
+          "detail": { "en": "A cricothyrotomy is a bridge, not a destination. Arrange a definitive airway — intubation or formal tracheostomy — as soon as the patient can tolerate it, because subglottic injury and stenosis rates climb with every hour it stays." },
+          "landmarks": ["Cricoid (the narrowest pediatric airway segment — the long-term stenosis site)", "Tracheostomy site (rings 2–3, the conversion target)"],
+          "risk": { "en": "Leaving a cricothyrotomy in place beyond the emergency invites subglottic stenosis; conversion is a planned step, not an afterthought." }
+        }
+      ],
+      "postop": { "en": "Keep the head midline and the tube secure; arrange conversion to a definitive airway within the timeframe your trauma protocol sets. Document the membrane landmarks used — the note guides whoever performs the conversion." }
+    },
+    {
+      "id": "appendectomy-mcburney",
+      "title": { "en": "Appendectomy — the McBurney gridiron approach" },
+      "system": "digestive",
+      "fascialPlane": "transversalis",
+      "instruments": [],
+      "steps": [
+        {
+          "n": 1,
+          "title": { "en": "Confirm the surface landmarks" },
+          "detail": { "en": "Draw the line from the anterior superior iliac spine to the umbilicus; McBurney point sits one-third of the way from the spine. Center an oblique gridiron incision (or a transverse Lanz crease incision) on that point." },
+          "landmarks": ["Anterior superior iliac spine", "Umbilicus", "McBurney point", "Inguinal ligament (Poupart) below"],
+          "risk": { "en": "Marking too medially crosses the rectus sheath and its inferior epigastric vessels; too laterally drifts off the caecum's usual seat." }
+        },
+        {
+          "n": 2,
+          "title": { "en": "Open the skin and subcutaneous fat" },
+          "detail": { "en": "Incise along Langer's lines and through Camper's and Scarpa's fascial layers to reach the glistening external oblique aponeurosis." },
+          "landmarks": ["Camper fascia (fatty)", "Scarpa fascia (membranous)", "External oblique aponeurosis"],
+          "risk": { "en": "The superficial circumflex iliac vessels run in this fat; coagulate as you go rather than tearing across them." }
+        },
+        {
+          "n": 3,
+          "title": { "en": "Split the external oblique" },
+          "detail": { "en": "Open the external oblique aponeurosis in the direction of its fibers, down to and through the superficial ring of its own accord — the classic gridiron step that spares the nerve supply." },
+          "landmarks": ["External oblique fibers (running down-and-medial)", "Iliohypogastric nerve (visible beneath the aponeurosis)"],
+          "risk": { "en": "Cutting across instead of along the fibers injures the iliohypogastric nerve and weakens the closure — split, do not cut." }
+        },
+        {
+          "n": 4,
+          "title": { "en": "Split the internal oblique and transversus" },
+          "detail": { "en": "Bluntly split both muscle layers along their fibers with scissors or a clamp. The fibers run at right angles to the external oblique, so the opening spreads into a grid." },
+          "landmarks": ["Internal oblique fibers", "Transversus abdominis fibers", "Ilioinguinal nerve between the layers"],
+          "risk": { "en": "The ilioinguinal nerve runs between internal oblique and transversus — retract it, do not divide it." }
+        },
+        {
+          "n": 5,
+          "title": { "en": "Open the transversalis fascia and peritoneum" },
+          "detail": { "en": "Lift the transversalis fascia and peritoneum together between forceps and open them with care — bowel may be directly beneath. The transversalis fascia is the deep lining the atlas overlay names; here it is the last layer before the cavity." },
+          "landmarks": ["Transversalis fascia", "Parietal peritoneum", "Caecum (often presenting immediately)"],
+          "risk": { "en": "Entering lateral to the colon slips into the retroperitoneum instead of the peritoneal cavity; aspirate and re-identify layers before enlarging." }
+        },
+        {
+          "n": 6,
+          "title": { "en": "Find the caecum and appendix" },
+          "detail": { "en": "Deliver the caecum into the wound and follow the anterior taenia coli downward — the three taeniae converge on the appendix base. The appendix can hide retrocaecally, pelvic, or along the ileum; the taeniae are the map." },
+          "landmarks": ["Taeniae coli", "Caecum", "Ileocaecal junction", "Appendix base at the taenia convergence"],
+          "risk": { "en": "Traction on the caecum can tear friable inflamed tissue or avulse omental adhesions; deliver by gentle traction, never by force." }
+        },
+        {
+          "n": 7,
+          "title": { "en": "Divide the mesoappendix" },
+          "detail": { "en": "Create a window in the mesoappendix close to the appendix wall, then clamp, divide and ligate the appendicular artery (a branch of the ileocolic) in controlled bites toward the base." },
+          "landmarks": ["Mesoappendix", "Appendicular artery", "Ileocolic arcade"],
+          "risk": { "en": "The appendicular artery can retract into the mesentery and bleed invisibly — ligate before dividing, each bite." }
+        },
+        {
+          "n": 8,
+          "title": { "en": "Secure the appendix base" },
+          "detail": { "en": "Crush, then ligate the base with an absorbable suture; inversion with a purse-string or a Z-stitch is optional. Leave a short stump flush with the caecum — not a long gangrenous remnant." },
+          "landmarks": ["Appendix base", "Caecal wall at the taenia convergence", "Ileocaecal valve (nearby — not to be caught in the stitch)"],
+          "risk": { "en": "A stump that is too long, or a ligature cut through an edematous base, seeds a stump appendicitis or leak; the purse-string must not narrow the caecum." }
+        },
+        {
+          "n": 9,
+          "title": { "en": "Inspect, irrigate, and close" },
+          "detail": { "en": "Check the stump, the mesoappendix bed, and the caecal serosa; irrigate if perforated and culture as indicated. Close the layers anatomically: peritoneum and transversalis, then the muscle layers, then the external oblique aponeurosis — the strength layer." },
+          "landmarks": ["Appendix stump", "Paracolic gutter (dependent collection site)", "External oblique aponeurosis (the closure's strength layer)"],
+          "risk": { "en": "Closure of muscle rather than aponeurosis invites incisional hernia; the external oblique is the layer that holds." }
+        }
+      ],
+      "postop": { "en": "Early feeding after an uncomplicated appendectomy is the rule; watch the wound and the drain (if one was placed) for the collection that a perforated case can leave behind. Pathology review of the specimen is not optional." }
+    },
+    {
+      "id": "carotid-endarterectomy-exposure",
+      "title": { "en": "Carotid endarterectomy — exposing the carotid sheath" },
+      "system": "cardiovascular",
+      "fascialPlane": "carotid-sheath",
+      "instruments": ["binaural-stethoscope"],
+      "steps": [
+        {
+          "n": 1,
+          "title": { "en": "Position the neck" },
+          "detail": { "en": "Supine, head turned to the contralateral side, neck gently extended over a shoulder roll — exaggeration over-stretches and flattens the anatomy. A conscious patient under regional block tells you the moment the position is wrong." },
+          "landmarks": ["Angle of the mandible", "Thyroid cartilage prominence", "Anterior border of sternocleidomastoid"],
+          "risk": { "en": "Over-extension kinks the contralateral carotid in a stenotic patient and can precipitate the very event the operation prevents." }
+        },
+        {
+          "n": 2,
+          "title": { "en": "Incise along the sternocleidomastoid" },
+          "detail": { "en": "An oblique incision along the anterior border of sternocleidomastoid from the thyroid cartilage toward the angle of the mandible (or a skin-crease incision for cosmesis), through skin and platysma." },
+          "landmarks": ["Anterior border of sternocleidomastoid", "Platysma", "Greater auricular nerve (crossing the upper field)"],
+          "risk": { "en": "The greater auricular and transverse cervical nerves cross the field; dividing them leaves honest, permanent numbness — spare them when you can." }
+        },
+        {
+          "n": 3,
+          "title": { "en": "Open the investing cervical fascia" },
+          "detail": { "en": "Reflect the sternocleidomastoid laterally and open the investing layer of the deep cervical fascia — the collar the atlas overlay drapes around the neck. The common facial vein crosses here on its way to the internal jugular." },
+          "landmarks": ["Investing layer of deep cervical fascia", "Common facial vein", "Internal jugular vein (lateral)"],
+          "risk": { "en": "The common facial vein is the gate to the sheath; ligate and divide it cleanly rather than tearing it off the jugular." }
+        },
+        {
+          "n": 4,
+          "title": { "en": "Enter the carotid sheath" },
+          "detail": { "en": "Incise the sheath along the artery. Inside: the common carotid medial, the internal jugular lateral, and the vagus nerve running posteriorly between them — the sheath is the corridor the atlas overlay marks as the neck's surgical highway." },
+          "landmarks": ["Carotid sheath", "Common carotid artery", "Internal jugular vein", "Vagus nerve (posterior, between artery and vein)"],
+          "risk": { "en": "The vagus hides directly posterior to the junction; a stray clamp at the bifurcation is a vocal-cord palsy in the making." }
+        },
+        {
+          "n": 5,
+          "title": { "en": "Dissect the bifurcation gently" },
+          "detail": { "en": "Mobilize the common, external and internal carotids with minimal handling of the diseased bulb. Palpate, do not squeeze; the hypoglossal nerve crosses the external carotid's initial part and the ansa cervicalis descends over the sheath." },
+          "landmarks": ["Carotid bifurcation", "Hypoglossal nerve crossing external carotid", "Ansa cervicalis", "Superior thyroid artery"],
+          "risk": { "en": "Rough handling of the bulb showers emboli — the stroke this operation prevents. Dissect in the periadventitial plane, artery-by-artery." }
+        },
+        {
+          "n": 6,
+          "title": { "en": "Rope the vessels" },
+          "detail": { "en": "Pass soft vessel loops around the common carotid, the external carotid, and the internal carotid distal to the plaque — the distal loop first, gently, well above the disease." },
+          "landmarks": ["Common carotid", "External carotid", "Internal carotid (clear of plaque)", "Superior thyroid artery (loop or clip as needed)"],
+          "risk": { "en": "The distal internal carotid is fragile and plaque-tipped; force the loop and you embolize or dissect the very vessel you are protecting." }
+        },
+        {
+          "n": 7,
+          "title": { "en": "Anticoagulate and clamp" },
+          "detail": { "en": "Give systemic heparin, wait for circulation, then clamp the internal carotid FIRST (to stop back-flow carrying plaque debris cranially), then the common and external carotids." },
+          "landmarks": ["Internal carotid clamp position (above plaque)", "Common carotid clamp", "External carotid clamp"],
+          "risk": { "en": "Clamping the common carotid first pumps the bulb's contents into the brain; the order of clamping is cerebral protection." }
+        },
+        {
+          "n": 8,
+          "title": { "en": "Open the artery" },
+          "detail": { "en": "Arteriotomy from the common carotid across the bifurcation and up the internal carotid beyond the plaque's distal endpoint, staying in the anterior wall. Insert a shunt now if your protocol uses one selectively." },
+          "landmarks": ["Anterior wall arteriotomy line", "Bifurcation bulb", "Distal endpoint of the plaque"],
+          "risk": { "en": "A ragged distal endpoint lifts after flow restores and flaps into the lumen — inspect and feather it before closing." }
+        },
+        {
+          "n": 9,
+          "title": { "en": "Remove the plaque" },
+          "detail": { "en": "Develop the cleavage plane between plaque and media, freeing the cylinder of disease circumferentially and delivering it distally-first. Trim the endpoint until it tapers naturally onto the wall." },
+          "landmarks": ["Endarterectomy cleavage plane", "Distal endpoint", "External carotid orifice (everting the plaque out of it)"],
+          "risk": { "en": "Residual plaque at the endpoint or in the external carotid is the substrate for early re-stenosis and thrombosis." }
+        },
+        {
+          "n": 10,
+          "title": { "en": "Close and restore flow" },
+          "detail": { "en": "Close the arteriotomy with a patch (or primary suture in a large artery), flush the field, then release clamps — external carotid first, internal last — trapping debris in the flushed segment." },
+          "landmarks": ["Patch (vein or prosthetic)", "Clamp release order: external, then common, then internal", "Needle-hole bleeding check"],
+          "risk": { "en": "Restoring internal carotid flow last lets the flush wash fragments out through the external carotid instead of up into the brain." }
+        },
+        {
+          "n": 11,
+          "title": { "en": "Close in layers and wake the patient" },
+          "detail": { "en": "Hemostasis, optional closed suction, then layered closure. The awake neuro exam — speech, grip, and face symmetry — is the last instrument in the room; any new deficit means re-exploration is on the table." },
+          "landmarks": ["Carotid sheath closure", "Platysma closure", "Awake neurologic examination"],
+          "risk": { "en": "A neck hematoma in the recovery room can obstruct the airway faster than anyone can intubate through it — take a return to theater over a wait-and-see." }
+        }
+      ],
+      "postop": { "en": "Blood pressure control in the target band, hourly neuro checks for the first day, and a low threshold to re-explore a hematoma. Auscultate for bruits on follow-up, and keep the antiplatelet therapy going." }
+    },
+    {
+      "id": "chest-tube-thoracostomy",
+      "title": { "en": "Chest tube — tube thoracostomy at the safe triangle" },
+      "system": "respiratory",
+      "instruments": ["trocar-with-cannula"],
+      "steps": [
+        {
+          "n": 1,
+          "title": { "en": "Confirm the indication and the side" },
+          "detail": { "en": "Clinical exam and imaging (or bedside ultrasound) name the side and the space before you touch the chest. In the rushed trauma bay, a wrong-side chest tube is a never-event with a simple antidote: look at the imaging yourself." },
+          "landmarks": ["Affected hemithorax", "Midaxillary line", "Trajectory of collection on imaging"],
+          "risk": { "en": "Placing a chest tube through a densely consolidated or adhered lung risks lacerating parenchyma; image first in every non-emergency." }
+        },
+        {
+          "n": 2,
+          "title": { "en": "Map the triangle of safety" },
+          "detail": { "en": "The safe triangle is bounded by the anterior border of latissimus dorsi, the lateral border of pectoralis major, and a line level with the fifth intercostal space — its apex in the axilla. Aim the tube at the fifth space in the midaxillary line, just above the sixth rib." },
+          "landmarks": ["Anterior border of latissimus dorsi", "Lateral border of pectoralis major", "Fifth intercostal space", "Midaxillary line", "Inframammary crease (nearby in women — displacement trap)"],
+          "risk": { "en": "Below the safe triangle the diaphragm carries the liver or spleen cranially with expiration — a low placement can enter abdomen." }
+        },
+        {
+          "n": 3,
+          "title": { "en": "Position and prep" },
+          "detail": { "en": "Supine with the arm abducted over the head (or lateral decubitus for a cooperative patient), prep a wide field, drape so you can palpate the landmarks again after draping." },
+          "landmarks": ["Arm overhead to open the axilla", "Palpable ribs at the fifth space", "Costal margin (your 'do not go below' line)"],
+          "risk": { "en": "A draped-away field loses the landmarks — keep the anterior axillary fold and the costal margin within the drape window." }
+        },
+        {
+          "n": 4,
+          "title": { "en": "Anesthetize down to the pleura" },
+          "detail": { "en": "Infiltrate generously along the whole tract: skin, the intercostal muscles, the periosteum of the rib above and below, and lastly the parietal pleura. Aspirating air or fluid before incising confirms you are in the right space." },
+          "landmarks": ["Rib periosteum of the space", "Parietal pleura", "Aspirated air or fluid (the confirmatory finding)"],
+          "risk": { "en": "The parietal pleura is exquisitely sensitive; inadequate pleural anesthesia is the difference between a calm patient and a fighting one." }
+        },
+        {
+          "n": 5,
+          "title": { "en": "Incise the skin" },
+          "detail": { "en": "A 2–3 cm incision along the rib line at the chosen point, then bluntly dissect with a clamp — pushing, not cutting — down to the rib. Feel the lower rib's superior surface: the intercostal bundle rides the underside of the rib ABOVE." },
+          "landmarks": ["Upper border of the rib below (your guide)", "Intercostal bundle (on the rib above — avoid)", "Intercostal muscles in layers"],
+          "risk": { "en": "Cutting rather than blunt-dissecting through the intercostals risks the neurovascular bundle — chronic post-thoracostomy neuralgia follows." }
+        },
+        {
+          "n": 6,
+          "title": { "en": "Enter the pleural space" },
+          "detail": { "en": "Walk the clamp over the upper border of the lower rib, spread the intercostals, then push firmly through the parietal pleura — a controlled pop. Spread the opening and slide a gloved finger in to feel for adhesions, lung, and the exact space you own." },
+          "landmarks": ["Parietal pleura", "Pleural space (finger-swept)", "Diaphragm (palpable dome — confirms you are not below it)"],
+          "risk": { "en": "Blind insertion without a finger sweep is how tubes land in the fissure, the diaphragm, or through adhesions into the lung." }
+        },
+        {
+          "n": 7,
+          "title": { "en": "Insert the tube" },
+          "detail": { "en": "Pass the chest tube (28–32 Fr for blood; smaller for simple pneumothorax) over the clamp tract, directed posteriorly and apically, ensuring every side port is inside the pleural cavity. Never use a trocar inside the chest — the blunt tip belongs to a closed clamp technique." },
+          "landmarks": ["Posterior apex (the tube's destination)", "Last side port of the tube", "Intercostal tract you dilated"],
+          "risk": { "en": "Forceful trocar insertion is the classic cause of fatal intrathoracic injuries; the clamp-and-finger technique exists precisely to prevent them." }
+        },
+        {
+          "n": 8,
+          "title": { "en": "Connect and secure" },
+          "detail": { "en": "Connect to an underwater seal with or without gentle suction, confirm swing with respiration, then secure with a heavy purse-string suture and an occlusive dressing." },
+          "landmarks": ["Underwater seal system", "Swing with respiration (tube patency)", "Skin suture site"],
+          "risk": { "en": "An unsealed connection admits air; a tube that does not swing is kinked, clotted, or outside the space — check before leaving the bedside." }
+        },
+        {
+          "n": 9,
+          "title": { "en": "Verify on imaging" },
+          "detail": { "en": "A chest film confirms the tube tip position, re-expansion of the lung, and any residual collection. Note the initial drainage volume honestly — it drives the next decision." },
+          "landmarks": ["Tube tip on the film (apical-posterior)", "Lung re-expansion", "Costophrenic angle (residual fluid check)"],
+          "risk": { "en": "A massive initial output (or ongoing high hourly drainage) after blood signals active bleeding — know your protocol's threshold for thoracotomy." }
+        },
+        {
+          "n": 10,
+          "title": { "en": "Plan the removal" },
+          "detail": { "en": "Remove when the lung stays expanded and output falls below your protocol's threshold (commonly under about 100–200 mL over 12–24 hours, air leak absent). Pull at end-inspiration or end-expiration per your protocol, with a ready occlusive dressing and Valsalva." },
+          "landmarks": ["Air-leak absence", "Daily output volume", "Occlusive dressing for removal"],
+          "risk": { "en": "Removal without Valsalva or occlusion can suck air into the space — a recurrent pneumothorax at the bedside." }
+        }
+      ],
+      "postop": { "en": "Hourly output records, daily films while draining, and never clamp a bubbling tube — the system must stay vented. The museum's trocar-and-cannula instruments show how the technique used to be done; the modern blunt technique exists because sharp trocars killed patients." }
+    },
+    {
+      "id": "inguinal-hernia-repair",
+      "title": { "en": "Inguinal hernia repair — the open Lichtenstein approach" },
+      "system": "muscular",
+      "fascialPlane": "scarpa",
+      "instruments": [],
+      "steps": [
+        {
+          "n": 1,
+          "title": { "en": "Confirm and mark the landmarks" },
+          "detail": { "en": "With the patient standing (and after a Valsalva if needed), confirm the bulge. Mark the pubic tubercle and the anterior superior iliac spine; the planned oblique incision runs about 2 cm above and parallel to the inguinal ligament, centered on the midpoint of the tubercle-spine line — over the internal ring." },
+          "landmarks": ["Pubic tubercle", "Anterior superior iliac spine", "Inguinal ligament line", "Internal ring (midpoint of the spine-tubercle line)"],
+          "risk": { "en": "An incision placed too low crosses the ligament itself and misses the canal's roof; too high misses the ring." }
+        },
+        {
+          "n": 2,
+          "title": { "en": "Open the skin and Scarpa layer" },
+          "detail": { "en": "Incise skin, then subcutaneous fat to the membranous Scarpa layer — the superficial fascia the atlas overlay marks over the lower abdominal wall. Divide it to expose the glistening external oblique aponeurosis." },
+          "landmarks": ["Scarpa fascia", "External oblique aponeurosis", "Superficial epigastric veins in the fat"],
+          "risk": { "en": "Bleeding in the fat obscures the aponeurosis; coagulate level by level rather than pushing through." }
+        },
+        {
+          "n": 3,
+          "title": { "en": "Identify the ilioinguinal nerve" },
+          "detail": { "en": "Before opening the aponeurosis, look for the ilioinguinal nerve running on or just beneath the external oblique toward the superficial ring — it appears as a pale cord crossing the upper field." },
+          "landmarks": ["Ilioinguinal nerve (on or just under the external oblique)", "External oblique fibers"],
+          "risk": { "en": "Nerve injury is a leading cause of chronic post-herniorrhaphy pain; identify, mobilize, and protect it throughout." }
+        },
+        {
+          "n": 4,
+          "title": { "en": "Open the external oblique and the ring" },
+          "detail": { "en": "Incise the external oblique along its fibers from near the pubic tubercle through the superficial ring, keeping the ilioinguinal nerve in view beneath. This opens the roof of the inguinal canal." },
+          "landmarks": ["External oblique aponeurosis (split along fibers)", "Superficial inguinal ring", "Ilioinguinal nerve protected"],
+          "risk": { "en": "The nerve and the spermatic cord's investitures lie immediately beneath this layer — incise with the blade parallel, not perpendicular." }
+        },
+        {
+          "n": 5,
+          "title": { "en": "Mobilize the cord and find the sac" },
+          "detail": { "en": "Gently elevate the spermatic cord with a finger or Penrose drain. An indirect sac sits anterior and lateral, coming out of the internal ring with the cord; a direct sac bulges through the posterior wall medial to the inferior epigastric vessels, inside Hesselbach's triangle." },
+          "landmarks": ["Spermatic cord", "Inferior epigastric vessels", "Hesselbach triangle (bounded by the epigastrics lateral, rectus medial, inguinal ligament below)", "Internal ring"],
+          "risk": { "en": "The inferior epigastric vessels mark the border between direct and indirect hernias — and they bleed; the genital branch of the genitofemoral nerve runs with the cremasteric vessels in the cord." }
+        },
+        {
+          "n": 6,
+          "title": { "en": "Dissect and reduce the sac" },
+          "detail": { "en": "Peel the indirect sac off the cord elements to the internal ring, check contents reduce, then invert or transfix-ligate the sac at the ring. Reduce a direct sac back through the defect without opening it when possible." },
+          "landmarks": ["Sac-to-cord plane", "Internal ring", "Cord vessels and vas deferens (must stay untouched)"],
+          "risk": { "en": "Dissecting the wrong plane injures the vas or the testicular vessels — ischemic orchitis and hydrocele are the honest consequences." }
+        },
+        {
+          "n": 7,
+          "title": { "en": "Place the mesh" },
+          "detail": { "en": "Lay a tension-free mesh behind the cord, overlapping pubic tubercle and secured to the inguinal ligament below and the internal oblique/conjoint aponeurosis above, with a keyhole slit recreated around the cord at the internal ring." },
+          "landmarks": ["Pubic tubercle (mesh must overlap it)", "Inguinal ligament (lower fixation line)", "Conjoint tendon / internal oblique (upper fixation)", "Internal ring (the mesh keyhole)"],
+          "risk": { "en": "A mesh that misses the tubercle by even a centimeter leaves the classic medial recurrence; the keyhole must be snug but not strangulate the cord." }
+        },
+        {
+          "n": 8,
+          "title": { "en": "Close in layers" },
+          "detail": { "en": "Return the cord and the nerve to their bed, close the external oblique over them (rebuilding the canal roof), approximate Scarpa's layer, and close skin. A local anesthetic infiltration finishes the case." },
+          "landmarks": ["External oblique closure over the cord", "Scarpa layer", "Skin closure"],
+          "risk": { "en": "Closing the external oblique too tightly compresses the cord — the canal roof needs a physiological passage, not a tourniquet." }
+        }
+      ],
+      "postop": { "en": "Early ambulation, ice over the wound, and honest advice: avoid heavy straining for the healing weeks your protocol specifies. New numbness beyond the expected dermatome or a growing bulge needs a review, not reassurance." }
+    },
+    {
+      "id": "radial-artery-cannulation",
+      "title": { "en": "Radial artery cannulation — the arterial line at the wrist" },
+      "system": "cardiovascular",
+      "instruments": [],
+      "steps": [
+        {
+          "n": 1,
+          "title": { "en": "Test the collateral supply" },
+          "detail": { "en": "Perform the modified Allen test: occlude both the radial and ulnar arteries at the wrist, have the patient clench and open the hand to exsanguinate it, then release the ulnar artery alone — the palm should flush within about 10 seconds, proving the ulnar collateral supply via the palmar arches." },
+          "landmarks": ["Radial artery pulse", "Ulnar artery pulse", "Palm flushing time"],
+          "risk": { "en": "A hand that flushes late or not at all has no reliable collateral reserve — choose the other wrist, another site, or image guidance." }
+        },
+        {
+          "n": 2,
+          "title": { "en": "Position the wrist" },
+          "detail": { "en": "Dorsiflex the wrist about 20–30 degrees over a rolled towel, fingers taped relaxed (not hyperextended — that artifactually dampens the trace). Palpate the radial pulse at the distal palmar crease, just proximal to the scaphoid." },
+          "landmarks": ["Radial pulse at the distal wrist crease", "Scaphoid tubercle", "Palmaris longus tendon (medial neighbor)"],
+          "risk": { "en": "Excessive dorsiflexion stretches the artery against the radius and damps the waveform; moderate is the operative word." }
+        },
+        {
+          "n": 3,
+          "title": { "en": "Prep and raise a skin wheel" },
+          "detail": { "en": "Prep, drape, and raise a small local anesthetic wheel just distal to the puncture point — the radial artery is pain-rich, and a flinching wrist is a lacerated artery." },
+          "landmarks": ["Puncture point over the maximal pulse", "Skin wheel 5 mm distal"],
+          "risk": { "en": "Too much local anesthetic injected deep can obscure the pulse; keep the volume superficial." }
+        },
+        {
+          "n": 4,
+          "title": { "en": "Puncture at a shallow angle" },
+          "detail": { "en": "With a 20-gauge catheter-over-needle, enter the skin at about 30 degrees along the artery's long axis, advancing slowly until bright pulsatile flashback fills the hub." },
+          "landmarks": ["Arterial long axis", "Needle angle about 30 degrees", "Pulsatile flashback"],
+          "risk": { "en": "Dark, non-pulsatile blood means venous puncture — withdraw and re-identify the pulse before re-puncturing." }
+        },
+        {
+          "n": 5,
+          "title": { "en": "Thread the catheter" },
+          "detail": { "en": "Lower the needle nearly flat and advance the catheter over the needle into the artery in one smooth motion, or use the through-and-through alternative: pass deliberately through both walls, then withdraw slowly until flashback returns, then thread." },
+          "landmarks": ["Catheter threading line along the artery", "Flashback on withdrawal (through-and-through technique)"],
+          "risk": { "en": "Thread against resistance and the catheter tip dissects the wall — a hematoma and a lost line; resistance means withdraw and retry." }
+        },
+        {
+          "n": 6,
+          "title": { "en": "Connect to the transducer" },
+          "detail": { "en": "Connect to a continuous-flush pressure transducer system, zero it at the phlebostatic axis (mid-axillary line, level of the heart), and confirm a crisp arterial waveform." },
+          "landmarks": ["Phlebostatic axis (zeroing level)", "Arterial waveform on the monitor", "Damping test (square-wave flush response)"],
+          "risk": { "en": "An over-damped trace under-reads systolic pressure and hides the waveform's diagnostic shape — check the square-wave response before trusting numbers." }
+        },
+        {
+          "n": 7,
+          "title": { "en": "Secure and immobilize" },
+          "detail": { "en": "Secure with a clear dressing and a gentle wrist board, keeping the site visible for inspection; label the line as arterial without exception." },
+          "landmarks": ["Transparent dressing over the puncture site", "Wrist immobilization board"],
+          "risk": { "en": "An unlabeled arterial line mistaken for venous access is a catastrophic injection route — labeling is a safety step, not paperwork." }
+        },
+        {
+          "n": 8,
+          "title": { "en": "Monitor perfusion, then remove promptly" },
+          "detail": { "en": "Check capillary refill, color and temperature of the hand regularly; remove the line as soon as continuous monitoring is no longer needed, holding firm direct pressure for several minutes, then a compression dressing." },
+          "landmarks": ["Capillary refill of the fingertips", "Thenar and hypothenar perfusion", "Ulnar pulse (the collateral you tested)"],
+          "risk": { "en": "Prolonged cannulation is the main risk factor for radial thrombosis — the longer a line stays, the more the collateral supply matters." }
+        },
+        {
+          "n": 9,
+          "title": { "en": "Know the alternative site honestly" },
+          "detail": { "en": "The anatomical snuffbox offers a distal radial alternative between the extensor pollicis tendons — but the artery there runs over the scaphoid, where pressure injury and thrombosis threaten the very collateral flow you depend on, so the wrist crease remains the primary site." },
+          "landmarks": ["Anatomical snuffbox (between extensor pollicis longus and brevis tendons)", "Scaphoid beneath", "Cephalic vein roof of the snuffbox"],
+          "risk": { "en": "A snuffbox line compromises the hand's remaining supply if the wrist segment thromboses — use it knowingly and briefly." }
+        }
+      ],
+      "postop": { "en": "After removal, recheck perfusion and document it. Any pallor, pain or paraesthesia in the hand after arterial decannulation is an ischemic emergency until proven otherwise." }
+    }
+  ]
+}

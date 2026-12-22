@@ -9,7 +9,7 @@ import i18n from '@/i18n'
  * whole session as a Markdown lab report.
  */
 
-export type NoteKind = 'scenario' | 'params' | 'measurement' | 'prediction' | 'selfcheck' | 'complete'
+export type NoteKind = 'scenario' | 'params' | 'measurement' | 'prediction' | 'selfcheck' | 'complete' | 'lab-clone'
 
 export interface NoteEntry {
   id: string
@@ -65,6 +65,18 @@ export const useNotebookStore = create<NotebookState>()(
 
 export function fmtTime(at: number): string {
   return new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+/** The headline a saved student lab clone logs under its source topic
+ *  (LAB-CLONE): the custom title plus the shipped lab it grew from, so the
+ *  entry reads as a study action on the notebook timeline. Locale-aware
+ *  through the notebook.labelLabClone key with an honest inline fallback. */
+export function labCloneNoteLabel(title: string, sourceTopic: string): string {
+  return i18n.t('notebook.labelLabClone', {
+    title,
+    source: sourceTopic,
+    defaultValue: `Lab clone saved: ${title} (from ${sourceTopic})`,
+  })
 }
 
 /** Render a lab's notebook as a Markdown lab report (locale-aware). */

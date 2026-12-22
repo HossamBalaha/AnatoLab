@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Command } from 'cmdk'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
-import { ArrowRight, Box, FlaskConical, Search, Zap } from 'lucide-react'
+import { ArrowRight, Box, FlaskConical, Landmark, Search, Sparkles, Zap } from 'lucide-react'
 import { toast } from 'sonner'
-import { ensureSearchIndex, loadPhysio } from '@/content/loader'
+import { ensureSearchIndex, loadPhysio, type SearchRow } from '@/content/loader'
+import { loadLocalAiConfig } from '@/lib/localAi'
 import { SkeletonBlock } from '@/components/common/skeleton/SkeletonLoader'
 import { SYSTEM_ICONS } from '@/features/atlas/components/SystemNav'
 import { asset, pascalLabel, SYSTEMS, type SystemId } from '@/lib/utils'
@@ -13,6 +14,63 @@ import { useViewerStore } from '@/stores/viewer'
 import { useThemeStore } from '@/stores/theme'
 import { stopSpeech, speak } from '@/lib/speech'
 import { cn } from '@/lib/utils'
+
+/** PALETTE-ASK — the routes the natural-language interpreter may pick.
+ *  Shared by the prompt builder and the answer validation: a model pick
+ *  outside this list (or outside the matched structure ids) is ignored —
+ *  the interpreter routes, it never invents navigation. */
+const ASK_ROUTES: [string, string][] = [
+  ['/quiz', 'nav.quiz'],
+  ['/atlas/body', 'nav.atlas'],
+  ['/explorer', 'nav.explorer'],
+  ['/physiology', 'nav.physiology'],
+  ['/clinical', 'nav.clinical'],
+  ['/lessons', 'nav.lessons'],
+  ['/study', 'nav.study'],
+  ['/classroom', 'nav.classroom'],
+  ['/progress', 'nav.progress'],
+  ['/progress/analytics', 'progress.analyticsTitle'],
+  ['/study/conceptmap', 'study.conceptmapTitle'],
+  ['/study/ai', 'study.aiTitle'],
+  ['/dicom', 'palette.goDicom'],
+  ['/quiz/crosssection', 'quiz.crosssectionTitle'],
+  ['/quiz/teachback', 'quiz.teachbackTitle'],
+]
+
+/** One locally ranked Ask-mode match. */
+interface AskMatch {
+  row: SearchRow
+  score: number
+}
+
+/** PALETTE-ASK — the light local ranker over the palette's own search
+ *  index: plain-word tokens score name (×5), latin (×4) and summary (×1)
+ *  overlap, top six, honest score chips. Pure — no model, no cloud, this
+ *  always serves the results while the optional interpretation flies. */
+function RankAskMatches(rows: SearchRow[], query: string, k = 6): AskMatch[] {
+  const tokens = query.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2)
+  if (tokens.length === 0) return []
+  const out: AskMatch[] = []
+  for (const row of rows) {
+    const name = row.name.toLowerCase()
+    const latin = row.latin.toLowerCase()
+    const summary = row.summary.toLowerCase()
+    let score = 0
+    for (const token of tokens) {
+      if (name.includes(token)) score += 5
+      if (latin.includes(token)) score += 4
+      if (summary.includes(token)) score += 1
+    }
+    if (score > 0) out.push({ row, score })
+  }
+  return out.sort((a, b) => b.score - a.score || a.row.name.localeCompare(b.row.name)).slice(0, Math.max(0, k))
+}
+
+/** What the local-AI interpretation came back with: one matched structure
+ *  or one known route. */
+type AiPick =
+  | { kind: 'sid'; sid: string; system: string; name: string }
+  | { kind: 'route'; route: string; label: string }
 
 /** Offline fallback when the topic index cannot be fetched — the same
  *  curated list the physiology hub page keeps for the same reason. */
@@ -23,8 +81,15 @@ const FALLBACK_TOPICS = [
   'hemostasis',
   'gfr-control',
   'nephron-transport',
+  'acid-base-balance',
   'respiratory-mechanics',
+  'gas-exchange-transport',
   'action-potential',
+  'synaptic-transmission',
+  'autonomic-nervous-system',
+  'somatic-senses',
+  'vision-optics',
+  'hearing-cochlea',
   'muscle-contraction',
   'endocrine-feedback',
   'digestion-transit',
@@ -33,12 +98,64 @@ const FALLBACK_TOPICS = [
   'calcium-homeostasis',
   'ovarian-cycle',
   'chemoreception',
-  'vision-optics',
-  'hearing-cochlea',
-  'acid-base-balance',
-  'autonomic-nervous-system',
-  'synaptic-transmission',
-  'gas-exchange-transport',
+  'blood-oxygen-content',
+  'fluid-compartments',
+  'electrolyte-balance',
+  'glucose-insulin',
+  'thyroid-axis',
+  'adrenal-stress',
+  'iron-erythropoiesis',
+  'leukocyte-response',
+  'bone-remodeling',
+  'lever-biomechanics',
+  'micturition-control',
+  'gastric-acid',
+  'renal-clearance',
+  'altitude-acclimatisation',
+  'pregnancy-hcg',
+  'spermatogenesis-axis',
+  'csf-brain-barriers',
+  'glucagon-counterregulation',
+  'lipid-transport',
+  'metabolic-rate',
+  'motor-unit-recruitment',
+  'pain-gate-control',
+  'protein-nitrogen',
+  'sleep-circadian',
+  'sweat-thermolysis',
+  'wound-healing',
+  'baroreflex-bp-control',
+  'blood-typing',
+  'fetal-circulation',
+  'exercise-integration',
+  'surfactant-compliance',
+  'lymph-flow-drainage',
+  'inflammation-response',
+  'cranial-nerves-exam',
+  'vestibular-balance',
+  'ans-pharmacology',
+  'tonicity-osmosis',
+  'bile-liver-transport',
+  'pancreatic-enzymes',
+  'growth-plate-ossification',
+  'growth-hormone-axis',
+  'stretch-reflex-arc',
+  'pupillary-light-reflex',
+  'gustation-taste-buds',
+  'olfaction-smell',
+  'spirometry-lung-volumes',
+  'capillary-starling-edema',
+  'membrane-transport',
+  'immune-memory-vaccination',
+  'muscle-fatigue-metabolism',
+  'cutaneous-barrier-function',
+  'vitamin-d-synthesis',
+  'sarcomere-length-tension',
+  'force-velocity-power',
+  'fracture-healing-phases',
+  'joint-kinematics-lubrication',
+  'diving-hyperbaric-physiology',
+  'lactation-milk-letdown',
 ]
 
 /** A searchable lab entry: the topic id plus its shipped title. */
@@ -87,6 +204,15 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [index, setIndex] = useState<Awaited<ReturnType<typeof ensureSearchIndex>> | null>(null)
+  // the live input value — the Ask mode keys off its leading "?"
+  const [query, setQuery] = useState('')
+  // the sticky Ask toggle (typing "?" enters the mode from the keyboard too)
+  const [askOn, setAskOn] = useState(false)
+  const isAsk = askOn || query.startsWith('?')
+  const askQuery = (query.startsWith('?') ? query.slice(1) : query).trim()
+  // PALETTE-ASK — the non-blocking local-AI interpretation: it lands
+  // whenever it lands (5 s cap), the local matches never wait for it
+  const [aiPick, setAiPick] = useState<AiPick | null>(null)
   // the lab list starts from the offline fallback and is replaced by the
   // full data-driven index (all shipped labs + their titles) on first open
   const [labs, setLabs] = useState<LabEntry[]>(FALLBACK_TOPICS.map((id) => ({ id, title: pascalLabel(id) })))
@@ -97,6 +223,80 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
   useEffect(() => {
     if (open && !index) ensureSearchIndex().then(setIndex)
   }, [open, index])
+
+  // the Ask-mode matches: pure local ranking over the same index the
+  // palette already builds (top six, score chips)
+  const askMatches = isAsk && index != null ? RankAskMatches(index, askQuery) : []
+
+  // PALETTE-ASK — the optional interpretation through the user's OWN
+  // configured local AI endpoint (localStorage "al-local-ai"): a 5-second
+  // NON-BLOCKING request asking the model to pick one matched structure id
+  // or one known route. Picks outside the candidate lists are ignored; no
+  // endpoint configured → the local ranking serves alone (zero cloud).
+  useEffect(() => {
+    setAiPick(null)
+    if (!isAsk || askQuery.length === 0 || index == null) return
+    const cfg = loadLocalAiConfig()
+    if (cfg == null) return
+    const matches = RankAskMatches(index, askQuery)
+    if (matches.length === 0) return
+    let alive = true
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 5000)
+    const candidates = matches.map((m) => `${m.row.sid}: ${m.row.name}`).join('\n')
+    const routeLines = ASK_ROUTES.map(([route, key]) => `${route}: ${t(key)}`).join('\n')
+    const system = `You route anatomy study questions inside AnatoLab. Choose EXACTLY ONE item. Reply with ONLY a JSON object: {"sid": "<structure id>"} when a candidate structure matches, else {"route": "<route>"}.\nCandidates:\n${candidates}\nRoutes:\n${routeLines}`
+    fetch(`${cfg.baseUrl.replace(/\/+$/, '')}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: cfg.model,
+        stream: false,
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: askQuery },
+        ],
+      }),
+      signal: ctrl.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { message?: { content?: string } } | null) => {
+        if (!alive || body == null) return
+        const text = body.message?.content ?? ''
+        const start = text.indexOf('{')
+        const end = text.lastIndexOf('}')
+        if (start < 0 || end <= start) return
+        let parsed: unknown
+        try {
+          parsed = JSON.parse(text.slice(start, end + 1))
+        } catch {
+          return
+        }
+        const pick = parsed as { sid?: unknown; route?: unknown }
+        // validate against the candidate lists — an invented id or route is
+        // ignored, the local ranking keeps serving
+        if (typeof pick.sid === 'string') {
+          const hit = matches.find((m) => m.row.sid === pick.sid)
+          if (hit != null && alive) setAiPick({ kind: 'sid', sid: hit.row.sid, system: hit.row.system, name: hit.row.name })
+          return
+        }
+        if (typeof pick.route === 'string') {
+          const hit = ASK_ROUTES.find(([route]) => route === pick.route)
+          if (hit != null && alive) setAiPick({ kind: 'route', route: hit[0], label: t(hit[1]) })
+        }
+      })
+      .catch(() => {
+        /* non-blocking by contract — a failed interpretation simply never lands */
+      })
+      .finally(() => {
+        clearTimeout(timer)
+      })
+    return () => {
+      alive = false
+      ctrl.abort()
+      clearTimeout(timer)
+    }
+  }, [isAsk, askQuery, index, t])
 
   // index the labs dynamically from the same topic list the hub page reads
   // (public/data/physiology/index.json) so every shipped lab is searchable
@@ -128,6 +328,14 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
     onOpenChange(false)
     navigate(to)
   }
+
+  /** leaving the palette resets the command line (the Ask mode included). */
+  useEffect(() => {
+    if (!open) {
+      setQuery('')
+      setAskOn(false)
+    }
+  }, [open])
 
   /** palette quick actions — not navigation, real toggles and launches
    *  (Pixel-Arcade pattern) */
@@ -172,17 +380,39 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
         )}
       >
         <DialogTitle className="sr-only">{t('nav.search')}</DialogTitle>
-        <Command label={t('nav.search')} className="rounded-3xl">
-          {/* ——— the command line: icon + input + escape hint ——— */}
+        <Command label={t('nav.search')} className="rounded-3xl" shouldFilter={!isAsk}>
+          {/* ——— the command line: icon + input + the Ask toggle + escape hint ——— */}
           <div className="flex items-center gap-3 border-b border-line px-4 py-1.5">
             <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
               <Search className="size-4" aria-hidden />
             </span>
             <Command.Input
               autoFocus
-              placeholder={t('palette.searchHint')}
+              value={query}
+              onValueChange={setQuery}
+              placeholder={isAsk ? t('platform.palette.askPlaceholder') : t('palette.searchHint')}
               className="h-12 w-full bg-transparent text-[0.9375rem] font-semibold outline-none placeholder:font-normal placeholder:text-ink-faint"
             />
+            {/* the mode chip: Ask ⇄ Search — typing "?" flips it from the
+                keyboard too (the leading "?" is part of the query) */}
+            <button
+              type="button"
+              onClick={() => {
+                setAskOn(!isAsk)
+                setQuery(isAsk ? '' : '?')
+              }}
+              aria-pressed={isAsk}
+              title={isAsk ? t('platform.palette.searchChip') : t('platform.palette.askChip')}
+              className={cn(
+                'grid size-9 shrink-0 place-items-center rounded-xl border transition-colors',
+                isAsk
+                  ? 'border-primary/40 bg-primary-soft text-primary'
+                  : 'border-line bg-surface-2/70 text-ink-faint hover:text-ink',
+              )}
+            >
+              {isAsk ? <Search className="size-4" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
+              <span className="sr-only">{isAsk ? t('platform.palette.searchChip') : t('platform.palette.askChip')}</span>
+            </button>
             <span className="hidden items-center gap-1 text-[0.625rem] font-semibold text-ink-faint sm:flex">
               <Kbd>esc</Kbd>
             </span>
@@ -193,10 +423,85 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
               <span className="grid size-10 place-items-center rounded-2xl bg-surface-2 text-ink-faint">
                 <Search className="size-5" aria-hidden />
               </span>
-              <span className="text-sm font-bold text-ink-soft">{t('atlas.noMatch')}</span>
-              <span className="text-xs text-ink-faint">{t('palette.searchHint')}</span>
+              <span className="text-sm font-bold text-ink-soft">{isAsk ? t('platform.palette.askEmpty') : t('atlas.noMatch')}</span>
+              <span className="text-xs text-ink-faint">{isAsk ? t('platform.palette.askNoAi') : t('palette.searchHint')}</span>
             </Command.Empty>
 
+            {isAsk ? (
+              <>
+                {/* ——— the AI interpretation: one clearly-labelled pick from
+                    the user's OWN configured local endpoint; it renders
+                    whenever it lands and Enter follows it (the top result) — */}
+                {aiPick != null && (
+                  <Command.Group>
+                    <GroupHeading icon={Sparkles} label={t('platform.palette.askAi')} />
+                    <Command.Item
+                      value={`ai ${aiPick.kind === 'sid' ? aiPick.sid : aiPick.route}`}
+                      onSelect={() => go(aiPick.kind === 'sid' ? `/atlas/${aiPick.system}/${aiPick.sid}` : aiPick.route)}
+                      className={itemCls}
+                    >
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
+                        <Sparkles className="size-3.5" aria-hidden />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold">{aiPick.kind === 'sid' ? aiPick.name : aiPick.label}</span>
+                        <span className="block truncate text-xs text-ink-faint">{t('platform.palette.askAiNote')}</span>
+                      </span>
+                      <span className="shrink-0 rounded-md border border-primary/30 bg-primary-soft/50 px-1.5 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wider text-primary">
+                        {t('platform.palette.askAi')}
+                      </span>
+                    </Command.Item>
+                  </Command.Group>
+                )}
+
+                {/* ——— the local matches: ranked by the palette's own index,
+                    honest score chips, always served (zero cloud) — */}
+                <Command.Group>
+                  <GroupHeading icon={Box} label={t('platform.palette.askLocal')} count={askMatches.length} />
+                  {index == null ? (
+                    <div className="grid gap-2 p-3" role="status" aria-live="polite" aria-busy="true">
+                      <SkeletonBlock className="al-skel-line h-3 w-40 rounded-full" />
+                      <SkeletonBlock className="al-skel-line h-3 w-28 rounded-full" delay={60} />
+                    </div>
+                  ) : (
+                    askMatches.map((m) => {
+                      const SysIcon = SYSTEM_ICONS[m.row.system as SystemId]
+                      return (
+                        <Command.Item
+                          key={m.row.sid}
+                          value={`ask ${m.row.sid} ${m.row.name} ${m.row.latin}`}
+                          onSelect={() => go(`/atlas/${m.row.system}/${m.row.sid}`)}
+                          className={itemCls}
+                        >
+                          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-surface-2 text-ink-soft">
+                            {SysIcon ? (
+                              <SysIcon className="size-3.5" aria-hidden />
+                            ) : (
+                              <Box className="size-3.5" aria-hidden />
+                            )}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-semibold">{m.row.name}</span>
+                            <span className="block truncate text-xs italic text-ink-faint">{m.row.latin}</span>
+                          </span>
+                          <span className="shrink-0 rounded-md border border-line bg-surface-2/70 px-1.5 py-0.5 font-mono text-[0.5625rem] font-bold text-ink-faint">
+                            {t('platform.palette.askScore', { score: m.score })}
+                          </span>
+                        </Command.Item>
+                      )
+                    })
+                  )}
+                </Command.Group>
+                {/* the zero-cloud note — matches come from the app's own
+                    index unless the user configured their own endpoint */}
+                {loadLocalAiConfig() == null && askMatches.length > 0 && (
+                  <p className="mb-0 px-3 pb-2 text-[0.5625rem] font-semibold leading-relaxed text-ink-faint">
+                    {t('platform.palette.askNoAi')}
+                  </p>
+                )}
+              </>
+            ) : (
+              <>
             {/* quick actions first — the palette is a command surface, not just search */}
             <Command.Group>
               <GroupHeading icon={Zap} label={t('palette.actions')} />
@@ -323,6 +628,35 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
               ))}
             </Command.Group>
 
+            {/* the study-tools group — the special surfaces that are not
+                plain navigation: quiz modes, the museum, the analytics desk */}
+            <Command.Group>
+              <GroupHeading icon={Sparkles} label={t('palette.toolsGroup')} count={9} />
+              {(
+                [
+                  [t('quiz.crosssectionTitle'), '/quiz/crosssection', 'cross-section quiz mri ct slice plane orientation'],
+                  [t('quiz.teachbackTitle'), '/quiz/teachback', 'teach back voice record explain speech recognition'],
+                  [t('quiz.recall3dTitle'), '/quiz/recall3d/skeletal', 'recall 3d model random angle spaced repetition'],
+                  [t('quiz.occlusionTitle'), '/quiz/occlusion/muscular', 'occlusion image hide regions diagrams plates'],
+                  [t('atlas.museumTitle'), '/atlas/museum', 'museum historical instruments stethoscope speculum trephine'],
+                  [t('atlas.blockfaceTitle'), '/atlas/blockface', 'block face micro ct histology reconstruction stack'],
+                  [t('study.conceptmapTitle'), '/study/conceptmap', 'concept map graph history quiz'],
+                  [t('study.aiTitle'), '/study/ai', 'ai vignettes local model ollama rag query'],
+                  [t('progress.analyticsTitle'), '/progress/analytics', 'analytics risk competency milestones acgme canmeds'],
+                ] as [string, string, string][]
+              ).map(([label, to, keywords]) => (
+                <Command.Item key={to} value={`tool ${to} ${label} ${keywords}`} onSelect={() => go(to)} className={itemCls}>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
+                    <Landmark className="size-3.5" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate font-semibold">{label}</span>
+                  <span className="shrink-0 rounded-md border border-line bg-surface-2/70 px-1.5 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wider text-ink-faint">
+                    {t('palette.toolsGroup')}
+                  </span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+
             <Command.Group>
               <GroupHeading icon={ArrowRight} label={t('palette.goTo')} />
               {(
@@ -354,6 +688,8 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
                 </Command.Item>
               ))}
             </Command.Group>
+              </>
+            )}
           </Command.List>
 
           {/* ——— the keyboard footer — every palette affordance on one line ——— */}

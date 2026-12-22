@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { BookMarked, Boxes, Droplets, ExternalLink, Gauge, Highlighter, PersonStanding, ScanSearch, Timer } from 'lucide-react'
+import { BookMarked, Boxes, Cpu, Droplets, ExternalLink, Gauge, Highlighter, PersonStanding, ScanSearch, Timer, Zap } from 'lucide-react'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Slider } from '@/components/ui/slider'
@@ -8,6 +9,7 @@ import { Switch } from '@/components/ui/switch'
 import { useThemeStore, type BodyModel, type CameraSpeed, type RenderQuality } from '@/stores/theme'
 import { ageAllowsSensitive, useAgeGateStore } from '@/stores/ageGate'
 import { getHotColor, setHotColor } from '@/three/materials'
+import { SharedComputeAvailable } from '@/lib/sharedCompute'
 import { cn } from '@/lib/utils'
 
 const MODELS: { id: BodyModel; labelKey: string; hintKey: string }[] = [
@@ -85,6 +87,7 @@ export function ModelTab() {
   const cameraSpeed = useThemeStore((s) => s.cameraSpeed)
   const organOpacity = useThemeStore((s) => s.organOpacity)
   const xrayByDefault = useThemeStore((s) => s.xrayByDefault)
+  const useWebgpu = useThemeStore((s) => s.useWebgpu)
   const setPref = useThemeStore((s) => s.setPref)
   // the confirmed age — below the content threshold the female body and
   // the both view stay locked (their skin carries the breast region)
@@ -92,6 +95,26 @@ export function ModelTab() {
   // the live selection-highlight color (the materials layer owns the value;
   // this state only re-renders the swatch row on pick)
   const [hotColor, setHotColorState] = useState(getHotColor())
+  // the WebGPU capability probe — resolved once behind the dynamic import
+  // (the three/webgpu bundle never rides the settings chunk) and cached by
+  // the module itself
+  const [webgpuProbe, setWebgpuProbe] = useState<{ supported: boolean; vendor?: string } | null>(null)
+  useEffect(() => {
+    let alive = true
+    void import('@/three/webgpu').then(
+      (wg) => {
+        void wg.ProbeWebgpu().then((r) => {
+          if (alive) setWebgpuProbe(r)
+        })
+      },
+      () => {
+        /* the chunk failed to load — the probe line stays quiet */
+      },
+    )
+    return () => {
+      alive = false
+    }
+  }, [])
 
   return (
     <div className="grid gap-3">
@@ -200,6 +223,47 @@ export function ModelTab() {
             </button>
           ))}
         </div>
+      </section>
+
+      {/* ——— the renderer backend: the opt-in WebGPU pipeline with its
+          PMREM environment maps — plus the honest compute-parallelism line ——— */}
+      <section className="grid gap-2">
+        <p className="mb-0 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-faint">
+          <Zap className="size-3.5" />
+          {t('settings.webgpuTitle')}
+        </p>
+        <div className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-line bg-surface-2/50 p-3 transition-colors hover:border-primary/50">
+          <span className="grid min-w-0 gap-0.5" onClick={() => setPref('useWebgpu', !useWebgpu)}>
+            <span className="flex items-center gap-1.5 text-xs font-bold leading-tight">
+              <Zap className="size-3.5 text-primary" />
+              {t('settings.webgpuTitle')}
+            </span>
+            <span className="text-[0.625rem] leading-relaxed text-ink-faint">{t('settings.webgpuHint')}</span>
+          </span>
+          <Switch
+            checked={useWebgpu}
+            onCheckedChange={(v) => setPref('useWebgpu', v)}
+            aria-label={t('settings.webgpuTitle')}
+          />
+        </div>
+        {/* the capability probe line — the adapter's own verdict, vendor and all */}
+        {webgpuProbe && (
+          <p className="mb-0 rounded-xl border border-line bg-surface p-2.5 text-[0.6875rem] leading-relaxed text-ink-soft">
+            {webgpuProbe.supported
+              ? t('settings.model.webgpuAvailable', { vendor: webgpuProbe.vendor ?? 'WebGPU' })
+              : t('settings.model.webgpuUnavailable')}
+          </p>
+        )}
+        {/* the honest beta scope note */}
+        <p className="mb-0 text-[0.625rem] leading-relaxed text-ink-faint">{t('settings.model.webgpuBeta')}</p>
+        {/* the multi-threaded compute line — SharedArrayBuffer parallelism
+            for the simulation pools, single-threaded fallback otherwise */}
+        <p className="mb-0 flex items-center gap-1.5 rounded-xl border border-line bg-surface p-2.5 text-[0.6875rem] font-bold leading-relaxed text-ink-soft">
+          <Cpu className="size-3.5 shrink-0 text-primary" aria-hidden />
+          {SharedComputeAvailable()
+            ? t('settings.model.computeShared')
+            : t('settings.model.computeSingle')}
+        </p>
       </section>
 
       <section className="grid gap-2">

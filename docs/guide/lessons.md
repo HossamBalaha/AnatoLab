@@ -116,6 +116,7 @@ quick actions across all 707 structures.
 | **The mastery ladder** | where every tracked structure sits across the four levels — Learning / Developing / Strong / Mastered |
 | **Next best move** | the single highest-yield action right now (due flashcards first, otherwise the weakest system) |
 | **Daily rounds + the weak-systems radar** | the unified review queue — due SM-2 cards per system, missed-MCQ structures, the 11-axis mastery polygon |
+| **Achievements & the study streak** | the local medal desk — thirteen achievements computed on-device only, with the progress percentage on each card — and the streak strip that rides the same record (the full table lives on {doc}`the Quiz Center page </guide/quiz>`) |
 | **Study calendar + consistency score** | active days over the 8-week window |
 | **The review forecast** | the SM-2 workload card-by-card for the next 30 days |
 | **The lab-activity ledger** | the most-revisited labs |

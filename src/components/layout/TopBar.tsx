@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Accessibility, BookOpen, CalendarClock, Expand, PersonStanding, FlaskConical, GraduationCap, Info, Layers, LineChart, Menu, Presentation, Radio, Search, Settings2, Stethoscope, X } from 'lucide-react'
+import { Accessibility, BookOpen, CalendarClock, Expand, ExternalLink, PersonStanding, FlaskConical, GraduationCap, Info, Layers, LineChart, Menu, Presentation, Radio, Search, Settings2, Stethoscope, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SearchPalette } from '@/components/common/SearchPalette'
+import { MatchesShortcut } from '@/lib/shortcuts'
 import { SettingsDialog } from '@/components/common/SettingsDialog'
 import { ShortcutsOverlay, atlasShortcutSections } from '@/components/common/ShortcutsOverlay'
 import { ThemePopover } from '@/components/common/ThemePopover'
@@ -14,6 +15,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { BrandMark } from '@/components/layout/BrandMark'
 import { ResponsiveNav, type NavItem } from '@/components/layout/ResponsiveNav'
 import { cn } from '@/lib/utils'
+import { desktopBridgeAvailable, detachRouteToNewWindow } from '@/lib/desktopBridge'
+import { toast } from 'sonner'
 
 // the primary nav ladder — the study tabs: the whole-body overview and the
 // clinical corner ride their own tabs (the reading content the atlas's old
@@ -52,6 +55,8 @@ export function TopBar() {
   // the bookmarks manager dialog — the collection's global home (next to search)
   const [bookmarksOpen, setBookmarksOpen] = useState(false)
   const location = useLocation()
+  // the multi-monitor detach button only exists inside the desktop shell
+  const isDesktopShell = desktopBridgeAvailable()
 
   useEffect(() => setOpen(false), [location.pathname])
 
@@ -73,7 +78,9 @@ export function TopBar() {
   // '?' opens the cheatsheet — available on every page, not just the atlas
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      // the bindings resolve through the central shortcut registry, so the
+      // active profile (left-handed / vim / custom remaps) governs the keys
+      if (MatchesShortcut(e, 'command-palette')) {
         e.preventDefault()
         setSearchOpen(true)
         return
@@ -81,10 +88,10 @@ export function TopBar() {
       const el = e.target as HTMLElement | null
       const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)
       if (typing) return
-      if (e.key === '/') {
+      if (MatchesShortcut(e, 'search')) {
         e.preventDefault()
         setSearchOpen(true)
-      } else if (e.key === '?') {
+      } else if (MatchesShortcut(e, 'shortcuts-help')) {
         e.preventDefault()
         setShortcutsOpen(true)
       }
@@ -112,7 +119,6 @@ export function TopBar() {
         <Link
           to="/"
           className="group flex min-w-0 items-center gap-2.5"
-          aria-label={t('app.name')}
           title={t('app.name')}
         >
           <BrandMark className="size-8 shrink-0 text-primary motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:scale-[1.04]" />
@@ -150,6 +156,32 @@ export function TopBar() {
               <p className="text-[0.6875rem] opacity-80">{t('nav.searchShortcut')}</p>
             </TooltipContent>
           </Tooltip>
+
+          {/* the multi-monitor detach — opens the current view in its own OS
+              window on the other monitor (desktop shell only; the browser
+              hides the button entirely) */}
+          {isDesktopShell && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t('shell.detach')}
+                  onClick={() => {
+                    void detachRouteToNewWindow(location.pathname).then((ok) => {
+                      if (!ok) toast.error(t('shell.detachFailed'))
+                    })
+                  }}
+                >
+                  <ExternalLink className="size-5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p className="font-bold">{t('shell.detach')}</p>
+                <p className="text-[0.6875rem] opacity-80">{t('shell.detachHint')}</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
 
           {/* the saved-structures collection — the bookmarks live HERE, beside
               the search, reachable from every view (no longer scoped to the

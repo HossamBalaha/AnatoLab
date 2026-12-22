@@ -1,0 +1,37 @@
+# SECURITY-INSIGHTS.yml — the repository's security posture summary
+# (https://github.com/ossf/security-insights-spec). Every claim below
+# states what the code actually enforces, with the file that owns it.
+header:
+  schema-url: https://raw.githubusercontent.com/ossf/security-insights-spec/main/spec.yaml
+  schema-version: 1.0.0
+  expiration-date: "2027-06-30T00:00:00Z"
+project:
+  name: AnatoLab
+  homepage: https://hossambalaha.github.io/AnatoLab/
+  admin-repo: HossamBalaha/AnatoLab
+  description: A 3D anatomy and physiology study environment for bioengineering students — static site, desktop app, fully local data.
+  maintainers:
+    - name: Hossam Magdy Balaha
+      website: https://hossambalaha.github.io/
+repositories:
+  - repo-url: https://github.com/HossamBalaha/AnatoLab
+    security:
+      security-policy: SECURITY.md
+      vulnerability-reporting:
+        accepts: true
+        email: h3ossam@gmail.com
+      dependency-manifests:
+        - package.json
+        - package-lock.json
+    security-features:
+      - The classroom relay (tools/classroomRelayCore.mjs) re-stamps every broadcast with the sending socket's own room, so a client cannot address another room by rewriting the payload; room codes are 4-16 chars of a confusable-free alphabet.
+      - The relay upgrade path refuses unmasked and oversized (over 4 MiB) frames, and an optional shared token can gate every connection.
+      - The renderer runs with contextIsolation on and nodeIntegration off; the only desktop bridge is a scoped preload (desktop/preload.mjs) exposing exactly one route-opening IPC call.
+      - The public site ships a restrictive CSP (index.html) — no remote script or frame origins beyond the pinned sql.js CDN; no analytics or tracking of any kind.
+      - All learner data stays on the device (localStorage/OPFS/IndexedDB); the only network egress is the user's own classroom relay, the pinned CDN for the Anki exporter, and an optional user-configured local model endpoint.
+      - The Electron main process refuses elevated (root/sudo) launches without explicit informed consent, and the NSIS installer never deletes user data on uninstall (deleteAppDataOnUninstall: false).
+    issue-tracker:
+      url: https://github.com/HossamBalaha/AnatoLab/issues
+      accepts: true
+    vulnerability-alerts:
+      dependency-review: dependabot

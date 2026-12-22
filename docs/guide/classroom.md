@@ -3,7 +3,14 @@
 Present-this-case sessions with a class code (`/classroom` — a MAIN nav tab):
 the instructor drives one case through its phases, every joined device
 follows the shared clock live, students submit their diagnosis into the
-presenter's live tally.
+presenter's live tally. A whole **Live tools** rail rides the same room —
+laser pointer, shared 3D pins (with real geometric projections onto the
+stage), breakout rooms, the relay race, session replay, threaded
+discussions, the shared concept-map board, peer tutoring matching and
+student case peer review — plus the presenter-only surfaces: **ghost
+mode** (invisible observation) and the **class dashboard**. Everything is
+cataloged on {doc}`the classroom tools page </guide/classroom-tools>`;
+the room basics (codes, rosters, the grade ledger) live here.
 
 ## 📡 Zero-config multi-device rooms
 
@@ -16,13 +23,16 @@ multi-device by default — **nobody types an address, an IP or a port.**
 - The presenter shares a **JOIN LINK** (a URL that opens the classroom with
   the code pre-filled, built from the machine's LAN address) or the **QR
   plate** (camera-ready); students who open it pick their name and press
-  Join.
+  Join. A room riding a manual relay shares its **relay URL and token in
+  the link itself** — a guest from another institution opens it and dials
+  the right relay without typing anything (the join card shows the
+  *Linked from another institution* badge when the link carried one).
 
 | where you run it | the room transport |
 | --- | --- |
 | The **desktop app** (easiest) | the relay rides the app's own local origin automatically |
 | `npm run dev` / `npm run build && npm start` | the dev / preview server mounts the relay at `/classroom-relay` |
-| The **published static site** | same-browser rooms via BroadcastChannel — or the instructor runs the standalone `node tools/classroom-relay.mjs` relay for real multi-device rooms |
+| The **published static site** | same-browser rooms via BroadcastChannel — or the instructor runs the standalone `node tools/classroom-relay.mjs` relay for real multi-device rooms (its `ws://` address can also be typed once into the classroom's **Advanced** row, or carried by a shared guest link) |
 
 - The transport owns the room code, and the presenter answers every join
   with a full state sync (plus a 12 s presence beacon and roster hygiene)
@@ -40,7 +50,7 @@ the standalone relay.
 
 | role | the room in four steps |
 | --- | --- |
-| **Presenter** (instructor) | Press **Open a room** — a six-letter class code appears → share the code (or the JOIN LINK / QR plate) → stage a case → advance the phases; every follower screen follows yours live |
+| **Presenter** (instructor) | Press **Open a room** — a six-letter class code appears → share the code (or the JOIN LINK / QR plate) → stage a case → advance the phases; every follower screen follows yours live. The presenter panel also carries **Ghost mode** (invisible observation — instructor-account gated) and the **Class dashboard** |
 | **Follower** (student) | Get the six-letter code from the presenter (or open the join link) → pick your name and press **Join** → follow the phases as they advance → submit your diagnosis when the room asks |
 
 ```{tip}

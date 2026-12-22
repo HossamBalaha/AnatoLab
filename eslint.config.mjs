@@ -58,7 +58,7 @@ export default tseslint.config(
     // scripts' console/process usage and intentionally unused destructure
     // names are fine under the Node globals block. The
     // repo-side runner scripts (scripts/*.mjs) ride the same block.
-    files: ['tools/**/*.mjs', 'desktop/**/*.mjs', 'scripts/**/*.mjs', 'tests/e2e/**/*.mjs'],
+    files: ['tools/**/*.mjs', 'desktop/**/*.mjs', 'scripts/**/*.mjs', 'scripts/**/*.js', 'tests/e2e/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
@@ -76,6 +76,8 @@ export default tseslint.config(
         performance: 'readonly',
         // the desktop scripts run under Bun — its globals are ambient there
         Bun: 'readonly',
+        // the window-state persistence debounces with the full timer pair
+        clearTimeout: 'readonly',
         Response: 'readonly',
         Request: 'readonly',
         // the in-page debug agents touch the DOM (localStorage/events)

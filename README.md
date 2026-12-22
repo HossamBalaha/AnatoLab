@@ -1,241 +1,167 @@
 <div align="center">
 
-<img src="./public/android-chrome-192x192.png" alt="AnatoLab logo" width="112" height="112" />
+# 🧬 AnatoLab
 
-# AnatoLab — 3D Anatomy & Physiology Lab
+### The 3D Anatomy & Physiology Study Environment
 
-### The browser & desktop study environment for anatomy & physiology — real-body 3D, 81 live labs, five quiz modes, and a classroom — everything on your own machine.
+**A real-body 3D atlas, 81 live-parameter physiology labs, five quiz modes and a zero-config classroom — everything on your own machine, in 14 languages, with no accounts and no tracking.**
 
-<p align="center">
-  <a href="https://hossambalaha.github.io/AnatoLab/"><img alt="Live site" src="https://img.shields.io/badge/live_site-hossambalaha.github.io%2FAnatoLab-0f6cbd?logo=github"></a>
-  <a href="https://github.com/HossamBalaha/AnatoLab/releases"><img alt="Desktop apps" src="https://img.shields.io/badge/desktop-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-9FEAF9?logo=electron&logoColor=white"></a>
-  <a href="https://anatolab.readthedocs.io/"><img alt="Docs on ReadTheDocs" src="https://img.shields.io/badge/docs-ReadTheDocs-8ca1af?logo=readthedocs"></a>
-  <a href="https://github.com/HossamBalaha/AnatoLab/blob/main/LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-3178c6"></a>
-  <a href="https://github.com/HossamBalaha/AnatoLab/blob/main/ATTRIBUTION.md"><img alt="Content: CC BY-SA" src="https://img.shields.io/badge/content-CC_BY--SA_4.0-orange"></a>
-  <a href="https://hossambalaha.github.io/AnatoLab/"><img alt="PWA installable" src="https://img.shields.io/badge/PWA-installable-4671ea?logo=pwa"></a>
-  <a href="#-whats-inside"><img alt="Structures" src="https://img.shields.io/badge/structures-707-8b5cf6"></a>
-  <a href="#-whats-inside"><img alt="Labs" src="https://img.shields.io/badge/physiology_labs-81-2eab33"></a>
-  <a href="#-whats-inside"><img alt="Quiz questions" src="https://img.shields.io/badge/quiz_questions-5%2C341-f59e0b"></a>
-  <a href="#-whats-inside"><img alt="Languages" src="https://img.shields.io/badge/languages-14-14b8a6"></a>
-  <a href="https://www.buymeacoffee.com/hossammbalaha"><img alt="Buy Me A Coffee" src="https://img.shields.io/badge/Buy_Me_A_Coffee-hossammbalaha-FFDD00?logo=buy-me-a-coffee&logoColor=black"></a>
-</p>
+🧠 707 structures · 🧪 81 interactive labs · 📝 5,341 quiz questions · 🎓 14 languages · 🌍 100% local data
+
+[![Live App](https://img.shields.io/badge/Live_App-GitHub_Pages-0e8f86?style=for-the-badge&logo=github)](https://hossambalaha.github.io/AnatoLab/)
+[![Desktop Apps](https://img.shields.io/badge/Desktop_Win%20%C2%B7%20Linux%20%C2%B7%20macOS-9FEAF9?style=for-the-badge&logo=electron&logoColor=white)](https://github.com/HossamBalaha/AnatoLab/releases)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-say_thanks-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/hossammbalaha)
+
+[![Documentation](https://img.shields.io/badge/docs-ReadTheDocs-8ca1af?style=flat-square&logo=readthedocs)](https://anatolab.readthedocs.io/)
+[![License: MIT (code)](https://img.shields.io/badge/code-MIT-3178c6?style=flat-square)](LICENSE)
+[![Content: CC BY-SA 4.0](https://img.shields.io/badge/content-CC_BY--SA_4.0-orange?style=flat-square)](ATTRIBUTION.md)
+[![PWA](https://img.shields.io/badge/PWA-installable-4671ea?style=flat-square&logo=pwa)](https://hossambalaha.github.io/AnatoLab/)
+[![CI](https://img.shields.io/github/actions/workflow/status/HossamBalaha/AnatoLab/ci.yml?style=flat-square&label=CI)](https://github.com/HossamBalaha/AnatoLab/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-850%2B_passing-2eab33?style=flat-square)](https://github.com/HossamBalaha/AnatoLab/actions/workflows/ci.yml)
+
+**[Live App](https://hossambalaha.github.io/AnatoLab/)** · **[Documentation](https://anatolab.readthedocs.io/)** · **[Desktop Downloads](https://github.com/HossamBalaha/AnatoLab/releases)** · **[Known Issues](KNOWN-ISSUES.md)**
 
 </div>
 
 ---
 
-## 🫀 Use it right now — nothing to install
+## 📑 Table of Contents
 
-> **Open <https://hossambalaha.github.io/AnatoLab/> and study.** The whole app
-> runs in the browser — the 3D atlas, the quizzes, the labs, the lessons — no
-> server to run, no account to create, no tracking. Everything you do stays in
-> your own browser's storage.
-
-That URL is the whole product for most people. The only things it cannot do
-alone are the **real multi-device classroom rooms** (they need the relay that
-ships inside the desktop app or a local dev server) and, of course, working
-offline before your first visit caches the content. For those, install the
-PWA, run the desktop app, or clone the repo — see
-[Install as a desktop or phone app](#-install-as-a-desktop-or-phone-app).
-
-## 📦 What's inside
-
-- **A real-body 3D atlas** — 230 real-mesh anatomical parts (BodyParts3D,
-  CC BY-SA) streamed per system over the whole-body stage — plus the NIH 3D
-  Human Reference Atlas bodies downloaded on demand — with region cards, a
-  collapsible structure tree, whole-entity highlighting with part-of
-  families, X-ray and cut views, pathology overlays, a beating-heart pulse
-  wave, and male / female / both full-body models.
-- **707 textbook-depth structure cards** — every structure has a summary, a
-  function paragraph, a key-facts tier, a deep dive grouped into named
-  sections (Anatomy / Blood supply / Innervation / Histology / Development),
-  clinical pearls formatted as mini-cases, and etymology for every Latin
-  name.
-- **The study tools** — guided tours, a spaced-repetition study path, a
-  vessel-circuit tracer, an embryology timeline, a kinesiology lab, clinical
-  case walks and the structure reading card, all running beside the live 3D
-  body on the Study Hub tab.
-- **Five quiz modes** — 3D identification on the live model, a 5,341-question
-  MCQ bank (4,097 across the eleven systems + 1,244 General & Applied
-  Science) with teaching explanations, SM-2 spaced-repetition flashcards,
-  microanatomy rounds over a real histology slide library, and timed mock
-  exams — plus printable worksheets, a quiz studio, and a real Anki
-  `.apkg` export/import.
-- **81 interactive physiology labs** — live parameter benches, graphs with
-  pin-a-baseline ghosts, KaTeX equations with working calculators (598
-  explained formulas, 349 live), predict-observe-explain scenarios, auto
-  voice-over narration, an exportable lab notebook and per-lab worksheet
-  generators.
-- **Classroom live mode** — zero-config multi-device rooms (a class code, a
-  same-origin relay, join links and QR), staged case walkthroughs, a typed
-  class roster and a grade ledger.
-- **Lessons, study plans & progress** — narrated lessons with word-roots, the
-  options-driven plan generator, curriculum gap analysis, streaks and a
-  GitHub-style activity calendar, all stored locally on your device.
-- **The explorer, DICOM viewer & plate packs** — a fullscreen 3D studio with
-  per-node visibility scopes, a DICOM slice viewer with window/level
-  presets on a bundled phantom scan (MPR, pins, multi-frame), and printable
-  per-system figure packs.
-- **A 14-language interface** — English, العربية, Español, Français, Deutsch,
-  Português, Italiano, Русский, 中文, 日本語, 한국어, Türkçe, हिन्दी and اردو —
-  fully translated UI and content dictionaries (3,287 strings each), with
-  read-aloud in every language and full RTL mirroring for the two
-  right-to-left scripts.
-- **Clinical corner** — bedside pearls, a viva console and the
-  walk-the-patient case desk, plus the instructor case-authoring desk.
-- **Everywhere-friendly** — installable PWA, offline system packs, WebXR on
-  capable headsets, native desktop apps (Windows / Linux / macOS), and
-  per-structure crawlable SEO pages for the web.
-- **Accessibility built in** — font-size scaling, dyslexia-friendly font,
-  reduce-motion, colour-blind-safe (deuteranopia) 3D + diagram palette,
-  large focus rings, selectable reading voice + speed, keyboard-operable 3D
-  viewer.
-- **Fast on any machine** — routes are code-split, the 3D viewer renders on
-  demand (an idle page costs no GPU), content is lazy-loaded per system,
-  and the whole entry bundle is a few hundred KB gzipped.
-- **Browser-safe & honest on small screens** — a legacy-browser gate shows a
-  friendly "please upgrade" screen, WebGL-less browsers get automatic 2D
-  fallbacks, and phones/tablets are fully supported with a polite one-time
-  note that the 3D atlas and lab benches are at their best on a desktop.
-
-> Dark mode ("night lab") and light mode ("paper lab") are both first-class —
-> and so are twenty-three other moods (the house default is **Clinical**).
-
-**Author:** Hossam Magdy Balaha — <https://hossambalaha.github.io/>
-
-> ⚠ **Disclaimer — study use only.** AnatoLab is a teaching aid, not a
-> medical device; read [DISCLAIMER.md](DISCLAIMER.md) before relying on it.
+- [Introduction](#-introduction)
+- [About the Author](#-about-the-author)
+- [What's Inside](#-whats-inside)
+- [Quick Start](#-quick-start)
+- [Desktop & Installable App](#%EF%B8%8F-desktop--installable-app)
+- [First-Time User Guide](#-first-time-user-guide)
+- [Documentation Map](#-documentation-map)
+- [Featured Projects & Repositories](#-featured-projects--repositories)
+- [Support This Work](#-support-this-work)
+- [Repository Maintenance](#-repository-maintenance)
+- [Legal & Licensing](#-legal--licensing)
 
 ---
 
-## 📚 The documentation
+## ✨ Introduction
 
-The complete documentation is published on ReadTheDocs — built with Sphinx
-and the Furo theme, **light mode styled as the app's own Clinical palette**
-([`docs/`](./docs/) in this repo; build locally with
-`pip install -r docs/requirements.txt && sphinx-build docs docs/_build/html`):
+AnatoLab is a study environment for anatomy and physiology built by and for bioengineering students: a real-body 3D atlas you dissect layer by layer, a quiz center with spaced repetition, live-parameter physiology labs, and a zero-config classroom mode — running entirely on the learner's own machine, in 14 languages, with no accounts and no tracking of any kind.
 
-| Doc | Scope |
+Every surface — every setting, every overlay, every export — is documented in the companion documentation; this README stays the short tour.
+
+| Most study apps | AnatoLab |
 | --- | --- |
-| [Getting started](https://anatolab.readthedocs.io/en/latest/getting-started/) | The live site, the local run, the desktop apps, the first five minutes |
-| [Feature guide](https://anatolab.readthedocs.io/en/latest/guide/overview/) | One page per workflow: the Study Hub tab & study tools, the 3D atlas, explorer · DICOM · plates, quizzes, physiology labs, lessons & plans & progress, classroom, clinical, appearance & accessibility & languages, ideas & licenses & IP, offline & desktop & data |
-| [Keyboard shortcuts](https://anatolab.readthedocs.io/en/latest/reference/shortcuts/) | Every key binding |
-| [The honest census](https://anatolab.readthedocs.io/en/latest/reference/numbers/) | Every count, checked against the shipped data — what is real, what is modelled, what is reference-only |
-| [Troubleshooting](https://anatolab.readthedocs.io/en/latest/reference/troubleshooting/) | WebGL, browsers, voice, offline |
-| [License, ideas & authorship](https://anatolab.readthedocs.io/en/latest/reference/license/) | What the licenses grant, what authorship keeps, how to cite |
-| [Project & contributing](https://anatolab.readthedocs.io/en/latest/reference/project/) | The repository layout, the content contracts, performance notes, how to contribute |
+| Flat flashcard lists | A real-body 3D atlas with X-ray, cut planes, pathology staging, trauma healing timelines and fetal-shunt overlays |
+| One quiz format | Five modes — 3D identification, a 5,341-question MCQ bank with adaptive difficulty, SM-2 flashcards, histology rounds and timed mock exams |
+| Physiology explained in prose | 81 labs with live parameters, particle flows, drug-interaction pharmacokinetics, multi-organ coupling and 3D body overlays |
+| Accounts and cloud | Everything local — progress, decks and the grade ledger never leave the device |
+| English only | A 14-language interface with fully translated atlas content and per-script dyslexia-friendly fonts |
+| Teacher pays | Instructor tools ship in the same app — case authoring, classroom rooms with dashboards and ghost mode, rosters and a grade ledger |
 
-The root of the repo holds `README.md` (this orientation), `CHANGELOG.md`
-(the release log), `CONTRIBUTING.md`, `DISCLAIMER.md`, `LICENSE`,
-`ATTRIBUTION.md` (every figure, mesh and library credit) and `CITATION.cff`.
+## 👤 About the Author
 
-## 🚀 Run it locally
+**Hossam Magdy Balaha** is a Ph.D. candidate and Graduate Teaching Assistant in the Bioengineering Department at the J.B. Speed School of Engineering, University of Louisville, USA, and an Assistant Lecturer at Mansoura University, Egypt. He holds an M.Sc. in Computer Engineering and Control Systems (4.0/4.0), a B.Sc. in Computers and Systems Engineering (94.23%, with Honors), and a Graduate Certificate in Artificial Intelligence in Medicine.
+
+Recognized among the **Top 2% of Scientists Globally** by Stanford University and Elsevier (2025 & 2026) and a **Top-1000 Scholar (2026 Edition)** with a best world rank of **Top 0.47% in AI in Cancer Detection**, Hossam has an **H-Index of 30**, **3,000+ citations**, and **89 scholarly publications**. His research focuses on medical image analysis, deep learning and explainable AI, with an emphasis on reproducible evaluation.
+
+Portfolio & CV: [hossambalaha.github.io](https://hossambalaha.github.io/)
+
+## 🧠 What's Inside
+
+| Surface | Highlights |
+| --- | --- |
+| **3D atlas** | 707 structures (240 real mesh parts), fascial-plane explorer with corridor checks, anatomical variations, palpable landmarks, natural asymmetry, lymphatic networks, cranial-nerve branching tracer, trauma overlays with healing timelines, radiodensity view, embryology 4D timeline |
+| **Physiology labs** | 81 labs, 598 formulas, 349 calculators — including the pharmacokinetic drug-interaction simulator, the multi-organ integration lab, local biometric import and the randomized stress-scenario trainer |
+| **Quiz center** | 3D-ID, MCQ with dynamic difficulty and a Socratic hint ladder, SM-2 flashcards, microanatomy, mock exams, cross-section matching, teach-back voice, 3D recall, image occlusion |
+| **Study tools** | Concept map with per-question weakness edges, local achievements and streaks, AI study desk (local model, board-style vignette tiers), guided tours, study paths, learning analytics |
+| **Classroom** | Zero-config multi-device rooms, projected shared 3D pins, laser pointer, threaded discussions, instructor dashboard with at-risk analytics, ghost mode, breakout rooms, relay race, replay, cross-institution guest links |
+| **Exports** | Anki `.apkg` with review history and image occlusion, FHIR R4 (download or authorized push), Obsidian/Notion vaults with 3D embeds, BIDS datasets, end-to-end encrypted WebDAV sync |
+| **Platform** | PWA + Electron desktop (portable + installer per OS), DICOM viewer with 3D correlation, WebGPU beta with AO parity, 26 themes, LTI 1.3 tool, accessibility suite (switch control, eye tracking, screen-reader 3D explorer, sign-language video overlay, focus mode) |
+
+The [content census](docs/reference/numbers.md) recounts every number above by script — no hand-typed counts.
+
+## 🚀 Quick Start
 
 ```bash
 git clone https://github.com/HossamBalaha/AnatoLab.git
 cd AnatoLab
-npm install        # or bun install
-npm run dev        # → http://localhost:3000
+npm ci          # Node 20+ (.nvmrc pins it)
+npm run dev     # → http://localhost:3000/ — the classroom relay rides the same origin
 ```
 
-Production build + local serve (exactly what the published site runs):
+Optional: `npm run desktop:dev` (the Electron window on the dev server) · `npm run build` (the static site into `dist/`) · the full step-by-step lives in [Getting Started](docs/getting-started.md).
+
+## 🖥️ Desktop & Installable App
+
+| OS | Portable | Installer |
+| --- | --- | --- |
+| Windows | `AnatoLab-<v>-win-x64-Portable.exe` | `AnatoLab-<v>-win-x64-Setup.exe` — NSIS, choose-your-directory, upgrades in place |
+| Linux | `AnatoLab-<v>-linux-x64-Portable.AppImage` | `AnatoLab-<v>-linux-x64-Setup.deb` — registers `anatolab://` at install time |
+| macOS | `AnatoLab-<v>-mac-<arch>-Portable.zip` | `AnatoLab-<v>-mac-<arch>-Setup.dmg` — x64 + arm64 |
+
+Every artifact ships a SHA-256 checksum sidecar; the [downloads page](docs/reference/downloads.md) explains the unsigned-build prompt, the icon-during-download phases and the per-OS verify commands.
+
+## 🧭 First-Time User Guide
+
+| Step | Do this | Docs |
+| --- | --- | --- |
+| 1 | Open the 3D atlas, click any structure, read its card | [The 3D atlas](docs/guide/atlas.md) |
+| 2 | Try the depth ladder, the cut plane and a pathology overlay | [Advanced atlas tools](docs/guide/advanced-atlas.md) |
+| 3 | Take a quiz round, then check the daily challenge | [The quiz center](docs/guide/quiz.md) |
+| 4 | Run the cardiac-cycle lab, drag the sliders, read the graphs | [The physiology labs](docs/guide/physiology.md) |
+| 5 | Open a classroom room and share the join link | [Classroom live](docs/guide/classroom.md) |
+| 6 | Fit the app to you in Settings → Accessibility | [Accessibility](docs/guide/accessibility.md) |
+
+## 🗺️ Documentation Map
+
+| Want to… | Read |
+| --- | --- |
+| Install, build, deploy, run the desktop app | [Getting Started](docs/getting-started.md) · [The desktop app](docs/guide/desktop-app.md) |
+| Learn every atlas overlay and quiz mode | [Atlas guide](docs/guide/atlas.md) · [Quiz guide](docs/guide/quiz.md) |
+| Teach with it (rooms, rosters, LTI, cases) | [Classroom](docs/guide/classroom.md) · [Interoperability](docs/guide/interoperability.md) |
+| Check menus, settings, shortcuts, downloads | [Reference](docs/reference/menu-reference.md) · [Numbers census](docs/reference/numbers.md) |
+| Contribute content or code | [Contributing](CONTRIBUTING.md) |
+
+## 🌟 Featured Projects & Repositories
+
+| Project | What it is |
+| --- | --- |
+| [Praxam](https://github.com/HossamBalaha/Praxam) | The browser & desktop polyglot IDE — Python first, plus 20+ more languages, fully local |
+| [HMB-Helpers-Package](https://github.com/HossamBalaha/HMB-Helpers-Package) | Well-tested utility modules accelerating research in computer vision, deep learning and text analytics |
+| [Statistical Inference for AI Experiments](https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1) | The companion repository to the book — production-ready Python helpers, reproducible diagnostic workflows and capstone portfolios |
+| [Advanced Vision Architecture Pipeline](https://github.com/HossamBalaha/Advanced-Vision-Architecture-Classification-and-Analysis-Pipeline) | A production-grade PyTorch pipeline for vision-architecture classification and analysis — ViTs, CNNs, KANs and hybrids |
+| [Machine Learning & Deep Learning Mastery](https://github.com/HossamBalaha/Machine-Learning-Deep-Learning-Mastery-Volume-1-Foundations-of-Machine-Learning) | The AI Starter Kit: From Data to Models with Python — Volume 1 |
+
+## ☕ Support This Work
+
+<div align="center">
+
+If AnatoLab saves you a library visit, you can support its development:
+
+<a href="https://buymeacoffee.com/hossammbalaha"><img src=".github/coffee-qr.png" alt="Buy Me a Coffee QR code" width="180"></a>
+
+[**buymeacoffee.com/hossammbalaha**](https://buymeacoffee.com/hossammbalaha)
+
+</div>
+
+## 🔧 Repository Maintenance
 
 ```bash
-npm install && npm run build && npm start
+npm run typecheck          # strict TypeScript, zero errors
+npm run lint               # ESLint across the tree
+npm run validate:content   # every content file against its schema + cross-refs
+node tools/validate-anatomy.mjs   # the anatomy data tree (ids, refs, census)
+node tools/check-i18n-keys.mjs     # every t() key exists
+npm test                   # the full vitest suite (850+ tests)
+npm run e2e                # Playwright smokes + the axe accessibility sweep
+python3 -m sphinx -b html -W docs docs/_build   # the documentation build, warnings as errors
 ```
 
-The dev/preview servers (and the desktop app) carry the classroom relay at
-`/classroom-relay` automatically, so real multi-device rooms work out of the
-box. The site deploys to GitHub Pages automatically on every push to `main`
-(the quality-gated workflow in `.github/workflows/deploy.yml` — typecheck,
-lint, content contracts, i18n audit and the full test suite run before
-anything reaches the public URL).
+CI runs the same gates on every PR, plus the production build and the automated accessibility sweep.
 
-## 🖥️ Install as a desktop or phone app
+## ⚖️ Legal & Licensing
 
-- **Phone / tablet / any browser (PWA)** — open the site, then
-  **Settings → Install app** (or the browser's own install action). Own
-  window, works offline, no store, no account, ~3 MB.
-- **Native desktop app (Electron)** — portable executables and system
-  installers on the [releases page](https://github.com/HossamBalaha/AnatoLab/releases),
-  each named `AnatoLab-<version>-<platform>-<arch>-Setup/Portable` (the
-  first public release is `v0.1.0`): **Windows**
-  `AnatoLab-0.1.0-win-x64-Setup.exe` / `AnatoLab-0.1.0-win-x64-Portable.exe` ·
-  **Linux** `AnatoLab-0.1.0-linux-x64-Setup.deb` /
-  `AnatoLab-0.1.0-linux-x64-Portable.AppImage` · **macOS**
-  `AnatoLab-0.1.0-mac-<arch>-Setup.dmg` / `AnatoLab-0.1.0-mac-<arch>-Portable.zip`.
-  A newer installer upgrades in place (your progress, settings and content
-  live under your user profile and are preserved); a newer portable just
-  replaces the old file. Every release ships `checksums-<platform>.txt`
-  (SHA-256), and the binaries are not code-signed, so first launch shows
-  the OS's standard "unknown source" prompt — expected, and
-  [covered in the docs](https://anatolab.readthedocs.io/en/latest/guide/offline-desktop/)
-  with the verification and bypass walkthrough.
-- **Build them yourself** — `npm run desktop:build` (Electron +
-  electron-builder, config in `electron-builder.yml`) or
-  `npm run desktop:dev` (native window on the dev server, hot reloads) or
-  `npm run desktop:serve` (build + serve + browser — any platform).
+- **Code** — [MIT](LICENSE)
+- **Authored content** (text, generated diagrams, 3D model definitions, the schematic plate pack) — CC BY-SA 4.0; the full statement of what is original versus openly licensed lives in [ATTRIBUTION.md](ATTRIBUTION.md) and [IP_NOTICE.md](IP_NOTICE.md)
+- **Study-use-only notice and liability limits** — [DISCLAIMER.md](DISCLAIMER.md)
+- **Citation** — the "Cite this repository" button renders [CITATION.cff](CITATION.cff)
 
-## ☕ Support the project
-
-AnatoLab is free, open source, and built on openly licensed anatomy. If it
-helps you study or teach, you can support its author with a coffee — scan
-the QR code or open the link:
-
-<p align="center">
-  <a href="https://www.buymeacoffee.com/hossammbalaha">
-    <img src="./public/assets/brand/coffee-qr.png" alt="Buy Me a Coffee QR code — buymeacoffee.com/hossammbalaha" width="180" height="180" />
-  </a>
-</p>
-
-- <https://www.buymeacoffee.com/hossammbalaha>
-
-The repository's **Sponsor** button (GitHub reads `.github/FUNDING.yml`)
-points to the same page. Contributions — code, content, translations and
-issue reports — are just as welcome; see
-[CONTRIBUTING.md](CONTRIBUTING.md) and the
-[developer guide](https://anatolab.readthedocs.io/en/latest/developer/contributing/).
-
-## 📄 License & attribution
-
-- **Code**: MIT — see `LICENSE` (© Hossam Magdy Balaha)
-- **Authored content** (text, diagrams, generated assets): **CC BY-SA 4.0**
-- **3D anatomy geometry**: derived from BodyParts3D 4.0 (© The Database Center
-  for Life Science — CC BY-SA 2.1 JP) with NIH 3D / Human Reference Atlas
-  specimens (CC BY 4.0) — keep the credit when you remix; the full notice,
-  per-figure credits (46 openly licensed illustrations) and library
-  attributions live in `ATTRIBUTION.md`, and the citation record in
-  `CITATION.cff`.
-
-**Citing AnatoLab in academic work?** Use `CITATION.cff` (GitHub renders it
-as a "Cite this repository" button) or the BibTeX entry it carries.
-
-## 🛡️ The ideas & the authorship
-
-To be precise and honest about authorship: the author of AnatoLab did
-**not** write the teaching content — the 3D anatomy is BodyParts3D and
-NIH 3D geometry, the illustrations are openly licensed medical art, the
-reference knowledge is paraphrased with full credits in
-`ATTRIBUTION.md`. What the author made is **the idea of the thing**: the
-concept of this integrated study environment, the architecture, and the
-merge design — the judgment of how each piece works together and what
-belongs where, from the depth ladder to the curriculum interlocking the
-atlas, quizzes, labs, lessons and classroom into one whole. That design
-is authored intellectual work, and authorship travels with it.
-
-The code is open (MIT) and the content is open (CC BY-SA) — but the
-**ideas are authored work**. The full statement — what the author made
-versus what was openly licensed, what the licenses grant, what
-authorship keeps, how to cite — lives in the
-[Ideas & intellectual property notice](IP_NOTICE.md) (`IP_NOTICE.md`),
-the [Ideas & authorship notice](LICENSE#ideas--authorship-notice) in
-`LICENSE`, and the
-[ideas & licenses page](https://anatolab.readthedocs.io/en/latest/guide/intellectual-property/)
-in the docs. In short: everything here is disclosed as prior art so it
-can never be patented out from under the project; build on the ideas
-with credit; the name **AnatoLab**, the easel-and-heart mark and the
-visual identity stay with this project, and forks ship under their own
-name.
-
-In one line: **take the code freely, take the content openly — and carry
-the ideas forward with the author's name on them.**
+AnatoLab is a study environment, not a medical reference: always confirm anatomy and clinical decisions against your curriculum and licensed references.

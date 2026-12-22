@@ -26,6 +26,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { speak, stopSpeech } from "@/lib/speech"
+import type { Structure } from "@/types/content"
 
 // ——— the command grammar ————————————————————————————————————————————
 
@@ -51,6 +52,9 @@ export type VoiceCommand =
   | { kind: "read" }
   | { kind: "stop" }
   | { kind: "help" }
+  | { kind: "focus-structure"; phrase: string }
+  | { kind: "open-lab"; phrase: string }
+  | { kind: "set-param"; paramId: VoiceParamId; value: number }
 
 /** Every grammar key — the destinations plus the four action commands. */
 export type VoiceCommandKey = VoiceDestination | "next" | "previous" | "read" | "stop" | "help"
@@ -66,6 +70,34 @@ const COMMAND_KEYS: readonly VoiceCommandKey[] = [
   "read",
   ...VOICE_DESTINATIONS,
 ]
+
+// ——— the study-command grammar (English-first) ——————————————————————
+
+/** The simulation parameters the "set <param> to <number>" grammar may
+ *  drive — a small allowlist; the consuming lab maps them onto its own
+ *  real parameter ids (see the SimPage integration note). */
+export type VoiceParamId = "heartRate" | "strokeVolume" | "mapTarget"
+
+/** One structure the focus command resolved to — the resolver's product. */
+export interface VoiceStructureHit {
+  sid: string
+  system: string
+  label: string
+}
+
+/** A structure provider — resolves a spoken phrase onto an atlas hit.
+ *  Injected once at hook init; when nothing is injected, the hook falls
+ *  back to its own lazy resolver over the shared search index. */
+export type VoiceStructureResolver = (phrase: string) => Promise<VoiceStructureHit | null>
+
+/** The injected structure resolver (null until someone injects one). */
+let voiceStructureResolver: VoiceStructureResolver | null = null
+
+/** Inject (or clear) the structure resolver — the wiring site owns how
+ *  structures load; the hook only consumes the async contract. */
+export function SetVoiceStructureResolver(fn: VoiceStructureResolver | null): void {
+  voiceStructureResolver = fn
+}
 
 /**
  * The English fallback phrases for every command — they are ALWAYS part of
@@ -191,6 +223,13 @@ export function collectCommandPhrases(t: VoiceTranslate): Record<VoiceCommandKey
  * characters (two beyond nine). Everything is case- and
  * punctuation-insensitive, and the localized phrases match alongside the
  * English fallbacks.
+ *
+ * When the destination/action grammar holds no match, the STUDY grammar
+ * takes over (English-first, documented): "set <param> to <number>" for the
+ * three allowlisted simulation parameters, "switch to / open / start …
+ * lab <topic>" for the physiology labs, and "show me / open / find
+ * <structure phrase>" for atlas focus — in that order, so "open lab
+ * hemodynamics" never reads as a structure named "lab hemodynamics".
  */
 export function parseVoiceCommand(transcript: string, t: VoiceTranslate): VoiceCommand | null {
   const text = normalizeText(transcript)
@@ -228,7 +267,60 @@ export function parseVoiceCommand(transcript: string, t: VoiceTranslate): VoiceC
       if (editDistance(w, c.phrase) <= budget) return commandFor(c.key)
     }
   }
+
+  // 4. the study grammar — parameter setting first (most specific), then
+  //    the lab switch, then the structure focus (most open-ended)
+  const setParam = parseSetParam(text)
+  if (setParam != null) return setParam
+  const openLab = parseOpenLab(text)
+  if (openLab != null) return openLab
+  const focus = parseFocusStructure(text)
+  if (focus != null) return focus
   return null
+}
+
+/** The spoken aliases of each allowlisted simulation parameter. */
+const PARAM_ALIASES: readonly { paramId: VoiceParamId; phrases: readonly string[] }[] = [
+  { paramId: "heartRate", phrases: ["heart rate", "heartbeat", "pulse"] },
+  { paramId: "strokeVolume", phrases: ["stroke volume"] },
+  { paramId: "mapTarget", phrases: ["map target", "mean arterial pressure", "map"] },
+]
+
+/** "set the heart rate to 90" → {kind:"set-param", paramId:"heartRate", value:90} —
+ *  the alias list is the contract, anything else is not a parameter. */
+function parseSetParam(text: string): VoiceCommand | null {
+  const m = text.match(/^(?:set|adjust|change|make)\s+(?:the\s+)?(.+?)\s+(?:to|at|=)?\s*(\d+(?:[.,]\d+)?)\s*(?:please|now)?\s*$/)
+  if (m == null) return null
+  const named = m[1]!.trim()
+  const value = Number(m[2]!.replace(",", "."))
+  if (!Number.isFinite(value)) return null
+  for (const alias of PARAM_ALIASES) {
+    for (const phrase of alias.phrases) {
+      if (named === phrase) return { kind: "set-param", paramId: alias.paramId, value }
+    }
+  }
+  return null
+}
+
+/** "open lab cardiac cycle" / "switch to the cardiac cycle lab" →
+ *  {kind:"open-lab", phrase:"cardiac cycle"}. */
+function parseOpenLab(text: string): VoiceCommand | null {
+  const lead = text.match(/^(?:switch to|open|start)\s+(?:the\s+)?lab\s+(.+?)\s*$/)
+  if (lead != null) return { kind: "open-lab", phrase: lead[1]!.trim() }
+  const tail = text.match(/^(?:switch to|open|start)\s+(?:the\s+)?(.+?)\s+lab\s*$/)
+  if (tail != null) return { kind: "open-lab", phrase: tail[1]!.trim() }
+  return null
+}
+
+/** "show me the femur" / "open femur" / "where is the femur" →
+ *  {kind:"focus-structure", phrase:"the femur"} — the leading article is
+ *  dropped; the resolver turns the phrase into an atlas hit at dispatch. */
+function parseFocusStructure(text: string): VoiceCommand | null {
+  const m = text.match(/^(?:show me|show|find|look at|open|go to|where is)\s+(?:the\s+|a\s+|an\s+)?(.+?)\s*(?:please|now)?\s*$/)
+  if (m == null) return null
+  const phrase = m[1]!.trim()
+  if (phrase.length < 2) return null
+  return { kind: "focus-structure", phrase }
 }
 
 /** Route targets for the destinations — pure data, no router import. */
@@ -242,6 +334,99 @@ export const VOICE_ROUTES: Record<VoiceDestination, string> = {
   docs: "/docs",
   home: "/",
 }
+
+// ——— the study-command resolvers (lazy, injected-or-default) ——————————
+
+/** The lazily built structure pool behind the DEFAULT resolver — complete
+ *  Structure-shaped cards folded from the shared search index rows (the
+ *  full cards are unnecessary overhead for a retrieval query). */
+let voiceStructurePool: Structure[] | null = null
+
+/** The default structure resolver — the shared search index retrieved
+ *  through localAi's pure RetrieveStructures, name-level evidence required
+ *  (score ≥ 4) so a stray summary word never steals the focus. Fails null,
+ *  never throws — the hook degrades to an honest miss toast. */
+async function defaultStructureResolver(phrase: string): Promise<VoiceStructureHit | null> {
+  try {
+    const [loader, localAi] = await Promise.all([
+      import("@/content/loader"),
+      import("@/lib/localAi"),
+    ])
+    const rows = await loader.ensureSearchIndex()
+    if (voiceStructurePool == null) {
+      voiceStructurePool = rows.map((r) => ({
+        id: r.sid,
+        name: { en: r.name },
+        latin: { en: r.latin },
+        region: "",
+        layer: 2 as const,
+        paired: false,
+        summary: { en: r.summary },
+        function: { en: "" },
+        deepRef: { en: [] },
+        clinical: { en: [] },
+        tags: [],
+        relatedIds: [],
+        diagram: "",
+      }))
+    }
+    const top = localAi.RetrieveStructures(phrase, voiceStructurePool, 1)[0]
+    if (top == null || top.score < 4) return null
+    const full = loader.structureByIdGlobal(top.structure.id)
+    return {
+      sid: top.structure.id,
+      system: full?.system ?? "",
+      label: full?.structure.name.en ?? top.structure.name.en,
+    }
+  } catch {
+    // the content never arrived — an honest miss beats a crash
+    return null
+  }
+}
+
+/** Resolve a spoken lab phrase against the physiology index's topic slugs
+ *  ("cardiac cycle" → "cardiac-cycle") — exact whole-title matches first,
+ *  then token overlap with a one-typo tolerance on long words. Requires at
+ *  least one real token hit; deterministic (first best in index order). */
+async function resolveLabTopic(phrase: string): Promise<{ topic: string; title: string } | null> {
+  try {
+    const { loadPhysioIndex } = await import("@/features/physiology/labCards")
+    const idx = await loadPhysioIndex()
+    const topics = idx?.topics ?? []
+    if (topics.length === 0) return null
+    const wanted = normalizeText(phrase)
+    const words = wanted.split(" ").filter(Boolean)
+    let best: { topic: string; title: string; score: number } | null = null
+    for (const topic of topics) {
+      const title = topic.replace(/-/g, " ")
+      let score = 0
+      if (title === wanted) score += 4
+      if (wanted.length >= 3 && title.includes(wanted)) score += 3
+      const titleWords = new Set(title.split(" "))
+      for (const w of words) {
+        if (titleWords.has(w)) {
+          score += 2
+          continue
+        }
+        for (const tw of titleWords) {
+          if (tw.length >= 5 && w.length >= 5 && editDistance(w, tw) <= 1) {
+            score += 1
+            break
+          }
+        }
+      }
+      if (score > 0 && (best == null || score > best.score)) best = { topic, title, score }
+    }
+    return best != null && best.score >= 2 ? { topic: best.topic, title: best.title } : null
+  } catch {
+    // the index never arrived — an honest miss
+    return null
+  }
+}
+
+/** The window event "set-param" dispatches — the SimPage (or any lab
+ *  surface) listens for exactly this name (see the integration note). */
+export const VOICE_PARAM_EVENT = "al-voice-param"
 
 // ——— locale ————————————————————————————————————————————————————————
 
@@ -474,11 +659,15 @@ export function useVoiceNavigation({ navigate }: UseVoiceNavigationOptions): Voi
     }
   }
 
-  /** List the localized command phrases (the grammar's own help). */
+  /** List the localized command phrases (the grammar's own help) — the
+   *  study commands ride their own line so the first stays readable. */
   const showHelp = () => {
     const phrases = collectCommandPhrases(tRef.current)
     const list = COMMAND_KEYS.map((key) => phrases[key][0]).filter(Boolean).join(" · ")
     toast.info(`${tRef.current("voice.navHelp")} ${list}`)
+    toast.info(
+      `${tRef.current("voice.navHelpStudy")} ${tRef.current("voice.grammarShow")} · ${tRef.current("voice.grammarLab")} · ${tRef.current("voice.grammarSet")}`,
+    )
   }
 
   /** Dispatch one parsed command with its feedback toast. */
@@ -490,6 +679,56 @@ export function useVoiceNavigation({ navigate }: UseVoiceNavigationOptions): Voi
           tRef.current("voice.navGoingTo", { where: tRef.current(`nav.${command.destination}`) }),
         )
         navigateRef.current(VOICE_ROUTES[command.destination])
+        break
+      }
+      case "focus-structure": {
+        // the resolver (injected or the default over the search index) turns
+        // the phrase into an atlas hit; async by design — content loads lazily
+        void (async () => {
+          const resolver = voiceStructureResolver ?? defaultStructureResolver
+          const hit = await resolver(command.phrase)
+          if (hit == null || !hit.system || !hit.sid) {
+            toast.info(tRef.current("voice.navFocusMiss"))
+            return
+          }
+          stopSpeech()
+          toast.success(tRef.current("voice.navFocus", { label: hit.label }))
+          navigateRef.current(`/atlas/${hit.system}/${hit.sid}`)
+        })()
+        break
+      }
+      case "open-lab": {
+        // the spoken topic resolves against the physiology index's slugs
+        void (async () => {
+          const lab = await resolveLabTopic(command.phrase)
+          if (lab == null) {
+            toast.info(tRef.current("voice.navLabMiss"))
+            return
+          }
+          stopSpeech()
+          toast.success(tRef.current("voice.navLab", { topic: lab.title }))
+          navigateRef.current(`/physiology/${lab.topic}`)
+        })()
+        break
+      }
+      case "set-param": {
+        // the window event the sim labs subscribe to (integration note) —
+        // no DOM, nothing to set; the toast still acknowledges the intent
+        try {
+          window.dispatchEvent(
+            new CustomEvent(VOICE_PARAM_EVENT, {
+              detail: { paramId: command.paramId, value: command.value },
+            }),
+          )
+        } catch {
+          /* synthetic events unavailable — nothing to set */
+        }
+        toast.success(
+          tRef.current("voice.navParamSet", {
+            param: tRef.current(`voice.param.${command.paramId}`),
+            value: command.value,
+          }),
+        )
         break
       }
       case "next":

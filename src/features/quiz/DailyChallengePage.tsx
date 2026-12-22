@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link, useSearchParams } from "react-router-dom"
+import { toast } from "sonner"
 import {
+  Award,
   Brain,
   CheckCircle2,
   FlaskConical,
@@ -22,6 +24,8 @@ import { buildLabCards, isLabCardId } from "@/features/physiology/labCards"
 import { QUIZ_CARD_BODY, QuizLoadError } from "@/features/quiz/QuizHubPage"
 import { pickMcqs, seedFromId, shuffleOptions } from "@/quiz-engine/scoring"
 import { isDue, review, type Grade } from "@/quiz-engine/sm2"
+import { StructureLinksForQuestion, type SystemStructure } from "@/lib/conceptGraph"
+import { AchievementById, EvaluateAchievements, NewlyUnlocked, type AchievementRow } from "@/lib/achievements"
 import { systemAllowedByAge, useAgeGateStore } from "@/stores/ageGate"
 import { masteryPct, useProgressStore, type MasteryEntry } from "@/stores/progress"
 import { useQuizSettingsStore } from "@/stores/quizSettings"
@@ -84,6 +88,10 @@ type RunItem =
       options: string[]
       answer: number
       picked: number | null
+      /** the atlas structure the question is about, when its bank tags
+       *  resolve one — the weakest-structure picks know it by construction,
+       *  the random ones link through the structure pool. */
+      sid?: string
     }
   | {
       kind: "sr"
@@ -219,7 +227,7 @@ async function weakestQuizSystems(
 }
 
 /** One MCQ wrapped as a run item — options shuffled per the quiz settings. */
-function mcqItem(q: Mcq, system: string, dealSeed: number, shuffle: boolean): RunItem {
+function mcqItem(q: Mcq, system: string, dealSeed: number, shuffle: boolean, sid?: string): RunItem {
   const shuffled = shuffle ? shuffleOptions(q, seedFromId(q.id, dealSeed)) : null
   return {
     kind: "mcq",
@@ -228,6 +236,7 @@ function mcqItem(q: Mcq, system: string, dealSeed: number, shuffle: boolean): Ru
     options: shuffled ? shuffled.options : q.options.en,
     answer: shuffled ? shuffled.answer : q.answer,
     picked: null,
+    sid,
   }
 }
 
@@ -251,6 +260,27 @@ function shuffleSystems(list: readonly string[]): string[] {
   return out
 }
 
+/** The anatomy pools a composition pass already loaded, keyed by system —
+ *  built from the SAME loadSystem bundles the banks come from, so the
+ *  question→structure links never fetch anything new. */
+type StructurePools = Record<string, SystemStructure[]>
+
+/** Stash a loaded bundle's anatomy into the pools map. */
+function collectStructures(pools: StructurePools, system: string, bundle: Awaited<ReturnType<typeof loadSystem>>): void {
+  if (bundle == null || pools[system] != null) return
+  pools[system] = bundle.anatomy.structures.map((s) => ({ ...s, system: system as SystemStructure["system"] }))
+}
+
+/** Link every MCQ run item that has no sid yet — bank tags against the
+ *  anatomy pools the run already loaded. */
+function linkItems(items: RunItem[], pools: StructurePools): RunItem[] {
+  return items.map((it) => {
+    if (it.kind !== "mcq" || it.sid != null) return it
+    const sid = StructureLinksForQuestion(it.q, pools[it.system] ?? [])[0]
+    return sid != null ? { ...it, sid } : it
+  })
+}
+
 /** DAILY-01: compose the daily challenge — 4 weakest-structure MCQs, the 4
  *  most-overdue SM-2 cards and 4 random-system MCQs, padded with extra MCQs
  *  when a bucket runs short (a fresh profile still gets a full drill). */
@@ -261,6 +291,7 @@ async function buildDailyItems(
 ): Promise<RunItem[]> {
   const progress = useProgressStore.getState()
   const items: RunItem[] = []
+  const pools: StructurePools = {}
   // (a) the four weakest structures — one MCQ each, drawn from a 2–3
   //     question sample of the structure's own system bank
   const weak = (await weakestStructures(progress.mastery, 4)).filter((w) =>
@@ -284,22 +315,25 @@ async function buildDailyItems(
     if (!weakBanks.has(w.system)) {
       const bundle = await loadSystem(w.system)
       weakBanks.set(w.system, bundle?.quiz.mcq ?? [])
+      collectStructures(pools, w.system, bundle)
     }
   }
   const randomBundle = await loadSystem(randomSystem)
+  collectStructures(pools, randomSystem, randomBundle)
   const randomBank = randomBundle?.quiz.mcq ?? []
   // the due SR cards ride as flashcard items
   for (const card of srCards.slice(0, 4)) {
     items.push({ kind: "sr", card, graded: null, revealed: false })
   }
-  // one MCQ per weakest structure, sampled from its system's bank
+  // one MCQ per weakest structure, sampled from its system's bank — the
+  // weakest structure's own sid rides the item by construction
   const leftovers: { q: Mcq; system: string }[] = []
   for (const w of weak) {
     const bank = weakBanks.get(w.system) ?? []
     if (bank.length === 0) continue
     const candidates = pickMcqs(bank, Math.min(3, bank.length), seedFromId(w.sid, dealSeed))
     const q = candidates[0] ?? bank[0]!
-    items.push(mcqItem(q, w.system, dealSeed, shuffle))
+    items.push(mcqItem(q, w.system, dealSeed, shuffle, w.sid))
     for (const extra of candidates.slice(1)) {
       leftovers.push({ q: extra, system: w.system })
     }
@@ -318,7 +352,7 @@ async function buildDailyItems(
     if (items.length >= DAILY_TOTAL) break
     items.push(mcqItem(pad.q, pad.system, dealSeed, shuffle))
   }
-  return shuffleItems(items)
+  return linkItems(shuffleItems(items), pools)
 }
 
 /** WEAK-01: compose the adaptive drill — the three weakest systems that own
@@ -341,14 +375,16 @@ async function buildWeakItems(
     ]
   }
   const items: RunItem[] = []
+  const pools: StructurePools = {}
   for (const system of systems) {
     const bundle = await loadSystem(system)
+    collectStructures(pools, system, bundle)
     const bank = bundle?.quiz.mcq ?? []
     for (const q of pickMcqs(bank, WEAK_PER_SYSTEM, dealSeed + system.length)) {
       items.push(mcqItem(q, system, dealSeed, shuffle))
     }
   }
-  return shuffleItems(items)
+  return linkItems(shuffleItems(items), pools)
 }
 
 /** The layout-matched loading placeholder — title row, progress strip, the
@@ -389,6 +425,7 @@ export function DailyChallengePage() {
   const setFlashcard = useProgressStore((s) => s.setFlashcard)
   const touchStudy = useProgressStore((s) => s.touchStudy)
   const completeDailyChallenge = useProgressStore((s) => s.completeDailyChallenge)
+  const recordQuestionEvent = useProgressStore((s) => s.recordQuestionEvent)
   const daily = useProgressStore((s) => s.dailyChallenge)
   const flashcards = useProgressStore((s) => s.flashcards)
   const shuffleOptionsOn = useQuizSettingsStore((s) => s.mcq.shuffleOptions)
@@ -405,6 +442,11 @@ export function DailyChallengePage() {
   const scoreRef = useRef(0)
   const totalRef = useRef(0)
   const finishedRef = useRef(false)
+  // the per-item clock — every MCQ verdict's event ms field reads it
+  const itemStartRef = useRef(Date.now())
+  // ——— the achievements toast strip (GAM-01) ———
+  const achievementsBeforeRef = useRef<AchievementRow[] | null>(null)
+  const [newAchievements, setNewAchievements] = useState<AchievementRow[]>([])
 
   const doneToday = daily.lastDate === todayKey()
 
@@ -412,6 +454,9 @@ export function DailyChallengePage() {
   const start = () => {
     setPhase("loading")
     setLoadFailed(false)
+    setNewAchievements([])
+    // the achievement snapshot the finished run will be compared against
+    achievementsBeforeRef.current = EvaluateAchievements(useProgressStore.getState())
     const age = useAgeGateStore.getState().age
     const build = weakMode
       ? buildWeakItems(age, dealSeed, shuffleOptionsOn)
@@ -427,6 +472,7 @@ export function DailyChallengePage() {
         totalRef.current = built.length
         scoreRef.current = 0
         finishedRef.current = false
+        itemStartRef.current = Date.now()
         setIdx(0)
         setScore(0)
         setSecondsLeft(weakMode ? 0 : DAILY_MINUTES * 60)
@@ -438,8 +484,9 @@ export function DailyChallengePage() {
       })
   }
 
-  /** Close the run wherever it stands — records the daily streak once and
-   *  freezes the end screen (double-finish guarded by the ref). */
+  /** Close the run wherever it stands — records the daily streak once,
+   *  freezes the end screen (double-finish guarded by the ref) and lists
+   *  the achievements this run unlocked. */
   const finishRun = () => {
     if (finishedRef.current) return
     finishedRef.current = true
@@ -447,6 +494,15 @@ export function DailyChallengePage() {
     const total = totalRef.current
     if (!weakMode) {
       completeDailyChallenge(correct, total)
+    }
+    // the achievement toast strip — only what THIS run flipped to unlocked
+    const before = achievementsBeforeRef.current
+    if (before != null) {
+      const fresh = NewlyUnlocked(before, EvaluateAchievements(useProgressStore.getState()))
+      if (fresh.length > 0) {
+        setNewAchievements(fresh)
+        toast.success(t("quiz.daily.achievementsToast", { count: fresh.length }))
+      }
     }
     setPhase("done")
   }
@@ -472,13 +528,31 @@ export function DailyChallengePage() {
   const answered =
     current != null && (current.kind === "mcq" ? current.picked != null : current.graded != null)
 
+  // every served item starts its own clock — the MCQ event's ms field reads it
+  useEffect(() => {
+    itemStartRef.current = Date.now()
+  }, [idx, phase])
+
   /** Pick an MCQ option — the verdict lands in the same composite
-   *  "<system>:<qid>" mastery grammar every other MCQ surface writes. */
+   *  "<system>:<qid>" mastery grammar every other MCQ surface writes, plus
+   *  the per-question event log (mode daily/weak, timing, difficulty and —
+   *  when the item's tags resolved one — the structure it was about). */
   const choose = (option: number) => {
     const cur = items?.[idx]
     if (cur == null || cur.kind !== "mcq" || cur.picked != null) return
     const ok = option === cur.answer
+    const at = Date.now()
     addResult(`${cur.system}:${cur.q.id}`, ok)
+    recordQuestionEvent({
+      qid: cur.q.id,
+      system: cur.system,
+      mode: weakMode ? "weak" : "daily",
+      sid: cur.sid,
+      correct: ok,
+      ms: Math.max(0, at - itemStartRef.current),
+      difficulty: cur.q.difficulty,
+      at,
+    })
     if (ok) {
       scoreRef.current += 1
       setScore(scoreRef.current)
@@ -656,6 +730,25 @@ export function DailyChallengePage() {
               <p className="mb-0 text-xs font-semibold text-ink-faint">
                 {t("quiz.weak.doneNote")}
               </p>
+            )}
+            {/* the achievement strip — every medal THIS run unlocked */}
+            {newAchievements.length > 0 && (
+              <div className="grid justify-center gap-2" data-testid="daily-achievements-strip">
+                <p className="text-xs font-black uppercase tracking-wider text-ink-faint">
+                  {t("quiz.daily.achievementsTitle")}
+                </p>
+                <ul className="flex flex-wrap justify-center gap-2">
+                  {newAchievements.map((row) => (
+                    <li
+                      key={row.id}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-correct/50 bg-correct-soft px-2.5 py-1 text-xs font-black text-correct"
+                    >
+                      <Award className="size-3.5" aria-hidden />
+                      {t(AchievementById(row.id)?.titleKey ?? "achievements.title")}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
             <div className="flex justify-center gap-3">
               <Button onClick={restart}>

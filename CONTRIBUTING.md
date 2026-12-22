@@ -54,10 +54,10 @@ npm run validate:content
 
 ## Code contributions
 
-- `npm run lint && npm run test && npm run validate:content` must pass.
-- If you touch a generator in `agent/`, run `npm run agent:assets` and commit
-  the regenerated output together with the generator change (CI verifies
-  determinism).
+- `npm run lint && npm run test && npm run validate:content` must pass, along with the content audits (`node tools/audit-assets.mjs`, `node tools/audit-physiology.mjs`) and the i18n key audit (`node tools/check-i18n-keys.mjs`).
+- If you touch content counts, themes, locales or the changelog: re-run `python3 docs/_static/recount.py` and `node scripts/check-changelog.mjs` so every published number and version surface stays in agreement.
+- If you touch an asset generator (`scripts/gen-favicons.py`, `tools/gen-histology-plates.py`, `tools/generate-seo-pages.mjs`), run it and commit
+  the regenerated output together with the generator change.
 - Keep the landmark table (`src/three/bodySpace.ts`) and the diagram
   generators in sync: 2D and 3D must agree on where structures live.
 
@@ -66,3 +66,14 @@ npm run validate:content
 Everything merged into this repository must be original work — authored text,
 generated graphics, procedural models. No traced figures, no copied
 questions, no imported meshes. If a PR can't pass that bar, it can't ship.
+
+## Contribution terms
+
+By submitting a pull request to this repository you agree your
+contribution is licensed to AnatoLab under the same terms the project
+ships: **MIT** for code and **CC BY-SA 4.0** for authored content (see
+[`IP_NOTICE.md`](IP_NOTICE.md)). You confirm the contribution is your
+original work or properly licensed third-party material with its credit
+carried alongside. The project never re-sells or re-licenses your
+contribution on exclusive terms — everything stays under these open
+licenses, attributed through the project's authorship statements.

@@ -2,33 +2,57 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>AnatoLab — 3D Anatomy & Physiology Lab</title>
+    <meta name="author" content="Hossam Magdy Balaha" />
+    <title>AnatoLab — 3D Anatomy &amp; Physiology Lab</title>
     <meta
       name="description"
       content="AnatoLab: an open 3D atlas of the human body for bioengineering students. Explore every system in 3D, study textbook-depth reference cards, take quizzes, and run interactive physiology labs — blood flow, cardiac cycle, nephron function and more. 100% original, code-built content."
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Security posture: a restrictive CSP (the app is fully static — the
+         only third-party script is the pinned sql.js CDN build of the Anki
+         exporter). 'unsafe-eval' is required and scoped to this origin's
+         scripts: the lab calculator evaluates authored math expressions via
+         the Function constructor, and the sql.js WASM build needs
+         'wasm-unsafe-eval'. Images may load from https:
+         origins (the licensed histology plates and reference figures hot-link
+         from their sources with credit). The connect targets are that CDN,
+         the user's own classroom relay (ws/wss on any origin the teacher
+         picks) and the optional local model endpoint. No analytics of any kind (see
+         the in-app Data & privacy guide). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net http://127.0.0.1:* http://localhost:* ws: wss:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta
+      http-equiv="Permissions-Policy"
+      content="camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=(), interest-cohort=()"
     />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f6f1" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1210" />
     <!-- No static robots meta: the runtime-injected meta below (driven by the
          Settings → Search & sharing "Allow search indexing" preference) is the
          single source of truth (SET-05). -->
-    <link rel="canonical" href="https://anatolab.example/" />
+    <link rel="canonical" href="https://hossambalaha.github.io/AnatoLab/" />
     <!-- Open Graph + Twitter cards — route-aware at runtime (RouteSeo) -->
     <meta property="og:site_name" content="AnatoLab" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AnatoLab — 3D Anatomy & Physiology Lab" />
     <meta
       property="og:description"
-      content="An open 3D atlas of the human body: 257 structures across 11 systems, real-body meshes, X-ray and cross-section views, 359+ quiz questions and 23 interactive physiology labs."
+      content="An open 3D atlas of the human body: 707 structures across 11 systems with real-body meshes, X-ray and cross-section views, a 5,341-question quiz bank, 4,401 flashcards and 81 interactive physiology labs."
     />
-    <meta property="og:image" content="assets/brand/og-image.png" />
+    <meta property="og:image" content="https://hossambalaha.github.io/AnatoLab/assets/brand/og-image.png" />
+    <meta property="og:image:alt" content="The AnatoLab mark: a CT-slice A around a coral specimen heart." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AnatoLab — 3D Anatomy & Physiology Lab" />
     <meta
       name="twitter:description"
-      content="Interactive 3D anatomy atlas, quiz center and physiology simulation labs for bioengineering students."
+      content="Interactive 3D anatomy atlas with 707 structures, a 5,341-question quiz bank and 81 physiology simulation labs for bioengineering students."
     />
+    <meta name="twitter:image" content="https://hossambalaha.github.io/AnatoLab/assets/brand/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -36,7 +60,7 @@
         "name": "AnatoLab",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any (web browser)",
-        "description": "A 3D anatomy and physiology study app: interactive atlas with real-body meshes, quiz center with 359+ explained questions, and 23 interactive physiology labs.",
+        "description": "A 3D anatomy and physiology study app: an interactive atlas with 707 structures across 11 systems, a quiz center with 5,341 explained questions, 4,401 flashcards, and 81 interactive physiology labs.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
         "learningResourceType": ["simulation", "assessment", "diagram", "dataset"]
@@ -58,7 +82,7 @@
          modern Chromium Edge reads the manifest icons, so no
          browserconfig.xml is shipped. -->
     <meta name="msapplication-TileColor" content="#0e8f86" />
-    <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
+    <meta name="msapplication-TileImage" content="mstile-150x150.png" />
     <script>
       // Apply saved theme + accessibility prefs before first paint (no flash)
       try {
@@ -79,6 +103,10 @@
         if (p && p.reduceMotion) r.classList.add('al-reduce-motion')
         if (p && p.colorblind) r.classList.add('al-cb-deutan')
         if (p && p.focusRings) r.classList.add('al-focus-lg')
+        // cognitive-load profile pre-paint (SET mirror of the prefs store's
+        // al-focus-mode class — the sign-language overlay pref paints
+        // nothing and needs no mirror)
+        if (p && p.focusMode) r.classList.add('al-focus-mode')
         // robots meta follows the saved indexing preference pre-boot (SET-05)
         // — the app's prefs store re-asserts it once React hydrates.
         var robotsMeta = document.createElement('meta')

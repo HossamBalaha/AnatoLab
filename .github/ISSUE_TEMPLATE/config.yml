@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "🔒 Security vulnerability (do NOT open an issue)"
+    url: "https://github.com/HossamBalaha/AnatoLab/blob/main/SECURITY.md"
+    about: "Please follow SECURITY.md and email the maintainer instead of opening a public issue."
+  - name: "📖 How do I…?"
+    url: "https://anatolab.readthedocs.io/"
+    about: "The user guide answers most questions — the classroom, quiz and lab pages walk every feature."

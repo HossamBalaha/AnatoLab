@@ -4,10 +4,22 @@ import type { ExamRecord } from '@/stores/progress'
 
 export function shuffle<T>(arr: T[], seed = 1): T[] {
   const a = [...arr]
-  let s = 2147483647 * (seed % 100) + 1
+  // The seed is hashed first (a splitmix-style avalanche) so consecutive
+  // seed values produce INDEPENDENT streams. The old raw ladder —
+  // 2147483647 * (seed % 100) + 1 — collapsed the input space to a hundred
+  // related Lehmer starts, and a hundred consecutive seeds dealt only a
+  // third of an eight-card deck (the scenario randomizer surfaced it);
+  // every seed now owns a well-mixed stream while staying deterministic.
+  let h = (seed ^ 0x9e3779b9) >>> 0
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0
+  h = (h ^ (h >>> 16)) >>> 0
   const rnd = () => {
-    s = (s * 48271) % 2147483647
-    return s / 2147483647
+    h = (h + 0x6d2b79f5) >>> 0
+    let t = h
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1))
@@ -79,6 +91,98 @@ export function dedupeByStem<T>(bank: T[], keyOf: (item: T) => string): T[] {
     out.push(item)
   }
   return out
+}
+
+/* ---------- adaptive difficulty (the studio's dynamic band ladder) ---------- */
+
+/** The rolling per-run state behind the adaptive deal — kept in memory only
+ *  (a run's ladder never persists across sessions, by design). */
+export interface AdaptiveDifficultyState {
+  /** how many recent answers the estimator looks at. */
+  windowSize: number
+  /** the most recent answers, oldest dropped once the window fills. */
+  recentCorrect: boolean[]
+  /** the matching per-answer times (ms). */
+  recentMs: number[]
+  /** the 1–3 difficulty band the next question is drawn from. */
+  currentBand: 1 | 2 | 3
+}
+
+/** A fresh ladder — band 1 until the answers say otherwise. */
+export function InitialAdaptiveDifficultyState(windowSize = 8): AdaptiveDifficultyState {
+  return { windowSize, recentCorrect: [], recentMs: [], currentBand: 1 }
+}
+
+/** The median of a small sample (the speed estimator's yardstick). */
+function medianOf(values: number[]): number {
+  if (values.length === 0) return 0
+  const sorted = [...values].sort((a, b) => a - b)
+  const mid = Math.floor(sorted.length / 2)
+  return sorted.length % 2 === 1 ? (sorted[mid] ?? 0) : ((sorted[mid - 1] ?? 0) + (sorted[mid] ?? 0)) / 2
+}
+
+/** The next difficulty band from one more answer — a moving success-rate
+ *  estimator over the state's window (pure: the state is never mutated).
+ *
+ *  Above target+0.15 AND fast (the answer beat 0.6× the window's median
+ *  time) climbs one band; below target−0.15 drops one band; anything else
+ *  holds. Fewer than three observations hold the band (one lucky answer
+ *  must never jump the ladder), and the result clamps to 1..3. */
+export function NextAdaptiveBand(
+  state: AdaptiveDifficultyState,
+  correct: boolean,
+  ms: number,
+  targetRate = 0.7,
+): 1 | 2 | 3 {
+  const window = [...state.recentCorrect, correct].slice(-state.windowSize)
+  const band = state.currentBand
+  // three answers minimum — the estimator needs real evidence to move
+  if (window.length < 3) return band
+  const rate = window.filter(Boolean).length / window.length
+  const times = [...state.recentMs, ms].slice(-state.windowSize)
+  const median = medianOf(times)
+  const fast = median > 0 && ms < 0.6 * median
+  if (rate > targetRate + 0.15 && fast) return Math.min(3, band + 1) as 1 | 2 | 3
+  if (rate < targetRate - 0.15) return Math.max(1, band - 1) as 1 | 2 | 3
+  return band
+}
+
+/** Fold one answer into the ladder — returns the next state with the window
+ *  slid and the band recomputed by NextAdaptiveBand. */
+export function RecordAdaptiveResult(
+  state: AdaptiveDifficultyState,
+  correct: boolean,
+  ms: number,
+  targetRate = 0.7,
+): AdaptiveDifficultyState {
+  return {
+    windowSize: state.windowSize,
+    recentCorrect: [...state.recentCorrect, correct].slice(-state.windowSize),
+    recentMs: [...state.recentMs, ms].slice(-state.windowSize),
+    currentBand: NextAdaptiveBand(state, correct, ms, targetRate),
+  }
+}
+
+/** Draw `count` questions for the ladder's current band — the current band
+ *  first, widening one band out when it runs short, then the whole bank.
+ *  Deterministic: the same bank, state and seed always deal the same items. */
+export function SelectAdaptiveMcqs<T extends { difficulty?: number }>(
+  bank: T[],
+  state: AdaptiveDifficultyState,
+  count: number,
+  seed = 7,
+): T[] {
+  const band = state.currentBand
+  const atBand = bank.filter((q) => (q.difficulty ?? 1) === band)
+  // widen ±1 first, then the rest — never underfill a run. The pools are
+  // shuffled IN PRIORITY ORDER (current band first, then the widening
+  // rings) so a short current band still rides in full before its
+  // neighbours enter — a uniform shuffle over the merged pool would let
+  // neighbour items crowd out the band's own items.
+  const near = bank.filter((q) => Math.abs((q.difficulty ?? 1) - band) === 1)
+  const rest = bank.filter((q) => Math.abs((q.difficulty ?? 1) - band) > 1)
+  const pool = [...shuffle(atBand, seed), ...shuffle(near, seed + 11), ...shuffle(rest, seed + 23)]
+  return pool.slice(0, Math.max(0, count))
 }
 
 export function aggregateExam(

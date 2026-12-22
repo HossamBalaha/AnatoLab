@@ -7,7 +7,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { SSAOPass } from 'three/examples/jsm/postprocessing/SSAOPass.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { ghostMaterial, hotMaterial, xrayMaterial, assignClipPlane, tissueMaterial, setOrganOpacity, bindGlassEnvironment, registerSceneInvalidator, registerClipMaterial, hypertrophyMaterial } from '../materials'
+import { ghostMaterial, hotMaterial, xrayMaterial, assignClipPlane, tissueMaterial, setOrganOpacity, bindGlassEnvironment, registerSceneInvalidator, registerClipMaterial } from '../materials'
 import { sexOfSid, visibleUnderSex, GENITAL_SIDS, type SexMode } from '../sex'
 import type { SectionAnnotation } from '@/stores/sectionAnnotations'
 import { buildKidneyInterior } from '../builders/KidneyInterior'
@@ -27,6 +27,8 @@ import { FLOW_ROUTES, type FlowKind, type FlowRouteStop } from '@/physiology-eng
 import type { BuiltScene } from '../builders/base'
 import type { Part } from '../toolkit'
 import { familySidsOf, ancestorSidsOf } from '../partGroups'
+import { DetectInterpenetrations, type CollisionHit, type PartLike } from '../collision'
+import { DemographicSpecOf, IsHeadRegionSid, type DemographicProfile } from '../demographics'
 import { pngDataUrlWithDpi } from '@/lib/pngDpi'
 import { useThemeStore } from '@/stores/theme'
 import { ageAllowsSensitive, useAgeGateStore } from '@/stores/ageGate'
@@ -41,6 +43,15 @@ export interface SceneEvents {
 }
 
 export type ThemeName = 'light' | 'dark'
+
+/** The optional renderer factory hook: when provided, the manager mounts
+ *  the returned renderer instead of its own WebGL context — the WebGPU
+ *  backend (three/webgpu) is constructed by src/three/webgpu.ts and passed
+ *  through here. A TYPE-ONLY import: the three/webgpu runtime never loads
+ *  through this module (only the lazy environment pipeline imports it). */
+export type SceneRendererFactory = (
+  host: HTMLElement,
+) => THREE.WebGLRenderer | import('three/webgpu').WebGPURenderer
 
 /** Fixed render-quality tiers — the stored 'auto' preference resolves to high.
  *  Beyond Ultra: extreme (3× supersampling), cinematic (3.5× + 8K shadows
@@ -142,7 +153,7 @@ const IS_FIREFOX =
  */
 export class SceneManager {
   private host: HTMLElement
-  private renderer: THREE.WebGLRenderer
+  private renderer: THREE.WebGLRenderer | import('three/webgpu').WebGPURenderer
   private labelRenderer: CSS2DRenderer
   private scene = new THREE.Scene()
   private camera: THREE.PerspectiveCamera
@@ -381,9 +392,13 @@ export class SceneManager {
   /** Mark the frame as changed — the render loop picks it up on the next tick. */
   invalidate() {
     this.dirty = true
+    // the memoized world anchors and the collision markers describe the
+    // pre-change scene state — drop them so the next reader recomputes
+    this.anchorCache.clear()
+    this.clearCollisionMarkers()
   }
 
-  constructor(host: HTMLElement, events: SceneEvents = {}) {
+  constructor(host: HTMLElement, events: SceneEvents = {}, rendererFactory?: SceneRendererFactory) {
     this.host = host
     this.events = events
     // Dev-only QA hook: window.__alSceneManager exposes the live manager so
@@ -393,7 +408,9 @@ export class SceneManager {
     }
     const w = host.clientWidth || 800
     const h = host.clientHeight || 600
-    this.renderer = createRenderer()
+    // the factory hook decides the backend (WebGL tiers here, WebGPU from
+    // src/three/webgpu.ts when the opt-in renderer is on)
+    this.renderer = rendererFactory?.(host) ?? createRenderer()
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     // THRE-TRIM crash guard: three.js' onFirstUse shader diagnostics call
     // gl.getProgramInfoLog(program).trim() the first time a program's
@@ -421,8 +438,12 @@ export class SceneManager {
     this.renderer.domElement.classList.add('al-canvas')
     host.appendChild(this.renderer.domElement)
     // authored glass (cornea, lens, humors) needs its black environment bound
-    // before the first frame so transmission shows the tissue behind it
-    bindGlassEnvironment(this.renderer)
+    // before the first frame so transmission shows the tissue behind it — a
+    // WebGL-only PMREM path; the WebGPU backend gets its room environment
+    // through the three/webgpu PMREM pipeline in ensureEnvironment instead
+    if (this.renderer instanceof THREE.WebGLRenderer) {
+      bindGlassEnvironment(this.renderer)
+    }
 
     this.labelRenderer = new CSS2DRenderer()
     this.labelRenderer.setSize(w, h)
@@ -689,6 +710,60 @@ export class SceneManager {
     this.events = events
   }
 
+  /* ——— POS-API: the public per-mesh position accessors ——————————————————
+   *
+   * The classroom shared pins consume exactly these two calls: a pin's 3D
+   * anchor comes from worldPositionOfSid and its screen-space twin from
+   * screenProjectionOfSid, so a shared pin on a follower's canvas lands at
+   * the same anatomical point the presenter aimed at. Anchors are the same
+   * teaching anchors the callouts, pins and camera use (the family bbox
+   * center, or the canonical micro-surface station for structures proxied
+   * onto a whole-body surface), memoized per scene epoch.
+   */
+
+  /**
+   * The world-space anchor of a structure — the bbox center of its whole
+   * part-of family (after every group transform), or the canonical
+   * micro-surface station the camera would frame for a micro structure
+   * proxied onto a whole-body surface. Memoized per scene epoch (and cleared
+   * by invalidate()); the returned vector is a private clone. Classroom
+   * shared pins consume this as their geometric anchor.
+   */
+  worldPositionOfSid(sid: string): THREE.Vector3 | null {
+    if (this.anchorCacheEpoch !== this.sceneEpoch) {
+      this.anchorCache.clear()
+      this.anchorCacheEpoch = this.sceneEpoch
+    }
+    const cached = this.anchorCache.get(sid)
+    if (cached) return cached.clone()
+    const anchor = this.anchorOfSid(sid)
+    if (!anchor) return null
+    this.anchorCache.set(sid, anchor)
+    return anchor.clone()
+  }
+
+  /**
+   * Project a structure's world anchor into CSS pixel coordinates of the
+   * live host: x/y ride the host's client rect (the same space the CSS2D
+   * label layer and the pin declutterer use), and visible reads false when
+   * the anchor sits behind the camera / outside the clip frustum, when the
+   * cross-section plane cut the structure away, or when no mesh of its
+   * family is currently visible (the label-suppression contract). Classroom
+   * shared pins consume this to place their DOM twins over the canvas.
+   */
+  screenProjectionOfSid(sid: string): { x: number; y: number; visible: boolean } | null {
+    const world = this.worldPositionOfSid(sid)
+    if (!world) return null
+    const w = this.host.clientWidth || 800
+    const h = this.host.clientHeight || 600
+    const shot = ProjectAnchorToScreen(world, this.camera, w, h)
+    // the manager-side halves of visibility: the cross-section plane and
+    // the structure's mesh flags (the label-suppression contract)
+    const clipped = this.clipPlane.distanceToPoint(world) < 0
+    const visible = shot.visible && !clipped && this.anyPartVisible(this.resolveSid(sid))
+    return { x: shot.x, y: shot.y, visible }
+  }
+
   /* ——— the living atlas (the heartbeat + pulse-wave animation) —————————
    *
    * The heart's chambers contract in sequence (atria first, then the
@@ -787,19 +862,69 @@ export class SceneManager {
   private pathology: 'atheroma' | 'hypertrophy' | null = null
   private pathologyLesions: { parent: THREE.Object3D; blob: THREE.Object3D }[] = []
   private pathologyHolds: { mesh: THREE.Object3D; base: THREE.Vector3; mat: THREE.Material | null }[] = []
+  /** PATHOLOGY-02: the disease severity within the staged state (0..1,
+   *  default 0.5) — plaque count/radius/opacity and the ventricular scale
+   *  all interpolate on it, deterministically given (kind, stage). */
+  private pathologyStage = 0.5
+  /** CUST-LBL: the persisted user labels the host feed wants on stage — a
+   *  dedicated pool renders them (separate from the decluttered structure
+   *  pins: user content is never ranked away), re-anchored per scene swap. */
+  private customLabels: { sid: string; text: string; color?: string }[] = []
+  private userLabelPool = new Map<string, CSS2DObject>()
+  private userLabelSpecs = new Map<string, { text: string; color: string }>()
+  private userLabelBudget = 40
+  /** POS-API: per-sid world anchors memoized against the live scene — the
+   *  classroom shared pins and any projection consumer read these; the
+   *  cache invalidates on scene swaps (the epoch) and invalidate() calls. */
+  private anchorCache = new Map<string, THREE.Vector3>()
+  private anchorCacheEpoch = -1
+  /** DEMO-3D: the live demographic proportion profile + the per-mesh authored
+   *  transforms captured before the first rescale (restore on adult). */
+  private demographicProfile: DemographicProfile = 'adult'
+  private demographicBases = new WeakMap<THREE.Object3D, { position: THREE.Vector3; scale: THREE.Vector3 }>()
+  /** 3D-INT: the collision debug overlay — small red wireframe spheres at
+   *  interpenetration points, rebuilt on every report, cleared on invalidate. */
+  private collisionOverlayOn = false
+  private collisionMarkers: THREE.Mesh[] = []
+  private collisionMarkerGeo: THREE.SphereGeometry | null = null
+  private collisionMarkerMat: THREE.MeshBasicMaterial | null = null
+  /** AO-PARITY: the WebGPU PostProcessing pipeline (scene pass + GTAO) —
+   *  built lazily behind the tier gate, dropped permanently on any failure
+   *  (the composerBroken contract, mirrored for the WebGPU backend). */
+  private webgpuPost: import('three/webgpu').PostProcessing | null = null
+  private webgpuPostBroken = false
 
-  /** Stage or clear the disease-state overlay (idempotent). */
-  setPathology(kind: 'atheroma' | 'hypertrophy' | null) {
-    if (this.pathology === kind) return
+  /** Stage or clear the disease-state overlay (idempotent, PATHOLOGY-02):
+   *  the optional stage (0..1, default the previously staged severity)
+   *  interpolates the plaque field or the ventricular hold deterministically
+   *  given (kind, stage). While the living beat runs, the beat's captured
+   *  resting scale is re-armed around the staged size so every frame
+   *  contracts FROM the staged resting geometry, never around it. */
+  setPathology(kind: 'atheroma' | 'hypertrophy' | null, stage?: number) {
+    const nextStage = stage == null ? this.pathologyStage : THREE.MathUtils.clamp(stage, 0, 1)
+    if (this.pathology === kind && this.pathologyStage === nextStage) return
+    // park the beat at its resting scale first — the re-arm below then
+    // captures the freshly staged resting geometry, not a mid-beat one
+    if (this.living) this.releaseLiving()
     this.clearPathology()
     this.pathology = kind
+    this.pathologyStage = nextStage
     if (kind) this.applyPathology()
-    this.dirty = true
+    if (this.living) this.armLiving()
+    // the staged field/hold CHANGED the live geometry (plaque children ride
+    // the walls, the held ventricle rescales) — drop the memoized world
+    // anchors so the shared pins and projections read the staged state
+    this.invalidate()
   }
 
   /** The currently staged disease state (null = the healthy atlas). */
   getPathology() {
     return this.pathology
+  }
+
+  /** The staged severity within the disease state (0..1, 0.5 the default). */
+  getPathologyStage() {
+    return this.pathologyStage
   }
 
   /** The arterial sids atheroma seeds its plaques along — the same welded
@@ -815,6 +940,10 @@ export class SceneManager {
    *  the material registers with the clip plane so cross-sections cut it). */
   private lesionGeo: THREE.SphereGeometry | null = null
   private lesionMat: THREE.MeshStandardMaterial | null = null
+  /** the staged hypertrophy working-myocardium tint (PATHOLOGY-02) — its
+   *  color interpolates from the myocardium tone toward the deep saturated
+   *  red as the stage rises; clip-registered like every disease material. */
+  private hypertrophyStagedMat: THREE.MeshStandardMaterial | null = null
 
   /** Deterministic RNG — the same arterial tree regrows the SAME plaque
    *  field on every re-arm (a stable teaching image, not a random blob
@@ -847,6 +976,16 @@ export class SceneManager {
       registerClipMaterial(this.lesionMat)
     }
     if (this.pathology === 'atheroma') {
+      const profile = AtheromaStageProfile(this.pathologyStage)
+      // the seeded rng keeps the plaque POSITIONS identical at every stage —
+      // only count, radius, opacity and the late-stage lipid glow ride the
+      // severity, so a drag of the stage slider reads as the SAME lesions
+      // maturing, not a reshuffled field
+      this.lesionMat.opacity = profile.opacity
+      this.lesionMat.transparent = profile.opacity < 0.999
+      this.lesionMat.depthWrite = profile.opacity >= 0.999
+      this.lesionMat.emissiveIntensity = 0.35 + profile.emissive
+      this.lesionMat.needsUpdate = true
       const rng = this.seededRng(0x414243)
       let arm = 0
       // PASS 1 — collect the wall meshes first: attaching children INSIDE a
@@ -873,13 +1012,14 @@ export class SceneManager {
         const size = new THREE.Vector3()
         box.getSize(size)
         const span = Math.max(0.001, Math.min(size.x, size.y))
-        // 2–3 plaques per wall segment, riding the wall's own surface
-        const n = 2 + (arm++ % 2)
+        // 2–3 plaques per wall segment at mid-stage (the count factor hits
+        // exactly 1.0 at stage 0.5), riding the wall's own surface
+        const n = Math.max(1, Math.round((2 + (arm++ % 2)) * profile.countFactor))
         for (let i = 0; i < n; i++) {
           const which = Math.floor(rng() * pos.count)
           const b = new THREE.Mesh(this.lesionGeo!, this.lesionMat!)
           b.position.set(pos.getX(which), pos.getY(which), pos.getZ(which))
-          const g = span * (0.10 + 0.07 * rng())
+          const g = span * (0.10 + 0.07 * rng()) * profile.radiusScale
           b.scale.set(g, g * (0.7 + 0.5 * rng()), g)
           // lesions are NEVER pick targets — the wall under them stays
           // the selectable structure
@@ -892,6 +1032,20 @@ export class SceneManager {
       return
     }
     if (this.pathology === 'hypertrophy') {
+      const profile = HypertrophyStageProfile(this.pathologyStage)
+      if (!this.hypertrophyStagedMat) {
+        this.hypertrophyStagedMat = new THREE.MeshStandardMaterial({
+          roughness: 0.5,
+          metalness: 0.02,
+          emissive: 0x1c0808,
+          emissiveIntensity: 0.2,
+        })
+        registerClipMaterial(this.hypertrophyStagedMat)
+      }
+      // the wall tint deepens with the stage: the healthy myocardium tone
+      // at stage 0 slides toward the saturated pressure-overload red at 1
+      this.hypertrophyStagedMat.color.set(0xb04e55).lerp(new THREE.Color(0x8f2b2b), profile.wallTint)
+      this.hypertrophyStagedMat.needsUpdate = true
       for (const sid of ['left-ventricle', 'interventricular-septum']) {
         for (const part of this.familyPartsOf(sid)) {
           part.mesh.traverse((c) => {
@@ -902,10 +1056,10 @@ export class SceneManager {
               base: m.scale.clone(),
               mat: m.material as THREE.Material | null,
             })
-            // ~18% larger resting myocardium — the beat still runs on top
-            m.scale.multiplyScalar(1.18)
-            // a dedicated working-myocardium tint (darker, more saturated)
-            m.material = hypertrophyMaterial()
+            // the staged resting myocardium (×1.0 at stage 0 to ×1.28 at
+            // stage 1) — the beat still runs on top of THIS resting scale
+            m.scale.multiplyScalar(profile.ventricleScale)
+            m.material = this.hypertrophyStagedMat!
           })
         }
       }
@@ -927,13 +1081,17 @@ export class SceneManager {
   }
 
   /** Re-arm the disease state on the CURRENT scene (called at the end of
-   *  every setScene so a swapped arterial tree regrows its plaque field). */
+   *  every setScene so a swapped arterial tree regrows its plaque field) —
+   *  the staged severity rides along, and the beat's resting capture is
+   *  refreshed so the swap never leaves it contracting around stale sizes. */
   private syncPathology() {
     const kind = this.pathology
     if (!kind) return
+    if (this.living) this.releaseLiving()
     this.clearPathology()
     this.pathology = kind
     this.applyPathology()
+    if (this.living) this.armLiving()
   }
 
   /** One animation step — called every frame while the mode is armed. */
@@ -1069,11 +1227,27 @@ export class SceneManager {
     // pins of the outgoing scene must never float over the incoming one — the
     // pool rebuilds against the fresh parts on the next rendered frame
     this.clearPinPool()
+    // the user label pins belong to the OUTGOING anchors too — drop the DOM
+    // pool here and re-anchor the persisted list against the fresh parts
+    // (the same strip-then-reown contract the pin pool and section pins keep)
+    this.clearUserLabelPool()
+    // DEMO-3D: apply the live demographic profile to the fresh parts BEFORE
+    // the frame/shadow/beat passes — the framing must follow the scaled body
+    // and the beat's resting capture must see the scaled geometry
+    this.applyDemographics()
+    // DEMO-3D: under a pediatric profile the framing/clip/shadow passes below
+    // must follow the SCALED body — recompute the bounds from the live parts
+    // (never mutate built.bounds: the loaders cache the BuiltScene object)
+    const frameBounds = this.demographicProfile === 'adult' ? built.bounds : (() => {
+      const box = new THREE.Box3()
+      for (const p of this.parts) box.expandByObject(p.mesh)
+      return box.isEmpty() ? built.bounds : box
+    })()
     // force the next dirty frame to re-declutter even when the camera holds
     this.sceneVersion += 1
     // adapt clip + fog range to the scene scale (procedural ~470, real body ~1750).
     // fog sits well beyond the framed body so it never washes out the model.
-    const size = built.bounds.getSize(new THREE.Vector3())
+    const size = frameBounds.getSize(new THREE.Vector3())
     const radius = Math.max(size.length() / 2, 120)
     // scene-relative camera near plane: the core body (~1750 units) keeps its
     // classic 1-unit floor, while a meters-scale specimen (the HRA bodies are
@@ -1086,14 +1260,14 @@ export class SceneManager {
     // absolute +20 left the cut dead on small scenes (an NIH specimen ~1
     // unit tall never engaged the plane until the slider hit ~5%), while the
     // cap keeps the real body's 20-unit slack exactly as before (3D-24)
-    this.clipTop = built.bounds.max.y + Math.min(20, Math.max(0.02, size.y * 0.02))
+    this.clipTop = frameBounds.max.y + Math.min(20, Math.max(0.02, size.y * 0.02))
     this.fogNear = radius * 5
     this.fogFar = radius * 9
     // scene-relative close-zoom clamp: the flat 15-unit floor (right for the
     // ~1750-unit body) kept a ~1-unit NIH specimen a city block away — the
     // camera could never approach it, so it read as a speck (3D-24)
     this.controls.minDistance = Math.max(0.001, Math.min(15, size.length() * 0.1))
-    this.fitShadowToScene(built.bounds)
+    this.fitShadowToScene(frameBounds)
     this.setClip(this.clipLast)
     // the living atlas re-arms itself on every scene swap (the chambers,
     // valves and arterial chain re-collect from the fresh meshes)
@@ -1106,7 +1280,7 @@ export class SceneManager {
     // defect). With no filter the fresh scene frames its own bounds as before.
     if (opts.frame !== false) {
       if (this.regionFilter != null && this.regionFilter.size > 0) this.frameVisible()
-      else this.frameScene(built.bounds)
+      else this.frameScene(frameBounds)
     }
     // re-collect the gated context decoration for the fresh scene graph
     // (the head-cluster skull context and — once built — her warped copy)
@@ -1114,8 +1288,11 @@ export class SceneManager {
     this.applyAll()
     // PATHOLOGY-01: a swapped scene (system change, real-mesh upgrade, body
     // merge) regrows the active disease state on the new parts — the plaque
-    // field follows the arterial tree it teaches on
+    // field follows the arterial tree it teaches on, at the staged severity
     this.syncPathology()
+    // CUST-LBL: re-anchor the persisted user labels onto the fresh scene —
+    // labels whose structure is not in this scene stay off-stage silently
+    this.syncCustomLabels()
   }
 
   /** Re-collect the scene's context decoration (EXP-13): every mesh that
@@ -1504,13 +1681,13 @@ export class SceneManager {
       }
       return
     }
-    // Cinematic two-beat flight (BioDigital-style focus): the camera first
-    // pulls back along an elevated arc — the spatial-orientation beat that
-    // shows where the target sits inside the body — then dollies onto the
-    // target's bounding-box framing. The arc is a quadratic Bezier from the
-    // current position through an apex pushed away from the final target;
-    // the look-target glides on the same eased clock so the whole flight
-    // reads as one choreographed move, not a cut.
+    // Cinematic two-beat focus flight: the camera first pulls back along an
+    // elevated arc — the spatial-orientation beat that shows where the target
+    // sits inside the body — then dollies onto the target's bounding-box
+    // framing. The arc is a quadratic Bezier from the current position
+    // through an apex pushed away from the final target; the look-target
+    // glides on the same eased clock so the whole flight reads as one
+    // choreographed move, not a cut.
     const from = this.camera.position.clone()
     const travel = pos.clone().sub(from)
     const travelLen = travel.length()
@@ -1876,6 +2053,88 @@ export class SceneManager {
     // the content threshold gates the female body model exactly like
     // setSexMode — a minor always starts (and stays) on the male reference
     this.sexMode = this.ageAllowsSensitiveContent() ? mode : "male"
+  }
+
+  /* ——— DEMO-3D: demographic proportional scaling —————————————————————————
+   *
+   * The pediatric profiles rescale the live scene's parts in two passes: a
+   * uniform whole-body scale (positions and sizes about the group origin —
+   * the body frame centers x/z at the origin, so scaling positions shrinks
+   * the stature exactly), then a head-region pass that scales the head
+   * structures about the head anchor (the head-center of the scaled body) —
+   * the relatively-larger-head proportion lesson of pediatric anatomy. The
+   * numbers are illustrative teaching proportions (see three/demographics.ts),
+   * NOT patient-specific growth data; the anchored per-mesh authored
+   * transforms are captured on first touch so 'adult' restores verbatim and
+   * a scene swap with cached real meshes never double-applies a profile. */
+
+  /** Apply the demographic profile to the live scene (DEMO-3D): 'adult' is
+   *  the verbatim authored atlas; 'child'/'infant' rescale the parts
+   *  region-wise as the profile spec describes. */
+  setDemographicProfile(profile: DemographicProfile) {
+    if (this.demographicProfile === profile) return
+    this.demographicProfile = profile
+    // the disease hold and the beat both capture resting transforms — they
+    // must be re-applied on the rescaled body, never around stale bases
+    if (this.living) this.releaseLiving()
+    const kind = this.pathology
+    this.clearPathology()
+    this.applyDemographics()
+    if (kind) {
+      this.pathology = kind
+      this.applyPathology()
+    }
+    if (this.living) this.armLiving()
+    // the rescaled body MOVED every anchor — drop the memoized world anchors
+    // (invalidate()) so the shared pins / projections read the fresh geometry
+    // instead of the pre-rescale cache until the next scene swap
+    this.invalidate()
+  }
+
+  /** The live demographic profile (the segmented control reads it back). */
+  getDemographicProfile(): DemographicProfile {
+    return this.demographicProfile
+  }
+
+  /** The two-pass rescale itself — restore every part to its authored
+   *  transform first (a cached real-mesh part arrives wearing the outgoing
+   *  profile), then scale uniformly and re-scale the head region about the
+   *  head anchor. Idempotent for any profile sequence. */
+  private applyDemographics() {
+    const spec = DemographicSpecOf(this.demographicProfile)
+    const headParts: Part[] = []
+    for (const p of this.parts) {
+      const mesh = p.mesh
+      let base = this.demographicBases.get(mesh)
+      if (!base) {
+        base = { position: mesh.position.clone(), scale: mesh.scale.clone() }
+        this.demographicBases.set(mesh, base)
+      }
+      // the restore step — the authored transform, before any profile
+      mesh.position.copy(base.position)
+      mesh.scale.copy(base.scale)
+      if (spec.bodyScale !== 1) {
+        // uniform whole-body pass: positions shrink about the group origin
+        // (the body frame's stature axis), sizes shrink with them
+        mesh.position.multiplyScalar(spec.bodyScale)
+        mesh.scale.multiplyScalar(spec.bodyScale)
+      }
+      if (IsHeadRegionSid(p.sid)) headParts.push(p)
+    }
+    if (headParts.length === 0 || spec.headScale === 1) return
+    // the head anchor — the centroid of the head parts' AUTHORED positions,
+    // carried through the same body pass the rest of the body just took
+    const headAnchor = new THREE.Vector3()
+    for (const p of headParts) {
+      headAnchor.add(this.demographicBases.get(p.mesh)!.position)
+    }
+    headAnchor.multiplyScalar(spec.bodyScale / headParts.length)
+    for (const p of headParts) {
+      // the head-region pass: positions re-scale ABOUT the head anchor so
+      // the head stays in place on the neck while growing relatively larger
+      p.mesh.position.sub(headAnchor).multiplyScalar(spec.headScale).add(headAnchor)
+      p.mesh.scale.multiplyScalar(spec.headScale)
+    }
   }
 
   /** Body-model selection: 'both' shows TWO complete figures — the male
@@ -3456,6 +3715,166 @@ export class SceneManager {
     return this.sectionAnnotations
   }
 
+  /* ——— CUST-LBL: the persistent user label pool —————————————————————————
+   *
+   * The persisted custom-label store feeds its entries here; the manager
+   * renders them as pin-style CSS2D pills in their OWN pool — separate from
+   * the decluttered structure pins, because user content is never ranked
+   * away: a label pins exactly what its author pinned, at the same world
+   * anchor worldPositionOfSid resolves. Labels whose structure is not in
+   * the live scene simply stay off-stage (the store keeps them); the pool
+   * re-anchors on every scene swap. Clicking a user label routes through the
+   * same onLabelClick contract as every other label. */
+
+  /** Feed the user label list (cap 40 — the store enforces the same budget)
+   *  and rebuild the pool. Pass an empty list to clear the stage. */
+  setCustomLabels(list: { sid: string; text: string; color?: string }[]) {
+    this.customLabels = list.slice(0, this.userLabelBudget)
+    this.syncCustomLabels()
+    this.dirty = true
+    // converge the DOM layer in the same tick — the store feed and the
+    // visible pins must never disagree across a frame
+    this.renderFrame()
+    this.labelRenderer.render(this.scene, this.camera)
+  }
+
+  /** Diff the live pool against the fed specs: anchors refresh in place,
+   *  changed texts/colors rebuild their pin, and structures absent from the
+   *  live scene drop off-stage until their geometry returns. */
+  private syncCustomLabels() {
+    const nextSpecs = new Map<string, { text: string; color: string }>()
+    for (const label of this.customLabels) {
+      nextSpecs.set(label.sid, { text: label.text, color: label.color ?? DEFAULT_USER_LABEL_COLOR })
+    }
+    for (const [sid, obj] of [...this.userLabelPool]) {
+      const spec = nextSpecs.get(sid)
+      const anchor = spec ? this.anchorOfSid(sid) : null
+      if (!spec || !anchor) {
+        this.scene.remove(obj)
+        this.userLabelPool.delete(sid)
+        this.userLabelSpecs.delete(sid)
+        continue
+      }
+      obj.position.copy(anchor)
+      const current = this.userLabelSpecs.get(sid)
+      if (current == null || current.text !== spec.text || current.color !== spec.color) {
+        this.scene.remove(obj)
+        this.userLabelPool.delete(sid)
+      }
+    }
+    for (const [sid, spec] of nextSpecs) {
+      if (this.userLabelPool.has(sid)) continue
+      const anchor = this.anchorOfSid(sid)
+      if (!anchor) continue
+      const obj = makeUserLabel(sid, spec.text, spec.color, (clicked) => this.events.onLabelClick?.(clicked))
+      obj.position.copy(anchor)
+      this.scene.add(obj)
+      this.userLabelPool.set(sid, obj)
+      this.userLabelSpecs.set(sid, spec)
+    }
+  }
+
+  /** Drop every user label pin (scene swap — the sync rebuilds against the
+   *  incoming parts; the store list itself survives). */
+  private clearUserLabelPool() {
+    for (const obj of this.userLabelPool.values()) {
+      this.scene.remove(obj)
+    }
+    this.userLabelPool.clear()
+    this.userLabelSpecs.clear()
+  }
+
+  /* ——— 3D-INT: real-time mesh interpenetration ———————————————————————————
+   *
+   * getCollisionReport sweeps the VISIBLE parts through the pure collision
+   * module (bounding-sphere broadphase, oriented-AABB SAT narrowphase) and
+   * returns the interpenetrations — the interesting class being procedural
+   * vessels/supplements landing inside real meshes. The optional filter
+   * narrows the report to hits INVOLVING the given sids while still testing
+   * them against everything on stage. The debug overlay draws small red
+   * wireframe spheres at the hit points; the DevEx performance/inspector
+   * surface consumes the same report. */
+
+  /** Detect interpenetrations across the visible parts (3D-INT). With
+   *  filterSids the report keeps only hits involving those structures, but
+   *  they are still tested against every visible part. Part-of relatives are
+   *  always skipped — composites interpenetrate their own parts by design. */
+  getCollisionReport(filterSids?: string[]): CollisionHit[] {
+    const candidates: PartLike[] = []
+    for (const p of this.parts) {
+      if (!p.mesh.visible) continue
+      candidates.push({ sid: p.sid, mesh: p.mesh })
+    }
+    const hits = DetectInterpenetrations(candidates, 200, { skipSameFamily: true })
+    if (filterSids == null || filterSids.length === 0) {
+      if (this.collisionOverlayOn) this.drawCollisionMarkers(hits)
+      return hits
+    }
+    const filter = new Set(filterSids)
+    const filtered = hits.filter((hit) => filter.has(hit.aSid) || filter.has(hit.bSid))
+    if (this.collisionOverlayOn) this.drawCollisionMarkers(filtered)
+    return filtered
+  }
+
+  /** Toggle the collision debug overlay (3D-INT): small red wireframe spheres
+   *  at the current hit points, refreshed by every report, cleared on
+   *  invalidate() — a diagnostic view for the DevEx inspector, never a
+   *  default. While on, reports also log their first hits to console.debug. */
+  setCollisionOverlay(on: boolean) {
+    this.collisionOverlayOn = on
+    if (!on) {
+      this.clearCollisionMarkers()
+      this.dirty = true
+      return
+    }
+    // turning the overlay on draws the current state immediately
+    this.getCollisionReport()
+    this.dirty = true
+  }
+
+  /** The overlay's live state (the DevEx surface reads it back). */
+  isCollisionOverlay(): boolean {
+    return this.collisionOverlayOn
+  }
+
+  /** Draw one small red wireframe sphere per hit point (scaled by the
+   *  interpenetration depth so a deep hit reads larger than a graze). */
+  private drawCollisionMarkers(hits: CollisionHit[]) {
+    this.clearCollisionMarkers()
+    this.collisionMarkerGeo ??= new THREE.SphereGeometry(1, 10, 8)
+    this.collisionMarkerMat ??= new THREE.MeshBasicMaterial({ color: 0xff2222, wireframe: true })
+    const sceneRadius = this.built ? Math.max(this.built.bounds.getSize(new THREE.Vector3()).length() / 2, 120) : 120
+    for (const hit of hits.slice(0, 40)) {
+      const marker = new THREE.Mesh(this.collisionMarkerGeo, this.collisionMarkerMat)
+      marker.position.copy(hit.point)
+      marker.scale.setScalar(THREE.MathUtils.clamp(sceneRadius * 0.012 + hit.depth * 0.5, sceneRadius * 0.008, sceneRadius * 0.06))
+      marker.raycast = () => {}
+      this.scene.add(marker)
+      this.collisionMarkers.push(marker)
+    }
+    // while the overlay is on, the first hits ride the debug channel — a
+    // diagnostic trace, capped so a pathological scene never floods it
+    for (const hit of hits.slice(0, 8)) {
+      console.debug(
+        "[anatolab] collision:",
+        hit.aSid,
+        "↔",
+        hit.bSid,
+        `depth ${hit.depth.toFixed(2)}`,
+      )
+    }
+    this.dirty = true
+  }
+
+  /** Drop every overlay marker (invalidate clears the pool so stale markers
+   *  never outlive the scene state they described). */
+  private clearCollisionMarkers() {
+    for (const marker of this.collisionMarkers) {
+      this.scene.remove(marker)
+    }
+    this.collisionMarkers = []
+  }
+
   /** Rebuild the annotation pins: every note/caliper whose structures the
    *  CURRENT plane slices gets a CSS2D pin at its anchor — a note at its
    *  structure's anchor, a caliper at the midpoint of its two anchors with
@@ -4103,7 +4522,9 @@ export class SceneManager {
     // post-processing from high upward — SSAO and bloom grow with the tier.
     // Firefox skips the composer at the DEFAULT tier: its MSAA render-target
     // path is expensive and the plain antialiased canvas already renders the
-    // same picture, so the default view stays fluid there (ultra+ opts back in)
+    // same picture, so the default view stays fluid there (ultra+ opts back in).
+    // The SAME table drives the WebGPU AO pipeline — WebgpuPostEnabled (in
+    // src/three/webgpu.ts) mirrors it verbatim; keep the two in lockstep.
     const post =
       tier === "ultra" || tier === "extreme" || tier === "cinematic" || tier === "hyper" ||
       (tier === "high" && !IS_FIREFOX)
@@ -4149,6 +4570,19 @@ export class SceneManager {
   /** Build the room-studio environment map once per renderer. */
   private ensureEnvironment() {
     if (this.scene.environment) return
+    // the WebGL PMREM generator cannot run on the WebGPU renderer — the
+    // previously skipped environment pipeline lives in three/webgpu (its
+    // own PMREMGenerator + RoomEnvironment), loaded as its own chunk so the
+    // WebGL path never pays for the WebGPU bundle
+    if (!(this.renderer instanceof THREE.WebGLRenderer)) {
+      const renderer = this.renderer
+      void import('../webgpu')
+        .then((m) => m.ApplyWebgpuEnvironment(renderer, this.scene))
+        .catch(() => {
+          /* no environment is fatal-safe: the analytic lights carry the scene */
+        })
+      return
+    }
     try {
       this.pmrem ??= new THREE.PMREMGenerator(this.renderer)
       // a small studio room gives organs believable soft reflections
@@ -4163,8 +4597,16 @@ export class SceneManager {
   }
 
   /** Build the post-processing composer lazily (first high/ultra selection).
-   *  Any failure falls back to plain rendering permanently. */
+   *  Any failure falls back to plain rendering permanently. The WebGPU
+   *  backend never touches this WebGL composer — its own AO pipeline builds
+   *  through ensureWebgpuPost instead (AO-PARITY). */
   private ensureComposer(): EffectComposer | null {
+    // the WebGL composer is a WebGL-only pipeline — the WebGPU backend gets
+    // its native PostProcessing + GTAO pipeline instead (see below)
+    if (!(this.renderer instanceof THREE.WebGLRenderer)) {
+      this.ensureWebgpuPost()
+      return null
+    }
     if (this.composerBroken) return null
     if (this.composer) {
       this.syncPostPasses()
@@ -4197,6 +4639,33 @@ export class SceneManager {
     }
   }
 
+  /** Build the WebGPU-native AO pipeline lazily (AO-PARITY, the Known-Issue
+   *  16 resolution): the backend module loads behind its dynamic import,
+   *  re-checks the tier table through WebgpuPostEnabled (the mirror of the
+   *  WebGL composer gate) and wires three/webgpu's PostProcessing with the
+   *  vendored GTAO node. Any failure warns ONCE and falls back to plain
+   *  WebGPU rendering permanently — the composerBroken contract, mirrored. */
+  private ensureWebgpuPost(): void {
+    if (this.webgpuPostBroken || this.webgpuPost != null) return
+    if (this.renderer instanceof THREE.WebGLRenderer) return
+    const renderer = this.renderer
+    void import('../webgpu')
+      .then((m) => {
+        if (!m.WebgpuPostEnabled(this.tier, IS_FIREFOX)) return null
+        return m.CreateWebgpuPostAO(renderer, this.scene, this.camera)
+      })
+      .then((post) => {
+        if (post != null) {
+          this.webgpuPost = post
+          this.dirty = true
+        }
+      })
+      .catch((err: unknown) => {
+        console.warn("[anatolab] WebGPU AO post-processing unavailable — plain WebGPU rendering:", err)
+        this.webgpuPostBroken = true
+      })
+  }
+
   /** Keep the ultra-only passes (SSAO + bloom) present but enabled per tier;
    *  they slot between the render pass and the output pass. */
   private syncPostPasses() {
@@ -4223,10 +4692,23 @@ export class SceneManager {
     if (this.bloomPass) this.bloomPass.enabled = ultra
   }
 
-  /** One frame through the active path — the composer on high/ultra (while
-   *  healthy), plain WebGL otherwise. A failing composer disables itself
-   *  permanently so the viewer never crash-loops on the same pass. */
+  /** One frame through the active path — the WebGPU AO pipeline while armed
+   *  and healthy, the WebGL composer on high/ultra (while healthy), plain
+   *  rendering otherwise. A failing pipeline disables itself permanently so
+   *  the viewer never crash-loops on the same pass. */
   private renderFrame() {
+    // the WebGPU AO pipeline owns the frame while armed and healthy — a
+    // failing frame drops it permanently (plain WebGPU render from then on)
+    if (this.postOn && this.webgpuPost != null && !this.webgpuPostBroken) {
+      try {
+        this.webgpuPost.render()
+        return
+      } catch (err) {
+        console.warn("[anatolab] WebGPU post-processing failed — plain WebGPU rendering from now on:", err)
+        this.webgpuPostBroken = true
+        this.webgpuPost = null
+      }
+    }
     if (this.postOn && this.composer && !this.composerBroken) {
       try {
         this.composer.render()
@@ -4267,6 +4749,11 @@ export class SceneManager {
    *  can surface it. */
   enterXR(session: XRSession): Promise<void> {
     if (this.disposed || this.xrActive) return Promise.resolve()
+    // the immersive handoff runs through the WebGL renderer's WebXRManager
+    // — the WebGPU backend does not carry it in this build
+    if (!(this.renderer instanceof THREE.WebGLRenderer)) {
+      return Promise.reject(new Error('XR handoff requires the WebGL renderer'))
+    }
     this.xrActive = true
     cancelAnimationFrame(this.raf)
     this.raf = 0
@@ -4338,6 +4825,17 @@ export class SceneManager {
     this.detachFemaleBody()
     // drop the persistent pin pool together with its DOM elements
     this.clearPinPool()
+    // the user label pool rides the same disposal contract
+    this.clearUserLabelPool()
+    // the collision overlay's markers and their per-manager resources
+    this.clearCollisionMarkers()
+    this.collisionMarkerGeo?.dispose()
+    this.collisionMarkerGeo = null
+    this.collisionMarkerMat?.dispose()
+    this.collisionMarkerMat = null
+    // the WebGPU AO pipeline never renders again — its node graph goes
+    this.webgpuPost = null
+    this.webgpuPostBroken = false
     // release the cached kidney interiors — their geometry is per-manager
     // and dies with the viewer (3D-15)
     for (const entries of this.interiorCache.values()) {
@@ -4359,9 +4857,10 @@ export class SceneManager {
     // the per-instance X-ray edge material goes with the manager (3D-19)
     this.edgeLines.dispose()
     // drop the WebGL context itself — browsers cap live contexts per page
-    // and a disposed viewer must not hold one hostage (3D-03)
+    // and a disposed viewer must not hold one hostage (3D-03); the WebGPU
+    // device context has no force-release equivalent (dispose suffices)
     try {
-      this.renderer.forceContextLoss()
+      if (this.renderer instanceof THREE.WebGLRenderer) this.renderer.forceContextLoss()
     } catch {
       /* the context may already be gone — nothing left to release */
     }
@@ -5040,8 +5539,10 @@ export class SceneManager {
     // webglcontextlost event has not been dispatched yet (or was lost while
     // this tab was backgrounded), stop the loop and surface the recovery
     // affordance NOW instead of letting a render call touch the dead context
-    // (the null-info-log .trim() crash inside three's diagnostics).
-    if (!this.disposed && this.renderer.getContext().isContextLost()) {
+    // (the null-info-log .trim() crash inside three's diagnostics). The
+    // WebGPU backend has no isContextLost — its device loss surfaces through
+    // the backend's own device-lost handler instead.
+    if (!this.disposed && this.renderer instanceof THREE.WebGLRenderer && this.renderer.getContext().isContextLost()) {
       this.disposed = true
       this.dirty = false
       cancelAnimationFrame(this.raf)
@@ -5142,6 +5643,29 @@ function anchorOf(parts?: Part[]): THREE.Vector3 | null {
   return box.getCenter(new THREE.Vector3())
 }
 
+/** The pure world-anchor core of worldPositionOfSid — the bbox center of a
+ *  part family in world space after every group transform. Exported so the
+ *  headless anchor tests run the REAL anchor math (a full SceneManager needs
+ *  a live WebGL context and cannot be constructed in the node test runner). */
+export function WorldAnchorOfParts(parts?: Part[]): THREE.Vector3 | null {
+  return anchorOf(parts)
+}
+
+/** Project a world point through a perspective camera into CSS pixel
+ *  coordinates — the pure core of screenProjectionOfSid. visible reports the
+ *  frustum half (NDC z inside -1..1, the pin pool's behind-camera
+ *  convention); the manager adds the cross-section plane and mesh-visibility
+ *  halves on top. Exported for the same headless reason as WorldAnchorOfParts. */
+export function ProjectAnchorToScreen(world: THREE.Vector3, camera: THREE.PerspectiveCamera, width: number, height: number): { x: number; y: number; visible: boolean } {
+  const projected = world.clone().project(camera)
+  const inFrustum = projected.z >= -1 && projected.z <= 1
+  return {
+    x: ((projected.x + 1) / 2) * width,
+    y: ((1 - projected.y) / 2) * height,
+    visible: inFrustum,
+  }
+}
+
 function makeLabel(cls: string, text: string): CSS2DObject {
   const el = document.createElement('div')
   el.className = cls
@@ -5188,6 +5712,78 @@ function makePin(sid: string, text: string, onClick: (sid: string) => void): CSS
   // the pin is clickable like the hover label despite the aria-hidden flag
   el.style.cursor = "pointer"
   el.style.pointerEvents = "auto"
+  el.onclick = () => onClick(sid)
+  return new CSS2DObject(el)
+}
+
+/* ——— PATHOLOGY-02: the pure staging math ————————————————————————————————
+ * Exported at module scope so the determinism tests assert the exact
+ * interpolation the manager applies, headless: given (kind, stage) the
+ * staged geometry is fully determined. */
+
+/** The atheroma severity profile (stage 0..1, clamped): plaque radius rides
+ *  ×0.35..×1.35 of the mid-stage size, opacity fades in from 35%, the lipid
+ *  core's emissive glow only wakes above stage 0.66 (the mature-plaque
+ *  band), and the per-wall count factor crosses exactly 1.0 at the 0.5
+ *  default — so the classic staging reproduces the original 2–3 plaques per
+ *  wall segment while a drag of the slider thins or densifies the field
+ *  around the SAME seeded positions. */
+export function AtheromaStageProfile(stage: number): { radiusScale: number; opacity: number; emissive: number; countFactor: number } {
+  const s = THREE.MathUtils.clamp(stage, 0, 1)
+  return {
+    radiusScale: 0.35 + s,
+    opacity: 0.35 + 0.65 * s,
+    emissive: s > 0.66 ? ((s - 0.66) / 0.34) * 0.9 : 0,
+    countFactor: 0.6 + 0.8 * s,
+  }
+}
+
+/** The hypertrophy severity profile (stage 0..1, clamped): the ventricular
+ *  resting scale interpolates ×1.0..×1.28 (the classic pressure-overload
+ *  enlargement bracket) and the wall tint factor deepens the working-
+ *  myocardium red with the same stage. */
+export function HypertrophyStageProfile(stage: number): { ventricleScale: number; wallTint: number } {
+  const s = THREE.MathUtils.clamp(stage, 0, 1)
+  return {
+    ventricleScale: 1.0 + 0.28 * s,
+    wallTint: s,
+  }
+}
+
+/** The fallback user-label color when a feed entry carries none — the same
+ *  brand coral the highlight picker leads with. */
+const DEFAULT_USER_LABEL_COLOR = "#e8604c"
+
+/** Build one persistent USER label pill (CUST-LBL): a small colored dot + a
+ *  text span inside the shared al-label chrome. The whole affordance is
+ *  inline-styled — the stylesheet has no al-label-user rules and user
+ *  content must not depend on new CSS landing first. The dot carries the
+ *  label color verbatim, and the --label-color custom property rides the
+ *  element so any future stylesheet can theme from it. The click routes
+ *  through onLabelClick with the same contract as every other label. */
+function makeUserLabel(sid: string, text: string, color: string, onClick: (sid: string) => void): CSS2DObject {
+  const el = document.createElement("div")
+  el.className = "al-label al-label-user"
+  el.setAttribute("aria-hidden", "true")
+  el.style.display = "inline-flex"
+  el.style.alignItems = "center"
+  el.style.gap = "4px"
+  el.style.cursor = "pointer"
+  // the base al-label chrome is pointer-events none — user labels are
+  // clickable like the pins, so the inline override wins
+  el.style.pointerEvents = "auto"
+  el.style.setProperty("--label-color", color)
+  const dot = document.createElement("span")
+  dot.setAttribute("aria-hidden", "true")
+  dot.style.width = "7px"
+  dot.style.height = "7px"
+  dot.style.borderRadius = "50%"
+  dot.style.flexShrink = "0"
+  dot.style.backgroundColor = color
+  dot.style.boxShadow = `0 0 0 2px color-mix(in srgb, ${color} 32%, transparent)`
+  const span = document.createElement("span")
+  span.textContent = text
+  el.append(dot, span)
   el.onclick = () => onClick(sid)
   return new CSS2DObject(el)
 }

@@ -6,10 +6,18 @@
  *     served instantly from cache, refreshed in the background, so deploys
  *     reach returning visitors on their next visit
  *   - navigations & runtime fetches: network-first, fall back to cache
+ *   - background sync: classroom answers queued while offline (the
+ *     IndexedDB outbox the app writes via offlineQueue.ts) flush to the
+ *     room relay the moment connectivity returns
  * After the first visit, everything you have seen works offline.
  */
-const CACHE_STATIC = 'anatolab-static-v4'
-const CACHE_PAGES = 'anatolab-pages-v4'
+/** The release version, stamped into the cache names — a worker that ships
+ *  with a new release NEVER serves the previous release's cached shell
+ *  (the deploy pipeline can overwrite this stamp; keeping it at the last
+ *  known release still fixes the stale-shell window between releases). */
+const RELEASE = '0.2.0'
+const CACHE_STATIC = `anatolab-static-v${RELEASE}`
+const CACHE_PAGES = `anatolab-pages-v${RELEASE}`
 // the app-level caches the SW never owns but must never sweep: the opt-in
 // offline plate cache (PLATE-CACHE-01), the NIH 3D model cache and the
 // opt-in offline system-pack cache (systemPackCache.ts). Activate deletes
@@ -39,11 +47,66 @@ self.addEventListener('message', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
+      // sweep every cache this release does not own — version-stamped names
+      // mean the previous release's caches (and any stale names) go now
       const keys = await caches.keys()
       await Promise.all(keys.filter((k) => !OUR_CACHES.includes(k)).map((k) => caches.delete(k)))
       await self.clients.claim()
     })(),
   )
+})
+
+/* ── Background Sync: the classroom outbox flush ──────────────────────────
+ * While the relay was unreachable, offlineQueue.ts kept every outbound
+ * message (picks, ledger rows, shared pins) in the IndexedDB outbox on this
+ * origin. The app registers the 'anatolab-classroom-sync' tag whenever it
+ * queues work; the browser fires this event when connectivity returns —
+ * the worker replays each row to its recorded target URL and deletes it on
+ * a 2xx. The relay only accepts this page's own origin and the room codes
+ * it already validates, so replay is exactly the user's own queued actions
+ * — no new surface is opened. */
+async function FlushClassroomOutbox() {
+  const db = await new Promise((resolve, reject) => {
+    const req = indexedDB.open('anatolab-sync', 1)
+    req.onupgradeneeded = () => {
+      const database = req.result
+      if (!database.objectStoreNames.contains('outbox')) database.createObjectStore('outbox', { keyPath: 'id' })
+    }
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  })
+  const rows = await new Promise((resolve) => {
+    const tx = db.transaction('outbox', 'readonly')
+    const req = tx.objectStore('outbox').getAll()
+    req.onsuccess = () => resolve(req.result ?? [])
+    req.onerror = () => resolve([])
+  })
+  for (const row of rows) {
+    if (!row || typeof row.target !== 'string' || typeof row.payload !== 'string') continue
+    try {
+      const res = await fetch(row.target, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: row.payload,
+      })
+      // only a definitive 2xx retires the row — anything else keeps it for
+      // the next sync (the app's own flush path applies the retry cap)
+      if (res.ok) {
+        await new Promise((resolve) => {
+          const tx2 = db.transaction('outbox', 'readwrite')
+          tx2.objectStore('outbox').delete(row.id)
+          tx2.oncomplete = () => resolve(undefined)
+          tx2.onerror = () => resolve(undefined)
+        })
+      }
+    } catch {
+      /* still offline — the next sync retries this row */
+    }
+  }
+}
+
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'anatolab-classroom-sync') event.waitUntil(FlushClassroomOutbox())
 })
 
 /** Vite-emitted bundles carry a content hash in the filename (index-aB3x.js). */

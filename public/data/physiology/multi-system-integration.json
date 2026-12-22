@@ -1,0 +1,724 @@
+{
+ "topic": "multi-system-integration",
+ "title": {
+  "en": "Multi-Organ Integration — One Patient, Every Loop at Once"
+ },
+ "system": "overview",
+ "modes": [
+  "narrated",
+  "lab",
+  "diagram"
+ ],
+ "diagram": "heart-flow-diagram",
+ "summary": {
+  "en": "No organ works alone: ventilation sets the alveolar gases, the gases set the saturation and the pH, and the pump-vascular coupling turns cardiac output and resistance into the pressure that perfuses every one of them. This bench chains the respiratory, blood and cardiovascular models into one steady-state machine — breathe faster and watch CO₂ wash out and pH climb, open the vascular bed and watch pressure sag despite a racing pump — with a perfusion target to defend and every readout on the same honest algebra."
+ },
+ "objectives": {
+  "en": [
+   "Trace the chain ventilation → alveolar gases → saturation and pH → heart rate and MAP as one causal loop.",
+   "Predict the direction every readout moves when ventilation, inspired oxygen, cardiac demand or vascular resistance changes.",
+   "Stabilize a deranged whole-body state back inside the normal bands using the bench sliders alone."
+  ]
+ },
+ "params": [
+  {
+   "id": "resp-rate",
+   "label": {
+    "en": "Respiratory rate"
+   },
+   "unit": "breaths/min",
+   "min": 4,
+   "max": 30,
+   "step": 0.5,
+   "default": 14,
+   "normal": [
+    12,
+    20
+   ]
+  },
+  {
+   "id": "tidal-volume",
+   "label": {
+    "en": "Tidal volume"
+   },
+   "unit": "mL",
+   "min": 200,
+   "max": 1200,
+   "step": 25,
+   "default": 500,
+   "normal": [
+    400,
+    600
+   ]
+  },
+  {
+   "id": "fio2",
+   "label": {
+    "en": "Inspired O₂ (FiO₂)"
+   },
+   "unit": "%",
+   "min": 15,
+   "max": 100,
+   "step": 1,
+   "default": 21
+  },
+  {
+   "id": "svr",
+   "label": {
+    "en": "Systemic vascular resistance"
+   },
+   "unit": "×",
+   "min": 0.4,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "co",
+   "label": {
+    "en": "Cardiac output demand"
+   },
+   "unit": "× (5 L/min)",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.05,
+   "default": 1,
+   "normal": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "map-target",
+   "label": {
+    "en": "Perfusion target (MAP)"
+   },
+   "unit": "mmHg",
+   "min": 50,
+   "max": 120,
+   "step": 1,
+   "default": 90,
+   "normal": [
+    65,
+    110
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "coupled-machine",
+   "label": {
+    "en": "The coupled machine"
+   },
+   "narration": {
+    "en": "Every system in this lab is a lever on the same patient. The lungs set the gases, the blood carries them, the pump-vascular pair turns flow and resistance into pressure, and pressure decides whether any of it reaches the organs. Nothing here is a new formula — it is the standard chain, wired end to end so moving one lever reads on every dial at once."
+   },
+   "duration": 8,
+   "highlight": [
+    "heart"
+   ],
+   "diagram": [
+    "heart-flow-diagram"
+   ],
+   "flow": "none",
+   "flowRate": 0.5
+  },
+  {
+   "id": "ventilation-sets-gas",
+   "label": {
+    "en": "Ventilation sets the stage"
+   },
+   "narration": {
+    "en": "Alveolar ventilation is tidal volume minus the 150 mL of anatomic dead space, times the respiratory rate. Double it and the alveolar gas equation empties CO₂ from the alveoli while fresh O₂ streams in: PAO₂ rises, PACO₂ falls. Halve it and the mirror image — retention, acidosis, hypoxia — happens with the same algebra."
+   },
+   "duration": 9,
+   "highlight": [
+    "pulmonary-trunk",
+    "pulmonary-valve"
+   ],
+   "diagram": [
+    "lungs-gas",
+    "pa-out"
+   ],
+   "flow": "air",
+   "flowRate": 4
+  },
+  {
+   "id": "blood-loads-oxygen",
+   "label": {
+    "en": "Blood loads the oxygen"
+   },
+   "narration": {
+    "en": "At the alveolar membrane the Hill curve takes over: near 100 mmHg of alveolar PO₂ hemoglobin sits on the flat top of its dissociation curve at about 97% saturation — a plateau so wide that modest ventilation swings barely dent the saturation. Arterial content follows hemoglobin, 1.34 mL of O₂ per gram, plus the small dissolved fraction."
+   },
+   "duration": 9,
+   "highlight": [
+    "erythrocytes",
+    "hemoglobin"
+   ],
+   "diagram": [
+    "lungs-gas",
+    "pv-in"
+   ],
+   "flow": "pulmonary",
+   "flowRate": 3
+  },
+  {
+   "id": "co2-and-acid-base",
+   "label": {
+    "en": "CO₂ writes the pH"
+   },
+   "narration": {
+    "en": "Carbon dioxide rides back with the venous blood as bicarbonate, and the Henderson–Hasselbalch equation reads the ratio: 24 mEq/L of bicarbonate against the PCO₂ the lungs just set. Blow off CO₂ and the pH climbs into respiratory alkalosis; retain it and the pH sinks into respiratory acidosis — the acute panel, before the kidney's slow compensation adds its hour hand."
+   },
+   "duration": 9,
+   "highlight": [
+    "plasma"
+   ],
+   "diagram": [
+    "body",
+    "pv-in"
+   ],
+   "flow": "venous-to-heart",
+   "flowRate": 2.5
+  },
+  {
+   "id": "perfusion-pressure",
+   "label": {
+    "en": "The pump meets the vascular bed"
+   },
+   "narration": {
+    "en": "Cardiac output is heart rate times stroke volume — here the demand lever sets the rate through a held 70 mL stroke volume — and the Ohm's-law analog of the circulation turns output and resistance into mean arterial pressure. The arterial waveform on the bench is the live one: raise demand and the wave quickens, dilate the bed and the crest drops."
+   },
+   "duration": 9,
+   "highlight": [
+    "left-ventricle",
+    "arterioles"
+   ],
+   "diagram": [
+    "lv",
+    "aorta-out",
+    "body"
+   ],
+   "flow": "systemic",
+   "flowRate": 5
+  },
+  {
+   "id": "failure-cascades",
+   "label": {
+    "en": "When one system fails, the chain answers"
+   },
+   "narration": {
+    "en": "Hypoventilate and the chemoreflex adds its own heartbeat: below about 92% saturation the heart rate climbs with the hypoxia, raising output even as the pH still sags. Vasodilate the bed and pressure falls despite a racing pump — the sepsis picture. The bench's perfusion target is the referee: hold MAP inside it while the panel tells you WHY."
+   },
+   "duration": 9,
+   "highlight": [
+    "heart",
+    "sa-node"
+   ],
+   "diagram": [
+    "heart-flow-diagram"
+   ],
+   "flow": "systemic",
+   "flowRate": 2
+  }
+ ],
+ "formulas": [
+  {
+   "id": "alveolar-ventilation",
+   "name": {
+    "en": "Alveolar ventilation"
+   },
+   "expr": {
+    "en": "V_A = RR × (V_T − V_D)"
+   },
+   "note": {
+    "en": "Every breath moves the tidal volume minus the 150 mL of anatomic dead space — the volume that never reaches alveoli. Alveolar ventilation is that effective volume times the rate, and it is the single dial both alveolar gases answer to first."
+   },
+   "vars": [
+    {
+     "k": "V_A",
+     "v": {
+      "en": "alveolar ventilation (L/min)"
+     }
+    },
+    {
+     "k": "RR",
+     "v": {
+      "en": "respiratory rate (breaths/min)"
+     }
+    },
+    {
+     "k": "V_T",
+     "v": {
+      "en": "tidal volume (mL)"
+     }
+    },
+    {
+     "k": "V_D",
+     "v": {
+      "en": "anatomic dead space (mL), 150 mL"
+     }
+    }
+   ],
+   "calc": {
+    "result": "VA",
+    "inputs": {
+     "RR": "@resp-rate",
+     "TV": "@tidal-volume"
+    },
+    "expr": "RR * max(TV - 150, 0) / 1000",
+    "unit": "L/min",
+    "normal": [
+     4,
+     6
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "alveolar-gas-card",
+   "name": {
+    "en": "Alveolar gas equation"
+   },
+   "expr": {
+    "en": "P_{AO2} = F_{IO2} × 713 − P_{ACO2}/0.8"
+   },
+   "note": {
+    "en": "The alveolar PO₂ is the inspired fraction of the 713 mmHg of dry gas pressure, minus the CO₂ term divided by the respiratory quotient. The CO₂ term itself is the resting production (40 mmHg at 4.8 L/min of alveolar ventilation) scaled inversely with the ventilation you set — the same equation the gas exchange lab rides."
+   },
+   "vars": [
+    {
+     "k": "P_{AO2}",
+     "v": {
+      "en": "alveolar PO₂ (mmHg)"
+     }
+    },
+    {
+     "k": "F_{IO2}",
+     "v": {
+      "en": "inspired oxygen fraction (%)"
+     }
+    },
+    {
+     "k": "P_{ACO2}",
+     "v": {
+      "en": "alveolar PCO₂ (mmHg), set by ventilation"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PAO2",
+    "inputs": {
+     "F": "@fio2",
+     "VA": "RR * max(TV - 150, 0) / 1000",
+     "RR": "@resp-rate",
+     "TV": "@tidal-volume"
+    },
+    "expr": "max(0, F / 100 * 713 - (40 * 4.8 / VA) / 0.8)",
+    "unit": "mmHg",
+    "normal": [
+     80,
+     120
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "paco2-card",
+   "name": {
+    "en": "Alveolar ventilation equation for CO₂"
+   },
+   "expr": {
+    "en": "P_{aCO2} = \\frac{40 × 4.8}{V_A}"
+   },
+   "note": {
+    "en": "CO₂ tension is production over ventilation: at the resting production (the 40 mmHg that 4.8 L/min of alveolar ventilation holds), halving ventilation doubles PCO₂. Every breath you add on the bench washes CO₂ out with exactly this inverse proportion."
+   },
+   "vars": [
+    {
+     "k": "P_{aCO2}",
+     "v": {
+      "en": "arterial PCO₂ (mmHg)"
+     }
+    },
+    {
+     "k": "V_A",
+     "v": {
+      "en": "alveolar ventilation (L/min)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "PaCO2",
+    "inputs": {
+     "VA": "RR * max(TV - 150, 0) / 1000",
+     "RR": "@resp-rate",
+     "TV": "@tidal-volume"
+    },
+    "expr": "40 * 4.8 / VA",
+    "unit": "mmHg",
+    "normal": [
+     35,
+     45
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "arterial-ph-card",
+   "name": {
+    "en": "Henderson–Hasselbalch (acute panel)"
+   },
+   "expr": {
+    "en": "pH = 6.1 + \\log\\frac{[HCO_3^ −]}{0.03 × P_{aCO2}}"
+   },
+   "note": {
+    "en": "The pH reads the ratio of bicarbonate to dissolved CO₂. In the acute window bicarbonate holds at its resting 24 mEq/L — the kidney's compensation is an hour hand, not a minute hand — so ventilation alone moves the pH: wash out CO₂ and the ratio climbs (respiratory alkalosis), retain it and it sinks (respiratory acidosis)."
+   },
+   "vars": [
+    {
+     "k": "pH",
+     "v": {
+      "en": "arterial pH"
+     }
+    },
+    {
+     "k": "[HCO_3^ −]",
+     "v": {
+      "en": "bicarbonate (mEq/L), 24 in the acute window"
+     }
+    },
+    {
+     "k": "P_{aCO2}",
+     "v": {
+      "en": "arterial PCO₂ (mmHg)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "pH",
+    "inputs": {
+     "CO2": "40 * 4.8 / VA",
+     "VA": "RR * max(TV - 150, 0) / 1000",
+     "RR": "@resp-rate",
+     "TV": "@tidal-volume"
+    },
+    "expr": "6.1 + log(24 / (0.03 * CO2)) / log(10)",
+    "unit": "",
+    "normal": [
+     7.35,
+     7.45
+    ],
+    "digits": 2
+   }
+  },
+  {
+   "id": "arterial-sat-card",
+   "name": {
+    "en": "Oxygen saturation (Hill)"
+   },
+   "expr": {
+    "en": "S_{aO2} = \\frac{100}{1 + (27/(0.9 × P_{aO2}))^{2.7}}"
+   },
+   "note": {
+    "en": "The Hill form of the dissociation curve at the normal P50 of 27 mmHg: the flat top above 80 mmHg is why a healthy lung barely moves saturation, and the steep shoulder below 60 mmHg is why a failing lung falls off it so fast."
+   },
+   "vars": [
+    {
+     "k": "S_{aO2}",
+     "v": {
+      "en": "arterial O₂ saturation (%)"
+     }
+    },
+    {
+     "k": "P_{aO2}",
+     "v": {
+      "en": "arterial PO₂ (mmHg), ≈ PAO₂ at rest"
+     }
+    }
+   ],
+   "calc": {
+    "result": "SaO2",
+    "inputs": {
+     "P": "max(0, F / 100 * 713 - (40 * 4.8 / VA) / 0.8)",
+     "VA": "RR * max(TV - 150, 0) / 1000",
+     "F": "@fio2",
+     "RR": "@resp-rate",
+     "TV": "@tidal-volume"
+    },
+    "expr": "100 / (1 + pow(27 / (0.9 * max(P, 1)), 2.7))",
+    "unit": "%",
+    "normal": [
+     95,
+     100
+    ],
+    "digits": 1
+   }
+  },
+  {
+   "id": "hypoxic-drive-card",
+   "name": {
+    "en": "Hypoxic-drive heart response"
+   },
+   "expr": {
+    "en": "ΔHR = 0.9 × \\max(0, 92 − S_{aO2})"
+   },
+   "note": {
+    "en": "Below about 92% saturation the arterial chemoreflex adds sympathetic drive to the heart — roughly 0.9 bpm per percentage point here. The term is one-directional: hypoxia raises the rate, and no amount of extra oxygen above the threshold slows it below what the output demand asks for."
+   },
+   "vars": [
+    {
+     "k": "ΔHR",
+     "v": {
+      "en": "chemoreflex tachycardia (bpm)"
+     }
+    },
+    {
+     "k": "S_{aO2}",
+     "v": {
+      "en": "arterial O₂ saturation (%)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "hypoxicDrive",
+    "inputs": {
+     "SAT": "100 / (1 + pow(27 / (0.9 * max(P, 1)), 2.7))",
+     "P": "max(0, F / 100 * 713 - (40 * 4.8 / VA) / 0.8)",
+     "VA": "RR * max(TV - 150, 0) / 1000",
+     "F": "@fio2",
+     "RR": "@resp-rate",
+     "TV": "@tidal-volume"
+    },
+    "expr": "max(0, (92 - SAT) * 0.9)",
+    "unit": "bpm",
+    "digits": 1
+   }
+  },
+  {
+   "id": "perfusion-map-card",
+   "name": {
+    "en": "Mean arterial pressure (Ohm's-law coupling)"
+   },
+   "expr": {
+    "en": "MAP ≈ 93 × \\frac{CO}{5} × SVR × 0.85 + 12"
+   },
+   "note": {
+    "en": "The circulation's Ohm's-law analog the hemodynamics lab teaches: pressure is flow times resistance. Cardiac output is the demanded rate times the held 70 mL stroke volume (plus the hypoxic-drive term when the blood desaturates), and SVR is the vascular bed's tone — the product lands as the pressure every organ downstream depends on."
+   },
+   "vars": [
+    {
+     "k": "MAP",
+     "v": {
+      "en": "mean arterial pressure (mmHg)"
+     }
+    },
+    {
+     "k": "CO",
+     "v": {
+      "en": "cardiac output (L/min), HR × 70 mL"
+     }
+    },
+    {
+     "k": "SVR",
+     "v": {
+      "en": "systemic vascular resistance (×)"
+     }
+    }
+   ],
+   "calc": {
+    "result": "MAP",
+    "inputs": {
+     "HRx": "min(180, max(40, COx * 5000 / 70 + max(0, (92 - SAT) * 0.9)))",
+     "COx": "CO * 5",
+     "CO": "@co",
+     "SVR": "@svr",
+     "SAT": "100 / (1 + pow(27 / (0.9 * max(P, 1)), 2.7))",
+     "P": "max(0, F / 100 * 713 - (40 * 4.8 / VA) / 0.8)",
+     "VA": "RR * max(TV - 150, 0) / 1000",
+     "F": "@fio2",
+     "RR": "@resp-rate",
+     "TV": "@tidal-volume"
+    },
+    "expr": "min(220, max(30, 93 * (HRx * 70 / 1000 / 5) * SVR * 0.85 + 12))",
+    "unit": "mmHg",
+    "normal": [
+     65,
+     110
+    ],
+    "digits": 1
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "hyperventilation-washout",
+   "label": {
+    "en": "Hyperventilation washout"
+   },
+   "name": {
+    "en": "Hyperventilation"
+   },
+   "values": {
+    "resp-rate": 30,
+    "tidal-volume": 500,
+    "svr": 1,
+    "co": 1,
+    "map-target": 90
+   },
+   "structure": "pulmonary-trunk",
+   "question": {
+    "en": "A panicked patient breathes 30 times a minute at the same 500 mL tidal volume. What does the coupled panel read?"
+   },
+   "options": {
+    "en": [
+     "PCO₂ falls, pH rises, PAO₂ rises — respiratory alkalosis",
+     "PCO₂ rises, pH falls — respiratory acidosis",
+     "Saturation collapses and the hypoxic drive fires",
+     "MAP rises because CO₂ directly constricts vessels"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Alveolar ventilation more than doubles (30 × 350 mL = 10.5 L/min), so the alveolar ventilation equation washes CO₂ down toward 19 mmHg and the Henderson–Hasselbalch ratio pushes the pH past 7.5 — respiratory alkalosis. PAO₂ rises with it, and because the dissociation curve is already on its plateau the saturation barely moves: the chemoreflex stays quiet and the alkalosis, not hypoxia, is the patient's problem."
+   }
+  },
+  {
+   "id": "hypoventilation-retention",
+   "label": {
+    "en": "Hypoventilation retention"
+   },
+   "name": {
+    "en": "Hypoventilation"
+   },
+   "values": {
+    "resp-rate": 8,
+    "tidal-volume": 450,
+    "svr": 1,
+    "co": 1,
+    "map-target": 90
+   },
+   "structure": "pulmonary-trunk",
+   "question": {
+    "en": "An obtunded patient breathes 8 times a minute at 450 mL. What does the same panel read now?"
+   },
+   "options": {
+    "en": [
+     "PCO₂ climbs past 60 mmHg, pH sinks under 7.25 and saturation falls off the curve shoulder",
+     "Only PAO₂ falls — CO₂ and pH are unaffected by ventilation",
+     "The hypoxic drive is silent because saturation holds 100%",
+     "MAP doubles through reflex vasoconstriction"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Alveolar ventilation drops to 2.4 L/min: PCO₂ is retained near 80 mmHg (the inverse proportion of the ventilation equation), the acute panel slides to a pH around 7.1 — respiratory acidosis — and PAO₂ near 50 mmHg pulls saturation off the steep shoulder of the Hill curve into the 80s, which is exactly where the chemoreflex tachycardia wakes up."
+   }
+  },
+  {
+   "id": "exercise-demand",
+   "label": {
+    "en": "Exercise demand"
+   },
+   "name": {
+    "en": "Exercise"
+   },
+   "values": {
+    "co": 2,
+    "svr": 0.75,
+    "resp-rate": 22.5,
+    "tidal-volume": 650,
+    "map-target": 90
+   },
+   "structure": "left-ventricle",
+   "question": {
+    "en": "A runner doubles her cardiac demand, dilates the muscle bed and lifts ventilation to 22.5 breaths at 650 mL. Which set of readouts matches?"
+   },
+   "options": {
+    "en": [
+     "CO about 10 L/min, MAP near 130, PCO₂ held low-normal by the lifted ventilation",
+     "CO about 10 L/min and MAP collapses below 60 mmHg",
+     "PCO₂ rises because working muscles produce more CO₂ than any lung can clear",
+     "HR stays at 71 bpm because demand does not touch the rate"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The demand lever sets the rate through the held stroke volume: 5000/70 becomes 10000/70, about 143 bpm and 10 L/min of output. The dilated bed (SVR 0.75) only partly offsets it, so MAP climbs near 130 — perfusion pressure in the working range. The lifted ventilation (11 L/min alveolar) washes CO₂ LOW even while muscles produce more of it here, because this bench holds CO₂ production at the resting constant — the honest read is the direction, and the metabolic-rate lab next door owns the production side."
+   }
+  }
+ ],
+ "selfCheck": [
+  {
+   "id": "msi-sc1",
+   "question": {
+    "en": "Doubling alveolar ventilation while bicarbonate holds at 24 mEq/L produces which acute panel?"
+   },
+   "options": {
+    "en": [
+     "PCO₂ halves and pH rises — respiratory alkalosis",
+     "PCO₂ doubles and pH falls — respiratory acidosis",
+     "Both PCO₂ and pH stay put — only PAO₂ moves",
+     "Bicarbonate rises instantly to hold the pH"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "CO₂ tension is production over ventilation, so doubled ventilation halves PCO₂; with bicarbonate held at 24 in the acute window the Henderson–Hasselbalch ratio climbs and the pH rises. Renal bicarbonate compensation takes hours — it never arrives in this window."
+   }
+  },
+  {
+   "id": "msi-sc2",
+   "question": {
+    "en": "Systemic vascular resistance halves while cardiac output holds. What happens to MAP?"
+   },
+   "options": {
+    "en": [
+     "MAP falls — the Ohm's-law product of flow and resistance drops",
+     "MAP rises — the pump pushes harder against the wider bed",
+     "MAP is buffered exactly and does not move",
+     "Only the heart rate changes, not the pressure"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "The circulation's Ohm's-law analog is pressure = flow × resistance: hold the flow and halve the resistance and the pressure halves with it. That is the sepsis picture on the bench — a racing pump, a wide-open bed, and a pressure that still sags."
+   }
+  },
+  {
+   "id": "msi-sc3",
+   "question": {
+    "en": "Why does the hypoxic-drive heart term stay quiet at a healthy alveolar PO₂ near 100 mmHg?"
+   },
+   "options": {
+    "en": [
+     "Saturation sits on the dissociation curve's plateau above the 92% chemoreflex threshold",
+     "The term only listens to PCO₂, not saturation",
+     "The heart has no chemoreflex innervation",
+     "PAO₂ above 90 mmHg stops the heart from responding to anything"
+    ]
+   },
+   "answer": 0,
+   "explanation": {
+    "en": "Near 100 mmHg the Hill curve holds saturation at about 97% — well above the 92% threshold — so the one-directional drive term is zero. It only wakes on the steep shoulder, which is why a lung failing slowly can keep a deceptively normal saturation until it suddenly cannot."
+   }
+  }
+ ],
+ "takeaways": {
+  "en": [
+   "Ventilation is the upstream lever: it sets both alveolar gases in opposite directions through one algebra.",
+   "The acute pH panel is the lungs' minute hand — bicarbonate only moves on the kidney's hour hand.",
+   "Perfusion pressure is flow times resistance: change either lever and the same product answers everywhere downstream."
+  ]
+ },
+ "source": {
+  "file": "AnatomyAndPhysiology-LR.pdf",
+  "chapter": "22.3 + 26.4 + 20.4",
+  "topic": "Gas Exchange; Acid-Base Balance; Homeostatic Regulation of the Vascular System"
+ }
+}

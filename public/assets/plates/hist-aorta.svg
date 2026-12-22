@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Aorta wall — tunica intima, media and adventitia — schematic plate">
+  <desc>Original schematic cross-section drawing. Plate pack — AnatoLab.</desc>
+  <rect x="0" y="0" width="900" height="600" fill="#f7f7f2" stroke="none" stroke-width="1.6"/>
+  <circle cx="420" cy="300" r="258" fill="#ffffff" stroke="#0c1210" stroke-width="2.2"/>
+  <circle cx="420" cy="300" r="218" fill="#fdeeea" stroke="#0c1210" stroke-width="1.4"/>
+  <path d="M 572 300 L 572 316 L 571 332 L 568 348 L 562 363 L 555 378 L 546 392 L 535 404 L 523 415 L 510 424 L 496 432 L 481 438 L 466 442 L 451 446 L 435 447 L 420 448 L 405 447 L 389 446 L 374 442 L 359 438 L 344 432 L 330 424 L 317 415 L 305 404 L 294 392 L 285 378 L 278 363 L 272 348 L 269 332 L 268 316 L 268 300 L 270 284 L 274 269 L 279 254 L 285 240 L 292 226 L 300 213 L 309 200 L 320 189 L 331 178 L 344 168 L 358 160 L 372 153 L 388 148 L 404 145 L 420 144 L 436 145 L 452 148 L 468 153 L 482 160 L 496 168 L 509 178 L 520 189 L 531 200 L 540 213 L 548 226 L 555 240 L 561 254 L 566 269 L 570 284 Z" fill="none" stroke="#d98a7f" stroke-width="1.5"/>
+  <path d="M 584 300 L 584 317 L 583 335 L 579 352 L 573 368 L 565 384 L 556 399 L 544 412 L 531 424 L 517 434 L 502 442 L 486 449 L 470 454 L 453 457 L 437 459 L 420 460 L 403 459 L 387 457 L 370 454 L 354 449 L 338 442 L 323 434 L 309 424 L 296 412 L 284 399 L 275 384 L 267 368 L 261 352 L 257 335 L 256 317 L 256 300 L 258 283 L 262 266 L 267 250 L 274 235 L 281 220 L 290 206 L 301 192 L 312 180 L 324 168 L 338 158 L 353 149 L 369 142 L 385 136 L 402 133 L 420 132 L 438 133 L 455 136 L 471 142 L 487 149 L 502 158 L 516 168 L 528 180 L 539 192 L 550 206 L 559 220 L 566 235 L 573 250 L 578 266 L 582 283 Z" fill="none" stroke="#d98a7f" stroke-width="1.5"/>
+  <path d="M 596 300 L 596 319 L 594 337 L 590 355 L 584 373 L 576 390 L 565 406 L 553 420 L 539 433 L 524 443 L 508 452 L 491 460 L 474 465 L 456 469 L 438 471 L 420 472 L 402 471 L 384 469 L 366 465 L 349 460 L 332 452 L 316 443 L 301 433 L 287 420 L 275 406 L 264 390 L 256 373 L 250 355 L 246 337 L 244 319 L 244 300 L 246 282 L 250 264 L 256 247 L 263 230 L 271 214 L 281 199 L 292 184 L 304 171 L 317 159 L 332 148 L 348 138 L 365 130 L 383 125 L 401 121 L 420 120 L 439 121 L 457 125 L 475 130 L 492 138 L 508 148 L 523 159 L 536 171 L 548 184 L 559 199 L 569 214 L 577 230 L 584 247 L 590 264 L 594 282 Z" fill="none" stroke="#d98a7f" stroke-width="1.5"/>
+  <path d="M 608 300 L 608 320 L 606 340 L 602 359 L 595 378 L 586 396 L 575 413 L 562 428 L 547 441 L 531 453 L 514 463 L 496 471 L 477 477 L 458 481 L 439 483 L 420 484 L 401 483 L 382 481 L 363 477 L 344 471 L 326 463 L 309 453 L 293 441 L 278 428 L 265 413 L 254 396 L 245 378 L 238 359 L 234 340 L 232 320 L 232 300 L 234 280 L 238 261 L 244 243 L 252 225 L 261 208 L 271 192 L 283 176 L 296 162 L 310 149 L 326 137 L 343 127 L 361 119 L 380 113 L 400 109 L 420 108 L 440 109 L 460 113 L 479 119 L 497 127 L 514 137 L 530 149 L 544 162 L 557 176 L 569 192 L 579 208 L 588 225 L 596 243 L 602 261 L 606 280 Z" fill="none" stroke="#d98a7f" stroke-width="1.5"/>
+  <path d="M 620 300 L 620 321 L 618 342 L 613 363 L 606 383 L 597 402 L 585 420 L 571 436 L 555 450 L 538 463 L 520 473 L 501 482 L 481 488 L 461 492 L 441 495 L 420 496 L 399 495 L 379 492 L 359 488 L 339 482 L 320 473 L 302 463 L 285 450 L 269 436 L 255 420 L 243 402 L 234 383 L 227 363 L 222 342 L 220 321 L 220 300 L 222 279 L 227 259 L 233 239 L 241 220 L 250 202 L 261 185 L 274 168 L 288 153 L 303 139 L 320 127 L 338 116 L 357 108 L 378 101 L 399 97 L 420 96 L 441 97 L 462 101 L 483 108 L 502 116 L 520 127 L 537 139 L 552 153 L 566 168 L 579 185 L 590 202 L 599 220 L 607 239 L 613 259 L 618 279 Z" fill="none" stroke="#d98a7f" stroke-width="1.5"/>
+  <path d="M 632 300 L 632 322 L 630 345 L 625 367 L 617 388 L 607 408 L 595 427 L 580 444 L 563 459 L 545 473 L 526 484 L 506 493 L 485 499 L 463 504 L 442 507 L 420 508 L 398 507 L 377 504 L 355 499 L 334 493 L 314 484 L 295 473 L 277 459 L 260 444 L 245 427 L 233 408 L 223 388 L 215 367 L 210 345 L 208 322 L 208 300 L 210 278 L 215 256 L 221 235 L 230 215 L 240 196 L 252 178 L 265 160 L 280 144 L 296 129 L 314 116 L 333 105 L 354 96 L 375 89 L 397 85 L 420 84 L 443 85 L 465 89 L 486 96 L 507 105 L 526 116 L 544 129 L 560 144 L 575 160 L 588 178 L 600 196 L 610 215 L 619 235 L 625 256 L 630 278 Z" fill="none" stroke="#d98a7f" stroke-width="1.5"/>
+  <ellipse cx="578" cy="300" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(90 578 300)"/>
+  <ellipse cx="547.825" cy="392.87" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(126 547.825 392.87)"/>
+  <ellipse cx="468.825" cy="450.267" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(162 468.825 450.267)"/>
+  <ellipse cx="371.175" cy="450.267" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(198 371.175 450.267)"/>
+  <ellipse cx="292.175" cy="392.87" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(234 292.175 392.87)"/>
+  <ellipse cx="262" cy="300" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(270 262 300)"/>
+  <ellipse cx="292.175" cy="207.13" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(306 292.175 207.13)"/>
+  <ellipse cx="371.175" cy="149.733" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(342 371.175 149.733)"/>
+  <ellipse cx="468.825" cy="149.733" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(378 468.825 149.733)"/>
+  <ellipse cx="547.825" cy="207.13" rx="5" ry="13" fill="#eef0ec" stroke="#0c1210" stroke-width="1" transform="rotate(414 547.825 207.13)"/>
+  <circle cx="420" cy="300" r="138" fill="#ffffff" stroke="#e8604c" stroke-width="2.6"/>
+  <circle cx="420" cy="300" r="128" fill="#eef0ec" stroke="#0c1210" stroke-width="1.4"/>
+  <ellipse cx="532" cy="300" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(90 532 300)"/>
+  <ellipse cx="523.475" cy="342.861" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(112.5 523.475 342.861)"/>
+  <ellipse cx="499.196" cy="379.196" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(135 499.196 379.196)"/>
+  <ellipse cx="462.861" cy="403.475" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(157.5 462.861 403.475)"/>
+  <ellipse cx="420" cy="412" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(180 420 412)"/>
+  <ellipse cx="377.139" cy="403.475" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(202.5 377.139 403.475)"/>
+  <ellipse cx="340.804" cy="379.196" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(225 340.804 379.196)"/>
+  <ellipse cx="316.525" cy="342.861" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(247.5 316.525 342.861)"/>
+  <ellipse cx="308" cy="300" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(270 308 300)"/>
+  <ellipse cx="316.525" cy="257.139" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(292.5 316.525 257.139)"/>
+  <ellipse cx="340.804" cy="220.804" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(315 340.804 220.804)"/>
+  <ellipse cx="377.139" cy="196.525" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(337.5 377.139 196.525)"/>
+  <ellipse cx="420" cy="188" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(360 420 188)"/>
+  <ellipse cx="462.861" cy="196.525" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(382.5 462.861 196.525)"/>
+  <ellipse cx="499.196" cy="220.804" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(405 499.196 220.804)"/>
+  <ellipse cx="523.475" cy="257.139" rx="4.4" ry="10" fill="#ffffff" stroke="#0c1210" stroke-width="0.9" transform="rotate(427.5 523.475 257.139)"/>
+  <circle cx="420" cy="300" r="218" fill="none" stroke="#e8604c" stroke-width="2.2" stroke-dasharray="10 6"/>
+  <ellipse cx="655.684" cy="333.123" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(68 655.684 333.123)"/>
+  <ellipse cx="618.005" cy="432.053" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(93.7 618.005 432.053)"/>
+  <ellipse cx="541.152" cy="504.857" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(119.4 541.152 504.857)"/>
+  <ellipse cx="440.329" cy="537.13" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(145.1 440.329 537.13)"/>
+  <ellipse cx="335.485" cy="522.489" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(170.8 335.485 522.489)"/>
+  <ellipse cx="247.361" cy="463.828" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(196.5 247.361 463.828)"/>
+  <ellipse cx="193.393" cy="372.755" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(222.2 193.393 372.755)"/>
+  <ellipse cx="184.259" cy="267.288" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(247.9 184.259 267.288)"/>
+  <ellipse cx="221.765" cy="168.293" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(273.6 221.765 168.293)"/>
+  <ellipse cx="298.491" cy="95.3552" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(299.3 298.491 95.3552)"/>
+  <ellipse cx="399.257" cy="62.9057" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(325 399.257 62.9057)"/>
+  <ellipse cx="504.127" cy="77.3643" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(350.7 504.127 77.3643)"/>
+  <ellipse cx="592.353" cy="135.871" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(376.4 592.353 135.871)"/>
+  <ellipse cx="646.479" cy="226.849" rx="22" ry="8" fill="none" stroke="#b9a893" stroke-width="1.2" transform="rotate(402.1 646.479 226.849)"/>
+  <ellipse cx="600" cy="510" rx="26" ry="13" fill="#ffffff" stroke="#0e8f86" stroke-width="1.8" transform="rotate(-32 600 510)"/>
+  <path d="M 578 502 q -20 16 -34 28" fill="none" stroke="#0e8f86" stroke-width="2.6"/>
+  <circle cx="420" cy="200" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="420" y1="200" x2="150" y2="110" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="114" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Lumen</text>
+  <circle cx="520" cy="270" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="520" y1="270" x2="150" y2="144" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="148" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Tunica intima</text>
+  <circle cx="499.196" cy="220.804" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="499.196" y1="220.804" x2="150" y2="178" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="182" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Endothelial nucleus</text>
+  <circle cx="550" cy="280" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="550" y1="280" x2="660" y2="116" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="120" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Internal elastic lamina (wavy)</text>
+  <circle cx="580" cy="240" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="580" y1="240" x2="660" y2="150" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="154" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Tunica media (smooth muscle + elastin)</text>
+  <circle cx="600" cy="340" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="600" y1="340" x2="660" y2="184" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="188" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Elastic lamella</text>
+  <circle cx="578" cy="360" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="578" y1="360" x2="150" y2="212" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="216" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Smooth muscle cell</text>
+  <circle cx="638" cy="270" r="3.2" fill="#e8604c" stroke="none" stroke-width="1.6"/>
+  <line x1="638" y1="270" x2="150" y2="246" stroke="#e8604c" stroke-width="1.1"/>
+  <text x="144" y="250" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e8604c" text-anchor="end">External elastic lamina</text>
+  <circle cx="658" cy="390" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="658" y1="390" x2="660" y2="218" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="666" y="222" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="start">Tunica adventitia</text>
+  <circle cx="600" cy="510" r="3.2" fill="#0e8f86" stroke="none" stroke-width="1.6"/>
+  <line x1="600" y1="510" x2="660" y2="252" stroke="#0e8f86" stroke-width="1.1"/>
+  <text x="666" y="256" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0e8f86" text-anchor="start">Vasa vasorum</text>
+  <circle cx="220" cy="480" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="220" y1="480" x2="150" y2="280" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="284" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Collagen bundle</text>
+  <circle cx="300" cy="490" r="3.2" fill="#0c1210" stroke="none" stroke-width="1.6"/>
+  <line x1="300" y1="490" x2="150" y2="314" stroke="#0c1210" stroke-width="1.1"/>
+  <text x="144" y="318" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0c1210" text-anchor="end">Thickest media of any vessel — the aorta stores stroke volume in its elastin.</text>
+  <text x="26" y="590" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7a827b">An elastic artery: the media lamellae recoil between beats — a Windkessel in tissue form.</text>
+  <text x="26" y="40" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="800" fill="#0c1210" text-anchor="start">Aorta wall — tunica intima, media and adventitia</text>
+  <text x="26" y="60" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5a625c" text-anchor="start">Schematic plate · the elastic artery — original schematic drawing · AnatoLab offline plate pack</text>
+  <line x1="26" y1="70" x2="470" y2="70" stroke="#c9cfc6" stroke-width="1"/>
+</svg>

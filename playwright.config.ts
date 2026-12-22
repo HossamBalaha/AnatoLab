@@ -19,7 +19,7 @@ export default defineConfig({
     viewport: { width: 1440, height: 900 },
   },
   webServer: {
-    command: 'bunx vite preview --port 4173 --host',
+    command: 'npx vite preview --port 4173 --host',
     port: 4173,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

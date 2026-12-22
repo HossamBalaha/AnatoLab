@@ -31,6 +31,11 @@ export interface McqRunSettings {
   /** the pass bar — 0 hides the verdict, otherwise the summary shows a
    *  passed / below-the-bar verdict against this percentage */
   passPercent: number
+  /** the adaptive ladder — when on, every next question is drawn from the
+   *  1–3 difficulty band the recent answers earn (band climbs on fast
+   *  correct streaks, drops on misses); the ladder itself lives only in
+   *  the run's memory, never in this persisted shape */
+  adaptive: boolean
 }
 
 /** Advanced 3D identification run settings. */
@@ -91,6 +96,7 @@ export const McqDefaults: McqRunSettings = {
   showExplanations: true,
   repeatWrong: false,
   passPercent: 0,
+  adaptive: false,
 }
 
 export const Id3dDefaults: Id3dRunSettings = {
@@ -135,11 +141,13 @@ export const useQuizSettingsStore = create<QuizSettingsState>()(
     }),
     {
       name: "anatolab-quiz-settings",
-      version: 2,
+      version: 3,
       // v1 → v2: the advanced MCQ (mastery loop, pass bar) and flashcard
       // (session size) settings join the persisted shape — a stored v1 state
       // merges with the fresh defaults instead of resetting the student's
       // saved studio configuration
+      // v2 → v3: the adaptive-difficulty toggle joins McqRunSettings — the
+      // same merge keeps every other saved studio choice untouched
       migrate: (persisted) => {
         const prev = persisted as Partial<QuizSettingsState> | undefined
         if (prev == null) return { mcq: { ...McqDefaults }, id3d: { ...Id3dDefaults }, flashcards: { ...FlashcardsDefaults }, exam: { ...ExamDefaults } }

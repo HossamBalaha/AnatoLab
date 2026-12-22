@@ -38,6 +38,10 @@ import {
   visionSim,
   wiggerSeries,
 } from './curves'
+import { PkInteractionState, type PkInteractionParams } from './pkInteractions'
+import { MultiOrganState, type MultiOrganParams } from './multiOrgan'
+
+export type { PkInteractionParams, MultiOrganParams }
 
 export interface GraphSpec {
   title: string
@@ -609,4 +613,111 @@ export function gasExchangeGraphs(p: { fio2: number; va: number; hb: number; p50
       },
     },
   ]
+}
+
+/* ============================================================
+ * Drug–drug interaction + multi-organ interaction graphs
+ * ============================================================ */
+
+/** The ans-pharmacology interaction figure: plasma concentration over 24 h —
+ *  the OFF-interaction baseline against the live bench (competitive
+ *  inhibition, induction, or both), with the Cmax / Tmax / AUC readout
+ *  chips riding the title. Every number comes from the same RK4 the 3D
+ *  overlay runs (pkInteractions.PkInteractionState). */
+export function pkInteractionGraphs(p: PkInteractionParams): GraphSpec[] {
+  const dt = 0.25
+  const hours: number[] = []
+  const base: number[] = []
+  const now: number[] = []
+  const baselineParams: PkInteractionParams = {
+    ...p,
+    inhibitorKi: 0,
+    inhibitorConc: 0,
+    inducerFactor: 1,
+  }
+  for (let t = 0; t <= 24 + 1e-9; t += dt) {
+    hours.push(+t.toFixed(2))
+    base.push(PkInteractionState(baselineParams, t).concentration)
+    now.push(PkInteractionState(p, t).concentration)
+  }
+  const final = PkInteractionState(p, 24)
+  const baseAuc = PkInteractionState(baselineParams, 24).auc
+  const ratio = baseAuc > 0 ? final.auc / baseAuc : 1
+  return [
+    {
+      title:
+        `Concentration\u2013time 0\u201324 h \u2014 Cmax ${final.cMax.toFixed(2)} mg/L @ ${final.cMaxT.toFixed(1)} h \u00b7 ` +
+        `AUC ${final.auc.toFixed(1)} mg\u00b7h/L (baseline \u00d7${ratio.toFixed(2)})`,
+      data: [hours, base, now],
+      opts: {
+        ...BASE,
+        series: [
+          { label: 't (h)' },
+          { label: 'no interaction', stroke: '#0e8f86', width: 1.6, dash: [6, 4] },
+          { label: 'this bench', stroke: '#e8604c', width: 2.6, fill: 'rgba(232,96,76,0.08)' },
+        ],
+        axes: [{}, { label: 'plasma concentration (mg/L)' }],
+      },
+    },
+  ]
+}
+
+/** The multi-organ interaction figures: (1) the alveolar gas pair PAO₂/PCO₂
+ *  swept across the respiratory-rate range (the bench's own slider span) with
+ *  the live operating points marked, and (2) the live MAP readout — the
+ *  same arterial waveform the hemodynamics lab draws, driven by the coupled
+ *  machine's own HR/SV/SVR. The PCO₂ reference corridor (35–45 mmHg) and
+ *  the perfusion corridor (65–110 mmHg) shade as y bands. */
+export function multiOrganGraphs(p: MultiOrganParams): GraphSpec[] {
+  // (1) the gas pair over the respiratory-rate sweep, other settings live
+  const rrAxis: number[] = []
+  const po2: number[] = []
+  const pco2: number[] = []
+  for (let rr = 4; rr <= 30.0001; rr += 0.5) {
+    const s = MultiOrganState({ ...p, respRate: rr })
+    rrAxis.push(+rr.toFixed(1))
+    po2.push(s.po2)
+    pco2.push(s.pco2)
+  }
+  const live = MultiOrganState(p)
+  // the operating-point markers as null-padded columns: one visible point at
+  // the live respiratory rate, aligned with the sweep's own x grid
+  const liveIdx = Math.max(0, Math.min(rrAxis.length - 1, Math.round((clamp(p.respRate, 4, 30) - 4) / 0.5)))
+  const po2Mark: (number | null)[] = rrAxis.map(() => null)
+  const co2Mark: (number | null)[] = rrAxis.map(() => null)
+  po2Mark[liveIdx] = live.po2
+  co2Mark[liveIdx] = live.pco2
+  const gasGraph: GraphSpec = {
+    title:
+      `Alveolar gas pair vs respiratory rate \u2014 PAO\u2082 ${live.po2} \u00b7 PCO\u2082 ${live.pco2} mmHg \u00b7 pH ${live.ph.toFixed(2)} (${live.phClass})`,
+    data: [rrAxis, po2, pco2, po2Mark, co2Mark],
+    yPhases: [{ from: 35, to: 45, color: 'rgba(14,143,134,0.08)' }],
+    opts: {
+      ...BASE,
+      series: [
+        { label: 'respiratory rate (breaths/min)' },
+        { label: 'PAO\u2082 (mmHg)', stroke: '#e8604c', width: 2.4 },
+        { label: 'PCO\u2082 (mmHg)', stroke: '#6f8fd8', width: 2.4 },
+        { label: 'PAO\u2082 now', stroke: '#e8604c', width: 0, points: { show: true, size: 8 } },
+        { label: 'PCO\u2082 now', stroke: '#6f8fd8', width: 0, points: { show: true, size: 8 } },
+      ],
+    },
+  }
+  // (2) the live MAP readout — the arterial wave at the coupled machine's HR
+  const wave = arterialWave({ hr: live.hr, sv: live.sv, svr: p.svrFactor }, 6)
+  const mapGraph: GraphSpec = {
+    title:
+      `Perfusion \u2014 MAP ${live.map.toFixed(0)} mmHg (target ${p.mapTarget}) \u00b7 HR ${live.hr.toFixed(0)} bpm \u00b7 ` +
+      `CO ${((live.hr * live.sv) / 1000).toFixed(1)} L/min \u00b7 SaO\u2082 ${live.saturation}%`,
+    data: [wave.map((_, i) => +(i * 0.008).toFixed(3)), wave],
+    yPhases: [{ from: 65, to: 110, color: 'rgba(14,143,134,0.08)' }],
+    opts: {
+      ...BASE,
+      series: [
+        { label: 't (s)' },
+        { label: 'mmHg', stroke: '#d9484f', width: 2, fill: 'rgba(217,72,79,0.14)' },
+      ],
+    },
+  }
+  return [gasGraph, mapGraph]
 }

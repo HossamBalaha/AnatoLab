@@ -24,14 +24,17 @@
  * instead of the static build (the dev server carries the classroom relay
  * itself through tools/viteClassroom.mjs).
  */
-import { app, BrowserWindow, dialog, screen, shell } from 'electron'
-import { appendFileSync, existsSync, readFileSync } from 'node:fs'
+import { app, BrowserWindow, dialog, ipcMain, screen, shell } from 'electron'
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { startAppServer } from '../server.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const DIST = join(HERE, '..', '..', 'dist')
+// the teal app icon — used for the window's own icon in dev (packaged builds
+// embed it into the executable via electron-builder's win.icon/linux icon)
+const APP_ICON = join(HERE, '..', '..', 'build', 'icons', '256x256.png')
 const DEV_URL = process.env.ANATOLAB_DEV_URL
 
 /* ── Elevated-launch (sudo / root) handling (Linux) ──────────────────────
@@ -93,11 +96,106 @@ process.on('uncaughtException', (error) => {
 /** The splash window instance (null when none is up). */
 let splashWindow = null
 
-/** Resolve the splash image: the rounded brand tile, from the packaged
- *  build (dist/) or the repo's public/ in dev — whichever exists first. */
+/** The base URL of the running local origin — set once the app server is
+ * up; every later window (the multi-monitor detach, a deep link landing)
+ * loads a route on THIS origin, never a new server. */
+let originUrl = null
+
+/* ── Window state persistence ─────────────────────────────────────────────
+ * The bounds + maximize state live in a JSON file under the user data dir,
+ * sanity-checked on load (the window-state contract):
+ *   - degenerate bounds (width/height <= 0, NaN) fall back to defaults;
+ *   - the restored rect is clamped to a display's work area that actually
+ *     exists (a monitor unplugged since the last run must not strand the
+ *     window off-screen);
+ *   - the FIRST launch maximizes (no state file yet);
+ *   - saves are debounced (resize/move storms write once, 500 ms after the
+ *     last change) and never for the frameless splash.
+ * The file lives next to the debug log so support questions have one
+ * place to look. */
+const stateFilePath = () => join(app.getPath('userData'), 'anatolab-window-state.json')
+const DEFAULT_WINDOW_WIDTH = 1360
+const DEFAULT_WINDOW_HEIGHT = 900
+
+function loadWindowState() {
+  try {
+    if (!existsSync(stateFilePath())) return null
+    const raw = JSON.parse(readFileSync(stateFilePath(), 'utf8'))
+    const width = Number(raw.width)
+    const height = Number(raw.height)
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width < 320 || height < 240) return null
+    const state = { width, height }
+    if (Number.isFinite(raw.x) && Number.isFinite(raw.y)) {
+      state.x = raw.x
+      state.y = raw.y
+    }
+    if (typeof raw.maximized === 'boolean') state.maximized = raw.maximized
+    return state
+  } catch {
+    return null
+  }
+}
+
+/** Clamp a restored rect onto a display that exists: returns the rect when
+ * at least 120x120 px of it would land on a connected display, else null
+ * (the caller falls back to the default centered geometry). */
+function rectIsVisible(x, y, width, height) {
+  for (const display of screen.getAllDisplays()) {
+    const work = display.workArea
+    const overlapX = Math.min(x + width, work.x + work.width) - Math.max(x, work.x)
+    const overlapY = Math.min(y + height, work.y + work.height) - Math.max(y, work.y)
+    if (overlapX >= 120 && overlapY >= 120) return true
+  }
+  return false
+}
+
+/** Debounced state write — move/resize storms settle into one file write. */
+let stateSaveTimer = null
+function persistWindowState(win) {
+  if (win.isDestroyed()) return
+  if (stateSaveTimer !== null) clearTimeout(stateSaveTimer)
+  stateSaveTimer = setTimeout(() => {
+    stateSaveTimer = null
+    try {
+      const bounds = win.getNormalBounds ? win.getNormalBounds() : win.getBounds()
+      writeFileSync(
+        stateFilePath(),
+        JSON.stringify({ ...bounds, maximized: win.isMaximized() }, null, 2) + '\n',
+      )
+    } catch {
+      /* a read-only home must never take the app down over a state file */
+  }
+  }, 500)
+}
+
+function wireWindowStateTracking(win) {
+  for (const event of ['resize', 'move', 'maximize', 'unmaximize']) {
+    win.on(event, () => persistWindowState(win))
+  }
+  win.on('close', () => {
+    if (stateSaveTimer !== null) {
+      clearTimeout(stateSaveTimer)
+      stateSaveTimer = null
+    }
+    try {
+      const bounds = win.isDestroyed() ? null : win.getNormalBounds ? win.getNormalBounds() : win.getBounds()
+      if (bounds != null) {
+        writeFileSync(stateFilePath(), JSON.stringify({ ...bounds, maximized: win.isMaximized() }, null, 2) + '\n')
+      }
+    } catch {
+      /* the final write is best-effort */
+    }
+  })
+}
+
+/** Resolve the splash image: the transparent brand tile from the generated
+ * suite (splash-logo.png), falling back to the opaque 512 tile from the
+ * packaged build or the repo's public/ in dev — whichever exists first. */
 function resolveSplashImage() {
   const candidates = [
+    join(DIST, 'splash-logo.png'),
     join(DIST, 'android-chrome-512x512.png'),
+    join(HERE, '..', '..', 'public', 'splash-logo.png'),
     join(HERE, '..', '..', 'public', 'android-chrome-512x512.png'),
   ]
   for (const path of candidates) {
@@ -201,20 +299,36 @@ function wireExternalLinks(win) {
 }
 
 async function createWindow() {
+  // restored geometry: sanity-checked bounds from the state file when the
+  // rect still lands on a connected display, else the default size; the
+  // FIRST launch (no state file) opens maximized (the persisted-window contract)
+  const restored = loadWindowState()
+  const geometry =
+    restored != null && restored.x != null && restored.y != null && rectIsVisible(restored.x, restored.y, restored.width, restored.height)
+      ? { width: restored.width, height: restored.height, x: restored.x, y: restored.y }
+      : { width: DEFAULT_WINDOW_WIDTH, height: DEFAULT_WINDOW_HEIGHT }
   const win = new BrowserWindow({
-    width: 1360,
-    height: 900,
+    ...geometry,
     title: 'AnatoLab — 3D Anatomy & Physiology Lab',
     backgroundColor: '#f2f6fa', // the clinical theme's paper — no white flash
     autoHideMenuBar: true,
     show: false,
+    icon: APP_ICON, // the teal tile — the dev window and Linux taskbars show it too
     webPreferences: {
-      // no node access, no preload — the app is a plain static site
+      // no node access — only the scoped desktop bridge (preload) crosses
       contextIsolation: true,
       nodeIntegration: false,
+      preload: join(HERE, '..', 'preload.mjs'),
     },
   })
   wireExternalLinks(win)
+  wireWindowStateTracking(win)
+  if (restored == null) {
+    // first launch: fill the primary display's work area
+    win.maximize()
+  } else if (restored.maximized) {
+    win.maximize()
+  }
 
   // keep the crossfade honest: the main window shows FIRST, then the splash
   // fades over it — the user never sees a frame of bare desktop between
@@ -246,6 +360,7 @@ async function createWindow() {
   })
 
   if (DEV_URL) {
+    originUrl = DEV_URL
     await win.loadURL(DEV_URL)
     return
   }
@@ -254,14 +369,118 @@ async function createWindow() {
     dist: DIST,
     log: (line) => log(line),
   })
-  await win.loadURL(`http://127.0.0.1:${port}/`)
+  originUrl = `http://127.0.0.1:${port}/`
+  await win.loadURL(originUrl)
+  // a cold deep-link launch (the protocol URL started the app): the route
+  // loads once the origin is up, replacing the default landing page
+  if (pendingDeepLinkRoute !== null) {
+    const route = pendingDeepLinkRoute
+    pendingDeepLinkRoute = null
+    await win.loadURL(`${originUrl}#${route}`).catch((error) => log(`deep-link load error: ${error.message}`))
+  }
 }
 
-// one window at a time — a second launch focuses the first
+/* ── Multi-monitor detach ──────────────────────────────────────────────────
+ * "Open the atlas / the quiz desk on my second monitor": the renderer asks
+ * for a route, the main process opens a normal OS window on the display the
+ * caller's window is NOT on (the other monitor — or the same one when only
+ * one exists), loading the SAME local origin (one server, one classroom
+ * relay; BroadcastChannel keeps the windows' stores in sync because they
+ * share the origin). The bridge is scoped: only anatolab:open-route IPC,
+ * only routes that start with /, only from this app's renderer. */
+function nextDisplayForCaller(win) {
+  const displays = screen.getAllDisplays()
+  if (displays.length < 2) return screen.getPrimaryDisplay()
+  const callerDisplay = screen.getDisplayMatching(win.getBounds())
+  const other = displays.find((d) => d.id !== callerDisplay.id)
+  return other ?? callerDisplay
+}
+
+function openDetachedWindow(route, senderWindow) {
+  if (typeof route !== 'string' || !route.startsWith('/') || route.includes('..')) return false
+  if (originUrl === null) return false
+  const target = nextDisplayForCaller(senderWindow)
+  const win = new BrowserWindow({
+    width: Math.min(1280, target.workArea.width),
+    height: Math.min(860, target.workArea.height),
+    x: target.workArea.x + Math.floor((target.workArea.width - Math.min(1280, target.workArea.width)) / 2),
+    y: target.workArea.y + Math.floor((target.workArea.height - Math.min(860, target.workArea.height)) / 2),
+    title: `AnatoLab — ${route.replace(/^\//, '').split('/')[0]}`,
+    backgroundColor: '#f2f6fa',
+    autoHideMenuBar: true,
+    icon: APP_ICON, // the detached window carries the same teal tile
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      preload: join(HERE, '..', 'preload.mjs'),
+    },
+  })
+  wireExternalLinks(win)
+  win.loadURL(`${originUrl}#${route}`).catch((error) => log(`detached window load error: ${error.message}`))
+  return true
+}
+
+/* ── The deep-link protocol (anatolab://) ───────────────────────────────────
+ * anatolab://atlas/body, anatolab://quiz/... — an OS-level link opens (or
+ * focuses) the app on that route. macOS delivers open-url while running;
+ * Windows/Linux deliver the URL as a second-instance argv instead. */
+const PROTOCOL = 'anatolab'
+
+function routeFromDeepLink(url) {
+  if (typeof url !== 'string' || !url.startsWith(`${PROTOCOL}://`)) return null
+  const rest = url.slice(PROTOCOL.length + 3)
+  const clean = rest.split('?')[0].replace(/^\/+/, '')
+  return `/${clean}`.replace(/\/+$/, '') || '/'
+}
+
+/** A deep-link route that arrived before a window existed — consumed by
+ * the first window the startup flow creates. */
+let pendingDeepLinkRoute = null
+
+function focusOrOpenRoute(route) {
+  const [existing] = BrowserWindow.getAllWindows()
+  if (existing != null && originUrl !== null) {
+    if (existing.isMinimized()) existing.restore()
+    existing.focus()
+    existing.loadURL(`${originUrl}#${route}`).catch(() => {})
+    return
+  }
+  // no window yet (a cold deep-link launch): the normal startup flow runs,
+  // then the deferred route loads once the origin exists
+  pendingDeepLinkRoute = route
+}
+
+app.whenReady().then(() => {
+  if (process.defaultApp) {
+    if (process.argv.length >= 2) app.setAsDefaultProtocolClient(PROTOCOL, process.execPath, [process.argv[1]])
+  } else {
+    app.setAsDefaultProtocolClient(PROTOCOL)
+  }
+  // the renderer bridge — one scoped IPC channel for the detach feature
+  ipcMain.handle('anatolab:open-route', (event, route) => openDetachedWindow(route, BrowserWindow.fromWebContents(event.sender)))
+})
+
+app.on('open-url', (event, url) => {
+  event.preventDefault()
+  const route = routeFromDeepLink(url)
+  if (route !== null) focusOrOpenRoute(route)
+})
+
+// one window at a time — a second launch focuses the first (a deep-link
+// launch routes the existing window instead of spawning another)
 if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
-  app.on('second-instance', () => {
+  app.on('second-instance', (_event, argv) => {
+    // Windows/Linux deep links arrive here as an argv URL
+    const deepUrl = [...argv].reverse().find((a) => a.startsWith(`${PROTOCOL}://`))
+    if (deepUrl) {
+      const route = routeFromDeepLink(deepUrl)
+      if (route !== null) {
+        focusOrOpenRoute(route)
+        return
+      }
+    }
     const [win] = BrowserWindow.getAllWindows()
     if (win) {
       if (win.isMinimized()) win.restore()
@@ -272,6 +491,13 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady()
     .then(() => {
       log('Electron app is ready.')
+      // a Windows/Linux cold deep-link launch carries the protocol URL in
+      // this process's own argv — consume it before the first window loads
+      const coldUrl = process.argv.find((a) => a.startsWith(`${PROTOCOL}://`))
+      if (coldUrl) {
+        const route = routeFromDeepLink(coldUrl)
+        if (route !== null) pendingDeepLinkRoute = route
+      }
       // the splash covers the whole startup: server boot, page load
       createSplashWindow()
       return createWindow()

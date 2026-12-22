@@ -1,28 +1,44 @@
 # Build the AnatoLab desktop apps (portable + installers, all three OSes).
 #
+# HOW THIS STARTS — exactly two ways, and NEVER a race:
+#   1. release.yml dispatches this workflow (on the tag ref) as its
+#      draft job's LAST step — the draft release already exists when the
+#      builds start, so the attach below can never outrun it;
+#   2. a human dispatches it from the Actions tab ("Run workflow", any
+#      ref) — on a tag ref the binaries attach to that tag's release, on a
+#      branch ref the run only uploads workflow artifacts (the attach
+#      steps are tag-conditional).
+# It deliberately has NO push-tags trigger: both workflows used to fire on
+# the tag push together, the desktop matrix finished ~15 m in while the
+# release pipeline reaches its draft only after verify + build — the
+# attach step's poll lost that race even on an all-green run. Sequencing
+# the dispatch after the draft makes the order a fact, not a hope.
+#
 # WHAT HAPPENS (the whole flow, end to end):
 #
-#   1. TRIGGER — a manual run (Actions → "Build the desktop apps" → Run
-#      workflow) or a pushed tag matching "v*" (e.g. v0.1.0). The tag names
-#      the release; the artifacts carry the version from package.json.
-#   2. BUILD — on each platform (Windows, Linux, macOS): `npm ci`, then
-#      `vite build` produces the static site into dist/, then
+#   1. BUILD — on each platform (Windows, Linux, macOS): `npm ci`, then
+#      `vite build` produces the static site into dist/, the standalone
+#      symlinks are dereferenced (scripts/dereference-standalone.js), then
 #      `electron-builder` packages it (electron-builder.yml) —
 #        Windows  AnatoLab-<v>-win-x64-Setup.exe + AnatoLab-<v>-win-x64-Portable.exe
 #        Linux    AnatoLab-<v>-linux-x64-Portable.AppImage + AnatoLab-<v>-linux-x64-Setup.deb
 #        macOS    AnatoLab-<v>-mac-<arch>-Setup.dmg + AnatoLab-<v>-mac-<arch>-Portable.zip (x64 + arm64)
-#      The version comes from package.json's "version" field — the first
-#      public release is 0.1.0. Installers upgrade an older build in place;
-#      portables are single replaceable files.
-#   3. CHECKSUMS — every artifact ships with checksums-<platform>.txt (the
+#      The version comes from package.json's "version" field — the release
+#      artifacts carry it and nothing else does. Installers upgrade an
+#      older build in place; portables are single replaceable files.
+#   2. CHECKSUMS — every artifact ships with checksums-<platform>.txt (the
 #      SHA-256 of each file exactly as CI produced it) because the binaries
 #      are NOT code-signed (no purchased certificate): Windows SmartScreen
 #      and macOS Gatekeeper show their standard "unknown source / unsigned
 #      developer" prompt, and the checksums let anyone prove their download
 #      is bit-identical to what CI built.
-#   4. UPLOAD — every build lands as a workflow artifact (Actions → the run
-#      → Artifacts), and on a tag run the artifacts are ALSO attached to the
-#      GitHub Release for that tag, with the release body written below.
+#   3. UPLOAD — every build lands as a workflow artifact (Actions → the run
+#      → Artifacts), and on a tag run the artifacts are ALSO attached to
+#      the GitHub Release for that tag, with the release body written below.
+#      Attaching NEVER auto-publishes: the attach waits for the release.yml
+#      draft to exist and fails with a pointed message instead of creating
+#      one. Publishing stays a human action — the publish job below flips
+#      the draft only after every platform attached.
 #
 # The whole app still runs from its own local origin — the packaged app is
 # the same static build, served by its embedded local server, with the
@@ -31,10 +47,7 @@
 name: Build the desktop apps
 
 on:
-  workflow_dispatch: # Manual trigger in the GitHub Actions tab
-  push:
-    tags:
-      - "v*" # Automatic trigger on a release tag (the tag names the release)
+  workflow_dispatch: # Manual trigger in the Actions tab — and the dispatch release.yml uses once the draft exists.
 
 permissions:
   contents: write # attaching artifacts to a release needs the write
@@ -54,6 +67,9 @@ jobs:
             platform: mac
 
     runs-on: ${{ matrix.os }}
+    # Desktop packaging measured well under an hour; the cap keeps a hung
+    # packaging run from burning GitHub's 6 h default.
+    timeout-minutes: 60
 
     steps:
       # Checkout BY REF NAME, not by the run's recorded SHA: a tag that is
@@ -84,8 +100,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build the static site (dist/)
-        run: npm run build
+      - name: Build the static site and dereference the output
+        run: |
+          npm run build
+          node scripts/dereference-standalone.js
 
       - name: Package the desktop apps (electron-builder)
         shell: bash # explicit bash so the ulimit guard below works everywhere
@@ -116,7 +134,7 @@ jobs:
           const crypto = require("node:crypto");
           const dir = "dist-desktop";
           const names = fs.readdirSync(dir)
-            .filter((n) => /\.(exe|AppImage|deb|zip|dmg)$/i.test(n))
+            .filter((n) => /\.(exe|AppImage|deb|zip|dmg)$/i.test(n) || /\.blockmap$/i.test(n))
             .sort();
           const lines = names.map((n) => {
             const h = crypto.createHash("sha256");
@@ -129,10 +147,11 @@ jobs:
           '
 
       # The release body: what the binaries are, why the "unknown source"
-      # warning appears, how to verify against the checksums, how to bypass
-      # the OS prompt on each platform, and what happens to an older
-      # installed version when you run a newer Setup. Written to a file so
-      # every matrix job submits byte-identical body content.
+      # warning appears, how to verify against the checksums, how the icon
+      # appears in phases during a browser download, how to bypass the OS
+      # prompt on each platform, and what happens to an older installed
+      # version when you run a newer Setup. Written to a file so every
+      # matrix job submits byte-identical body content.
       - name: Write the release body
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
@@ -164,6 +183,20 @@ jobs:
           Silicon Macs get the normal "unidentified developer" prompt instead
           of a misleading "damaged" error.)
 
+          ### Why the downloaded file may show a generic icon at first
+
+          While a browser (Firefox, for example) is still downloading the file,
+          it shows its own generic placeholder icon — the browser cannot read
+          the executable's embedded icon until the file is complete and
+          scanned. The real AnatoLab icon appears the moment the download
+          finishes:
+
+          | Phase | What you see | Why |
+          | --- | --- | --- |
+          | Downloading | The browser's generic file icon | The file is incomplete — browsers do not read embedded icons mid-transfer |
+          | Just finished | The AnatoLab icon (may need a refresh of the folder) | The embedded icon is now readable |
+          | Double-clicked / installed | The AnatoLab icon everywhere (taskbar, desktop, Start menu) | The installer carries the full icon suite |
+
           ### Verify your download (recommended)
 
           Every release ships `checksums-<platform>.txt` with SHA-256 hashes of
@@ -179,15 +212,17 @@ jobs:
           ### What happens to an older installed version
 
           - **Windows Setup (NSIS installer):** installing a new version
-            **replaces** the previous one automatically, at the same location.
-            Your progress, settings and content (stored under your user
-            profile, not the install directory) are preserved.
+            **replaces** the previous one automatically, at the same location,
+            with an explicit notice when an existing installation is detected.
+            Your progress, study decks, notebooks and the grade ledger (stored
+            under your user profile, not the install directory) are preserved.
           - **Windows / Linux portable:** a single file — replace the old one
             with the new one, nothing is installed.
           - **macOS DMG:** drag onto `/Applications` and **Replace** when
             Finder asks; the portable `.zip` just unzips wherever you want.
           - **Linux `.deb`:** `sudo apt install ./AnatoLab-${{ steps.pkg.outputs.version }}-linux-x64-Setup.deb` upgrades
-            the installed package in place.
+            the installed package in place and registers the `anatolab://` link
+            protocol for every user session.
 
           ### Opening the app past the prompt
 
@@ -213,14 +248,71 @@ jobs:
           path: |
             dist-desktop/*-Setup.*
             dist-desktop/checksums-${{ matrix.platform }}.txt
+            dist-desktop/*.blockmap
           if-no-files-found: error
+
+      # Safety net, not the primary ordering: release.yml starts this
+      # workflow only AFTER its draft step created the release, so this
+      # poll normally passes on attempt 1. It stays because the workflow
+      # can also be dispatched MANUALLY on a tag ref before the release
+      # pipeline got that far, and because attaching must never
+      # auto-create a PUBLISHED release (softprops/action-gh-release
+      # defaults draft: false — if release.yml's draft job had failed, NO
+      # release would exist for this tag and attaching would create one as
+      # published, silently breaking the "publishing is a human action"
+      # contract). So confirm the tag's release exists, else fail with a
+      # pointed message instead of auto-publishing.
+      - name: Wait for the tag's release to exist (never auto-publish)
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: "bash"
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: |
+          # Loop up to ten times to wait for the release.
+          for pollIndex in $(seq 1 10); do
+            # Check if the release exists using the GitHub CLI release view command.
+            if (gh release view "${{ github.ref_name }}" >/dev/null 2>&1); then
+              # Print a success message when the release is found.
+              echo "Release for ${{ github.ref_name }} found (poll ${pollIndex}) — attaching into it."
+              # Exit successfully to continue the workflow.
+              exit 0
+            fi
+            # Sleep for thirty seconds before the next attempt.
+            sleep 30
+          done
+          # Print an error message if the release is not found after all attempts.
+          echo "::error::No release exists for ${{ github.ref_name }} after ~5 minutes — the release.yml draft job has not created it (failed or still queued). Re-run that job first, then re-run this one; attaching must never auto-create a published release."
+          # Exit with an error code to fail the step.
+          exit 1
 
       - name: Attach binaries + checksums to the GitHub release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v3
         with:
+          # Explicit tag: on a workflow_dispatch run github.ref is the
+          # dispatch ref (the tag, when release.yml or a human picked it)
+          # — pin the target so the attach never depends on the action's
+          # implicit-ref fallback.
+          tag_name: ${{ github.ref_name }}
           body_path: dist-desktop/release-body.md
           files: |
             dist-desktop/*-Portable.*
             dist-desktop/*-Setup.*
             dist-desktop/checksums-${{ matrix.platform }}.txt
+
+  # Publish the release after ALL desktop builds attached — publishing
+  # stays a two-step human intention (the tag push + the draft review),
+  # and this job only flips the draft the humans already prepared.
+  publish-release:
+    name: Publish the release (after every platform attached)
+    needs: build-desktop
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    timeout-minutes: 10
+    steps:
+      - name: Publish the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit "${{ github.ref_name }}" --draft=false
+          echo "Published ${{ github.ref_name }} — every platform's binaries and checksums are attached."

@@ -55,6 +55,20 @@ export function RouteSeo() {
 
     if (Head === "atlas") {
       const System = Segments[1] ?? "body"
+      if (System === "museum") {
+        return {
+          title: "Historical Instruments — 3D Museum | AnatoLab",
+          description:
+            "A 3D archive of early medical instruments — Laennec's stethoscope, the Sims speculum, the trephine and more — each modeled procedurally and mapped to the anatomy it interacts with.",
+        }
+      }
+      if (System === "blockface") {
+        return {
+          title: "Block-Face Viewer — Micro-CT Reconstruction | AnatoLab",
+          description:
+            "The bridge between the macro 3D atlas and the microscopy stage: real histology plates stacked as a block-face volume with a depth-sweep slider.",
+        }
+      }
       const Subject = System === "body" ? "Whole Body" : TitleCase(System)
       return {
         title: `${Subject} — 3D Anatomy Atlas | AnatoLab`,
@@ -101,7 +115,16 @@ export function RouteSeo() {
     }
     if (Head === "quiz") {
       const Mode = Segments[1]
-      const ModeTitle = Mode === "mcq" ? "MCQ Bank" : Mode === "flashcards" ? "Flashcards" : Mode === "id3d" ? "Identify in 3D" : Mode === "exam" ? "Mock Exams" : "Quiz Center"
+      const ModeTitle =
+        Mode === "mcq" ? "MCQ Bank"
+          : Mode === "flashcards" ? "Flashcards"
+            : Mode === "id3d" ? "Identify in 3D"
+              : Mode === "exam" ? "Mock Exams"
+                : Mode === "crosssection" ? "Cross-Section Quiz"
+                  : Mode === "teachback" ? "Teach-Back Voice Mode"
+                    : Mode === "recall3d" ? "3D Model Recall"
+                      : Mode === "occlusion" ? "Image Occlusion"
+                        : "Quiz Center"
       if (Mode && Segments[2]) {
         return {
           title: `${ModeTitle} — ${TitleCase(Segments[2])} | AnatoLab`,
@@ -113,7 +136,38 @@ export function RouteSeo() {
         description: `${Questions.toLocaleString("en-US")}+ exam-grade questions across all 11 body systems — single-best-answer MCQs, clinical vignettes, physiology calculations and true/false items, every one with a full explanation.`,
       }
     }
+    if (Head === "study") {
+      const Tool = Segments[1]
+      if (Tool === "conceptmap") {
+        return {
+          title: "Concept Map — Your Study Graph | AnatoLab",
+          description: "A visual graph of the structures you studied, built from your own quiz history — size by activity, color by mastery, edges from anatomy's part-of and related links.",
+        }
+      }
+      if (Tool === "ai") {
+        return {
+          title: "AI Study Desk — Local Vignettes & Queries | AnatoLab",
+          description: "Generated clinical vignettes and natural-language questions over the 707 structure cards through your own local model endpoint — fully offline fallbacks, nothing sent to any cloud.",
+        }
+      }
+      return {
+        title: "Study Plan Generator | AnatoLab",
+        description: "Options-driven personal study plans — goal, target date, daily minutes and weakest-first ordering across the systems you choose.",
+      }
+    }
+    if (Head === "classroom") {
+      return {
+        title: "Classroom Live — Multi-Device Rooms | AnatoLab",
+        description: "Zero-config classroom rooms with join links and QR codes: staged case walkthroughs, a laser pointer, shared 3D pins, breakout rooms, relay races, session replay and a grade ledger.",
+      }
+    }
     if (Head === "progress") {
+      if (Segments[1] === "analytics") {
+        return {
+          title: "Learning Analytics — Risk & Competencies | AnatoLab",
+          description: "Predictive at-risk signals from your own local history — overdue cards, weak structures, velocity and inactivity — plus competency milestone tracking.",
+        }
+      }
       return {
         title: "Study Progress | AnatoLab",
         description: "Your mastery per system, spaced-repetition due counts, exam history and study streak — all stored locally on your device.",

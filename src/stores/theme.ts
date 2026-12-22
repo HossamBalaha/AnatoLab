@@ -21,7 +21,7 @@ export type { VoiceStyle }
  */
 
 export type ThemeId =
-  | 'minimal' | 'paperwhite' | 'clinical' | 'sepia' | 'arctic' | 'mono' | 'coffee' | 'news' | 'contrast'
+  | 'minimal' | 'paperwhite' | 'clinical' | 'sepia' | 'arctic' | 'mono' | 'coffee' | 'news' | 'contrast' | 'eink'
   | 'night' | 'forest' | 'sunset' | 'ocean'
   | 'cyberpunk' | 'matrix' | 'monokai' | 'github-dark' | 'retro-arcade'
   | 'solarized-light' | 'solarized-dark'
@@ -47,6 +47,11 @@ export type RenderQuality =
   | 'cinematic'
   | 'hyper'
 
+/** Gaze-control preference: 'off' (default), 'dwell' (dwell-to-select
+ *  over gaze-target controls) or 'orbit' (dwell select + the gentle
+ *  gaze-rest orbit nudge on the 3D canvas). */
+export type GazeControl = 'off' | 'dwell' | 'orbit'
+
 /** The curated education-first catalog — calm, print-inspired, readable —
  *  plus the advanced codeware palettes (terminal and editor classics). */
 export const THEMES: { id: ThemeId; dark: boolean; blurbKey: string }[] = [
@@ -63,6 +68,10 @@ export const THEMES: { id: ThemeId; dark: boolean; blurbKey: string }[] = [
   { id: 'coffee', dark: false, blurbKey: 'settings.themes.blurbCoffee' },
   { id: 'news', dark: false, blurbKey: 'settings.themes.blurbNews' },
   { id: 'contrast', dark: false, blurbKey: 'settings.themes.blurbContrast' },
+  // e-ink Paper — the reflective-display profile: true #000 on #fff, no
+  // gradients, shadows, blur or translucency (the globals.css override
+  // block enforces the flat chrome) — a light theme by every measure
+  { id: 'eink', dark: false, blurbKey: 'settings.themes.blurbEink' },
   { id: 'solarized-light', dark: false, blurbKey: 'settings.themes.blurbSolarizedLight' },
   { id: 'solarized-dark', dark: true, blurbKey: 'settings.themes.blurbSolarizedDark' },
   { id: 'github-dark', dark: true, blurbKey: 'settings.themes.blurbGithubDark' },
@@ -180,6 +189,28 @@ export interface Prefs {
    *  default (opt-in): the engine needs a Chromium SpeechRecognition and
    *  the microphone, so browsers without it degrade to a disabled control */
   voiceNav: boolean
+  /** single-switch scanning accessibility profile: a highlight ring walks
+   *  the interactive elements on a timer and one switch action (Space/Enter
+   *  or the floating on-screen switch button) activates the highlighted
+   *  control — motor-impaired users drive the whole app from one input */
+  switchAccess: boolean
+  /** the single-switch sweep cadence in ms (600–2400, default 1200) */
+  switchIntervalMs: number
+  /** the 3D views' renderer backend: WebGPU (with the PMREM environment
+   *  pipeline) instead of WebGL — opt-in beta, falls back to WebGL on
+   *  browsers without a WebGPU adapter */
+  useWebgpu: boolean
+  /** eye-tracking-driven control: dwell-to-select over gaze targets and
+   *  (at 'orbit') the gentle gaze-rest orbit nudge on the 3D canvas */
+  gazeControl: GazeControl
+  /** cognitive-load reduction profile: one class on <html> that hides
+   *  non-essential decoration and re-presents dense surfaces as smaller,
+   *  sequential chunks (Settings → Accessibility → Focus mode) */
+  focusMode: boolean
+  /** the sign-language picture-in-picture overlay: plays the user-imported
+   *  interpretation clip (device-local, none ship with the app) for the
+   *  structure currently in focus (Settings → Accessibility → Sign language) */
+  signLanguageOverlay: boolean
 }
 
 const DEFAULTS: Prefs = {
@@ -235,6 +266,20 @@ const DEFAULTS: Prefs = {
   microAnim: true,
   // voice navigation is opt-in — the mic only opens after an explicit choice
   voiceNav: false,
+  // switch-control scanning is opt-in — the profile arms only after an
+  // explicit choice in Settings → Accessibility
+  switchAccess: false,
+  // the sweep cadence default — 1200 ms reads as one relaxed beat per item
+  switchIntervalMs: 1200,
+  // WebGPU is an opt-in beta — the default stays the WebGL pipeline
+  useWebgpu: false,
+  gazeControl: 'off',
+  // focus mode (the cognitive-load profile) is opt-in — the plain, full
+  // interface stays the default until an explicit choice arms it
+  focusMode: false,
+  // the sign-language overlay is opt-in — the PiP mounts only after the
+  // profile is armed AND the user has imported interpretation clips
+  signLanguageOverlay: false,
 }
 
 const KEY = 'al-prefs'
@@ -336,8 +381,18 @@ function readStored(): Prefs {
       } else {
         out.animStagger = Math.min(150, Math.max(0, Math.round(out.animStagger)))
       }
-      for (const k of ['focusFlight', 'skeletonAnim', 'ambientAnim', 'microAnim', 'voiceNav'] as const) {
+      for (const k of ['focusFlight', 'skeletonAnim', 'ambientAnim', 'microAnim', 'voiceNav', 'switchAccess', 'useWebgpu', 'focusMode', 'signLanguageOverlay'] as const) {
         if (typeof out[k] !== 'boolean') delete out[k]
+      }
+      // validate the gaze-control preference (off / dwell / orbit)
+      if (out.gazeControl !== 'off' && out.gazeControl !== 'dwell' && out.gazeControl !== 'orbit') {
+        delete out.gazeControl
+      }
+      // validate the single-switch sweep cadence (600–2400 ms)
+      if (typeof out.switchIntervalMs !== 'number' || !Number.isFinite(out.switchIntervalMs)) {
+        delete out.switchIntervalMs
+      } else {
+        out.switchIntervalMs = Math.min(2400, Math.max(600, Math.round(out.switchIntervalMs)))
       }
       for (const k of ['speechRate', 'speechPitch'] as const) {
         if (typeof out[k] !== 'number' || !Number.isFinite(out[k])) {
@@ -394,6 +449,10 @@ function apply(p: Prefs, customDark = false) {
   root.classList.toggle('al-reduce-motion', p.reduceMotion)
   root.classList.toggle('al-cb-deutan', p.colorblind)
   root.classList.toggle('al-focus-lg', p.focusRings)
+  // the cognitive-load profile: the globals.css al-focus-mode block reads
+  // this class (the sign-language overlay pref needs no <html> class — its
+  // overlay component subscribes to the store directly)
+  root.classList.toggle('al-focus-mode', p.focusMode)
   // the granular animation-family classes (Settings → Animations): each
   // decorative family owns its own off-switch class the CSS layer reads
   root.classList.toggle('al-no-skel-anim', !p.skeletonAnim)
