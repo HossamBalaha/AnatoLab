@@ -64,7 +64,7 @@
     "qrcode-generator": "^2.0.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-i18next": "^15.4.1",
+    "react-i18next": "^18.0.3",
     "react-router-dom": "^7.6.0",
     "sonner": "^2.0.6",
     "sweetalert2": "11.26.4",
