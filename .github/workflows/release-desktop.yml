@@ -310,9 +310,19 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     timeout-minutes: 10
     steps:
+      # No checkout here on purpose — the job only flips the draft the
+      # release pipeline prepared and needs none of the code. But gh
+      # resolves its target repository from --repo, GH_REPO, or the git
+      # remotes of the working directory, and a bare runner carries no
+      # .git — without GH_REPO the CLI falls back to `git` and dies with
+      # "fatal: not a git repository" before it ever touches the release
+      # (every earlier gh call in the pipeline runs inside a checkout, so
+      # only this last step ever hit the gap). Name the repository
+      # explicitly instead.
       - name: Publish the draft release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh release edit "${{ github.ref_name }}" --draft=false
           echo "Published ${{ github.ref_name }} — every platform's binaries and checksums are attached."
